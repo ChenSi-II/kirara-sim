@@ -53,7 +53,7 @@ func (c *char) initAscensions() {
 					}
 					// Star Diffusion damage is a special reaction and does not
 					// consume elemental DMG% stats. It is handled below via Elevation.
-					if atk.Info.AttackTag == attacks.AttackTagReactionStarDiffusionAnemo || atk.Info.AttackTag == attacks.AttackTagReactionStarDiffusionCryo {
+					if atk.Info.AttackTag == attacks.AttackTagReactionStellarSwirl || atk.Info.AttackTag == attacks.AttackTagReactionStarDiffusionAnemo || atk.Info.AttackTag == attacks.AttackTagReactionStarDiffusionCryo {
 						return nil
 					}
 					out := make([]float64, attributes.EndStatType)
@@ -69,7 +69,7 @@ func (c *char) initAscensions() {
 				return
 			}
 			switch atk.Info.AttackTag {
-			case attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
+			case attacks.AttackTagReactionStellarSwirl, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
 				atk.Info.Elevation += .25
 			}
 		})

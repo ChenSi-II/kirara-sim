@@ -33,7 +33,7 @@ func TestSandroneRayCountRotations(t *testing.T) {
 				input := fmt.Sprintf(`
 options duration=25;
 target lvl=90 resist=0.1;
-sandrone char lvl=90/90 cons=%d talent=9,9,9;
+sandrone char +params=[community_frames=1] lvl=90/90 cons=%d talent=9,9,9;
 sandrone add weapon="wastergreatsword" refine=1 lvl=90/90;
 active sandrone;
 sandrone %s;
@@ -104,7 +104,7 @@ func TestSandroneCountedChargeAtEndOfScript(t *testing.T) {
 		input := fmt.Sprintf(`
 options duration=25;
 target lvl=90 resist=0.1 hp=1000000000;
-sandrone char lvl=90/90 cons=%d talent=9,9,9;
+sandrone char +params=[community_frames=1] lvl=90/90 cons=%d talent=9,9,9;
 sandrone add weapon="wastergreatsword" refine=1 lvl=90/90;
 active sandrone;
 sandrone charge[射线=%d];

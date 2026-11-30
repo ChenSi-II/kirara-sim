@@ -15,6 +15,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/keys"
 	"github.com/genshinsim/gcsim/pkg/enemy"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 	"github.com/genshinsim/gcsim/pkg/testhelper"
 )
 
@@ -88,7 +89,7 @@ func TestBeaconGenerationAndExpiry(t *testing.T) {
 				t.Fatal("beacon too early")
 			}
 			advanceTo(t, c, 90)
-			if ch.beaconCount() != 1 || !c.StarReactions.SuperconductActive {
+			if ch.beaconCount() != 1 || !c.StarReactions.SuperconductActive || !c.Player.ByIndex(1).StatusIsActive(reactable.PolestarFieldKey) {
 				t.Fatal("first beacon/domain missing")
 			}
 			advanceTo(t, c, 360)
@@ -100,7 +101,7 @@ func TestBeaconGenerationAndExpiry(t *testing.T) {
 				t.Fatalf("beacons %d want %d", ch.beaconCount(), want)
 			}
 			advanceTo(t, c, 961)
-			if ch.beaconCount() != 0 || c.StarReactions.SuperconductActive {
+			if ch.beaconCount() != 0 || c.StarReactions.SuperconductActive || c.Player.ByIndex(1).StatusIsActive(reactable.PolestarFieldKey) {
 				t.Fatal("beacons/domain failed to expire")
 			}
 		})

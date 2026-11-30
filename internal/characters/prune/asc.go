@@ -1,99 +1,205 @@
 package prune
 
 import (
-	"fmt"
+	"math"
 
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/event"
+	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-func (c *char) initAscensions() {
-	register := func(evt event.Event, ele attributes.Element) {
-		c.Core.Events.Subscribe(evt, func(args ...any) {
-			if len(args) < 2 {
+const (
+	a1SwirlCheckICDKey = "prune-a1-swirl-check-icd"
+	a4Key              = "prune-tolling-rally"
+)
+
+func (c *char) a1Init() {
+	if c.Base.Ascension < 1 {
+		return
+	}
+
+	swirlfunc := func(ele attributes.Element) func(args ...any) {
+		return func(args ...any) {
+			// reaction target must be an enemy
+			target, ok := args[0].(*enemy.Enemy)
+			if !ok {
 				return
 			}
+
+			// reaction must have been triggered by prune's attack
 			atk, ok := args[1].(*info.AttackEvent)
-			if !ok || atk.Info.ActorIndex != c.Index() {
+			if !ok {
 				return
 			}
-			if atk.Info.Abil == "Hexhunter Chime" && atk.Info.Element == attributes.Anemo {
-				// Use the actual reaction, including when it consumes all aura.
-				// Keep the first successful conversion for this E window.
-				if !c.StatusIsActive(conversionKey) {
-					c.converted = ele
-					c.AddStatus(conversionKey, 6*60, true)
-				}
+
+			if atk.Info.ActorIndex != c.Index() {
 				return
 			}
-			if c.Base.Ascension < 1 || !c.StatusIsActive(bellKey) || atk.Info.Abil != "Witchlure Bell" {
+
+			// reaction must have been triggered by the burst dot
+			if atk.Info.Abil != "Witchlure Bell" {
 				return
 			}
-			target := args[0].(info.Target)
-			// Image 7: the passive hammer lands 0.800s after the bell hit.
-			c.QueueCharTask(func() { c.oathhammer(ele, target) }, 48)
-		}, fmt.Sprintf("prune-a1-%d", evt))
+
+			// A1 has a shared 1.2s ICD across all four swirl elements
+			if c.StatusIsActive(a1SwirlCheckICDKey) {
+				return
+			}
+			c.AddStatus(a1SwirlCheckICDKey, 1.2*60, false)
+
+			// queue passive
+			ai := info.AttackInfo{
+				ActorIndex: c.Index(),
+				Abil:       "Banehunter Oathhammer (A1)",
+				AttackTag:  attacks.AttackTagElementalBurst,
+				ICDTag:     attacks.ICDTagNone,
+				ICDGroup:   attacks.ICDGroupDefault,
+				StrikeType: attacks.StrikeTypeBlunt,
+				PoiseDMG:   20,
+				Element:    ele,
+				Durability: 0,
+				Mult:       1.5,
+			}
+
+			c.Core.QueueAttack(
+				ai,
+				combat.NewCircleHitOnTarget(target, nil, 2.3),
+				45,
+				45,
+				c.makeA4CB,
+				c.makeC1CB,
+				c.c4Ricochet(ele, attacks.AttackTagElementalBurst),
+				c.makeC2CB,
+			)
+		}
 	}
-	register(event.OnSwirlPyro, attributes.Pyro)
-	register(event.OnSwirlHydro, attributes.Hydro)
-	register(event.OnSwirlElectro, attributes.Electro)
-	register(event.OnSwirlCryo, attributes.Cryo)
-	register(event.OnStarDiffusion, attributes.Cryo)
+
+	c.Core.Events.Subscribe(event.OnSwirlCryo, swirlfunc(attributes.Cryo), "prune-a1-cryo")
+	c.Core.Events.Subscribe(event.OnSwirlElectro, swirlfunc(attributes.Electro), "prune-a1-electro")
+	c.Core.Events.Subscribe(event.OnSwirlHydro, swirlfunc(attributes.Hydro), "prune-a1-hydro")
+	c.Core.Events.Subscribe(event.OnSwirlPyro, swirlfunc(attributes.Pyro), "prune-a1-pyro")
+	c.Core.Events.Subscribe(event.OnStellarSwirl, swirlfunc(attributes.Cryo), "prune-a1-stellar-swirl")
 }
 
-// Each summoned hammer has its own hit callback and may bounce only once.
-func (c *char) oathhammer(ele attributes.Element, target info.Target) {
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Banehunter Oathhammer", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeBlunt, Element: ele, Mult: 1.5}
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(target, nil, 3), 0, 0, c.convertedHammerHit(ele, attacks.AttackTagElementalBurst, "Banehunter Oathhammer Bounce"))
-}
-
-func (c *char) convertedHammerHit(ele attributes.Element, tag attacks.AttackTag, bounceName string) info.AttackCBFunc {
-	bounced := false
-	return func(a info.AttackCB) {
-		if a.Target.Type() != info.TargettableEnemy {
-			return
-		}
-		c.tollingRally()
-		if c.Base.Cons >= 2 && c.StatusIsActive(bellKey) {
-			c.c2Stacks = min(6, c.c2Stacks+1)
-		}
-		if c.Base.Cons >= 1 && !c.StatusIsActive("prune-c1-icd") {
-			c.AddStatus("prune-c1-icd", 108, true)
-			c.AddEnergy("prune-c1", 2)
-		}
-		if c.Base.Cons < 4 || bounced || bounceName == "" {
-			return
-		}
-		bounced = true
-		bounce := info.AttackInfo{ActorIndex: c.Index(), Abil: bounceName, AttackTag: tag, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeBlunt, Element: ele, Mult: .80}
-		c.Core.QueueAttack(bounce, combat.NewCircleHitOnTarget(a.Target, nil, 3), 64, 64, c.convertedHammerHit(ele, tag, ""))
-	}
-}
-
-func (c *char) tollingRally() {
+func (c *char) a4Init() {
 	if c.Base.Ascension < 4 {
 		return
 	}
-	bonus := min(max(c.TotalAtk()-2000, 0)*.00025, .50)
-	for _, ch := range c.Core.Player.Chars() {
-		if ch.Index() == c.Index() {
-			continue
+	c.a4Buff = make([]float64, attributes.EndStatType)
+}
+
+func (c *char) makeA4CB(a info.AttackCB) {
+	if c.Base.Ascension < 4 {
+		return
+	}
+
+	if a.Target.Type() != info.TargettableEnemy {
+		return
+	}
+	atk := c.SelectStat(true, attributes.BaseATK, attributes.ATKP, attributes.ATK).TotalATK()
+	c.a4Buff[attributes.DmgP] = math.Min(math.Max(atk-2000, 0)*0.00025, 0.5)
+
+	for i, char := range c.Core.Player.Chars() {
+		if i == c.Index() {
+			continue // nothing for prune
 		}
-		ch.AddStatus("prune-tolling-rally", 5*60, true)
-		ch.AddAttackMod(character.AttackMod{Base: modifier.NewBaseWithHitlag("prune-tolling-rally-damage", 5*60), Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
-			switch atk.Info.AttackTag {
-			case attacks.AttackTagNormal, attacks.AttackTagExtra, attacks.AttackTagPlunge, attacks.AttackTagElementalArt, attacks.AttackTagElementalBurst:
-			default:
-				return nil
+		char.AddAttackMod(character.AttackMod{
+			Base: modifier.NewBaseWithHitlag(a4Key, 5*60), // 5 s
+			Amount: func(
+				atk *info.AttackEvent,
+				target info.Target,
+			) []float64 {
+				switch atk.Info.AttackTag {
+				case attacks.AttackTagElementalBurst:
+				case attacks.AttackTagElementalArt:
+				case attacks.AttackTagElementalArtHold:
+				case attacks.AttackTagNormal:
+				case attacks.AttackTagExtra:
+				case attacks.AttackTagPlunge:
+				default:
+					return nil
+				}
+				return c.a4Buff
+			},
+		})
+	}
+	c.Core.Log.NewEvent("prune a4 triggered", glog.LogCharacterEvent, c.Index()).
+		Write("dmg bonus", c.a4Buff[attributes.DmgP]).
+		Write("expiry", c.Core.F+5*60)
+}
+
+func (c *char) hexInit() {
+	if !c.IsHexerei {
+		return
+	}
+	if c.Core.Player.GetHexereiCount() < 2 {
+		return
+	}
+
+	chars := c.Core.Player.Chars()
+
+	c.hexSelfBuff = make([]float64, attributes.EndStatType)
+	c.hexSelfBuff[attributes.ATKP] = 0.60
+
+	c.hexTeamBuff = make([]float64, attributes.EndStatType)
+	c.hexTeamBuff[attributes.ATKP] = 0.30
+
+	reactionCB := func(isSwirl bool) func(args ...any) {
+		return func(args ...any) {
+			if len(args) < 2 {
+				return
 			}
-			out := make([]float64, attributes.EndStatType)
-			out[attributes.DmgP] = bonus
-			return out
-		}})
+
+			// reaction target must be an enemy
+			if _, ok := args[0].(*enemy.Enemy); !ok {
+				return
+			}
+
+			atk, ok := args[1].(*info.AttackEvent)
+			if !ok {
+				return
+			}
+
+			triggererIndex := atk.Info.ActorIndex
+			triggerer := chars[triggererIndex]
+
+			// triggerer must be a hexerei character affected by tolling rally
+			if !triggerer.IsHexerei || !triggerer.StatusIsActive(a4Key) {
+				return
+			}
+
+			// any qualifying reaction grants prune's self buff
+			c.AddStatMod(character.StatMod{
+				Base:         modifier.NewBaseWithHitlag("prune-hex-self-buff", 5*60),
+				AffectedStat: attributes.ATKP,
+				Amount: func() []float64 {
+					return c.hexSelfBuff
+				},
+			})
+
+			// only swirl grants the triggering character's team buff
+			if !isSwirl {
+				return
+			}
+
+			triggerer.AddStatMod(character.StatMod{
+				Base:         modifier.NewBaseWithHitlag("prune-hex-team-buff", 5*60),
+				AffectedStat: attributes.ATKP,
+				Amount: func() []float64 {
+					return c.hexTeamBuff
+				},
+			})
+		}
+	}
+
+	for i := event.ReactionEventStartDelim + 1; i < event.ReactionEventEndDelim; i++ {
+		isSwirl := i == event.OnSwirlCryo || i == event.OnSwirlElectro || i == event.OnSwirlHydro || i == event.OnSwirlPyro
+		c.Core.Events.Subscribe(i, reactionCB(isSwirl), "prune-hex")
 	}
 }

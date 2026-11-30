@@ -10,42 +10,38 @@ import (
 
 type Weapon struct {
 	Index  int
-	core   *core.Core
-	char   *character.CharWrapper
 	refine int
+	char   *character.CharWrapper
+	core   *core.Core
 }
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 func (w *Weapon) Init() error {
-	sameElement := 0
-	differentElement := 0
-	for _, other := range w.core.Player.Chars() {
-		if other.Index() == w.char.Index() {
+	ele := w.char.Base.Element
+
+	same := 0
+	different := 0
+
+	for _, char := range w.core.Player.Chars() {
+		if char.Index() == w.char.Index() {
 			continue
 		}
-		if other.Base.Element == w.char.Base.Element {
-			sameElement++
+		if ele == char.Base.Element {
+			same++
 		} else {
-			differentElement++
+			different++
 		}
 	}
 
-	// The passive has a combined three-stack cap and explicitly gives the
-	// same-element EM stacks priority.
-	if sameElement > 3 {
-		sameElement = 3
-	}
-	remaining := 3 - sameElement
-	if differentElement > remaining {
-		differentElement = remaining
-	}
+	same = min(same, 3)
+	different = min(different, 3)
 
 	m := make([]float64, attributes.EndStatType)
-	m[attributes.EM] = float64(sameElement) * (48 + 16*float64(w.refine))
-	m[attributes.ATKP] = float64(differentElement) * (0.09 + 0.03*float64(w.refine))
+	m[attributes.EM] = (48 + float64(w.refine)*16) * float64(same)
+	m[attributes.ATKP] = (0.09 + float64(w.refine)*0.03) * float64(different)
+
 	w.char.AddStatMod(character.StatMod{
-		Base:         modifier.NewBase("jade-vista", -1),
-		AffectedStat: attributes.NoStat,
+		Base: modifier.NewBase("jade-vista", -1),
 		Amount: func() []float64 {
 			return m
 		},
@@ -54,14 +50,11 @@ func (w *Weapon) Init() error {
 	return nil
 }
 
-// For every other party member of the same Elemental Type, EM is increased by
-// 64/80/96/112/128. For every other party member of a different Elemental
-// Type, ATK is increased by 12/15/18/21/24%. The effects have a combined
-// three-stack cap, with EM stacks applied first.
 func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
-	return &Weapon{
-		core:   c,
-		char:   char,
+	w := &Weapon{
 		refine: p.Refine,
-	}, nil
+		char:   char,
+		core:   c,
+	}
+	return w, nil
 }

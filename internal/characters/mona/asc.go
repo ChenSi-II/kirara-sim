@@ -16,6 +16,7 @@ const (
 	astralGlowKey     = "mona-astral-glow"
 	astralGlowICDKey  = "mona-astral-glow-icd"
 	omenRefreshICDKey = "mona-omen-refresh-icd"
+	omenRefreshCap    = 4
 )
 
 // After she has used Illusory Torrent for 2s, if there are any opponents nearby,
@@ -84,9 +85,6 @@ func (c *char) a4() {
 }
 
 func (c *char) astralGlowGainCB(a info.AttackCB) {
-	if a.Target.Type() != info.TargettableEnemy {
-		return
-	}
 	if !c.IsHexerei {
 		return
 	}
@@ -110,17 +108,12 @@ func (c *char) astralGlowGainCB(a info.AttackCB) {
 	c.AddStatus(astralGlowKey, 8*60, true)
 }
 
-func (c *char) omenRefreshCB(a info.AttackCB) {
+func (c *char) triggerOmenRefresh(t *enemy.Enemy) {
 	if !c.IsHexerei {
 		return
 	}
 
 	if c.Core.Player.GetHexereiCount() < 2 {
-		return
-	}
-	t, ok := a.Target.(*enemy.Enemy)
-
-	if !ok {
 		return
 	}
 
@@ -134,13 +127,13 @@ func (c *char) omenRefreshCB(a info.AttackCB) {
 		return
 	}
 
-	if c.StatusIsActive(omenRefreshICDKey) {
+	if t.StatusIsActive(omenRefreshICDKey) {
 		return
 	}
 
 	t.SetTag(omenKey, omenRefreshCount-1)
 
-	c.AddStatus(omenRefreshICDKey, 0.5*60, false) // 0.5s ICD
+	t.AddStatus(omenRefreshICDKey, 0.5*60, true) // 0.5s ICD
 
 	omenExp := t.StatusExpiry(omenKey)
 
@@ -149,7 +142,7 @@ func (c *char) omenRefreshCB(a info.AttackCB) {
 	t.AddStatus(omenKey, newDur, true)
 
 	c.Core.Log.NewEvent("mona hexerei proc: omen refresh", glog.LogCharacterEvent, c.Index()).
-		Write("remainingRefreshes", omenRefreshCount-1)
+		Write("refreshCount", omenRefreshCount-1)
 }
 
 func (c *char) hexInit() {

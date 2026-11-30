@@ -36,6 +36,8 @@ const (
 	ReactionTypeStarDiffusion      ReactionType = "stardiffusion"
 	ReactionTypeStarDiffusionAnemo ReactionType = "stardiffusion-anemo"
 	ReactionTypeStarDiffusionCryo  ReactionType = "stardiffusion-cryo"
+	ReactionTypeStellarConduct     ReactionType = "stellar-conduct"
+	ReactionTypeStellarSwirl       ReactionType = "stellar-swirl"
 	ReactionTypeNoReaction         ReactionType = ""
 	ReactionTypeFreezeExtend       ReactionType = "freeze-extend"
 )
@@ -75,6 +77,7 @@ type Reactable interface {
 	ReactableLunarCharged
 	ReactableLunarBloom
 	ReactableLunarCrystallize
+	ReactableStellarConduct
 }
 
 type ReactableBloom interface {
@@ -148,4 +151,9 @@ type ReactableLunarBloom interface {
 type ReactableLunarCrystallize interface {
 	TryAddLCr(a *AttackEvent) bool
 	DoLCrAttack(owner int)
+}
+
+type ReactableStellarConduct interface {
+	TryStellarConduct(a *AttackEvent) bool
+	TryFrozenStellarConduct(a *AttackEvent) bool
 }

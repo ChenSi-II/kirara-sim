@@ -2,5 +2,5 @@ use: pipeline
 kind: weapon
 name: ateaspoonoftranscendence
 
-override:
-  id: 12516
+shortcuts:
+  - teaspoon

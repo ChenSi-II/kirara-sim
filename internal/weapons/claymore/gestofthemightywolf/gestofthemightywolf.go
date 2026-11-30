@@ -4,36 +4,42 @@ import (
 	"fmt"
 
 	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
+	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
 type Weapon struct {
-	Index  int
-	core   *core.Core
-	char   *character.CharWrapper
-	refine int
-	stacks int
-	mod    []float64
+	Index               int
+	char                *character.CharWrapper
+	core                *core.Core
+	refine              int
+	stacks              int
+	mod                 []float64
+	isHexereiSecretRite bool
 }
 
 const (
 	gestAttackSpeedKey = "gest-of-the-mighty-wolf-atkspd"
 	gestStacksKey      = "gest-of-the-mighty-wolf-stacks"
-	gestICDKey         = "gest-of-the-mighty-wolf-icd"
 )
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
-func (w *Weapon) Init() error      { return nil }
+
+func (w *Weapon) Init() error {
+	w.isHexereiSecretRite = w.core.Player.GetHexereiCount() >= 2
+	return nil
+}
 
 func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
 	w := &Weapon{
-		core:   c,
 		char:   char,
+		core:   c,
 		refine: p.Refine,
 		mod:    make([]float64, attributes.EndStatType),
 	}
@@ -44,40 +50,55 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		Base:         modifier.NewBase(gestAttackSpeedKey, -1),
 		AffectedStat: attributes.AtkSpd,
 		Amount: func() []float64 {
+			if c.Player.CurrentState() != action.NormalAttackState {
+				return nil
+			}
 			return m
 		},
 	})
 
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
-		if atk.Info.ActorIndex != char.Index() || atk.Info.AttackTag != attacks.AttackTagNormal || c.Player.Active() != char.Index() {
+		if atk.Info.ActorIndex != char.Index() {
 			return
 		}
-		w.addStacks(1)
+		if w.core.Player.Active() != char.Index() {
+			return
+		}
+		if atk.Info.AttackTag != attacks.AttackTagNormal {
+			return
+		}
+		w.addStacks("normal", 1)
 	}, fmt.Sprintf("gest-of-the-mighty-wolf-on-normal-attack-%v", char.Base.Key.String()))
 
-	c.Events.Subscribe(event.OnChargeAttack, func(args ...any) {
-		if c.Player.Active() == char.Index() {
-			w.addStacks(2)
+	c.Events.Subscribe(event.OnStateChange, func(args ...any) {
+		next := args[1].(action.AnimationState)
+		segmented := args[2].(bool)
+
+		if w.core.Player.Active() != char.Index() {
+			return
+		}
+		if next == action.ChargeAttackState && !segmented {
+			w.addStacks("charge", 2)
 		}
 	}, fmt.Sprintf("gest-of-the-mighty-wolf-on-charge-%v", char.Base.Key.String()))
 
 	c.Events.Subscribe(event.OnSkill, func(args ...any) {
-		if c.Player.Active() == char.Index() {
-			w.addStacks(2)
+		if w.core.Player.Active() != char.Index() {
+			return
 		}
+		w.addStacks("skill", 2)
 	}, fmt.Sprintf("gest-of-the-mighty-wolf-on-skill-%v", char.Base.Key.String()))
 
 	return w, nil
 }
 
-func (w *Weapon) addStacks(amt int) {
-	if w.char.StatusDuration(gestICDKey) > 0 {
+func (w *Weapon) addStacks(src string, amt int) {
+	if w.char.StatusDuration("gest-of-the-mighty-wolf-icd") > 0 {
 		return
 	}
-	// 0.01s is rounded up to one simulation frame.
-	w.char.AddStatus(gestICDKey, 1, false)
-	if !w.char.StatModIsActive(gestStacksKey) {
+	w.char.AddStatus("gest-of-the-mighty-wolf-icd", 1, false)
+	if w.char.StatusDuration(gestStacksKey) == 0 {
 		w.stacks = 0
 	}
 
@@ -86,8 +107,7 @@ func (w *Weapon) addStacks(amt int) {
 		Amount: func() []float64 {
 			w.mod[attributes.DmgP] = (0.055 + 0.02*float64(w.refine)) * float64(w.stacks)
 
-			w.mod[attributes.CD] = 0
-			if w.core.Player.GetHexereiCount() < 2 {
+			if !w.isHexereiSecretRite {
 				return w.mod
 			}
 
@@ -98,4 +118,8 @@ func (w *Weapon) addStacks(amt int) {
 	})
 
 	w.stacks = min(4, w.stacks+amt)
+	if w.core.Flags.LogDebug {
+		w.core.Log.NewEvent(fmt.Sprintf("gest adding %v-stack", src), glog.LogWeaponEvent, w.char.Index()).
+			Write("stacks", w.stacks)
+	}
 }

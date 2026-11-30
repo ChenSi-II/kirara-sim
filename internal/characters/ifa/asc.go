@@ -4,38 +4,69 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
+	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-func (c *char) initAscensions() {
-	if c.Base.Ascension >= 1 {
-		for _, ch := range c.Core.Player.Chars() {
-			ch.AddReactBonusMod(character.ReactBonusMod{Base: modifier.NewBase("ifa-rescue-essentials", -1), Amount: func(ai info.AttackInfo) float64 {
-				if !c.StatusIsActive(ifaNightsoulKey) {
+func (c *char) a1Init() {
+	if c.Base.Ascension < 1 {
+		return
+	}
+
+	for _, char := range c.Core.Player.Chars() {
+		char.AddReactBonusMod(character.ReactBonusMod{
+			Base: modifier.NewBase("ifa-a1", -1),
+			Amount: func(ai info.AttackInfo) float64 {
+				if !c.nightsoulState.HasBlessing() {
 					return 0
 				}
-				points := 80.
-				if c.Base.Cons >= 2 {
-					points = min(points+50, 200)
-				}
+
+				ns := c.getTeamNightsoul()
+
+				ns += c.c2BonusPoints(ns)
+
+				ns = min(ns, 150.0+c.c2CapIncrease())
+
+				c.Core.Log.NewEvent("ifa a1 stacks", glog.LogCharacterEvent, char.Index()).
+					Write("stacks", ns)
+
 				switch ai.AttackTag {
-				case attacks.AttackTagSwirlPyro, attacks.AttackTagSwirlHydro, attacks.AttackTagSwirlCryo, attacks.AttackTagSwirlElectro, attacks.AttackTagECDamage:
-					return .015 * points
-				case attacks.AttackTagReactionLunarCharge, attacks.AttackTagDirectLunarCharged, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
-					return .0024 * points
+				case attacks.AttackTagSwirlPyro,
+					attacks.AttackTagSwirlHydro,
+					attacks.AttackTagSwirlElectro,
+					attacks.AttackTagSwirlCryo,
+					attacks.AttackTagECDamage:
+					return 0.015 * ns
+				case attacks.AttackTagReactionLunarCharge,
+					attacks.AttackTagDirectLunarCharged,
+					attacks.AttackTagReactionStellarSwirl,
+					attacks.AttackTagDirectStellarSwirl:
+					return 0.002 * ns
 				}
+
 				return 0
-			}})
-		}
+			},
+		})
 	}
+}
+
+func (c *char) a4Init() {
 	if c.Base.Ascension < 4 {
 		return
 	}
-	c.Core.Events.Subscribe(event.OnNightsoulBurst, func(...any) {
-		buff := make([]float64, attributes.EndStatType)
-		buff[attributes.EM] = 80
-		c.AddStatMod(character.StatMod{Base: modifier.NewBaseWithHitlag("ifa-a4", 10*60), AffectedStat: attributes.EM, Amount: func() []float64 { return buff }})
-	}, "ifa-a4")
+
+	m := make([]float64, attributes.EndStatType)
+	m[attributes.EM] = 80
+
+	c.Core.Events.Subscribe(event.OnNightsoulBurst, func(args ...any) {
+		c.AddStatMod(character.StatMod{
+			Base:         modifier.NewBaseWithHitlag("ifa-a4", 10*60),
+			AffectedStat: attributes.EM,
+			Amount: func() []float64 {
+				return m
+			},
+		})
+	}, "ifa-a4-on-nightsoul-burst")
 }

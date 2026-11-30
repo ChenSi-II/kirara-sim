@@ -9,30 +9,99 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-// TODO: replace conservative hitmarks/cancels when verified frame data is available.
-func (c *char) ChargeAttack(map[string]int) (action.Info, error) {
-	if c.StatusIsActive(lunarPhaseKey) {
-		return c.lunarCharge()
-	}
-	for hit, mult := range charge {
-		ai := info.AttackInfo{
-			ActorIndex: c.Index(), Abil: "Charged Attack", AttackTag: attacks.AttackTagExtra,
-			ICDTag: attacks.ICDTagNormalAttack, ICDGroup: attacks.ICDGroupDefault,
-			StrikeType: attacks.StrikeTypeDefault, Element: attributes.Physical,
-			Durability: 25, Mult: mult[c.TalentLvlAttack()],
-		}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 2), 30+hit*6, 30+hit*6)
-	}
-	f := frames.InitAbilSlice(52)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 52, CanQueueAfter: 36, State: action.ChargeAttackState}, nil
+var (
+	chargeFrames       []int
+	chargeHitmarks     = []int{32, 32}
+	chargeRadius       = []float64{2.3, 2.4}
+	chargeOffsets      = []float64{1.4, 1.6}
+	chargeHitHaltTime  = []float64{0.00, 0.06}
+	chargeCanBeDefHalt = []bool{false, true}
+)
+
+func init() {
+	chargeFrames = frames.InitAbilSlice(72)
+	chargeFrames[action.ActionSkill] = 70
+	chargeFrames[action.ActionBurst] = 70
+	chargeFrames[action.ActionDash] = chargeHitmarks[len(chargeHitmarks)-1]
+	chargeFrames[action.ActionJump] = chargeHitmarks[len(chargeHitmarks)-1]
+	chargeFrames[action.ActionSwap] = 69
 }
 
-func (c *char) lunarCharge() (action.Info, error) {
-	lvl := c.TalentLvlSkill()
-	for i, index := range []int{10, 11} {
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Lunar Phase Charged Attack", AttackTag: attacks.AttackTagExtra, ICDTag: attacks.ICDTagNormalAttack, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeSlash, Element: attributes.Geo, Durability: 25, UseDef: true, Mult: skillParam[index][lvl]}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 28+i*7, 28+i*7)
+func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
+	if c.StatusIsActive(skillKey) {
+		return c.skillCharge()
 	}
-	f := frames.InitAbilSlice(54)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 54, CanQueueAfter: 40, State: action.ChargeAttackState}, nil
+
+	for i, mult := range charge {
+		ai := info.AttackInfo{
+			Abil:               "Charge",
+			ActorIndex:         c.Index(),
+			AttackTag:          attacks.AttackTagExtra,
+			ICDTag:             attacks.ICDTagNormalAttack,
+			ICDGroup:           attacks.ICDGroupDefault,
+			StrikeType:         attacks.StrikeTypeSlash,
+			Element:            attributes.Physical,
+			Durability:         25,
+			Mult:               mult[c.TalentLvlAttack()],
+			HitlagFactor:       chargeHitHaltTime[i],
+			HitlagHaltFrames:   chargeHitHaltTime[i] * 60,
+			CanBeDefenseHalted: chargeCanBeDefHalt[i],
+		}
+
+		ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: chargeOffsets[i]}, chargeRadius[i])
+
+		// this is okay because first multi-hit doesn't have hitlag
+		c.Core.QueueAttack(
+			ai,
+			ap,
+			chargeHitmarks[i],
+			chargeHitmarks[i],
+		)
+	}
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(chargeFrames),
+		AnimationLength: chargeFrames[action.InvalidAction],
+		CanQueueAfter:   chargeHitmarks[len(chargeHitmarks)-1],
+		State:           action.ChargeAttackState,
+	}, nil
+}
+
+func (c *char) skillCharge() (action.Info, error) {
+	for i, mult := range skillCharge {
+		ai := info.AttackInfo{
+			Abil:               "Charge",
+			ActorIndex:         c.Index(),
+			AttackTag:          attacks.AttackTagExtra,
+			ICDTag:             attacks.ICDTagNormalAttack,
+			ICDGroup:           attacks.ICDGroupDefault,
+			StrikeType:         attacks.StrikeTypeBlunt,
+			PoiseDMG:           60,
+			Element:            attributes.Geo,
+			IgnoreInfusion:     true,
+			Durability:         25,
+			Mult:               mult[c.TalentLvlSkill()],
+			UseDef:             true,
+			HitlagFactor:       chargeHitHaltTime[i],
+			HitlagHaltFrames:   chargeHitHaltTime[i] * 60,
+			CanBeDefenseHalted: chargeCanBeDefHalt[i],
+		}
+
+		ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: chargeOffsets[i]}, chargeRadius[i])
+
+		// this is okay because first multi-hit doesn't have hitlag
+		c.Core.QueueAttack(
+			ai,
+			ap,
+			chargeHitmarks[i],
+			chargeHitmarks[i],
+		)
+	}
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(chargeFrames),
+		AnimationLength: chargeFrames[action.InvalidAction],
+		CanQueueAfter:   chargeHitmarks[len(chargeHitmarks)-1],
+		State:           action.ChargeAttackState,
+	}, nil
 }

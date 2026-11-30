@@ -12,7 +12,9 @@ import (
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-const lunarCrystallizeBuffKey = "lightbearing-moonshard-lunar-crystallize"
+const (
+	buffKey = "lightbearing-moonshard"
+)
 
 type Weapon struct {
 	Index int
@@ -21,41 +23,47 @@ type Weapon struct {
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 func (w *Weapon) Init() error      { return nil }
 
-// Increases DEF by 20/25/30/35/40%. Lunar-Crystallize reaction DMG increases
-// by 64/80/96/112/128% for 5s after the equipping character uses an
-// Elemental Skill.
 func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
 	w := &Weapon{}
 	r := p.Refine
 
-	m := make([]float64, attributes.EndStatType)
-	m[attributes.DEFP] = 0.15 + 0.05*float64(r)
+	def := make([]float64, attributes.EndStatType)
+	def[attributes.DEFP] = 0.15 + 0.05*float64(r)
+
 	char.AddStatMod(character.StatMod{
 		Base:         modifier.NewBase("lightbearing-moonshard-def", -1),
 		AffectedStat: attributes.DEFP,
 		Amount: func() []float64 {
-			return m
+			return def
 		},
 	})
 
-	lunarCrystallizeBonus := 0.48 + 0.16*float64(r)
-	c.Events.Subscribe(event.OnSkill, func(args ...any) {
+	bonus := 0.48 + 0.16*float64(r)
+
+	moonshard := func(args ...any) {
 		if c.Player.Active() != char.Index() {
 			return
 		}
+
 		char.AddReactBonusMod(character.ReactBonusMod{
-			Base: modifier.NewBaseWithHitlag(lunarCrystallizeBuffKey, 5*60),
+			Base: modifier.NewBaseWithHitlag(buffKey, 5*60),
 			Amount: func(atk info.AttackInfo) float64 {
 				switch atk.AttackTag {
 				case attacks.AttackTagDirectLunarCrystallize,
 					attacks.AttackTagReactionLunarCrystallize:
-					return lunarCrystallizeBonus
+					return bonus
 				default:
 					return 0
 				}
 			},
 		})
-	}, fmt.Sprintf("lightbearing-moonshard-%v", char.Base.Key.String()))
+	}
+
+	c.Events.Subscribe(
+		event.OnSkill,
+		moonshard,
+		fmt.Sprintf("lightbearingmoonshard-%v", char.Base.Key.String()),
+	)
 
 	return w, nil
 }

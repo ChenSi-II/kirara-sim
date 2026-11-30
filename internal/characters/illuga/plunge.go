@@ -20,9 +20,9 @@ func (c *char) plunge(p map[string]int, high bool) (action.Info, error) {
 		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Plunge Collision", AttackTag: attacks.AttackTagPlunge, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypePierce, Element: attributes.Physical, Mult: collision[c.TalentLvlAttack()]}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 1), 30, 30)
 	}
-	mult, radius, abil := lowPlunge[c.TalentLvlAttack()], 3.0, "Low Plunge"
+	mult, radius, abil := plungeLow[c.TalentLvlAttack()], 3.0, "Low Plunge"
 	if high {
-		mult, radius, abil = highPlunge[c.TalentLvlAttack()], 5.0, "High Plunge"
+		mult, radius, abil = plungeHigh[c.TalentLvlAttack()], 5.0, "High Plunge"
 	}
 	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: abil, AttackTag: attacks.AttackTagPlunge, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypePierce, Element: attributes.Physical, Mult: mult}
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, radius), 40, 40)

@@ -11,56 +11,168 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-// TODO: replace conservative hitmarks/cancels when verified frame data is available.
-func (c *char) Attack(map[string]int) (action.Info, error) {
-	if c.StatusIsActive(lunarPhaseKey) {
-		return c.lunarAttack()
+var (
+	attackFrames               [][]int
+	attackHitmarks             = [][]int{{11}, {12}, {17, 17 + 10}, {27}}
+	attackHitlagHaltFrame      = [][]float64{{0.01}, {0.02}, {0.02, 0.01}, {0.03}}
+	skillAttackHitlagHaltFrame = [][]float64{{0.01}, {0.02}, {0.02, 0.02}, {0.03}}
+	attackDefHalt              = [][]bool{{true}, {true}, {true, false}, {true}}
+	attackHitboxes             = [][]float64{{2}, {2, 3.3}, {3.6, 2.5}, {2.8}}
+	attackOffsets              = [][]float64{{0.65}, {-0.1}, {0.2, -0.2}, {0.9}}
+	attackPoiseDmg             = [][]float64{{52.9}, {48.7}, {32.3, 32.3}, {81.5}}
+)
+
+// 242
+const normalHitNum = 4
+
+func init() {
+	// NA cancels
+	attackFrames = make([][]int, normalHitNum)
+
+	attackFrames = make([][]int, normalHitNum)
+
+	attackFrames[0] = frames.InitNormalCancelSlice(attackHitmarks[0][0], 40)
+	attackFrames[0][action.ActionAttack] = 18
+	attackFrames[0][action.ActionCharge] = 21
+
+	attackFrames[1] = frames.InitNormalCancelSlice(attackHitmarks[1][0], 36)
+	attackFrames[1][action.ActionAttack] = 18
+	attackFrames[1][action.ActionWalk] = 29
+
+	attackFrames[2] = frames.InitNormalCancelSlice(attackHitmarks[2][1], 45)
+	attackFrames[2][action.ActionAttack] = 40
+	attackFrames[2][action.ActionWalk] = 40
+
+	attackFrames[3] = frames.InitNormalCancelSlice(attackHitmarks[3][0], 67)
+	attackFrames[3][action.ActionAttack] = 57
+}
+
+func (c *char) Attack(p map[string]int) (action.Info, error) {
+	if c.StatusIsActive(skillKey) {
+		return c.skillAttack()
 	}
-	stage := c.NormalCounter
-	for hit, mult := range attack[stage] {
+	counter := c.NormalCounter
+	for i, delay := range attackHitmarks[counter] {
+		c.QueueCharTask(func() {
+			ai := info.AttackInfo{
+				ActorIndex:         c.Index(),
+				Abil:               fmt.Sprintf("Normal %v", counter),
+				AttackTag:          attacks.AttackTagNormal,
+				ICDTag:             attacks.ICDTagNormalAttack,
+				ICDGroup:           attacks.ICDGroupDefault,
+				StrikeType:         attacks.StrikeTypeSlash,
+				Element:            attributes.Physical,
+				Durability:         25,
+				Mult:               attack[counter][i][c.TalentLvlAttack()],
+				HitlagFactor:       0.01,
+				HitlagHaltFrames:   attackHitlagHaltFrame[counter][i] * 60,
+				CanBeDefenseHalted: attackDefHalt[counter][i],
+			}
+
+			ap := combat.NewCircleHitOnTarget(
+				c.Core.Combat.Player(),
+				info.Point{Y: attackOffsets[counter][i]},
+				attackHitboxes[counter][0],
+			)
+
+			switch counter {
+			case 1, 2:
+				ap = combat.NewBoxHitOnTarget(
+					c.Core.Combat.Player(),
+					info.Point{Y: attackOffsets[counter][i]},
+					attackHitboxes[counter][0],
+					attackHitboxes[counter][1],
+				)
+			}
+
+			c.Core.QueueAttack(ai, ap, 0, 0)
+		}, delay)
+	}
+
+	defer c.AdvanceNormalIndex()
+
+	return action.Info{
+		Frames:          frames.NewAttackFunc(c.Character, attackFrames),
+		AnimationLength: attackFrames[counter][action.InvalidAction],
+		CanQueueAfter:   attackFrames[counter][action.ActionDash],
+		State:           action.NormalAttackState,
+	}, nil
+}
+
+func (c *char) skillAttack() (action.Info, error) {
+	counter := c.NormalCounter
+	for i, mult := range skillAttack[counter] {
+		c.QueueCharTask(func() {
+			ai := info.AttackInfo{
+				ActorIndex:         c.Index(),
+				Abil:               fmt.Sprintf("Normal %v", counter),
+				AttackTag:          attacks.AttackTagNormal,
+				ICDTag:             attacks.ICDTagNormalAttack,
+				ICDGroup:           attacks.ICDGroupDefault,
+				StrikeType:         attacks.StrikeTypeBlunt,
+				PoiseDMG:           attackPoiseDmg[counter][i],
+				Element:            attributes.Geo,
+				IgnoreInfusion:     true,
+				Durability:         25,
+				Mult:               mult[c.TalentLvlAttack()],
+				UseDef:             true,
+				HitlagFactor:       0.01,
+				HitlagHaltFrames:   skillAttackHitlagHaltFrame[counter][i] * 60,
+				CanBeDefenseHalted: attackDefHalt[counter][i],
+			}
+
+			ap := combat.NewCircleHitOnTarget(
+				c.Core.Combat.Player(),
+				info.Point{Y: attackOffsets[counter][i]},
+				attackHitboxes[counter][0],
+			)
+
+			switch counter {
+			case 1, 2:
+				ap = combat.NewBoxHitOnTarget(
+					c.Core.Combat.Player(),
+					info.Point{Y: attackOffsets[counter][i]},
+					attackHitboxes[counter][0],
+					attackHitboxes[counter][1],
+				)
+			}
+
+			c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB, c.radianceCB)
+
+			if counter == 3 && c.Core.Player.GetMoonsignLevel() >= 2 {
+				c.skillLastAttack()
+			}
+		}, attackHitmarks[counter][i])
+	}
+
+	defer c.AdvanceNormalIndex()
+
+	return action.Info{
+		Frames:          frames.NewAttackFunc(c.Character, attackFrames),
+		AnimationLength: attackFrames[counter][action.InvalidAction],
+		CanQueueAfter:   attackFrames[counter][action.ActionDash],
+		State:           action.NormalAttackState,
+	}, nil
+}
+
+func (c *char) skillLastAttack() {
+	c.QueueCharTask(func() {
 		ai := info.AttackInfo{
-			ActorIndex: c.Index(), Abil: fmt.Sprintf("Normal %d-%d", stage+1, hit+1),
-			AttackTag: attacks.AttackTagNormal, ICDTag: attacks.ICDTagNormalAttack,
-			ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault,
-			Element: attributes.Physical, Durability: 25, Mult: mult[c.TalentLvlAttack()],
+			ActorIndex:       c.Index(),
+			Abil:             "Normal 4" + lunarCrystallizeAbil,
+			AttackTag:        attacks.AttackTagDirectLunarCrystallize,
+			ICDTag:           attacks.ICDTagNone,
+			ICDGroup:         attacks.ICDGroupDefault,
+			StrikeType:       attacks.StrikeTypeDefault,
+			Element:          attributes.Geo,
+			IgnoreInfusion:   true,
+			Durability:       25,
+			Mult:             skillLastAttackBonus[c.TalentLvlAttack()] * (1 + c.c4N4Bonus()),
+			UseDef:           true,
+			IgnoreDefPercent: 1,
 		}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 1.5), 18+hit*6, 18+hit*6)
-	}
-	c.AdvanceNormalIndex()
-	f := frames.InitNormalCancelSlice(18+(len(attack[stage])-1)*6, 42)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 42, CanQueueAfter: 18, State: action.NormalAttackState}, nil
-}
 
-func (c *char) lunarAttack() (action.Info, error) {
-	stage := c.NormalCounter
-	lvl := c.TalentLvlSkill()
-	indices := [][]int{{5}, {6}, {7, 8}, {9}}
-	for hit, index := range indices[stage] {
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: fmt.Sprintf("Lunar Phase Normal %d-%d", stage+1, hit+1), AttackTag: attacks.AttackTagNormal, ICDTag: attacks.ICDTagNormalAttack, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeSlash, Element: attributes.Geo, Durability: 25, UseDef: true, Mult: skillParam[index][lvl]}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 2), 18+hit*6, 18+hit*6, c.phaseNormalHit)
-	}
-	// The extra fourth-hit Lunar Crystallize strike is only granted at
-	// Moon Sign: Full Moon, not merely while Lunar Phase Shift is active.
-	if stage == 3 && c.Core.Player.GetMoonsignLevel() >= 2 {
-		extra := info.AttackInfo{ActorIndex: c.Index(), Abil: "Lunar Phase Fourth-Hit Additional DMG", AttackTag: attacks.AttackTagDirectLunarCrystallize, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeSlash, Element: attributes.Geo, UseDef: true, Mult: skillParam[2][lvl]}
-		if c.scattermoon && c.Base.Cons >= 4 {
-			extra.Mult *= 2.5
-			c.scattermoon = false
-		}
-		c.Core.QueueAttack(extra, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 28, 28)
-	}
-	c.AdvanceNormalIndex()
-	// The aggregate rotation does not provide measured cancel points. Use the
-	// allocated duration for every transition instead of retaining the old
-	// 30f skill/burst cancel, which would silently shorten the fitted sequence.
-	duration := phaseNormalFrames[stage]
-	f := frames.InitAbilSlice(duration)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: duration, CanQueueAfter: duration, State: action.NormalAttackState}, nil
-}
-
-func (c *char) phaseNormalHit(a info.AttackCB) {
-	if a.Target.Type() == info.TargettableEnemy && !c.StatusIsActive("zibai-phase-na-icd") {
-		c.AddStatus("zibai-phase-na-icd", 30, true)
-		c.addPhase(5)
-	}
+		ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 2.5}, 4)
+		c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB, c.radianceCB)
+	}, 20)
 }

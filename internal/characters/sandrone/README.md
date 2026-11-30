@@ -1,5 +1,7 @@
 # 桑多涅的建议动作顺序
 
+默认使用 gcsim 上游的角色实现。以下轮转和逐帧结果基于社区录制版本。复现时，在角色配置行添加 `+params=[community_frames=1]`，例如 `sandrone char +params=[community_frames=1] lvl=90/90 cons=0 talent=10,10,10;`。同一参数也适用于 Alyosha、Odette、Prune 和 Zibai。
+
 后续建议轮转统一使用**冷凝射线次数**指定重击结束条件。`charge[rays=3]` 与 `charge[射线=3]` 完全等价；脚本动作名仍用 `skill`、`burst`、`charge`。
 
 0 命：
@@ -33,4 +35,4 @@ sandrone skill, charge[射线=6], skill, burst, charge[射线=6];
 
 这些是**当前时序模型的运行结果**。C1 紧接 E 的前 3 条沿用 E→CA 记录，第 4–6 条按 60 帧间隔外推；C1 单独 CA 六条的图片时点仍是 109/169/225/285/342/402。两套列不能互相冒充实测。未测释放后摇仍按 0，切人延迟未计入上述总长；Q 在第 99 帧可以接重击，其后续伤害继续结算。
 
-测试：`internal/characters/sandrone/ray_count_test.go`、`pkg/simulation/sandrone_rotation_test.go`。详细帧数来源见 [PLACEHOLDER_FRAMES.md](../../../PLACEHOLDER_FRAMES.md)。
+测试：`internal/characters/sandrone/recorded/ray_count_test.go`、`pkg/simulation/sandrone_rotation_test.go`。详细帧数来源见 [PLACEHOLDER_FRAMES.md](../../../PLACEHOLDER_FRAMES.md)。

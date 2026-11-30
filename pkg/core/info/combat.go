@@ -29,7 +29,7 @@ type AttackInfo struct {
 	DamageSrc        TargetKey // source of this attack; should be a unique key identifying the target
 	Abil             string    // name of ability triggering the damage
 	AttackTag        attacks.AttackTag
-	AdditionalTags   []attacks.AdditionalTag
+	AdditionalTags   []attacks.AttackTag
 	PoiseDMG         float64 // only needed on blunt attacks for frozen consumption before shatter for now
 	ICDTag           attacks.ICDTag
 	ICDGroup         attacks.ICDGroup
@@ -71,7 +71,7 @@ type AttackInfo struct {
 
 // IsDirectStarDamage distinguishes talent damage from precomputed reactions.
 func (a AttackInfo) IsDirectStarDamage() bool {
-	return attacks.AttackTagIsStar(a.AttackTag) && !a.IsStarDiffusionReaction
+	return a.AttackTag.IsStellarDirect() && !a.IsStarDiffusionReaction
 }
 
 type Snapshot struct {

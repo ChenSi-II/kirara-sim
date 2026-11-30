@@ -1,8 +1,6 @@
 package clashofkings
 
 import (
-	"fmt"
-
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
@@ -13,55 +11,82 @@ import (
 )
 
 const (
-	buffStatusKey = "clash-of-kings-buff-status"
-	buffStatKey   = "clash-of-kings-buff"
-	icdKey        = "clash-of-kings-icd"
+	chargeExtensionKey = "clash-of-kings-ca-extension"
+	buffKey            = "clash-of-kings"
+	buffICDKey         = "clash-of-kings-icd"
 )
 
 type Weapon struct {
-	Index    int
-	extended bool
+	Index int
 }
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 func (w *Weapon) Init() error      { return nil }
 
-func atkBonus(refine int) float64 { return 0.15 + 0.05*float64(refine) }
-func emBonus(refine int) float64  { return 75 + 25*float64(refine) }
-
 func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
 	w := &Weapon{}
+	r := p.Refine
+
 	m := make([]float64, attributes.EndStatType)
-	m[attributes.ATKP] = atkBonus(p.Refine)
-	m[attributes.EM] = emBonus(p.Refine)
-	addBuff := func(duration int) {
-		char.AddStatus(buffStatusKey, duration, true)
+	m[attributes.ATKP] = atkBonus(r)
+	m[attributes.EM] = emBonus(r)
+	onSkill := func(args ...any) {
+		if char.Index() != c.Player.Active() {
+			return
+		}
+
+		if char.StatusIsActive(buffICDKey) {
+			return
+		}
+
+		char.AddStatus(buffICDKey, 12*60, true)
+		char.AddStatus(chargeExtensionKey, 12*60, true)
 		char.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag(buffStatKey, duration),
-			AffectedStat: attributes.NoStat,
-			Amount:       func() []float64 { return m },
+			Base: modifier.NewBaseWithHitlag(buffKey, 6*60),
+			Amount: func() []float64 {
+				return m
+			},
 		})
 	}
 
-	c.Events.Subscribe(event.OnSkill, func(args ...any) {
-		if c.Player.Active() != char.Index() || char.StatusIsActive(icdKey) {
-			return
-		}
-		char.AddStatus(icdKey, 12*60, true)
-		w.extended = false
-		addBuff(6 * 60)
-	}, fmt.Sprintf("clash-of-kings-skill-%s", char.Base.Key.String()))
+	c.Events.Subscribe(event.OnSkill, onSkill, "clash-of-kings-on-skill-"+char.Base.Key.String())
 
-	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
+	onHit := func(args ...any) {
 		atk, ok := args[1].(*info.AttackEvent)
-		if !ok || atk.Info.ActorIndex != char.Index() ||
-			atk.Info.AttackTag != attacks.AttackTagExtra ||
-			!char.StatusIsActive(buffStatusKey) || w.extended {
+
+		if !ok {
 			return
 		}
-		w.extended = true
-		addBuff(char.StatusDuration(buffStatusKey) + 6*60)
-	}, fmt.Sprintf("clash-of-kings-charge-%s", char.Base.Key.String()))
+
+		if atk.Info.ActorIndex != char.Index() {
+			return
+		}
+
+		if char.Index() != c.Player.Active() {
+			return
+		}
+
+		if atk.Info.AttackTag != attacks.AttackTagExtra {
+			return
+		}
+
+		if !char.StatusIsActive(buffKey) {
+			return
+		}
+
+		if !char.StatusIsActive(chargeExtensionKey) {
+			return
+		}
+
+		char.DeleteStatus(chargeExtensionKey)
+		char.ExtendStatus(buffKey, 6*60)
+	}
+
+	c.Events.Subscribe(event.OnEnemyHit, onHit, "clash-of-kings-on-charge-hit-"+char.Base.Key.String())
 
 	return w, nil
 }
+
+func atkBonus(refine int) float64 { return 0.15 + 0.05*float64(refine) }
+
+func emBonus(refine int) float64 { return 75 + 25*float64(refine) }

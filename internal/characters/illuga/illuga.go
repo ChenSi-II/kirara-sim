@@ -9,24 +9,42 @@ import (
 
 type char struct {
 	*tmpl.Character
-	nightingaleStacks int
-	consumedStacks    int
-	constructStacks   int
+
+	nightingalesSong               int
+	nightingalesSongExtraConstruct int
+	a1Buff                         []float64
+	a1BuffGleam                    []float64
+	c2QuillCounter                 int
+	c4Src                          int
+	c4Buff                         []float64
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
-	c := &char{Character: tmpl.NewWithWrapper(s, w)}
+	c := char{}
+	c.Character = tmpl.NewWithWrapper(s, w)
+
 	c.EnergyMax = 60
 	c.NormalHitNum = 4
-	c.Moonsign = 1
 	c.SkillCon = 5
 	c.BurstCon = 3
-	w.Character = c
+	c.Moonsign = 1
+
+	w.Character = &c
+
 	return nil
 }
 
 func (c *char) Init() error {
-	c.initAscensions()
-	c.initConstellations()
+	c.burstBuffInit()
+	c.a1Init()
+	c.c1Init()
+	c.c4Init()
 	return nil
+}
+
+func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
+	if k == info.AnimationXingqiuN0StartDelay {
+		return 11
+	}
+	return c.Character.AnimationStartDelay(k)
 }

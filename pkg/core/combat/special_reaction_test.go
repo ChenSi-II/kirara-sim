@@ -8,7 +8,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-func TestCalcSpecialReactionDmg(t *testing.T) {
+func TestCalcSpecialBaseDmg(t *testing.T) {
 	tests := []struct {
 		name        string
 		base        float64
@@ -27,7 +27,7 @@ func TestCalcSpecialReactionDmg(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			// EM 1000 gives +200%; reaction bonus is +40%. Base bonus
 			// applies before the flat 100, and elevation applies once to both.
-			got := CalcSpecialReactionDmg(tc.base, tc.coefficient, .4, info.AttackInfo{
+			got := CalcSpecialBaseDmg(tc.base, tc.coefficient, .4, info.AttackInfo{
 				BaseDmgBonus: .2, FlatDmg: 100, Elevation: .25,
 			}, 1000)
 			if math.Abs(got-tc.want) > 1e-9 {

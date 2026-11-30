@@ -40,8 +40,8 @@ def main() -> None:
             if label not in labels:
                 failures.append(f"{slug}: config label absent locally: {label}")
         generated = (directory / f"zz_{slug}.dm.go").read_text()
-        arrays = re.findall(r"Values:\s*\[\]float64\{([^}]+)\}", generated)
-        if not arrays or any(len(a.split(",")) != 15 for a in arrays):
+        arrays = re.findall(r"\[\]float64\{([^{}]+)\}", generated)
+        if not arrays or any(len(a.strip().rstrip(",").split(",")) != 15 for a in arrays):
             failures.append(f"{slug}: generated multiplier array is not 15 levels")
         if f"keys.{slug.capitalize()}" not in generated:
             failures.append(f"{slug}: registration key missing")

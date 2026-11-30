@@ -9,24 +9,128 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
+var (
+	skillTapFrames  []int
+	skillHoldFrames []int
+)
+
+const (
+	skillTapHitmark  = 27
+	skillHoldHitmark = 36
+	particleICDKey   = "illuga-particle-icd"
+)
+
+func init() {
+	skillTapFrames = frames.InitAbilSlice(47) // E -> walk
+	skillTapFrames[action.ActionAttack] = 38
+	skillTapFrames[action.ActionBurst] = 38
+	skillTapFrames[action.ActionDash] = 37
+	skillTapFrames[action.ActionJump] = 39
+	skillTapFrames[action.ActionSwap] = 36
+
+	skillHoldFrames = frames.InitAbilSlice(58) // E -> walk
+	skillHoldFrames[action.ActionAttack] = 50
+	skillHoldFrames[action.ActionBurst] = 50
+	skillHoldFrames[action.ActionDash] = 50
+	skillHoldFrames[action.ActionJump] = 49
+	skillHoldFrames[action.ActionSwap] = 49
+}
+
 func (c *char) Skill(p map[string]int) (action.Info, error) {
-	index, multIndex, emIndex, hitmark := 0, 1, 0, 24
-	if p["hold"] != 0 {
-		index, multIndex, emIndex, hitmark = 1, 3, 2, 42
+	if p["hold"] == 1 {
+		return c.skillHold()
 	}
-	lvl := c.TalentLvlSkill()
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Dawnbearing Songbird", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypePierce, Element: attributes.Geo, Durability: 25, UseDef: true, Mult: skillParam[multIndex][lvl], FlatDmg: skillParam[emIndex][lvl] * c.Stat(attributes.EM)}
-	_ = index
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), hitmark, hitmark, c.particleCB)
-	c.lightkeepersOath()
-	c.SetCD(action.ActionSkill, int(skillParam[4][lvl]*60))
-	f := frames.InitAbilSlice(hitmark + 24)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: hitmark + 24, CanQueueAfter: hitmark + 8, State: action.SkillState}, nil
+
+	c.QueueCharTask(func() {
+		ai := info.AttackInfo{
+			ActorIndex: c.Index(),
+			Abil:       "Dawnbearing Songbird (Tap)",
+			AttackTag:  attacks.AttackTagElementalArt,
+			ICDTag:     attacks.ICDTagNone,
+			ICDGroup:   attacks.ICDGroupDefault,
+			StrikeType: attacks.StrikeTypeBlunt,
+			PoiseDMG:   75,
+			Element:    attributes.Geo,
+			Durability: 25,
+		}
+		snap := c.Snapshot(&ai)
+		ai.FlatDmg = skillTapEM[c.TalentLvlSkill()]*snap.Stats[attributes.EM] + skillTapDef[c.TalentLvlSkill()]*snap.Stats.TotalDEF()
+
+		ap := combat.NewBoxHitOnTarget(c.Core.Combat.PrimaryTarget(), info.Point{Y: -0.3}, 2, 12) // measured in science lab, miliastra stage
+
+		c.Core.QueueAttackWithSnap(
+			ai,
+			snap,
+			ap,
+			0,
+			c.particleCB,
+		)
+	}, skillTapHitmark)
+
+	c.Core.Tasks.Add(c.a1, 24)
+
+	c.SetCDWithDelay(action.ActionSkill, 15*60, 24)
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(skillTapFrames),
+		AnimationLength: skillTapFrames[action.InvalidAction],
+		CanQueueAfter:   skillTapFrames[action.ActionSwap],
+		State:           action.SkillState,
+	}, nil
+}
+
+func (c *char) skillHold() (action.Info, error) {
+	c.Core.Tasks.Add(func() {
+		ai := info.AttackInfo{
+			ActorIndex: c.Index(),
+			Abil:       "Dawnbearing Songbird (Hold)",
+			AttackTag:  attacks.AttackTagElementalArt,
+			ICDTag:     attacks.ICDTagNone,
+			ICDGroup:   attacks.ICDGroupDefault,
+			StrikeType: attacks.StrikeTypeBlunt,
+			PoiseDMG:   100,
+			Element:    attributes.Geo,
+			Durability: 25,
+		}
+		snap := c.Snapshot(&ai)
+
+		ai.FlatDmg = skillHoldEM[c.TalentLvlSkill()]*snap.Stats[attributes.EM] + skillHoldDef[c.TalentLvlSkill()]*snap.Stats.TotalDEF()
+
+		ap := combat.NewBoxHitOnTarget(c.Core.Combat.PrimaryTarget(), info.Point{Y: -0.3}, 2, 35) // measured in science lab, miliastra stage
+
+		c.Core.QueueAttackWithSnap(
+			ai,
+			snap,
+			ap,
+			0,
+			c.particleCB,
+		)
+	}, skillHoldHitmark)
+
+	c.Core.Tasks.Add(c.a1, 33)
+
+	c.SetCDWithDelay(action.ActionSkill, 15*60, 33)
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(skillHoldFrames),
+		AnimationLength: skillHoldFrames[action.InvalidAction],
+		CanQueueAfter:   skillHoldFrames[action.ActionSwap],
+		State:           action.SkillState,
+	}, nil
 }
 
 func (c *char) particleCB(a info.AttackCB) {
-	if a.Target.Type() == info.TargettableEnemy && !c.StatusIsActive("illuga-particle-icd") {
-		c.AddStatus("illuga-particle-icd", 5*60, true)
-		c.Core.QueueParticle(c.Base.Key.String(), 3, attributes.Geo, c.ParticleDelay)
+	if a.Target.Type() != info.TargettableEnemy {
+		return
 	}
+	if c.StatusIsActive(particleICDKey) {
+		return
+	}
+	c.AddStatus(particleICDKey, 0.5*60, true)
+
+	count := 4.0
+	if c.Core.Rand.Float64() < 0.5 {
+		count = 5.0
+	}
+	c.Core.QueueParticle(c.Base.Key.String(), count, attributes.Geo, c.ParticleDelay)
 }

@@ -3,21 +3,21 @@ package diona
 import (
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 )
 
 type char struct {
 	*tmpl.Character
+	revelation    bool
 	burstBuffArea info.AttackPattern
 	c6buff        []float64
+	skillTravel   int
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
-	c.SetEnhanced(p)
 
 	c.EnergyMax = 80
 	c.NormalHitNum = normalHitNum
@@ -26,19 +26,23 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 
 	w.Character = &c
 
+	revelation, ok := p.Params["revelation"]
+	if !ok {
+		revelation, ok = p.Params["enhanced"]
+	}
+	if !ok {
+		revelation = 1
+	}
+	c.revelation = revelation > 0
+
 	return nil
 }
 
 func (c *char) Init() error {
-	c.enhancedInit()
-	c.a1()
-	if c.Base.Cons >= 2 {
-		c.c2()
-	}
-	if c.Base.Cons >= 6 {
-		c.c6buff = make([]float64, attributes.EndStatType)
-		c.c6buff[attributes.EM] = 200
-	}
+	c.revelationInit()
+	c.a1Init()
+	c.c2Init()
+	c.c6Init()
 	return nil
 }
 

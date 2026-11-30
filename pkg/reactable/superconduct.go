@@ -8,9 +8,16 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-const SuperConductShredKey = "superconduct-phys-shred"
+const (
+	StellarConductEnableKey = "stellar-conduct-enabled"
+	SuperConductShredKey    = "superconduct-phys-shred"
+)
 
 func (r *Reactable) TrySuperconduct(a *info.AttackEvent) bool {
+	if _, ok := r.core.Flags.Custom[StellarConductEnableKey]; ok && !r.core.StarReactions.BeaconSuperconduct {
+		return r.TryStellarConduct(a)
+	}
+
 	if r.core.StarReactions.Enabled || r.core.StarReactions.SuperconductEnabled {
 		return r.tryStarSuperconduct(a, false)
 	}
@@ -46,6 +53,10 @@ func (r *Reactable) TrySuperconduct(a *info.AttackEvent) bool {
 }
 
 func (r *Reactable) TryFrozenSuperconduct(a *info.AttackEvent) bool {
+	if _, ok := r.core.Flags.Custom[StellarConductEnableKey]; ok && !r.core.StarReactions.BeaconSuperconduct {
+		return r.TryFrozenStellarConduct(a)
+	}
+
 	if r.core.StarReactions.Enabled || r.core.StarReactions.SuperconductEnabled {
 		return r.tryStarSuperconduct(a, true)
 	}

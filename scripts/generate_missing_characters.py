@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -256,11 +257,15 @@ var CommunityCharacterMap = map[keys.Char]*model.AvatarData{{
 
 func init() {{
 \tfor key, value := range CommunityCharacterMap {{
-\t\tCharacterMap[key] = value
+\t\tif _, official := CharacterMap[key]; !official {{
+\t\t\tCharacterMap[key] = value
+\t\t}}
 \t}}
 }}
 """
-    (ROOT / "pkg/catalog/character_community.dm.go").write_text(output)
+    catalog = ROOT / "pkg/catalog/character_community.dm.go"
+    catalog.write_text(output, encoding="utf-8")
+    subprocess.run(["gofmt", "-w", str(catalog)], check=True)
 
 
 def main() -> None:

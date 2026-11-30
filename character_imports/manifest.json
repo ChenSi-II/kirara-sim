@@ -12,7 +12,7 @@
       "source_path": "pipeline/community/data/6.7.54/characters/10000148.json",
       "lunaris_url": "https://lunaris.moe/character/10000148",
       "nanoka_query": "Alyosha 10000148",
-      "status": "mechanics-review-required",
+      "status": "existing",
       "simulation_level": "runtime-smoke-tested",
       "missing_local_fields": [
         "action frames, hit marks, cancel windows, and hitlag",
@@ -48,7 +48,7 @@
       "source_path": "pipeline/community/data/6.7.54/characters/10000110.json",
       "lunaris_url": "https://lunaris.moe/character/10000110",
       "nanoka_query": "Iansan 10000110",
-      "status": "mechanics-review-required",
+      "status": "existing",
       "simulation_level": "runtime-smoke-tested",
       "missing_local_fields": [
         "action frames, hit marks, cancel windows, and hitlag",
@@ -84,7 +84,7 @@
       "source_path": "pipeline/community/data/6.7.54/characters/10000113.json",
       "lunaris_url": "https://lunaris.moe/character/10000113",
       "nanoka_query": "Ifa 10000113",
-      "status": "mechanics-review-required",
+      "status": "existing",
       "simulation_level": "runtime-smoke-tested",
       "missing_local_fields": [
         "action frames, hit marks, cancel windows, and hitlag",
@@ -120,7 +120,7 @@
       "source_path": "pipeline/community/data/6.7.54/characters/10000127.json",
       "lunaris_url": "https://lunaris.moe/character/10000127",
       "nanoka_query": "Illuga 10000127",
-      "status": "mechanics-review-required",
+      "status": "existing",
       "simulation_level": "runtime-smoke-tested",
       "missing_local_fields": [
         "action frames, hit marks, cancel windows, and hitlag",
@@ -156,7 +156,7 @@
       "source_path": "pipeline/community/data/6.7.54/characters/10000124.json",
       "lunaris_url": "https://lunaris.moe/character/10000124",
       "nanoka_query": "Jahoda 10000124",
-      "status": "mechanics-review-required",
+      "status": "existing",
       "simulation_level": "runtime-smoke-tested",
       "missing_local_fields": [
         "action frames, hit marks, cancel windows, and hitlag",
@@ -343,7 +343,7 @@
       "source_path": "pipeline/community/data/6.7.54/characters/10000150.json",
       "lunaris_url": "https://lunaris.moe/character/10000150",
       "nanoka_query": "Odette 10000150",
-      "status": "mechanics-review-required",
+      "status": "existing",
       "simulation_level": "runtime-smoke-tested",
       "missing_local_fields": [
         "action frames, hit marks, cancel windows, and hitlag",
@@ -379,7 +379,7 @@
       "source_path": "pipeline/community/data/6.7.54/characters/10000132.json",
       "lunaris_url": "https://lunaris.moe/character/10000132",
       "nanoka_query": "Prune 10000132",
-      "status": "mechanics-review-required",
+      "status": "existing",
       "simulation_level": "runtime-smoke-tested",
       "missing_local_fields": [
         "action frames, hit marks, cancel windows, and hitlag",
@@ -415,7 +415,7 @@
       "source_path": "pipeline/community/data/6.7.54/characters/10000133.json",
       "lunaris_url": "https://lunaris.moe/character/10000133",
       "nanoka_query": "Sandrone 10000133",
-      "status": "mechanics-review-required",
+      "status": "existing",
       "simulation_level": "runtime-smoke-tested",
       "missing_local_fields": [
         "action frames, hit marks, cancel windows, and hitlag",
@@ -481,7 +481,7 @@
       "source_path": "pipeline/community/data/6.7.54/characters/10000126.json",
       "lunaris_url": "https://lunaris.moe/character/10000126",
       "nanoka_query": "Zibai 10000126",
-      "status": "mechanics-review-required",
+      "status": "existing",
       "simulation_level": "runtime-smoke-tested",
       "missing_local_fields": [
         "action frames, hit marks, cancel windows, and hitlag",

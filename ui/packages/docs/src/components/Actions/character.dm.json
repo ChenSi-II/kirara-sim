@@ -47,6 +47,53 @@
       "invalid": false
     }
   ],
+  "aethercryo": [
+    {
+      "ability": "attack",
+      "invalid": false
+    },
+    {
+      "ability": "aim",
+      "invalid": true
+    },
+    {
+      "ability": "charge",
+      "note": "Need to use attack right before charge.",
+      "invalid": false
+    },
+    {
+      "ability": "low_plunge",
+      "invalid": true
+    },
+    {
+      "ability": "high_plunge",
+      "invalid": true
+    },
+    {
+      "ability": "skill",
+      "invalid": false
+    },
+    {
+      "ability": "burst",
+      "invalid": false
+    },
+    {
+      "ability": "dash",
+      "invalid": false
+    },
+    {
+      "ability": "jump",
+      "invalid": false
+    },
+    {
+      "ability": "walk",
+      "invalid": false
+    },
+    {
+      "ability": "swap",
+      "invalid": false
+    }
+  ],
   "aetherdendro": [
     {
       "ability": "attack",
@@ -496,11 +543,11 @@
     },
     {
       "ability": "low_plunge",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "high_plunge",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "skill",
@@ -2260,6 +2307,7 @@
     },
     {
       "ability": "charge",
+      "note": "Need to use attack right before charge.",
       "invalid": false
     },
     {
@@ -2276,6 +2324,7 @@
     },
     {
       "ability": "burst",
+      "note": "Must use the 'movement' argument on action params or `movement` system function to generate Nightsoul points.",
       "invalid": false
     },
     {
@@ -2310,10 +2359,12 @@
     },
     {
       "ability": "low_plunge",
+      "note": "Must have just exited Nightsoul Blessing",
       "invalid": false
     },
     {
       "ability": "high_plunge",
+      "note": "Must have just exited Nightsoul Blessing. Uses community timing.",
       "invalid": false
     },
     {
@@ -2352,6 +2403,7 @@
     },
     {
       "ability": "charge",
+      "note": "Need to use attack right before charge.",
       "invalid": false
     },
     {
@@ -2441,7 +2493,7 @@
     },
     {
       "ability": "aim",
-      "invalid": true
+      "invalid": false
     },
     {
       "ability": "charge",
@@ -3444,6 +3496,55 @@
       "invalid": false
     }
   ],
+  "luminecryo": [
+    {
+      "ability": "attack",
+      "invalid": false
+    },
+    {
+      "ability": "aim",
+      "invalid": true
+    },
+    {
+      "ability": "charge",
+      "note": "Need to use attack right before charge.",
+      "invalid": false
+    },
+    {
+      "ability": "low_plunge",
+      "note": "Only available for Lumine. Previous action must be a jump buffed via Xianyun's burst.",
+      "invalid": false
+    },
+    {
+      "ability": "high_plunge",
+      "note": "Only available for Lumine. Previous action must be a jump buffed via Xianyun's burst.",
+      "invalid": false
+    },
+    {
+      "ability": "skill",
+      "invalid": false
+    },
+    {
+      "ability": "burst",
+      "invalid": false
+    },
+    {
+      "ability": "dash",
+      "invalid": false
+    },
+    {
+      "ability": "jump",
+      "invalid": false
+    },
+    {
+      "ability": "walk",
+      "invalid": false
+    },
+    {
+      "ability": "swap",
+      "invalid": false
+    }
+  ],
   "luminedendro": [
     {
       "ability": "attack",
@@ -4405,11 +4506,11 @@
     },
     {
       "ability": "low_plunge",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "high_plunge",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "skill",
@@ -4498,10 +4599,12 @@
     },
     {
       "ability": "low_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
       "invalid": false
     },
     {
       "ability": "high_plunge",
+      "note": "Previous action must be a jump buffed via Xianyun's burst for example.",
       "invalid": false
     },
     {
@@ -4743,11 +4846,11 @@
     },
     {
       "ability": "low_plunge",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "high_plunge",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "skill",
@@ -6361,15 +6464,16 @@
     },
     {
       "ability": "charge",
+      "note": "Need to use attack right before charge.",
       "invalid": false
     },
     {
       "ability": "low_plunge",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "high_plunge",
-      "invalid": false
+      "invalid": true
     },
     {
       "ability": "skill",

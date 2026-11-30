@@ -1,6 +1,7 @@
 package odette
 
 import (
+	"github.com/genshinsim/gcsim/internal/characters/odette/recorded"
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/action"
@@ -10,36 +11,105 @@ import (
 
 type char struct {
 	*tmpl.Character
-	codaCooldownUntil int
-	doubleSrc         int
-	doubleTimeline    int
-	doubleFromBurst   bool
-	splendor          [info.MaxChars]int
+	danceDoubleSrc     int
+	danceDoubleNextAtk danceDoubleAttackType
+	a1Src              int
+	a1StacksSelf       int
+	a1StacksOthers     int
+	c2Src              int
 }
 
-func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Failure) {
-	if a == action.ActionSkill && c.StatusIsActive(codaKey) && c.StatusIsActive(doubleKey) {
-		if c.Core.F < c.codaCooldownUntil {
-			return false, action.SkillCD
-		}
-		return true, action.NoFailure
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
+	if p.Params["community_frames"] != 0 {
+		return recorded.NewChar(s, w, p)
 	}
-	return c.Character.ActionReady(a, p)
-}
+	c := char{}
+	c.Character = tmpl.NewWithWrapper(s, w)
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
-	c := &char{Character: tmpl.NewWithWrapper(s, w)}
 	c.EnergyMax = 60
-	c.NormalHitNum = 5
-	c.SkillCon = 3
+	c.NormalHitNum = normalHitNum
 	c.BurstCon = 5
-	w.Character = c
+	c.SkillCon = 3
+
+	w.Character = &c
+
 	return nil
 }
 
 func (c *char) Init() error {
-	c.InitStellarRadiance()
-	c.initAscensions()
-	c.initConstellations()
+	c.stellarInit()
+	c.a1Init()
+	c.c2Init()
+	c.c4Init()
+	c.c6Init()
 	return nil
+}
+
+func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
+	if k == info.AnimationXingqiuN0StartDelay {
+		return 12
+	}
+	return c.Character.AnimationStartDelay(k)
+}
+
+func (c *char) Condition(fields []string) (any, error) {
+	switch fields[0] {
+	case "a1-stacks-self":
+		if !c.StatusIsActive(danceDoubleKey) {
+			return 0, nil
+		}
+		return c.a1StacksSelf, nil
+	case "a1-stacks-other":
+		if !c.StatusIsActive(danceDoubleKey) {
+			return 0, nil
+		}
+		return c.a1StacksOthers, nil
+	default:
+		return c.Character.Condition(fields)
+	}
+}
+
+func (c *char) useSpecialSkill() bool {
+	return c.StatusIsActive(danceDoubleKey) && c.StatusIsActive(skillRecastKey)
+}
+
+func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Failure) {
+	// check if it is possible to use next skill
+	if a == action.ActionSkill && c.useSpecialSkill() {
+		if c.Character.Charges(action.ActionSpecialSkill) > 0 {
+			return true, action.NoFailure
+		}
+		return false, action.SkillCD
+	}
+	return c.Character.ActionReady(a, p)
+}
+
+func (c *char) Charges(a action.Action) int {
+	if a == action.ActionSkill && c.useSpecialSkill() {
+		return c.Character.Charges(action.ActionSpecialSkill)
+	}
+	return c.Character.Charges(a)
+}
+
+func (c *char) Cooldown(a action.Action) int {
+	if a == action.ActionSkill && c.useSpecialSkill() {
+		return c.Character.Cooldown(action.ActionSpecialSkill)
+	}
+	return c.Character.Cooldown(a)
+}
+
+func (c *char) ResetActionCooldown(a action.Action) {
+	if a == action.ActionSkill && c.useSpecialSkill() {
+		c.Character.ResetActionCooldown(action.ActionSpecialSkill)
+		return
+	}
+	c.Character.ResetActionCooldown(a)
+}
+
+func (c *char) ReduceActionCooldown(a action.Action, v int) {
+	if a == action.ActionSkill && c.useSpecialSkill() {
+		c.Character.ReduceActionCooldown(action.ActionSpecialSkill, v)
+		return
+	}
+	c.Character.ReduceActionCooldown(a, v)
 }

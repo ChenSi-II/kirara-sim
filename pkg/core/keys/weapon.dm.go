@@ -18,20 +18,6 @@ func WeaponValues() []Weapon                  { return _WeaponValues[:] }
 
 func WeaponString(s string) (Weapon, error) {
 	s = strings.ToLower(s)
-	switch s {
-	case "newbranch":
-		return Xinzhi, nil
-	case "silverlamp":
-		return Yingang, nil
-	case "metamorphosis":
-		return Diebian, nil
-	case "frostboundheart":
-		return NingxueChenxin, nil
-	case "flowingballad":
-		return XuanliuSongge, nil
-	case "softwindstrings":
-		return RoufengYouxian, nil
-	}
 	ind := slices.IndexFunc(_WeaponNames[:], func(i string) bool { return i == s })
 	if ind == -1 {
 		return 0, fmt.Errorf("%s does not belong to Weapon", s)
@@ -77,6 +63,7 @@ const (
 	BalladOfTheFjords                             // balladofthefjords
 	BeaconOfTheReedSea                            // beaconofthereedsea
 	BeginnersProtector                            // beginnersprotector
+	BeyondTheChrysalis                            // beyondthechrysalis
 	BlackcliffAgate                               // blackcliffagate
 	BlackcliffLongsword                           // blackclifflongsword
 	BlackcliffPole                                // blackcliffpole
@@ -87,6 +74,7 @@ const (
 	BladeOfAtonement                              // bladeofatonement
 	BloodsoakedRuins                              // bloodsoakedruins
 	BloodtaintedGreatsword                        // bloodtaintedgreatsword
+	BreezeborneRefrain                            // breezebornerefrain
 	CalamityOfEshu                                // calamityofeshu
 	CalamityQueller                               // calamityqueller
 	CashflowSupervision                           // cashflowsupervision
@@ -189,6 +177,7 @@ const (
 	MoonweaversDawn                               // moonweaversdawn
 	MountainBracingBolt                           // mountainbracingbolt
 	MouunsMoon                                    // mouunsmoon
+	NewBough                                      // newbough
 	NightweaversLookingGlass                      // nightweaverslookingglass
 	NocturnesCurtainCall                          // nocturnescurtaincall
 	OathswornEye                                  // oathsworneye
@@ -236,6 +225,7 @@ const (
 	SerenitysCall                                 // serenityscall
 	SerpentSpine                                  // serpentspine
 	SharpshootersOath                             // sharpshootersoath
+	SilverLight                                   // silverlight
 	SilvershowerHeartstrings                      // silvershowerheartstrings
 	SilverSword                                   // silversword
 	SkyriderGreatsword                            // skyridergreatsword
@@ -256,6 +246,7 @@ const (
 	StaffOfHoma                                   // staffofhoma
 	StaffOfTheScarletSands                        // staffofthescarletsands
 	StarcallersWatch                              // starcallerswatch
+	StarsealedEdict                               // starsealededict
 	SturdyBone                                    // sturdybone
 	SummitShaper                                  // summitshaper
 	SunnyMorningSleepIn                           // sunnymorningsleepin
@@ -300,6 +291,7 @@ const (
 	WhiteTassel                                   // whitetassel
 	WindblumeOde                                  // windblumeode
 	WineAndSong                                   // wineandsong
+	WintersHeavyHeart                             // wintersheavyheart
 	WolfFang                                      // wolffang
 	WolfsGravestone                               // wolfsgravestone
 	XiphosMoonlight                               // xiphosmoonlight
@@ -311,16 +303,6 @@ const (
 	RoufengYouxian                                // roufengyouxian
 	Chernaya                                      // chernaya
 	InvalidWeapon                                 // invalidweapon
-)
-
-// Aliases for the untranslated weapon names present in origin_data.
-const (
-	Newbranch       Weapon = Xinzhi
-	Silverlamp      Weapon = Yingang
-	Metamorphosis   Weapon = Diebian
-	FrostboundHeart Weapon = NingxueChenxin
-	FlowingBallad   Weapon = XuanliuSongge
-	SoftwindStrings Weapon = RoufengYouxian
 )
 
 var _WeaponNames = [...]string{
@@ -345,6 +327,7 @@ var _WeaponNames = [...]string{
 	"balladofthefjords",
 	"beaconofthereedsea",
 	"beginnersprotector",
+	"beyondthechrysalis",
 	"blackcliffagate",
 	"blackclifflongsword",
 	"blackcliffpole",
@@ -355,6 +338,7 @@ var _WeaponNames = [...]string{
 	"bladeofatonement",
 	"bloodsoakedruins",
 	"bloodtaintedgreatsword",
+	"breezebornerefrain",
 	"calamityofeshu",
 	"calamityqueller",
 	"cashflowsupervision",
@@ -457,6 +441,7 @@ var _WeaponNames = [...]string{
 	"moonweaversdawn",
 	"mountainbracingbolt",
 	"mouunsmoon",
+	"newbough",
 	"nightweaverslookingglass",
 	"nocturnescurtaincall",
 	"oathsworneye",
@@ -504,6 +489,7 @@ var _WeaponNames = [...]string{
 	"serenityscall",
 	"serpentspine",
 	"sharpshootersoath",
+	"silverlight",
 	"silvershowerheartstrings",
 	"silversword",
 	"skyridergreatsword",
@@ -524,6 +510,7 @@ var _WeaponNames = [...]string{
 	"staffofhoma",
 	"staffofthescarletsands",
 	"starcallerswatch",
+	"starsealededict",
 	"sturdybone",
 	"summitshaper",
 	"sunnymorningsleepin",
@@ -568,6 +555,7 @@ var _WeaponNames = [...]string{
 	"whitetassel",
 	"windblumeode",
 	"wineandsong",
+	"wintersheavyheart",
 	"wolffang",
 	"wolfsgravestone",
 	"xiphosmoonlight",
@@ -603,6 +591,7 @@ var _WeaponValues = [...]Weapon{
 	BalladOfTheFjords,
 	BeaconOfTheReedSea,
 	BeginnersProtector,
+	BeyondTheChrysalis,
 	BlackcliffAgate,
 	BlackcliffLongsword,
 	BlackcliffPole,
@@ -613,6 +602,7 @@ var _WeaponValues = [...]Weapon{
 	BladeOfAtonement,
 	BloodsoakedRuins,
 	BloodtaintedGreatsword,
+	BreezeborneRefrain,
 	CalamityOfEshu,
 	CalamityQueller,
 	CashflowSupervision,
@@ -715,6 +705,7 @@ var _WeaponValues = [...]Weapon{
 	MoonweaversDawn,
 	MountainBracingBolt,
 	MouunsMoon,
+	NewBough,
 	NightweaversLookingGlass,
 	NocturnesCurtainCall,
 	OathswornEye,
@@ -762,6 +753,7 @@ var _WeaponValues = [...]Weapon{
 	SerenitysCall,
 	SerpentSpine,
 	SharpshootersOath,
+	SilverLight,
 	SilvershowerHeartstrings,
 	SilverSword,
 	SkyriderGreatsword,
@@ -782,6 +774,7 @@ var _WeaponValues = [...]Weapon{
 	StaffOfHoma,
 	StaffOfTheScarletSands,
 	StarcallersWatch,
+	StarsealedEdict,
 	SturdyBone,
 	SummitShaper,
 	SunnyMorningSleepIn,
@@ -826,6 +819,7 @@ var _WeaponValues = [...]Weapon{
 	WhiteTassel,
 	WindblumeOde,
 	WineAndSong,
+	WintersHeavyHeart,
 	WolfFang,
 	WolfsGravestone,
 	XiphosMoonlight,

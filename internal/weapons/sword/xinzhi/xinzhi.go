@@ -2,6 +2,7 @@ package xinzhi
 
 import (
 	"fmt"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -41,7 +42,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 				w.stacks = 0
 				return m
 			}
-			if starDomainActive(c) {
+			if starDomainActive(c, char) {
 				m[attributes.ATKP] = (0.045 + 0.015*r) * float64(w.stacks)
 			} else {
 				m[attributes.ATKP] = (0.03 + 0.01*r) * float64(w.stacks)
@@ -53,11 +54,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	char.AddReactBonusMod(character.ReactBonusMod{
 		Base: modifier.NewBase("xinzhi-star-reaction", -1),
 		Amount: func(ai info.AttackInfo) float64 {
-			if !starDomainActive(c) || !char.StatusIsActive(stackKey) {
+			if !starDomainActive(c, char) || !char.StatusIsActive(stackKey) {
 				return 0
 			}
 			switch ai.AttackTag {
-			case attacks.AttackTagReactionStarSuperconduct, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
+			case attacks.AttackTagReactionStarSuperconduct, attacks.AttackTagReactionStellarSwirl, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
 				return (0.06 + 0.02*r) * float64(w.stacks)
 			default:
 				return 0
@@ -86,6 +87,6 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	return w, nil
 }
 
-func starDomainActive(c *core.Core) bool {
-	return c.StarReactions.SuperconductActive || c.StarReactions.DiffusionActive
+func starDomainActive(c *core.Core, char *character.CharWrapper) bool {
+	return c.StarReactions.SuperconductActive || c.StarReactions.DiffusionActive || char.StatusIsActive(reactable.PolestarFieldKey) || char.StatusIsActive(reactable.RadianceSwirlKey)
 }

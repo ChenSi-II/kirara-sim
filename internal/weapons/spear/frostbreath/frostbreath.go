@@ -1,8 +1,6 @@
 package frostbreath
 
 import (
-	"fmt"
-
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -11,62 +9,90 @@ import (
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-const icdKey = "frostbreath-icd"
+const (
+	buffKey      = "frostbreath-atk"
+	energyKey    = "frostbreath-energy"
+	buffICDKey   = "frostbreath-buff-icd"
+	energyICDKey = "frostbreath-energy-icd"
+)
 
-var cryoHydroReactionEvents = []event.Event{
-	event.OnSuperconduct,
-	event.OnMelt,
-	event.OnVaporize,
-	event.OnFrozen,
-	event.OnElectroCharged,
-	event.OnSwirlHydro,
-	event.OnSwirlCryo,
-	event.OnCrystallizeHydro,
-	event.OnCrystallizeCryo,
-	event.OnBloom,
-	event.OnHyperbloom,
-	event.OnBurgeon,
-	event.OnLunarCharged,
-	event.OnLunarBloom,
-	event.OnLunarCrystallize,
+type Weapon struct {
+	Index  int
+	char   *character.CharWrapper
+	core   *core.Core
+	refine int
 }
 
-type Weapon struct{ Index int }
-
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
-func (w *Weapon) Init() error      { return nil }
-
-func atkBonus(refine int) float64   { return 0.15 + 0.05*float64(refine) }
-func teamEnergy(refine int) float64 { return 4.5 + 1.5*float64(refine) }
-
-func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
-	w := &Weapon{}
+func (w *Weapon) Init() error {
 	m := make([]float64, attributes.EndStatType)
-	m[attributes.ATKP] = atkBonus(p.Refine)
+	m[attributes.ATKP] = atkBonus(w.refine)
 
-	proc := func(args ...any) {
-		atk, ok := args[1].(*info.AttackEvent)
-		if !ok || atk.Info.ActorIndex != char.Index() || char.StatusIsActive(icdKey) {
+	energy := teamEnergy(w.refine)
+
+	refundEnergy := func(char *character.CharWrapper) {
+		if char.StatusIsActive(energyICDKey) {
 			return
 		}
-		char.AddStatus(icdKey, 16*60, true)
-		char.AddStatMod(character.StatMod{
-			Base:         modifier.NewBaseWithHitlag("frostbreath-atk", 15*60),
+		char.AddStatus(energyICDKey, 0.3*60, true)
+		char.AddEnergy(energyKey, energy)
+	}
+
+	onHydroOrCryoReaction := func(args ...any) {
+		if w.char.StatusIsActive(buffICDKey) {
+			return
+		}
+
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != w.char.Index() {
+			return
+		}
+
+		w.char.AddStatus(buffICDKey, 16*60, true)
+
+		w.char.AddStatMod(character.StatMod{
+			Base:         modifier.NewBaseWithHitlag(buffKey, 15*60),
 			AffectedStat: attributes.ATKP,
-			Amount:       func() []float64 { return m },
+			Amount: func() []float64 {
+				return m
+			},
 		})
-		for _, teammate := range c.Player.Chars() {
-			if teammate.Index() != char.Index() {
-				teammate.AddEnergy("frostbreath", teamEnergy(p.Refine))
-			}
+
+		for _, char := range w.core.Player.Chars() {
+			refundEnergy(char)
 		}
 	}
-	for _, reaction := range cryoHydroReactionEvents {
-		c.Events.Subscribe(reaction, proc, fmt.Sprintf(
-			"frostbreath-%d-%s",
-			reaction,
-			char.Base.Key.String(),
-		))
+
+	key := "frostbreath-on-hydro-or-cryo-reaction-" + w.char.Base.Key.String()
+	w.core.Events.Subscribe(event.OnMelt, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnFrozen, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnShatter, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnSuperconduct, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnSwirlCryo, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnSwirlHydro, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnCrystallizeCryo, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnCrystallizeHydro, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnVaporize, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnElectroCharged, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnBloom, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnLunarCharged, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnLunarBloom, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnLunarCrystallize, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnStellarConduct, onHydroOrCryoReaction, key)
+	w.core.Events.Subscribe(event.OnStellarSwirl, onHydroOrCryoReaction, key)
+
+	return nil
+}
+
+func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
+	w := &Weapon{
+		char:   char,
+		core:   c,
+		refine: p.Refine,
 	}
 	return w, nil
 }
+
+func atkBonus(refine int) float64 { return 0.15 + 0.05*float64(refine) }
+
+func teamEnergy(refine int) float64 { return 4.5 + 1.5*float64(refine) }

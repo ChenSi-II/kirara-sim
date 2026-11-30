@@ -1,8 +1,11 @@
 use: pipeline
 kind: weapon
 name: forgedbythegoldenmelody
-source: community
-version: 6.7.54
 
-override:
-  id: 12435
+shortcuts:
+  - goldenmelody
+
+abilities:
+  - name: default
+    params:
+      buff_type: Sets the buff type to be applied first. 0 = ATK%, 1 = EM, 2 = Stellar. Default is 0.

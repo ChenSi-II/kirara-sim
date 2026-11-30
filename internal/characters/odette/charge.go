@@ -9,17 +9,51 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-// TODO: replace conservative hitmarks/cancels when verified frame data is available.
-func (c *char) ChargeAttack(map[string]int) (action.Info, error) {
-	for hit, mult := range charge {
-		ai := info.AttackInfo{
-			ActorIndex: c.Index(), Abil: "Charged Attack", AttackTag: attacks.AttackTagExtra,
-			ICDTag: attacks.ICDTagNormalAttack, ICDGroup: attacks.ICDGroupDefault,
-			StrikeType: attacks.StrikeTypeDefault, Element: attributes.Physical,
-			Durability: 25, Mult: mult[c.TalentLvlAttack()],
-		}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 2), 30+hit*6, 30+hit*6)
+var chargeFrames []int
+
+const chargeHitmark = 30
+
+func init() {
+	chargeFrames = frames.InitAbilSlice(83)
+	chargeFrames[action.ActionAttack] = 83
+	chargeFrames[action.ActionSkill] = 57
+	chargeFrames[action.ActionBurst] = 58
+	chargeFrames[action.ActionDash] = chargeHitmark
+	chargeFrames[action.ActionJump] = chargeHitmark
+	chargeFrames[action.ActionWalk] = 82
+	chargeFrames[action.ActionSwap] = chargeHitmark
+}
+
+func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
+	ai := info.AttackInfo{
+		Abil:       "Charge",
+		ActorIndex: c.Index(),
+		AttackTag:  attacks.AttackTagExtra,
+		ICDTag:     attacks.ICDTagNormalAttack,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeSlash,
+		Element:    attributes.Physical,
+		Durability: 25,
+		Mult:       charge[c.TalentLvlAttack()],
 	}
-	f := frames.InitAbilSlice(52)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 52, CanQueueAfter: 36, State: action.ChargeAttackState}, nil
+
+	c.Core.QueueAttack(
+		ai,
+		combat.NewBoxHit(
+			c.Core.Combat.Player(),
+			c.Core.Combat.PrimaryTarget(),
+			info.Point{X: -0.2, Y: -0.6},
+			3.3,
+			4.8,
+		),
+		chargeHitmark,
+		chargeHitmark,
+	)
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(chargeFrames),
+		AnimationLength: chargeFrames[action.InvalidAction],
+		CanQueueAfter:   chargeHitmark,
+		State:           action.ChargeAttackState,
+	}, nil
 }

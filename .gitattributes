@@ -1,2 +1,5 @@
 # https://github.com/golangci/golangci-lint-action#multiple-os-support
 *.go text eol=lf
+
+# Match Biome and the generated CodeMirror parser on all platforms.
+ui/** text=auto eol=lf

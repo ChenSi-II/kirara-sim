@@ -84,6 +84,8 @@ def entry(record: dict, old: dict | None) -> dict:
     if old:
         for key in ("status", "simulation_level", "references", "todos"):
             result[key] = old.get(key, result[key])
+    if old and "mechanics_audit" in old:
+        result["mechanics_audit"] = old["mechanics_audit"]
     if implemented(slug):
         result["status"] = old.get("status", "existing") if old else "existing"
         result["simulation_level"] = old.get("simulation_level", "unknown") if old else "unknown"

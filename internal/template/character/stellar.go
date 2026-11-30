@@ -5,6 +5,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/keys"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 const DiffusionRadianceKey = "stellar-diffusion-radiance"
@@ -45,7 +46,7 @@ func (c *Character) InitDiffusionRadiance(superconductPriority bool) {
 }
 
 func (c *Character) SuperconductRadiance() bool {
-	return c.Enhanced && c.Core.StarReactions.SuperconductActive
+	return c.Enhanced && (c.Core.StarReactions.SuperconductActive || c.StatusIsActive(reactable.PolestarFieldKey))
 }
 func (c *Character) DiffusionRadiance() bool {
 	return c.Enhanced && c.StatusIsActive(DiffusionRadianceKey) && !(c.superconductPriority && c.SuperconductRadiance())
@@ -53,7 +54,7 @@ func (c *Character) DiffusionRadiance() bool {
 func (c *Character) StellarRadiance() bool { return c.SuperconductRadiance() || c.DiffusionRadiance() }
 
 func IsStarDiffusion(tag attacks.AttackTag) bool {
-	return tag == attacks.AttackTagReactionStarDiffusionAnemo || tag == attacks.AttackTagReactionStarDiffusionCryo
+	return tag == attacks.AttackTagReactionStellarSwirl || tag == attacks.AttackTagReactionStarDiffusionAnemo || tag == attacks.AttackTagReactionStarDiffusionCryo
 }
 
 // AddStarDamageMod applies a modifier before calculation to both talent hits
@@ -62,12 +63,15 @@ func IsStarDiffusion(tag attacks.AttackTag) bool {
 func (c *Character) AddStarDamageMod(key string, apply func(*info.AttackEvent)) {
 	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
-		if attacks.AttackTagIsStar(atk.Info.AttackTag) && !atk.Info.IsStarDiffusionReaction {
+		if atk.Info.IsDirectStarDamage() {
 			apply(atk)
 		}
 	}, key)
 	c.Core.Events.Subscribe(event.OnStarReactionAttack, func(args ...any) {
-		apply(args[1].(*info.AttackEvent))
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.AttackTag.IsStellar() {
+			apply(atk)
+		}
 	}, key)
 }
 

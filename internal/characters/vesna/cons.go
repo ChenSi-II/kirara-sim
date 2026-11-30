@@ -17,7 +17,7 @@ func (c *char) initConstellations() {
 					return 0
 				}
 				switch ai.AttackTag {
-				case attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
+				case attacks.AttackTagReactionStellarSwirl, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
 					return .20
 				default:
 					return 0
@@ -31,7 +31,7 @@ func (c *char) initConstellations() {
 				return
 			}
 			switch atk.Info.AttackTag {
-			case attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
+			case attacks.AttackTagReactionStellarSwirl, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
 				atk.Info.Elevation += .20
 			}
 		})

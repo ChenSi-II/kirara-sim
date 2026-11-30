@@ -24,6 +24,10 @@ func init() {
 }
 
 func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
+	if c.a1StellarCAReady() {
+		return c.a1StellarCA(), nil
+	}
+
 	ai := info.AttackInfo{
 		ActorIndex:       c.Index(),
 		Abil:             "Charge Attack",
@@ -41,16 +45,11 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 
 	// TODO: snapshot timing
 	snap := c.Snapshot(&ai)
-	ap := combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: -1.2}, 2.8, 3.6)
+	var ap info.AttackPattern
 	var rebukeCB info.AttackCBFunc
 	var particleCB info.AttackCBFunc
 	var c6Attack bool
-	if c.SuperconductRadiance() && c.graciousRebukeReady() {
-		c.radiantCharge(&ai, &snap)
-		rebukeCB = c.radiantChargeCB()
-		particleCB = c.particleCB
-		ap = combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: -.8}, 4, 5)
-	} else if !c.SuperconductRadiance() && c.Base.Ascension >= 1 {
+	if c.Base.Ascension >= 1 {
 		if c.Base.Cons >= 1 {
 			rebukeCB, c6Attack = c.c1(&ai, &snap)
 		} else {
@@ -64,6 +63,8 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 			ap = combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: -1.2}, 2.8, 3.6)
 		}
 	}
+
+	ai.Mult *= 1 + c.c2RevelationCAMult()
 
 	c.Core.QueueAttackWithSnap(ai, snap, ap, chargeHitmark, rebukeCB, particleCB)
 	// When released, it will also unleash an icicle that deals 100% of Rebuke: Vaulting Fist's Base

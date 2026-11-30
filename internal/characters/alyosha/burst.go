@@ -9,77 +9,92 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-const hunterAdvanceKey = "alyosha-hunter-advance"
+var burstFrames []int
 
-func (c *char) Burst(map[string]int) (action.Info, error) {
-	lvl := c.TalentLvlBurst()
-	// Image 4 absolute Q timelines, rounded at 60 FPS. Field duration starts
-	// after the cast begins; do not truncate the final observed projectile.
-	// See PLACEHOLDER_FRAMES.md for the image provenance.
-	fieldHits := []int{82, 199, 317, 434, 552, 668, 785}
-	tugarinHits := []int{128, 245, 361, 479, 596, 715, 829}
-	dur := 860 // field disappearance at 14.333s
-	if c.Base.Cons >= 2 {
-		fieldHits = append(fieldHits, 903, 1023, 1137)
-		tugarinHits = append(tugarinHits, 946, 1068, 1181)
-		dur = 1217 // 20.283s, including the field's startup
-	}
-	c.SetCD(action.ActionBurst, int(burstParam[3][lvl]*60))
-	c.ConsumeEnergy(18)
-	c.burstSrc = c.Core.F
-	src := c.burstSrc
-	c.AddStatus(hunterAdvanceKey, dur, true)
-	for _, delay := range fieldHits {
-		c.QueueCharTask(c.huntingFieldTick(src), delay)
-	}
-	for _, delay := range tugarinHits {
-		c.QueueCharTask(c.tugarinTick(src), delay)
-	}
-	f := frames.InitAbilSlice(57) // Q ends at 0.950s
-	// QE totals 1.450s; tap E lasts 0.633s, so Q→E is 49 frames.
-	f[action.ActionSkill] = 49
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 57, CanQueueAfter: 49, State: action.BurstState}, nil
+const (
+	burstKey = "alyosha-burst"
+
+	fieldFirstTick = 79
+	fieldInterval  = 118
+)
+
+func init() {
+	burstFrames = frames.InitAbilSlice(55) // Q -> D/J
+	burstFrames[action.ActionAttack] = 54  // Q -> N1
+	burstFrames[action.ActionSkill] = 53   // Q -> E
+	burstFrames[action.ActionWalk] = 54    // Q -> W
+	burstFrames[action.ActionSwap] = 52    // Q -> Swap
 }
 
-func (c *char) huntingFieldTick(src int) func() {
-	return func() {
-		if src != c.burstSrc || !c.StatusIsActive(hunterAdvanceKey) {
-			return
-		}
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Fulgurite Hunting Field", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Electro, Durability: 25, Mult: burst[0][c.TalentLvlBurst()]}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), 0, 0)
-	}
+// Summons his trusted companion Tugarin to fight alongside him on the field. This also turns an
+// area in front of him into a Fulgurite Hunting Field for a short time.
+func (c *char) Burst(p map[string]int) (action.Info, error) {
+	src := c.Core.F
+	c.burstSrc = src
+	ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 6)
+	c.Core.Tasks.Add(func() { c.burstTicker(src, &ap) }, fieldFirstTick)
+	c.AddStatus(burstKey, 14*60+c.c2BurstDur(), true)
+
+	c.SetCDWithDelay(action.ActionBurst, 18*60, 1)
+	c.ConsumeEnergy(7)
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(burstFrames),
+		AnimationLength: burstFrames[action.InvalidAction],
+		CanQueueAfter:   burstFrames[action.ActionSwap], // earliest cancel
+		State:           action.BurstState,
+	}, nil
 }
 
-func (c *char) tugarinTick(src int) func() {
-	return func() {
-		if src != c.burstSrc || !c.StatusIsActive(hunterAdvanceKey) {
-			return
-		}
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Tugarin", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypePierce, Element: attributes.Electro, Durability: 25, Mult: burst[1][c.TalentLvlBurst()]}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 2), 0, 0)
-		c.activateMark()
-		if c.Base.Ascension >= 1 {
-			c.healActive(1.2, "Awakened by the Baying Hounds")
-		}
-		if c.Base.Cons >= 4 {
-			c.healLowest(.6, "Harvest the Spoils")
-		}
+// Fulgurite Hunting Field
+// · Continuously taunts nearby opponents to incite them to attack.
+// · Every 2s, deals an instance of AoE Electro DMG to any opponent that enters the field.
+//
+// Tugarin
+// · If there are any opponents nearby, Tugarin will quickly move close to an opponent and maul them every 2s, dealing Electro DMG.
+// · If an opponent affected by the Hunter's Mark effect is hit, the Hunter's Mark will also be activated.
+// · Where there are multiple opponents, Tugarin will attack those affected by the Hunter's Mark effect first.
+func (c *char) burstTicker(src int, ap *info.AttackPattern) {
+	if c.burstSrc != src {
+		return
 	}
-}
 
-func (c *char) healActive(scale float64, message string) {
-	c.Core.Player.Heal(info.HealInfo{Caller: c.Index(), Target: c.Core.Player.Active(), Message: message, Src: scale * c.TotalAtk(), Bonus: c.Stat(attributes.Heal)})
-}
-
-func (c *char) healLowest(scale float64, message string) {
-	target := c.Core.Player.Active()
-	lowest := 2.0
-	for _, ch := range c.Core.Player.Chars() {
-		ratio := ch.CurrentHPRatio()
-		if ratio < lowest {
-			lowest, target = ratio, ch.Index()
-		}
+	if !c.StatusIsActive(burstKey) {
+		return
 	}
-	c.Core.Player.Heal(info.HealInfo{Caller: c.Index(), Target: target, Message: message, Src: scale * c.TotalAtk(), Bonus: c.Stat(attributes.Heal)})
+
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Fulgurite Hunting Field",
+		AttackTag:  attacks.AttackTagElementalBurst,
+		ICDTag:     attacks.ICDTagElementalBurst,
+		ICDGroup:   attacks.ICDGroupAlyoshaBurst,
+		Element:    attributes.Electro,
+		Durability: 25,
+		Mult:       burst[c.TalentLvlBurst()],
+	}
+
+	c.Core.QueueAttack(ai, *ap, 0, 0)
+	c.c2OnBurstTick()
+
+	aiDog := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Tugarin",
+		AttackTag:  attacks.AttackTagElementalBurst,
+		ICDTag:     attacks.ICDTagElementalBurst,
+		ICDGroup:   attacks.ICDGroupAlyoshaBurst,
+		Element:    attributes.Electro,
+		Durability: 25,
+		Mult:       burstTick[c.TalentLvlBurst()],
+	}
+
+	c.Core.Tasks.Add(func() {
+		// TODO: should prioritize enemies with hunters mark, but currently just hit the primary target
+		apDog := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 1)
+		c.Core.QueueAttack(aiDog, apDog, 0, 0, c.triggerSkillMarkCB(false))
+		c.a1OnTugarin()
+		c.c4OnTugarin()
+	}, 39)
+
+	c.Core.Tasks.Add(func() { c.burstTicker(src, ap) }, fieldInterval)
 }

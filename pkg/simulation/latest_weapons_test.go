@@ -6,6 +6,7 @@ import (
 
 	"github.com/genshinsim/gcsim/pkg/avatar"
 	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -20,7 +21,7 @@ func init() {
 	testhelper.RegisterTestWeapon()
 }
 
-func latestWeaponCore(t *testing.T, key keys.Weapon, refine int) (*core.Core, *character.CharWrapper, *character.CharWrapper) {
+func latestWeaponCore(t *testing.T, key keys.Weapon, refine int, party ...keys.Char) (*core.Core, *character.CharWrapper, *character.CharWrapper) {
 	t.Helper()
 	c, err := core.New(core.Opt{Seed: 1})
 	if err != nil {
@@ -28,7 +29,11 @@ func latestWeaponCore(t *testing.T, key keys.Weapon, refine int) (*core.Core, *c
 	}
 	c.Combat.SetPlayer(avatar.New(c, info.Point{}, 1))
 	for i := range 2 {
-		p := testhelper.DefaultProfile(testhelper.TestCharKey, testhelper.TestWeaponKey)
+		charKey := testhelper.TestCharKey
+		if i < len(party) {
+			charKey = party[i]
+		}
+		p := testhelper.DefaultProfile(charKey, testhelper.TestWeaponKey)
 		if i == 0 {
 			p.Weapon.Key = key
 			p.Weapon.Refine = refine
@@ -56,7 +61,9 @@ func weaponNear(t *testing.T, got, want float64) {
 }
 
 func weaponHit(c *core.Core, actor int, tag attacks.AttackTag) {
-	c.Events.Emit(event.OnEnemyDamage, nil, &info.AttackEvent{Info: info.AttackInfo{ActorIndex: actor, AttackTag: tag}}, 1.0, false)
+	atk := &info.AttackEvent{Info: info.AttackInfo{ActorIndex: actor, AttackTag: tag}}
+	c.Events.Emit(event.OnEnemyHit, nil, atk)
+	c.Events.Emit(event.OnEnemyDamage, nil, atk, 1.0, false)
 }
 
 func TestDiebianCycleCooldownAndSwap(t *testing.T) {
@@ -131,10 +138,10 @@ func TestXuanliuSonggeRefreshAndReactionWindow(t *testing.T) {
 }
 
 func TestGestOfTheMightyWolfTriggerOwnership(t *testing.T) {
-	c, h, ally := latestWeaponCore(t, keys.GestOfTheMightyWolf, 1)
+	c, h, _ := latestWeaponCore(t, keys.GestOfTheMightyWolf, 1)
 	c.Player.SetActive(1)
 	c.Events.Emit(event.OnSkill)
-	c.Events.Emit(event.OnChargeAttack)
+	c.Events.Emit(event.OnStateChange, action.Idle, action.ChargeAttackState, false)
 	weaponHit(c, 1, attacks.AttackTagNormal)
 	weaponHit(c, 0, attacks.AttackTagElementalArt)
 	weaponNear(t, h.Stat(attributes.DmgP), 0)
@@ -147,13 +154,13 @@ func TestGestOfTheMightyWolfTriggerOwnership(t *testing.T) {
 	weaponHit(c, 0, attacks.AttackTagNormal)
 	weaponNear(t, h.Stat(attributes.DmgP), .225)
 	c.F++
-	c.Events.Emit(event.OnChargeAttack)
+	c.Events.Emit(event.OnStateChange, action.Idle, action.ChargeAttackState, false)
 	weaponNear(t, h.Stat(attributes.DmgP), .30)
 	baseCD := h.Stat(attributes.CD)
-	h.IsHexerei = true
-	weaponNear(t, h.Stat(attributes.CD), baseCD)
-	ally.IsHexerei = true
-	weaponNear(t, h.Stat(attributes.CD)-baseCD, .30)
+	hexCore, hexHolder, _ := latestWeaponCore(t, keys.GestOfTheMightyWolf, 1, keys.Varka, keys.Sucrose)
+	hexBaseCD := hexHolder.Stat(attributes.CD)
+	hexCore.Events.Emit(event.OnSkill)
+	weaponNear(t, hexHolder.Stat(attributes.CD)-hexBaseCD, .15)
 	c.F += 240
 	weaponNear(t, h.Stat(attributes.DmgP), 0)
 	weaponNear(t, h.Stat(attributes.CD), baseCD)
@@ -187,7 +194,7 @@ func TestWhitelakeFrostfeatherStarEffects(t *testing.T) {
 			c.F = f
 			weaponHit(c, 0, attacks.AttackTagElementalArt)
 		}
-		atk := &info.AttackEvent{Info: info.AttackInfo{ActorIndex: 0, AttackTag: attacks.AttackTagReactionStarDiffusionAnemo}}
+		atk := &info.AttackEvent{Info: info.AttackInfo{ActorIndex: 0, AttackTag: attacks.AttackTagReactionStellarSwirl}}
 		c.Events.Emit(event.OnStarReactionAttack, nil, atk)
 		weaponNear(t, atk.Snapshot.Stats[attributes.CD], .35+.15*float64(r))
 		c.Events.Emit(event.OnStarDiffusion, nil, atk)

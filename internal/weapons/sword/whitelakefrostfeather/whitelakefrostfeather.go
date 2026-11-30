@@ -12,97 +12,137 @@ import (
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
+const (
+	stackGainICDKey = "whitelake-frostfeather-stack-icd"
+	stellarBuffKey  = "whitelake-frostfeather-stellar"
+	energyICDKey    = "whitelake-frostfeather-energy-icd"
+)
+
 type Weapon struct {
-	Index    int
-	core     *core.Core
-	expiries []int
-	lastProc int
+	Index        int
+	stackCounter int
 }
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 func (w *Weapon) Init() error      { return nil }
 
-func atkPerStack(refine int) float64 { return 0.06 + 0.02*float64(refine) }
-
-func (w *Weapon) activeStacks() int {
-	active := w.expiries[:0]
-	for _, expiry := range w.expiries {
-		if expiry > w.core.F {
-			active = append(active, expiry)
-		}
-	}
-	w.expiries = active
-	return len(active)
-}
-
 func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
-	w := &Weapon{core: c, lastProc: -1000}
-	perStack := atkPerStack(p.Refine)
-	m := make([]float64, attributes.EndStatType)
+	w := &Weapon{}
+	r := p.Refine
 
-	char.AddStatMod(character.StatMod{
-		Base:         modifier.NewBase("whitelake-frostfeather-atk", -1),
-		AffectedStat: attributes.ATKP,
-		Amount: func() []float64 {
-			m[attributes.ATKP] = float64(w.activeStacks()) * perStack
-			return m
-		},
-	})
+	atkBuff := make([]float64, attributes.EndStatType)
+	atkBuff[attributes.ATKP] = atkPerStack(r)
 
-	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
-		atk, ok := args[1].(*info.AttackEvent)
-		if !ok || atk.Info.ActorIndex != char.Index() {
+	critBuff := make([]float64, attributes.EndStatType)
+	critBuff[attributes.CD] = 0.35 + 0.15*float64(r)
+
+	energy := 3.5 + 0.5*float64(r)
+
+	onSkillHit := func(args ...any) {
+		if char.StatusDuration(stackGainICDKey) > 0 {
 			return
 		}
+
+		atk, ok := args[1].(*info.AttackEvent)
+		if !ok {
+			return
+		}
+
+		if atk.Info.ActorIndex != char.Index() {
+			return
+		}
+
 		switch atk.Info.AttackTag {
-		case attacks.AttackTagElementalArt, attacks.AttackTagElementalArtHold:
+		case attacks.AttackTagElementalArt:
+		case attacks.AttackTagElementalArtHold:
 		default:
 			return
 		}
-		if c.F-w.lastProc < 6 {
-			return
-		}
-		w.lastProc = c.F
-		if w.activeStacks() < 3 {
-			w.expiries = append(w.expiries, c.F+8*60)
-		} else {
-			w.expiries = append(w.expiries[1:], c.F+8*60)
-		}
-	}, fmt.Sprintf("whitelake-frostfeather-%s", char.Base.Key.String()))
 
-	critBonus := 0.35 + 0.15*float64(p.Refine)
-	crit := make([]float64, attributes.EndStatType)
-	crit[attributes.CD] = critBonus
-	char.AddAttackMod(character.AttackMod{
-		Base: modifier.NewBase("whitelake-frostfeather-star-cd", -1),
-		Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
-			// Combined reactions already evaluated CRIT per contributor.
-			if atk.Info.IsDirectStarDamage() && w.activeStacks() == 3 {
-				return crit
-			}
-			return nil
-		},
-	})
-	c.Events.Subscribe(event.OnStarReactionAttack, func(args ...any) {
-		atk := args[1].(*info.AttackEvent)
-		if atk.Info.ActorIndex == char.Index() && attacks.AttackTagIsStar(atk.Info.AttackTag) && w.activeStacks() == 3 {
-			atk.Snapshot.Stats[attributes.CD] += critBonus
-		}
-	}, fmt.Sprintf("whitelake-frostfeather-star-cd-%v", char.Index()))
-	energy := func(args ...any) {
-		atk := args[1].(*info.AttackEvent)
-		if atk.Info.ActorIndex != char.Index() || w.activeStacks() < 3 || char.StatusDuration("whitelake-frostfeather-energy-icd") > 0 {
+		char.AddStatMod(character.StatMod{
+			Base: modifier.NewBaseWithHitlag(fmt.Sprintf("whitelake-frostfeather-atk-%v", w.stackCounter+1), 8*60),
+			Amount: func() []float64 {
+				return atkBuff
+			},
+		})
+
+		char.AddStatus(stackGainICDKey, 0.1*60, true)
+
+		oldestStatModKey := fmt.Sprintf("whitelake-frostfeather-atk-%v", (w.stackCounter+1)%3+1)
+
+		w.stackCounter++
+		w.stackCounter %= 3
+
+		if char.StatusDuration(oldestStatModKey) == 0 {
 			return
 		}
-		char.AddEnergy("whitelake-frostfeather", 3.5+0.5*float64(p.Refine))
-		char.AddStatus("whitelake-frostfeather-energy-icd", 210, false)
+
+		char.AddAttackMod(character.AttackMod{
+			Base: modifier.NewBaseWithHitlag(stellarBuffKey, char.StatusDuration(oldestStatModKey)),
+			Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
+				if atk.Info.AttackTag.IsStellarDirect() {
+					return critBuff
+				}
+
+				return nil
+			},
+		})
 	}
-	c.Events.Subscribe(event.OnStarSuperconduct, energy, fmt.Sprintf("whitelake-frostfeather-conduct-%v", char.Index()))
-	c.Events.Subscribe(event.OnStarDiffusion, energy, fmt.Sprintf("whitelake-frostfeather-diffusion-%v", char.Index()))
-	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
-		if attacks.AttackTagIsStar(args[1].(*info.AttackEvent).Info.AttackTag) {
-			energy(args...)
+
+	refundEnergy := func() {
+		if char.StatusDuration(stellarBuffKey) == 0 || char.StatusDuration(energyICDKey) > 0 {
+			return
 		}
-	}, fmt.Sprintf("whitelake-frostfeather-star-damage-%v", char.Index()))
+		char.AddEnergy("whitelake-frostfeather-energy", energy)
+		char.AddStatus(energyICDKey, 3.5*60, true)
+	}
+
+	onStellarReaction := func(args ...any) {
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != char.Index() {
+			return
+		}
+
+		refundEnergy()
+	}
+
+	onStellarDamage := func(args ...any) {
+		atk, ok := args[1].(*info.AttackEvent)
+		if !ok {
+			return
+		}
+
+		if !atk.Info.AttackTag.IsStellar() {
+			return
+		}
+
+		if atk.Info.ActorIndex != char.Index() {
+			return
+		}
+
+		refundEnergy()
+	}
+
+	onStellarReactionDmg := func(args ...any) {
+		if char.StatusDuration(stellarBuffKey) == 0 {
+			return
+		}
+
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != char.Index() || !(atk.Info.AttackTag.IsStellarReact() || atk.Info.IsStarDiffusionReaction) {
+			return
+		}
+
+		atk.Snapshot.Stats[attributes.CD] += critBuff[attributes.CD]
+	}
+
+	c.Events.Subscribe(event.OnEnemyHit, onSkillHit, "whitelake-frostfeather-on-skill-hit-"+char.Base.Key.String())
+	c.Events.Subscribe(event.OnEnemyDamage, onStellarDamage, "whitelake-frostfeather-on-stellar-damage-"+char.Base.Key.String())
+	c.Events.Subscribe(event.OnStellarConduct, onStellarReaction, "whitelake-frostfeather-on-stellar-reaction-"+char.Base.Key.String())
+	c.Events.Subscribe(event.OnStellarSwirl, onStellarReaction, "whitelake-frostfeather-on-stellar-reaction-"+char.Base.Key.String())
+	c.Events.Subscribe(event.OnSpecialReactionAttack, onStellarReactionDmg, "whitelake-frostfeather-on-stellar-reaction-dmg-"+char.Base.Key.String())
+
 	return w, nil
 }
+
+func atkPerStack(refine int) float64 { return 0.06 + 0.02*float64(refine) }

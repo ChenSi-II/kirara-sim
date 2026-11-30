@@ -9,130 +9,266 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-const (
-	doubleKey = "odette-solo-dance-double"
-	codaKey   = "odette-coda-ready"
+var (
+	skillFrames       []int
+	skillRecastFrames []int
 )
 
-func (c *char) Skill(map[string]int) (action.Info, error) {
-	if c.StatusIsActive(codaKey) && c.StatusIsActive(doubleKey) {
-		return c.coda()
-	}
-	lvl := c.TalentLvlSkill()
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Phantom Night Dancers", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: skillParam[0][lvl]}
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), 28, 28, c.skillParticle)
-	c.summonDouble(int(skillParam[10][lvl]*60), false)
-	c.AddStatus(codaKey, 6*60, true)
-	c.SetCD(action.ActionSkill, int(skillParam[11][lvl]*60))
-	// Image 5 E1: hit 0.466s, end 0.766s; see PLACEHOLDER_FRAMES.md.
-	f := frames.InitAbilSlice(46)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 46, CanQueueAfter: 28, State: action.SkillState}, nil
+const (
+	skillHitmark              = 23
+	particleICDKey            = "odette-particle-icd"
+	danceDoubleKey            = "odette-dance-double"
+	danceDoubleUpgradeKey     = "odette-dance-double-upgrade"
+	skillFirstTickDelay       = 134
+	skillRecastKey            = "odette-skill-recast"
+	skillRecastFinalHitmark   = 11 + 9 + 8 + 34
+	skillRecastFirstTickDelay = 52
+)
+
+var (
+	skillTickDelay         = []int{109, 125}
+	skillRecastDoTHitmarks = []int{11, 11 + 9, 11 + 9 + 8}
+)
+
+func init() {
+	skillFrames = frames.InitAbilSlice(42) // E -> J
+	skillFrames[action.ActionAttack] = 41
+	skillFrames[action.ActionSkill] = 41
+	skillFrames[action.ActionBurst] = 41
+	skillFrames[action.ActionDash] = 40
+	skillFrames[action.ActionWalk] = 41
+	skillFrames[action.ActionSwap] = 40
+
+	skillRecastFrames = frames.InitAbilSlice(76) // E -> Q
+	skillRecastFrames[action.ActionAttack] = 75
+	skillRecastFrames[action.ActionBurst] = 76
+	skillRecastFrames[action.ActionDash] = 74
+	skillRecastFrames[action.ActionJump] = 75
+	skillRecastFrames[action.ActionWalk] = 75
+	skillRecastFrames[action.ActionSwap] = 74
 }
 
-func (c *char) coda() (action.Info, error) {
-	// Coda is available only during the six-second window created by E or Q.
-	// The source table also gives Coda its own 15s cooldown; a new E/Q window
-	// cannot bypass that cooldown.
-	c.codaCooldownUntil = c.Core.F + int(skillParam[12][c.TalentLvlSkill()]*60)
-	c.DeleteStatus(codaKey)
-	c.AddStatus("odette-double-enhanced", c.StatusDuration(doubleKey), true)
-	lvl := c.TalentLvlSkill()
-	// Image 5's immediate EE column has its own double timeline. Replace
-	// pending E-only attacks, without resummoning or granting Splendor again.
-	// A one-frame scheduler delay shifts the recorded EE trace by one frame.
-	elapsed := c.Core.F - c.doubleSrc
-	if !c.doubleFromBurst && elapsed >= 46 && elapsed <= 47 {
-		origin := c.Core.F - 46
-		c.doubleTimeline++
-		c.scheduleDoubleHits(origin, []int{161, 397, 631, 865, 1098}, []int{271, 507, 742, 976, 1207})
-		// EE double disappearance: 21.516s from the initial E.
-		c.AddStatus(doubleKey, origin+1291-c.Core.F, true)
+type danceDoubleAttackType int
+
+const (
+	danceDoublePlume danceDoubleAttackType = iota
+	danceDoubleWing
+)
+
+// With slow, graceful dance steps, Odette deals AoE Cryo DMG to the opponent, and also summons her
+// Solo Dance Double to the field.
+// If a Dance Double summoned by Odette is already on the field, this will re-summon the Dance
+// Double and reset its duration.
+
+// Solo Dance Double
+// Alternates between the Plume and Wing dance moves, periodically attacking nearby opponents and
+// dealing to them AoE Cryo DMG.
+func (c *char) Skill(p map[string]int) (action.Info, error) {
+	if c.useSpecialSkill() {
+		return c.skillRecast(p)
 	}
-	// Image 5 E2 offsets are relative to E2 start, not the preceding E/Q.
-	for _, hitmark := range []int{16, 26, 33} {
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Coda at Dawn's Tolling", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: skillParam[1][lvl]}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4), hitmark, hitmark)
+
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Adagio: Phantom Night Dancers",
+		AttackTag:  attacks.AttackTagElementalArt,
+		ICDTag:     attacks.ICDTagNone,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeDefault,
+		Element:    attributes.Cryo,
+		Durability: 25,
+		Mult:       skill[c.TalentLvlSkill()],
 	}
-	final := c.stellarAttack("Coda Finale", skillParam[2][lvl], skillParam[3][lvl], attacks.AttackTagReactionStarSuperconduct)
-	c.Core.QueueAttack(final, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 66, 66)
-	if c.Base.Cons >= 1 {
-		extra := c.stellarAttack("Coda Finale (C1)", 3, 4.5, attacks.AttackTagReactionStarSuperconduct)
-		c.Core.QueueAttack(extra, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 66, 66)
-	}
-	f := frames.InitAbilSlice(82)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 82, CanQueueAfter: 70, State: action.SkillState}, nil
+
+	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4)
+
+	c.Core.QueueAttack(
+		ai,
+		ap,
+		skillHitmark,
+		skillHitmark,
+		c.particleCB,
+	)
+
+	c.QueueCharTask(func() {
+		c.startDanceDouble(0, skillFirstTickDelay, false)
+	}, 23)
+
+	c.AddStatus(skillRecastKey, 394, true)
+
+	c.SetCDWithDelay(action.ActionSkill, 15*60, 14)
+	return action.Info{
+		Frames:          frames.NewAbilFunc(skillFrames),
+		AnimationLength: skillFrames[action.InvalidAction],
+		CanQueueAfter:   skillFrames[action.ActionSwap], // earliest cancel
+		State:           action.SkillState,
+	}, nil
 }
 
-func (c *char) summonDouble(dur int, fromBurst bool) {
-	c.DeleteStatus("odette-double-enhanced")
-	c.doubleSrc = c.Core.F
-	c.doubleTimeline++
-	c.doubleFromBurst = fromBurst
-	src := c.doubleSrc
-	// Image 5 standalone E and Q columns. Plume and Wing are alternating
-	// attacks with roughly a four-second cycle for each, not 90-frame ticks.
-	// The diagram's paired stellar hits occur at the same timestamp.
-	plume := []int{164, 395, 631, 864, 1097}
-	wing := []int{269, 507, 741, 974, 1206}
-	startup := 89 // E double disappears at 21.483s after a 20s lifetime.
-	if fromBurst {
-		plume = []int{257, 490, 723, 958, 1191}
-		wing = []int{363, 598, 831, 1068}
-		startup = 72 // Q double disappears at 21.200s.
+// Additionally, for 6s after unleashing the Elemental Skill Adagio: Phantom Night Dancers, Odette's
+// Elemental Skill Adagio: Phantom Night Dancers will become the special Elemental Skill Adagio:
+// Coda at Dawn's Tolling instead, where a dance duet deals AoE Cryo DMG to nearby opponents over
+// time. Then, when the duet ends, she deals another instance of AoE Cryo DMG that is considered
+// Stellar-Conduct or Stellar Swirl DMG.
+func (c *char) skillRecast(_ map[string]int) (action.Info, error) {
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Coda at Dawn's Tolling",
+		AttackTag:  attacks.AttackTagElementalArt,
+		ICDTag:     attacks.ICDTagOdetteDanceDuo,
+		ICDGroup:   attacks.ICDGroupOdetteDanceDuo,
+		StrikeType: attacks.StrikeTypeDefault,
+		Element:    attributes.Cryo,
+		Durability: 25,
+		Mult:       codaDoT[c.TalentLvlSkill()],
 	}
-	// Immediate EE replaces this schedule in coda(). Delayed E2 and QE
-	// remain distinct recordings, not interchangeable with immediate EE.
-	c.AddStatus(doubleKey, dur+startup, true)
-	c.grantSplendor(src)
-	c.scheduleDoubleHits(c.Core.F, plume, wing)
-}
+	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 0.5}, 4.2)
+	for _, delay := range skillRecastDoTHitmarks {
+		c.Core.QueueAttack(ai, ap, delay, delay, c.particleCB)
+	}
 
-func (c *char) scheduleDoubleHits(origin int, plume, wing []int) {
-	for _, hitmark := range plume {
-		if delay := origin + hitmark - c.Core.F; delay >= 0 {
-			c.QueueCharTask(c.doubleTick(c.doubleSrc, c.doubleTimeline, true), delay)
+	c.QueueCharTask(func() {
+		aiFinal := info.AttackInfo{
+			ActorIndex:       c.Index(),
+			Abil:             "Coda at Dawn's Tolling" + stellarConductText,
+			AttackTag:        attacks.AttackTagDirectStellarConduct,
+			ICDTag:           attacks.ICDTagNone,
+			ICDGroup:         attacks.ICDGroupDefault,
+			StrikeType:       attacks.StrikeTypeDefault,
+			Element:          attributes.Cryo,
+			Mult:             codaSSC[c.TalentLvlSkill()] * c.a4StellarGlimmerMult(),
+			HitlagHaltFrames: 0.04 * 60,
+			HitlagFactor:     0.01,
+			IgnoreDefPercent: 1,
 		}
-	}
-	for _, hitmark := range wing {
-		if delay := origin + hitmark - c.Core.F; delay >= 0 {
-			c.QueueCharTask(c.doubleTick(c.doubleSrc, c.doubleTimeline, false), delay)
+		if c.getRadiance() == radianceStellarSwirl {
+			aiFinal.Abil = "Coda at Dawn's Tolling" + stellarSwirlText
+			aiFinal.AttackTag = attacks.AttackTagDirectStellarSwirl
+			aiFinal.Mult = codaSSw[c.TalentLvlSkill()] * c.a4StellarGlimmerMult()
 		}
-	}
+
+		apFinal := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4.6)
+		c.Core.QueueAttack(aiFinal, apFinal, 0, 0, c.particleCB)
+		c.AddStatus(danceDoubleUpgradeKey, 20*60, false)
+
+		c.c1OnSkillRecast(aiFinal.AttackTag)
+	}, skillRecastFinalHitmark)
+
+	// cancel existing dance tickers during the recast
+	src := c.Core.F
+	c.danceDoubleSrc = src
+	// restart dance double at the end of the recast
+	c.Core.Tasks.Add(func() {
+		c.danceDoubleTicker(src, danceDoublePlume)
+	}, skillRecastFinalHitmark+skillRecastFirstTickDelay)
+
+	c.SetCD(action.ActionSpecialSkill, 15*60)
+	c.DeleteStatus(skillRecastKey)
+	return action.Info{
+		Frames:          frames.NewAbilFunc(skillRecastFrames),
+		AnimationLength: skillRecastFrames[action.InvalidAction],
+		CanQueueAfter:   skillRecastFrames[action.ActionSwap], // earliest cancel
+		State:           action.SkillState,
+	}, nil
 }
 
-func (c *char) doubleTick(src, timeline int, plume bool) func() {
-	return func() {
-		if src != c.doubleSrc || timeline != c.doubleTimeline || !c.StatusIsActive(doubleKey) {
-			return
-		}
-		lvl := c.TalentLvlSkill()
-		name, normal, conduct, swirl := "Wing", skillParam[7][lvl], skillParam[8][lvl], skillParam[9][lvl]
-		if plume {
-			name, normal, conduct, swirl = "Plume", skillParam[4][lvl], skillParam[5][lvl], skillParam[6][lvl]
-		}
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Dance Double " + name, AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: normal}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 0, 0)
-		if c.StatusIsActive("odette-double-enhanced") && (c.SuperconductRadiance() || c.DiffusionRadiance()) {
-			star := c.stellarAttack("Dance Double "+name+" Stellar", conduct, swirl, attacks.AttackTagElementalArt)
-			c.Core.QueueAttack(star, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 0, 0)
-		}
+func (c *char) startDanceDouble(firstTickAttack danceDoubleAttackType, firstTickDelay int, refresh bool) {
+	src := c.Core.F
+	c.danceDoubleSrc = src
+	c.AddStatus(danceDoubleKey, 1262, false)
+	c.Core.Tasks.Add(func() { c.danceDoubleTicker(src, firstTickAttack) }, firstTickDelay)
+
+	if !refresh {
+		c.a1OnDanceSummon()
 	}
+	c.c2OnDanceSummon()
 }
 
-func (c *char) stellarAttack(name string, conduct, swirl float64, fallback attacks.AttackTag) info.AttackInfo {
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: name, AttackTag: fallback, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Mult: conduct}
-	if c.SuperconductRadiance() {
-		ai.AttackTag = attacks.AttackTagReactionStarSuperconduct
+func (c *char) danceDoubleTicker(src int, attackType danceDoubleAttackType) {
+	if c.danceDoubleSrc != src {
+		return
 	}
-	if !c.SuperconductRadiance() && c.DiffusionRadiance() {
-		ai.AttackTag, ai.Mult = attacks.AttackTagReactionStarDiffusionCryo, swirl
+
+	if !c.StatusIsActive(danceDoubleKey) {
+		return
 	}
-	return ai
+
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		AttackTag:  attacks.AttackTagElementalArt,
+		ICDTag:     attacks.ICDTagNone,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeDefault,
+		Element:    attributes.Cryo,
+		Durability: 25,
+	}
+
+	var offset info.Point
+	if attackType == danceDoublePlume {
+		ai.Abil = "\"Plume\" Dance Move"
+		ai.Mult = plume[c.TalentLvlSkill()]
+	} else {
+		ai.Abil = "\"Wing\" Dance Move"
+		ai.Mult = wing[c.TalentLvlSkill()]
+		offset = info.Point{Y: 1}
+	}
+
+	ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), offset, 4)
+
+	c.Core.QueueAttack(ai, ap, 0, 0)
+	nextAttack := danceDoubleAttackType((int(attackType) + 1) % 2)
+	c.danceDoubleNextAtk = nextAttack
+	c.Core.Tasks.Add(func() { c.danceDoubleTicker(src, nextAttack) }, skillTickDelay[int(attackType)])
+
+	if !c.StatusIsActive(danceDoubleUpgradeKey) {
+		return
+	}
+
+	radiance := c.getRadiance()
+	if radiance == radianceNone {
+		return
+	}
+
+	aiStellar := info.AttackInfo{
+		ActorIndex:       c.Index(),
+		ICDTag:           attacks.ICDTagNone,
+		ICDGroup:         attacks.ICDGroupDefault,
+		StrikeType:       attacks.StrikeTypeDefault,
+		Element:          attributes.Cryo,
+		IgnoreDefPercent: 1,
+	}
+
+	baseAbil := "\"Plume\" Dance Move"
+	mults := map[radianceState][]float64{radianceStellarConduct: plumeSSC, radianceStellarSwirl: plumeSSw}
+
+	if attackType != danceDoublePlume {
+		baseAbil = "\"Wing\" Dance Move"
+		mults[radianceStellarConduct] = wingSSC
+		mults[radianceStellarSwirl] = wingSSw
+	}
+
+	aiStellar.Mult = mults[radiance][c.TalentLvlSkill()] * c.a4StellarGlimmerMult()
+
+	if radiance == radianceStellarConduct {
+		aiStellar.AttackTag = attacks.AttackTagDirectStellarConduct
+		aiStellar.Abil = baseAbil + stellarConductText
+	} else {
+		aiStellar.AttackTag = attacks.AttackTagDirectStellarSwirl
+		aiStellar.Abil = baseAbil + stellarSwirlText
+	}
+
+	c.Core.QueueAttack(aiStellar, ap, 0, 0)
 }
 
-func (c *char) skillParticle(a info.AttackCB) {
-	if a.Target.Type() == info.TargettableEnemy && !c.StatusIsActive("odette-particle-icd") {
-		c.AddStatus("odette-particle-icd", 5*60, true)
-		c.Core.QueueParticle(c.Base.Key.String(), 4, attributes.Cryo, c.ParticleDelay)
+func (c *char) particleCB(a info.AttackCB) {
+	if a.Target.Type() != info.TargettableEnemy {
+		return
 	}
+
+	if c.StatusIsActive(particleICDKey) {
+		return
+	}
+
+	c.AddStatus(particleICDKey, 12*60, true)
+	c.Core.QueueParticle(c.Base.Key.String(), 5, attributes.Cryo, c.ParticleDelay)
 }

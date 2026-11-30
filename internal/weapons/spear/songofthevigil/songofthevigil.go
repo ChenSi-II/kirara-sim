@@ -1,9 +1,9 @@
 package songofthevigil
 
 import (
-	"github.com/genshinsim/gcsim/internal/weapons/common"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
@@ -11,31 +11,58 @@ import (
 
 const energyICDKey = "song-of-the-vigil-energy-icd"
 
-type Weapon struct{ Index int }
+type Weapon struct {
+	Index int
+}
 
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 func (w *Weapon) Init() error      { return nil }
 
-func energyRestore(refine int) float64 { return 3 + float64(refine) }
-
 func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
 	w := &Weapon{}
-	common.SubscribeOwnerReactions(c, char, "song-of-the-vigil", func(*info.AttackEvent) {
+	r := p.Refine
+
+	energy := energyRestore(r)
+
+	onReaction := func(args ...any) {
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != char.Index() {
+			return
+		}
+
 		if char.StatusIsActive(energyICDKey) {
 			return
 		}
 		char.AddStatus(energyICDKey, 9*60, true)
-		char.AddEnergy("song-of-the-vigil", energyRestore(p.Refine))
-	})
+		char.AddEnergy("song-of-the-vigil-energy", energy)
+	}
 
-	m := make([]float64, attributes.EndStatType)
-	m[attributes.ATKP] = 0.15 + 0.05*float64(p.Refine)
-	common.SubscribeOwnerStarReactions(c, char, "song-of-the-vigil-star", func(*info.AttackEvent) {
+	atkBuff := make([]float64, attributes.EndStatType)
+	atkBuff[attributes.ATKP] = 0.15 + float64(r)*0.05
+
+	onStellar := func(args ...any) {
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != char.Index() {
+			return
+		}
+
 		char.AddStatMod(character.StatMod{
 			Base:         modifier.NewBaseWithHitlag("song-of-the-vigil-atk", 12*60),
 			AffectedStat: attributes.ATKP,
-			Amount:       func() []float64 { return m },
+			Amount: func() []float64 {
+				return atkBuff
+			},
 		})
-	})
+	}
+
+	for evt := event.ReactionEventStartDelim + 1; evt < event.ReactionEventEndDelim; evt++ {
+		c.Events.Subscribe(evt, onReaction, "song-of-the-vigil-on-reaction-"+char.Base.Key.String())
+	}
+
+	c.Events.Subscribe(event.OnStellarConduct, onStellar, "song-of-the-vigil-on-stellar-"+char.Base.Key.String())
+	c.Events.Subscribe(event.OnStellarSwirl, onStellar, "song-of-the-vigil-on-stellar-"+char.Base.Key.String())
+
 	return w, nil
 }
+
+func energyRestore(refine int) float64 { return 3 + float64(refine) }

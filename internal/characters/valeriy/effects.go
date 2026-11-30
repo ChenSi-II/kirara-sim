@@ -8,6 +8,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 func (c *char) initEffects() {
@@ -26,7 +27,7 @@ func (c *char) initEffects() {
 			return
 		}
 		star := a.Info.AttackTag == attacks.AttackTagReactionStarSuperconduct
-		if star != c.Core.StarReactions.SuperconductActive {
+		if star != (c.Core.StarReactions.SuperconductActive || c.StatusIsActive(reactable.PolestarFieldKey)) {
 			return
 		}
 		if !star {

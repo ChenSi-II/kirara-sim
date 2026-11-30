@@ -17,17 +17,30 @@ func CalcReactionBaseDmg(lvl int) float64 {
 	return reactionLvlBase[idx]
 }
 
-// CalcSpecialReactionDmg computes damage before resistance and crit. Talent
+func CalcSpecialReactionDmg(lvl int, reactBonus float64, atk info.AttackInfo, em float64) float64 {
+	var reactionMultiplier float64
+	switch atk.AttackTag {
+	case attacks.AttackTagReactionStellarSwirl:
+		reactionMultiplier = 1
+	case attacks.AttackTagReactionLunarCharge:
+		reactionMultiplier = 3
+	case attacks.AttackTagReactionLunarCrystallize:
+		reactionMultiplier = 1.6
+	}
+	return CalcSpecialBaseDmg(CalcReactionBaseDmg(lvl), reactionMultiplier, reactBonus, atk, em)
+}
+
+// CalcSpecialBaseDmg computes damage before resistance and crit. Talent
 // damage supplies its multiplier times the scaling stat as baseDmg; reaction
 // contributions supply CalcReactionBaseDmg(level). Keeping the coefficient
 // separate prevents talent multipliers from being mistaken for reaction or
 // vortex coefficients. Direct Star Diffusion always uses coefficient 1.
-func CalcSpecialReactionDmg(baseDmg, coefficient, reactBonus float64, atk info.AttackInfo, em float64) float64 {
+func CalcSpecialBaseDmg(baseDmg, coefficient, reactBonus float64, atk info.AttackInfo, em float64) float64 {
 	return (coefficient*(1+((6*em)/(2000+em))+reactBonus)*baseDmg*(1+atk.BaseDmgBonus) + atk.FlatDmg) * (1 + atk.Elevation)
 }
 
 // CalcLunarReactionDmg is kept for callers outside the core package. New
-// Lunar-like reactions should use CalcSpecialReactionDmg.
+// Lunar-like reactions should use CalcSpecialBaseDmg.
 func CalcLunarReactionDmg(lvl int, reactBonus float64, atk info.AttackInfo, em float64) float64 {
 	coefficient := 0.0
 	switch atk.AttackTag {
@@ -36,7 +49,7 @@ func CalcLunarReactionDmg(lvl int, reactBonus float64, atk info.AttackInfo, em f
 	case attacks.AttackTagReactionLunarCrystallize:
 		coefficient = 1.6
 	}
-	return CalcSpecialReactionDmg(CalcReactionBaseDmg(lvl), coefficient, reactBonus, atk, em)
+	return CalcSpecialBaseDmg(CalcReactionBaseDmg(lvl), coefficient, reactBonus, atk, em)
 }
 
 func CalcReactionDmg(lvl int, src reactionBonusSrc, atk info.AttackInfo, em float64) (float64, info.Snapshot) {

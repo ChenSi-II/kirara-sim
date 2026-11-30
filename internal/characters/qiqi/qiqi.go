@@ -14,9 +14,10 @@ const (
 
 type char struct {
 	*tmpl.Character
+	revelation        bool
 	skillLastUsed     int
-	c6Stacks          int
 	skillHealSnapshot info.Snapshot // Required as both on hit procs and continuous healing need to use this
+	c6Stacks          int
 }
 
 // TODO: Not implemented - C6 (revival mechanic, not suitable for sim)
@@ -24,7 +25,6 @@ type char struct {
 func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
-	c.SetEnhanced(p)
 
 	c.EnergyMax = 80
 	c.NormalHitNum = normalHitNum
@@ -33,6 +33,15 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 
 	c.skillLastUsed = 0
 
+	revelation, ok := p.Params["revelation"]
+	if !ok {
+		revelation, ok = p.Params["enhanced"]
+	}
+	if !ok {
+		revelation = 1
+	}
+	c.revelation = revelation > 0
+
 	w.Character = &c
 
 	return nil
@@ -40,13 +49,13 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 
 // Ensures the set of targets are initialized properly
 func (c *char) Init() error {
-	c.enhancedInit()
-	c.a1()
-	c.talismanHealHook()
-	c.onNACAHitHook()
-	if c.Base.Cons >= 2 {
-		c.c2()
-	}
+	c.skillInit()
+	c.burstInit()
+	c.revelationInit()
+	c.a1Init()
+	c.a4Init()
+	c.c2Init()
+	c.c6Init()
 	return nil
 }
 

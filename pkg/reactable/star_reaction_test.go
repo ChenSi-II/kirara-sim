@@ -266,13 +266,14 @@ func TestBeaconSuperconductSkipsPrismSettlements(t *testing.T) {
 	}
 	c.StarReactions.Enabled = true
 	c.StarReactions.BeaconSuperconduct = true
+	c.Flags.Custom[StellarConductEnableKey] = 1 // A teammate also enables the upstream reaction.
 	count := 0
 	c.Events.Subscribe(event.OnStarSuperconduct, func(...any) { count++ }, "test-beacon-reaction")
 	c.QueueAttackEvent(makeAOEAttack(attributes.Cryo, 25), 0)
 	advanceCoreFrame(c)
 	c.QueueAttackEvent(makeAOEAttack(attributes.Electro, 25), 0)
 	advanceCoreFrameMultiple(c, 2)
-	if count != 1 || c.StarReactions.SuperconductActive {
+	if count != 1 || c.StarReactions.SuperconductActive || len(c.Combat.Gadgets()) != 0 {
 		t.Fatal("reaction must emit the beacon event without creating the prism domain")
 	}
 	c.StarReactions.SuperconductActive = true

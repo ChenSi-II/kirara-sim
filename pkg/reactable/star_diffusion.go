@@ -28,6 +28,9 @@ func (r *Reactable) tryStarDiffusion(a *info.AttackEvent, aura attributes.Elemen
 	if aura == attributes.Frozen {
 		r.checkFreeze()
 	}
+	for _, ch := range r.core.Player.Chars() {
+		ch.AddStatus(RadianceSwirlKey, 8*60, false)
+	}
 	r.core.Events.Emit(event.OnStarDiffusion, r.self, a)
 
 	state := &r.core.StarReactions

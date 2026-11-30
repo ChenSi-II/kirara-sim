@@ -1,71 +1,97 @@
 package sandrone
 
 import (
+	"errors"
+	"github.com/genshinsim/gcsim/internal/characters/sandrone/recorded"
+
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/keys"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
+)
+
+const maxDecode = 1000
+
+type fagioState int
+
+const (
+	stateIdle fagioState = iota
+	stateDecoding
+	stateOverdriveCharge
+	stateOverdriveIdle
 )
 
 type char struct {
 	*tmpl.Character
-	skillStart         int
-	resolutionSrc      int
-	resolutionPower    float64
-	resolutionRays     int
-	resolutionRayGoal  int
-	tacticStacks       int
-	tacticExpiry       int
-	tacticPowerRemoved float64
-	resolutionTick     int
-	powerOverdrive     bool
-	resolutionChannel  bool
-	sweepTailUntil     int
+
+	// decode values are stored as 10x the actual value to avoid floating point errors
+	decode               int
+	currSweepingFireTick int
+	caLength             int
+	caToBeams            bool
+	caMaxBeams           int
+	caBeamsRemaining     int
+	caSrc                int
+	decodeReduceSrc      int
+	currFagio            fagioState
+	// decode values are stored as 10x the actual value to avoid floating point errors
+	a1DecreasedDecode int
+	a1RefinedTactics  int
+	c2stacks          int
+	c6stacks          int
 }
 
-func (c *char) reduceResolutionPower(amount float64) {
-	removed := min(amount, c.resolutionPower)
-	c.resolutionPower -= removed
-	if c.powerOverdrive && c.resolutionPower < 50 {
-		c.powerOverdrive = false
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
+	if p.Params["community_frames"] != 0 {
+		return recorded.NewChar(s, w, p)
 	}
-	if c.Base.Ascension >= 1 {
-		// Small decay ticks must accumulate across the loop, not lose each
-		// remainder to integer division before reaching ten removed power.
-		c.tacticPowerRemoved += removed
-		stacks := int((c.tacticPowerRemoved + 1e-9) / 10)
-		if c.Core.F >= c.tacticExpiry {
-			c.tacticStacks = 0
-		}
-		c.tacticStacks = min(10, c.tacticStacks+stacks)
-		if stacks > 0 {
-			// A shared 60s refresh timer prevents indefinite retention.
-			// Independent-vs-shared layer refresh remains unmeasured.
-			c.tacticExpiry = c.Core.F + 60*60
-			expires := c.tacticExpiry
-			c.QueueCharTask(func() {
-				if c.tacticExpiry == expires {
-					c.tacticStacks = 0
-				}
-			}, 60*60)
-		}
-		c.tacticPowerRemoved = max(0, c.tacticPowerRemoved-float64(stacks)*10)
-	}
-}
+	c := char{}
+	c.Character = tmpl.NewWithWrapper(s, w)
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
-	c := &char{Character: tmpl.NewWithWrapper(s, w)}
 	c.EnergyMax = 60
-	c.NormalHitNum = 3
-	c.NormalCon = 3
 	c.BurstCon = 5
-	w.Character = c
+	c.NormalCon = 3
+	c.NormalHitNum = normalHitNum
+
+	w.Character = &c
+
+	c.caMaxBeams = 3
+
 	return nil
 }
 
 func (c *char) Init() error {
-	c.InitStellarRadiance()
-	c.initAscensions()
-	c.initConstellations()
+	c.a4Init()
+	c.stellarInit()
+	c.c1Init()
+	c.c2Init()
+	c.c4Init()
+	c.c6Init()
 	return nil
+}
+
+func (c *char) NextQueueItemIsValid(k keys.Char, a action.Action, p map[string]int) error {
+	if c.Core.Player.CurrentState() == action.SkillState {
+		if a == action.ActionJump {
+			return errors.New("cannot jump during skill")
+		}
+
+		if a == action.ActionWalk {
+			return errors.New("cannot walk during skill")
+		}
+	}
+
+	return c.Character.NextQueueItemIsValid(k, a, p)
+}
+
+func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
+	switch k {
+	case info.AnimationXingqiuN0StartDelay:
+		return 24
+	case info.AnimationYelanN0StartDelay:
+		return 17
+	}
+	return c.Character.AnimationStartDelay(k)
 }

@@ -202,6 +202,7 @@ func TestAuditIllugaConsumesOnHitAndUsesLunarScale(t *testing.T) {
 	if _, err := ch.Burst(nil); err != nil {
 		t.Fatal(err)
 	}
+	enhancedAdvance(c, 50) // The Song starts on the burst hitmark.
 	// Merely applying an attack (including one that will miss) cannot spend
 	// the 21 charges. No queued attacks are advanced during these assertions.
 	for range 30 {
@@ -223,9 +224,10 @@ func TestAuditIllugaConsumesOnHitAndUsesLunarScale(t *testing.T) {
 	for range 19 {
 		makeHit(attacks.AttackTagNormal)
 	}
-	if ch.StatusIsActive("illuga-haunted-night-oriole-song") {
+	if ch.StatusIsActive("haunted-night-oriole-song") {
 		t.Fatal("21 hits did not exhaust the song")
 	}
+	enhancedAdvance(c, 67) // The last C4 refresh lingers for 1.1s.
 	closeEnh(t, before-ch.Stat(attributes.DEF), 200)
 	closeEnh(t, makeHit(attacks.AttackTagNormal).Info.FlatDmg, 0)
 }

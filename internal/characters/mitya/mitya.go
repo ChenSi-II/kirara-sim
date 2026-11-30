@@ -6,6 +6,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 type char struct {
@@ -95,6 +96,13 @@ func (c *char) syncDomain() {
 	// in the simulator; the domain ends when the last beacon expires/is spent.
 	active := c.beaconCount() > 0
 	c.Core.StarReactions.SuperconductActive = active
+	for _, ally := range c.Core.Player.Chars() {
+		if active {
+			ally.AddStatus(reactable.PolestarFieldKey, c.beacons[len(c.beacons)-1]-c.Core.F, false)
+		} else {
+			ally.DeleteStatus(reactable.PolestarFieldKey)
+		}
+	}
 	c.Core.StarReactions.SuperconductCoefficient = 1
 	c.refreshShred()
 }

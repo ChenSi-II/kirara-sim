@@ -25,7 +25,7 @@ func (c *char) initAscensions() {
 
 	c.AddStarDamageMod("vesna-star-diffusion-base-dmg", func(atk *info.AttackEvent) {
 		switch atk.Info.AttackTag {
-		case attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
+		case attacks.AttackTagReactionStellarSwirl, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
 			atk.Info.BaseDmgBonus += min(c.TotalAtk()/100*.007, .14)
 		}
 	})

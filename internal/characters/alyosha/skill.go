@@ -8,66 +8,183 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-const hunterMarkKey = "alyosha-hunter-mark"
+var (
+	skillFrames     []int
+	skillHoldFrames []int
+)
 
-func (c *char) Skill(p map[string]int) (action.Info, error) {
-	hold := p["hold"] != 0
-	// Image 4: tap E hits at 0.433s and ends at 0.633s.
-	// Hold E remains provisional; see PLACEHOLDER_FRAMES.md.
-	index, hitmark, animation := 0, 26, 38
-	if hold {
-		index, hitmark, animation = 1, 42, 66
-	}
-	lvl := c.TalentLvlSkill()
-	ai := info.AttackInfo{
-		ActorIndex: c.Index(), Abil: "Thunderbolt Strike", AttackTag: attacks.AttackTagElementalArt,
-		ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault,
-		StrikeType: attacks.StrikeTypePierce, Element: attributes.Electro, Durability: 25,
-		Mult: skill[index][lvl],
-	}
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), hitmark, hitmark, c.skillHit)
-	c.SetCD(action.ActionSkill, int(skillParam[2][lvl]*60))
-	f := frames.InitAbilSlice(animation)
-	queue := hitmark + 8 // hold input queue remains provisional
-	if !hold {
-		queue = 30
-		// Image 4 EQ totals 1.450s; subtract the 0.950s Q animation.
-		f[action.ActionBurst] = 30
-	}
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: animation, CanQueueAfter: queue, State: action.SkillState}, nil
+const (
+	skillHitmark     = 18
+	skillHoldHitmark = 113
+	particleICDKey   = "alyosha-particle-icd"
+	skillMarkKey     = "alyosha-hunters-mark"
+	skillBuffKey     = "alyosha-hunters-precision"
+	skillBuffDur     = 902
+)
+
+func init() {
+	skillFrames = frames.InitAbilSlice(31)
+	skillFrames[action.ActionAttack] = 30
+	skillFrames[action.ActionBurst] = 30
+	skillFrames[action.ActionDash] = 30
+	skillFrames[action.ActionWalk] = 30
+	skillFrames[action.ActionSwap] = 29
+
+	skillHoldFrames = frames.InitAbilSlice(142)
+	skillHoldFrames[action.ActionAttack] = 138
+	skillHoldFrames[action.ActionBurst] = 138
+	skillHoldFrames[action.ActionDash] = 138
+	skillHoldFrames[action.ActionJump] = 138
+	skillHoldFrames[action.ActionSwap] = 137
 }
 
-func (c *char) skillHit(a info.AttackCB) {
+// Follows his hunter's instincts. Tap or hold to produce different effects as well as apply the
+// Hunter's Mark effect to the hit opponents.
+//
+// Tapping
+// Fires at opponents in front of him, dealing AoE Electro DMG.
+func (c *char) Skill(p map[string]int) (action.Info, error) {
+	hold, ok := p["hold"]
+	if ok && hold > 0 {
+		return c.skillHold()
+	}
+
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Skill",
+		AttackTag:  attacks.AttackTagElementalArt,
+		ICDTag:     attacks.ICDTagNone,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeDefault,
+		Element:    attributes.Electro,
+		Durability: 25,
+		Mult:       skillTap[c.TalentLvlSkill()],
+	}
+
+	ap := combat.NewBoxHitOnTarget(c.Core.Combat.Player(), nil, 2.5, 10)
+	c.Core.QueueAttack(
+		ai,
+		ap,
+		skillHitmark,
+		skillHitmark,
+		c.baseParticleCB,
+		c.triggerSkillMarkCB(true),
+	)
+
+	c.SetCDWithDelay(action.ActionSkill, 15*60, 16)
+
+	return action.Info{
+		Frames:          func(next action.Action) int { return skillFrames[next] },
+		AnimationLength: skillFrames[action.InvalidAction],
+		CanQueueAfter:   skillFrames[action.ActionSwap], // earliest cancel
+		State:           action.SkillState,
+	}, nil
+}
+
+// Holding
+// Enters aiming mode, then targets opponents within a certain area in front of him. Alyosha's Interruption RES is enhanced when in this mode.
+// At the end of the button hold, he deals Electro DMG to the targeted opponents.
+func (c *char) skillHold() (action.Info, error) {
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Skill (Hold)",
+		AttackTag:  attacks.AttackTagElementalArt,
+		ICDTag:     attacks.ICDTagNone,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeDefault,
+		Element:    attributes.Electro,
+		Durability: 25,
+		Mult:       skillHold[c.TalentLvlSkill()],
+	}
+	ap := combat.NewCircleHitOnTargetFanAngle(c.Core.Combat.Player(), nil, 15, 150)
+	c.Core.QueueAttack(
+		ai,
+		ap,
+		skillHoldHitmark,
+		skillHoldHitmark,
+		c.baseParticleCB,
+		c.triggerSkillMarkCB(true),
+	)
+
+	c.SetCDWithDelay(action.ActionSkill, 15*60, 111)
+
+	return action.Info{
+		Frames:          func(next action.Action) int { return skillHoldFrames[next] },
+		AnimationLength: skillHoldFrames[action.InvalidAction],
+		CanQueueAfter:   skillHoldFrames[action.ActionSwap], // earliest cancel
+		State:           action.SkillState,
+	}, nil
+}
+
+func (c *char) baseParticleCB(a info.AttackCB) {
 	if a.Target.Type() != info.TargettableEnemy {
 		return
 	}
-	c.markSrc = c.Core.F
-	c.AddStatus(hunterMarkKey, int(skillParam[3][c.TalentLvlSkill()]*60), true)
-	c.Core.QueueParticle(c.Base.Key.String(), 3, attributes.Electro, c.ParticleDelay)
-}
-
-func (c *char) activateMark() {
-	if !c.StatusIsActive(hunterMarkKey) {
+	if c.StatusIsActive(particleICDKey) {
 		return
 	}
-	c.DeleteStatus(hunterMarkKey)
-	dur := int(skillParam[5][c.TalentLvlSkill()] * 60)
-	amount := skillParam[4][c.TalentLvlSkill()]
-	if c.Base.Cons >= 6 {
-		amount *= 2
-	}
-	for _, ch := range c.Core.Player.Chars() {
-		buff := make([]float64, attributes.EndStatType)
-		buff[attributes.ATKP] = amount
-		if c.Base.Cons >= 6 {
-			buff[attributes.EM] = 100
-		}
-		ch.AddStatMod(character.StatMod{
-			Base:   modifier.NewBaseWithHitlag("alyosha-hunters-precision", dur),
-			Amount: func() []float64 { return buff },
+	c.AddStatus(particleICDKey, 0.5*60, true)
+
+	c.Core.QueueParticle(c.Base.Key.String(), 5, attributes.Electro, c.ParticleDelay)
+}
+
+// Hunter's Mark
+// A special effect Alyosha can apply on the opponent.
+// When this effect is applied to an opponent who is already under the Hunter's Mark effect, it will
+// activate Hunter's Mark instead, which removes said mark and grants all nearby party members the
+// Hunter's Precision effect, which increases their ATK when they are on the field.
+func (c *char) skillInit() {
+	m := make([]float64, attributes.EndStatType)
+	for _, char := range c.Core.Player.Chars() {
+		char.AddStatMod(character.StatMod{
+			Base:         modifier.NewBase(skillBuffKey+"-atkp", -1),
+			AffectedStat: attributes.ATKP,
+			Amount: func() []float64 {
+				if c.Core.Player.Active() != char.Index() {
+					return nil
+				}
+				if !c.StatusIsActive(skillBuffKey) {
+					return nil
+				}
+
+				m[attributes.ATKP] = skillBuff[c.TalentLvlSkill()] * float64(c.skillStacks)
+				return m
+			},
 		})
+	}
+}
+
+func (c *char) triggerSkillMarkCB(canApply bool) info.AttackCBFunc {
+	return func(ac info.AttackCB) {
+		if ac.Target.Type() != info.TargettableEnemy {
+			return
+		}
+
+		e, ok := ac.Target.(*enemy.Enemy)
+		if !ok {
+			return
+		}
+
+		// Hunter's Mark is only applied 6 frames after the hitmark
+		c.Core.Tasks.Add(func() {
+			if e.StatusIsActive(skillMarkKey) {
+				e.DeleteStatus(skillMarkKey)
+				if !c.StatusIsActive(skillBuffKey) {
+					c.skillStacks = 0
+				}
+
+				c.skillStacks = min(c.skillStacks+1, 1+c.c6ExtraSkillStacks())
+				c.AddStatus(skillBuffKey, skillBuffDur, true)
+				return
+			}
+
+			if canApply {
+				e.AddStatus(skillMarkKey, skillBuffDur, true)
+			}
+		}, 6)
 	}
 }

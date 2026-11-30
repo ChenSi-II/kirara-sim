@@ -42,7 +42,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 				Base: modifier.NewBaseWithHitlag("diebian-star-diffusion", 10*60),
 				Amount: func(ai info.AttackInfo) float64 {
 					switch ai.AttackTag {
-					case attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
+					case attacks.AttackTagReactionStellarSwirl, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
 						return bonus
 					default:
 						return 0

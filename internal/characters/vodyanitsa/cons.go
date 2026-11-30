@@ -17,7 +17,7 @@ func (c *char) initConstellations() {
 				return
 			}
 			switch atk.Info.AttackTag {
-			case attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
+			case attacks.AttackTagReactionStellarSwirl, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
 			default:
 				return
 			}

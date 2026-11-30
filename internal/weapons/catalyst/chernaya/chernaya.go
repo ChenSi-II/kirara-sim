@@ -11,6 +11,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/keys"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 func init() { core.RegisterWeaponFunc(keys.Chernaya, NewWeapon) }
@@ -57,7 +58,7 @@ func (w *Weapon) Init() error {
 		}, fmt.Sprintf("chernaya-react-%d-%d", w.char.Index(), e))
 	}
 	w.char.AddAttackMod(character.AttackMod{Base: modifier.NewBase("chernaya-star-cd", -1), Amount: func(a *info.AttackEvent, _ info.Target) []float64 {
-		if w.c.F >= w.until || (!w.c.StarReactions.SuperconductActive && !w.c.StarReactions.DiffusionActive) || a.Info.AttackTag != attacks.AttackTagReactionStarSuperconduct {
+		if w.c.F >= w.until || (!w.c.StarReactions.SuperconductActive && !w.c.StarReactions.DiffusionActive && !w.char.StatusIsActive(reactable.PolestarFieldKey) && !w.char.StatusIsActive(reactable.RadianceSwirlKey)) || a.Info.AttackTag != attacks.AttackTagReactionStarSuperconduct {
 			return nil
 		}
 		m := make([]float64, attributes.EndStatType)

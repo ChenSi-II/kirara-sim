@@ -59,7 +59,7 @@ func TestCommunityCharactersRuntime(t *testing.T) {
 			if err := c.Player.Exec(action.ActionSkill, key, nil); err != nil {
 				t.Fatalf("skill: %v", err)
 			}
-			for range 180 {
+			for range 420 {
 				advanceCoreFrame(c)
 			}
 			c.Player.Chars()[idx].AddEnergy("community-runtime", 1000)

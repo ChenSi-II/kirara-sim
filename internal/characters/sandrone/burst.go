@@ -1,8 +1,6 @@
 package sandrone
 
 import (
-	"fmt"
-
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -11,29 +9,87 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-func (c *char) Burst(map[string]int) (action.Info, error) {
-	lvl := c.TalentLvlBurst()
-	c.AddStatus("sandrone-qed", 99, true)
-	for i := 0; i < 3; i++ {
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: fmt.Sprintf("Prismatic Bombardment %d", i+1), AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: burst[0][lvl]}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), burstBombardmentHitmarks[i], burstBombardmentHitmarks[i])
+var (
+	burstFrames   []int
+	burstHitmarks = []int{123, 123 + 12, 123 + 12 + 12}
+	rayHitmark    = 123 + 12 + 12 + 30
+)
+
+func init() {
+	burstFrames = frames.InitAbilSlice(128) // Q -> CA
+	burstFrames[action.ActionAttack] = 101  // Q -> N1
+	burstFrames[action.ActionSkill] = 100   // Q -> E
+	burstFrames[action.ActionDash] = 103    // Q -> D
+	burstFrames[action.ActionJump] = 103    // Q -> J
+	burstFrames[action.ActionWalk] = 105    // Q -> W
+	burstFrames[action.ActionSwap] = 102    // Q -> Swap
+}
+
+// In line with established ladylike behavior, Sandrone summons a large number of Prismatic
+// Resonance Cannons for a frontal bombardment before firing on her foes with a Convective
+// Inhibition Ray, dealing AoE Cryo DMG.
+// Radiance: Stellar Glimmer: The Convective Inhibition Ray instead deals AoE Cryo DMG that is
+// considered the corresponding Stellar Glimmer reaction DMG.
+func (c *char) Burst(p map[string]int) (action.Info, error) {
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Bombardment",
+		AttackTag:  attacks.AttackTagElementalBurst,
+		ICDTag:     attacks.ICDTagElementalBurst,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeDefault,
+		Element:    attributes.Cryo,
+		Durability: 25,
+		Mult:       burst[c.TalentLvlBurst()],
 	}
-	beam := info.AttackInfo{ActorIndex: c.Index(), Abil: "Convective Inhibition Ray", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: burst[1][lvl]}
-	if c.SuperconductRadiance() {
-		beam.AttackTag, beam.ICDTag, beam.Mult = attacks.AttackTagReactionStarSuperconduct, attacks.ICDTagNone, burst[2][lvl]
+
+	ap := combat.NewCircleHitOnTarget(
+		c.Core.Combat.PrimaryTarget(),
+		nil,
+		7.3,
+	)
+
+	for _, delay := range burstHitmarks {
+		c.QueueCharTask(func() { c.Core.QueueAttack(ai, ap, 0, 0) }, delay)
 	}
-	if c.DiffusionRadiance() {
-		beam.AttackTag, beam.ICDTag, beam.Mult = attacks.AttackTagReactionStarDiffusionCryo, attacks.ICDTagNone, burst[3][lvl]
-	}
-	if (c.SuperconductRadiance() || c.DiffusionRadiance()) && c.tacticStacks > 0 && c.Core.F < c.tacticExpiry {
-		beam.Mult *= 1 + .10*float64(c.tacticStacks)
-		c.tacticStacks = 0
-	}
-	c.Core.QueueAttack(beam, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), 180, 180)
-	c.SetCD(action.ActionBurst, int(burstParam[3][lvl]*60))
-	c.ConsumeEnergy(60)
-	// Images 1/6: Q ends at 1.650s, before every damage hit. Do not
-	// extend the action to its 3.000s beam hit; see PLACEHOLDER_FRAMES.md.
-	f := frames.InitAbilSlice(99)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 99, CanQueueAfter: 99, State: action.BurstState}, nil
+
+	c.QueueCharTask(func() {
+		apRay := combat.NewCircleHitOnTarget(
+			c.Core.Combat.PrimaryTarget(),
+			nil,
+			7.5,
+		)
+		aiRay := info.AttackInfo{
+			ActorIndex: c.Index(),
+			Abil:       "Convective Inhibition Ray",
+			AttackTag:  attacks.AttackTagElementalBurst,
+			ICDTag:     attacks.ICDTagElementalBurst,
+			ICDGroup:   attacks.ICDGroupDefault,
+			StrikeType: attacks.StrikeTypeBlunt,
+			PoiseDMG:   70,
+			Element:    attributes.Cryo,
+			Durability: 25,
+			Mult:       burstRay[c.TalentLvlBurst()],
+		}
+
+		bonusMult := 1 + c.a1OnBurstRayStellar()
+		dmgSSC := burstRaySSC[c.TalentLvlBurst()] * bonusMult
+		dmgSSw := burstRaySSw[c.TalentLvlBurst()] * bonusMult
+		c.toStellar(&aiRay, dmgSSC, dmgSSw)
+		if aiRay.AttackTag != attacks.AttackTagElementalBurst {
+			aiRay.PoiseDMG = 100
+		}
+
+		c.Core.QueueAttack(aiRay, apRay, 0, 0)
+	}, rayHitmark)
+
+	c.ConsumeEnergy(7)
+	c.SetCDWithDelay(action.ActionBurst, 15*60, 0)
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(burstFrames),
+		AnimationLength: burstFrames[action.InvalidAction],
+		CanQueueAfter:   burstFrames[action.ActionSkill], // earliest cancel
+		State:           action.BurstState,
+	}, nil
 }

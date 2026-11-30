@@ -1,6 +1,7 @@
 package zibai
 
 import (
+	"github.com/genshinsim/gcsim/internal/characters/zibai/recorded"
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/action"
@@ -10,46 +11,81 @@ import (
 
 type char struct {
 	*tmpl.Character
-	phase             float64
-	strides           int
-	phaseSrc          int
-	lastPhaseReaction int
-	scattermoon       bool
-	c1FirstStride     bool
-	c6Elevation       float64
+	radiance   float64
+	skillSrc   int
+	skillsUsed int
+	c6Elev     float64
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
-	c := &char{Character: tmpl.NewWithWrapper(s, w)}
-	c.lastPhaseReaction = -4 * 60
-	c.EnergyMax = 60
-	c.NormalHitNum = 4
-	c.SkillCon = 3
-	c.BurstCon = 5
-	c.Moonsign = 1
-	w.Character = c
-	return nil
-}
+const lunarCrystallizeAbil = " (Lunar-Crystallize)"
 
-func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Failure) {
-	if a == action.ActionSkill && c.StatusIsActive(lunarPhaseKey) {
-		if c.phase < 70 {
-			return false, action.SkillCD
-		}
-		return true, action.NoFailure
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
+	if p.Params["community_frames"] != 0 {
+		return recorded.NewChar(s, w, p)
 	}
-	return c.Character.ActionReady(a, p)
+	c := char{}
+	c.Character = tmpl.NewWithWrapper(s, w)
+
+	c.EnergyMax = 60
+	c.BurstCon = 5
+	c.SkillCon = 3
+	c.NormalHitNum = normalHitNum
+
+	w.Character = &c
+
+	c.Moonsign = 1
+
+	return nil
 }
 
 func (c *char) Init() error {
-	c.initAscensions()
-	c.initConstellations()
+	c.onExitField()
+	c.skillInit()
+	c.a1Init()
+	c.a4Init()
+	c.moonsignInit()
+	c.c1Init()
+	c.c2Init()
+	c.c6Init()
 	return nil
 }
 
-func (c *char) ResetNormalCounter() {
-	if c.Base.Cons >= 4 && c.StatusIsActive(lunarPhaseKey) {
-		return
+func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
+	if k == info.AnimationXingqiuN0StartDelay {
+		return 18
 	}
-	c.Character.ResetNormalCounter()
+
+	if k == info.AnimationYelanN0StartDelay {
+		return 7
+	}
+
+	return c.Character.AnimationStartDelay(k)
+}
+
+func (c *char) Condition(fields []string) (any, error) {
+	switch fields[0] {
+	case "radiance":
+		if c.StatusIsActive(skillKey) {
+			return c.radiance, nil
+		}
+		return 0, nil
+	default:
+		return c.Character.Condition(fields)
+	}
+}
+
+func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Failure) {
+	// check if it is possible to use next skill
+	if c.StatusIsActive(skillKey) && a == action.ActionSkill {
+		if c.radiance < 70 {
+			return false, action.InsufficientStamina
+		}
+		return true, action.NoFailure
+	}
+
+	return c.Character.ActionReady(a, p)
+}
+
+func (c *char) ResetNormalCounter() {
+	c.c4ResetNormalCount()
 }

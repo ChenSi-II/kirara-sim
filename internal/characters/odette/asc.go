@@ -1,97 +1,132 @@
 package odette
 
 import (
+	"math"
+
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
-	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-func (c *char) initAscensions() {
-	c.AddStarDamageMod("odette-star-base-and-elevation", func(atk *info.AttackEvent) {
-		atk.Info.BaseDmgBonus += min(c.TotalAtk()/100*.007, .14)
-		if c.Base.Ascension >= 4 && atk.Info.ActorIndex == c.Index() {
-			// Like Nefer's Phantasm multiplier: amplify original damage,
-			// independently of the additive reaction/base/elevation buckets.
-			bonus := 1 + min(max(c.TotalAtk()-1000, 0)/100*.015, .30)
-			atk.Info.Mult *= bonus
-			atk.Info.FlatDmg *= bonus
-		}
-		if c.Base.Cons >= 6 {
-			if c.StatusIsActive(doubleKey) && c.splendor[atk.Info.ActorIndex] > 0 {
-				atk.Info.Elevation += .25
-			}
-			if atk.Info.ActorIndex == c.Index() {
-				atk.Info.Elevation += .20
-			}
-		}
-	})
-	for _, ch := range c.Core.Player.Chars() {
-		target := ch
-		target.AddReactBonusMod(character.ReactBonusMod{Base: modifier.NewBase("odette-marvelous-splendor", -1), Amount: func(ai info.AttackInfo) float64 {
-			switch ai.AttackTag {
-			case attacks.AttackTagReactionStarSuperconduct, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
-			default:
-				return 0
-			}
-			bonus := 0.0
-			if c.StatusIsActive(doubleKey) {
-				bonus = .15 * float64(c.splendor[target.Index()])
-			}
-			// Snow Swan's Dream increases Odette's own Stellar reaction damage;
-			// C4 extends half of that bonus to the rest of the party.
-			if c.StatusIsActive(dreamKey) {
-				dream := burstParam[2][c.TalentLvlBurst()]
-				if target.Index() == c.Index() {
-					bonus += dream
-				} else if c.Base.Cons >= 4 {
-					bonus += dream * .5
-				}
-			}
-			return bonus
-		}})
-		if c.Base.Cons >= 2 {
-			target.AddStatMod(character.StatMod{Base: modifier.NewBase("odette-c2-atk", -1), AffectedStat: attributes.ATKP, Amount: func() []float64 {
-				out := make([]float64, attributes.EndStatType)
-				if c.StatusIsActive(doubleKey) {
-					out[attributes.ATKP] = .07 * float64(c.splendor[target.Index()])
-				}
-				return out
-			}})
-		}
-	}
-}
+const (
+	a1Key      = "odette-a1"
+	a1TickRate = float64(59.25)
+)
 
-func (c *char) grantSplendor(src int) {
+// When Odette summons her Solo Dance Double, she also obtains 4 stacks of Marvelous Splendor.
+// Marvelous Splendor
+// After unlocking the Ascension Talent "Spring Rite of the Chosen One," Odette will obtain a
+// special effect when she summons her Solo Dance Double.
+// Every stack of Marvelous Splendor active increases the character's Stellar Glimmer DMG by 15%.
+// This lasts until her Dance Double exits the field or when she summons her Solo Dance Double again.
+// When Odette is off-field, she loses 1 stack of Marvelous Splendor every 1 second, while other
+// nearby party members gain the corresponding number of Marvelous Splendor stacks at the same time.
+func (c *char) a1Init() {
 	if c.Base.Ascension < 1 {
 		return
 	}
-	for i := range c.splendor {
-		c.splendor[i] = 0
-	}
-	c.splendor[c.Index()] = 4
-	if c.Base.Cons >= 1 {
-		c.splendor[c.Index()] += 2
-	}
-	for delay := 60; delay <= c.StatusDuration(doubleKey); delay += 60 {
-		c.QueueCharTask(func() {
-			if src != c.doubleSrc || !c.StatusIsActive(doubleKey) || c.Core.Player.Active() == c.Index() || c.splendor[c.Index()] == 0 {
-				return
+
+	c.AddReactBonusMod(character.ReactBonusMod{
+		Base: modifier.NewBase(a1Key+"-buff", -1),
+		Amount: func(ai info.AttackInfo) float64 {
+			switch ai.AttackTag {
+			case attacks.AttackTagDirectStellarConduct,
+				attacks.AttackTagDirectStellarSwirl,
+				attacks.AttackTagReactionStellarSwirl:
+			default:
+				return 0
 			}
-			move := 1
-			if c.Base.Cons >= 1 {
-				move = 2
+			if !c.StatusIsActive(danceDoubleKey) {
+				return 0
 			}
-			move = min(move, c.splendor[c.Index()])
-			if c.Base.Cons < 6 {
-				c.splendor[c.Index()] -= move
-			}
-			for _, ally := range c.Core.Player.Chars() {
-				if ally.Index() != c.Index() {
-					c.splendor[ally.Index()] = c.splendor[ally.Index()] + move
+			return float64(c.a1StacksSelf) * 0.15
+		},
+	})
+
+	for _, char := range c.Core.Player.Chars() {
+		if char.Index() == c.Index() {
+			continue
+		}
+		char.AddReactBonusMod(character.ReactBonusMod{
+			Base: modifier.NewBase(a1Key+"-buff", -1),
+			Amount: func(ai info.AttackInfo) float64 {
+				switch ai.AttackTag {
+				case
+					attacks.AttackTagDirectStellarConduct,
+					attacks.AttackTagDirectStellarSwirl,
+					attacks.AttackTagReactionStellarSwirl:
+				default:
+					return 0
 				}
-			}
-		}, delay)
+				if !c.StatusIsActive(danceDoubleKey) {
+					return 0
+				}
+				return float64(c.a1StacksOthers) * 0.15
+			},
+		})
 	}
+}
+
+func (c *char) a1Ticker(src int, frac float64) {
+	// don't need to check asc because it's only called by a1OnDanceSummon
+	if c.a1Src != src {
+		return
+	}
+
+	if c.a1StacksSelf == 0 {
+		return
+	}
+
+	if c.a1StacksOthers == c.a1MaxStacks() {
+		return
+	}
+
+	if !c.StatusIsActive(danceDoubleKey) {
+		return
+	}
+
+	// extra bit to support the average 59.25 tick rate
+	delayInt, m := math.Modf(a1TickRate)
+	frac += m
+	extraDelayInt, newFrac := math.Modf(frac)
+	c.QueueCharTask(func() { c.a1Ticker(src, newFrac) }, int(delayInt+extraDelayInt))
+
+	if c.Core.Player.Active() == c.Index() {
+		return
+	}
+
+	stacks := min(c.c1a1Remove(), c.a1StacksSelf)
+	c.a1StacksSelf -= stacks * c.c6a1ReduceMod()
+	c.a1StacksOthers = min(c.a1StacksOthers+stacks, c.a1MaxStacks())
+}
+
+func (c *char) a1OnDanceSummon() {
+	if c.Base.Ascension < 1 {
+		return
+	}
+
+	c.a1StacksSelf = c.a1MaxStacks()
+	c.a1StacksOthers = 0
+
+	c.a1Src = c.Core.F
+	c.a1Ticker(c.a1Src, 0)
+}
+
+func (c *char) a1MaxStacks() int {
+	return 4 + c.c1a1Stacks()
+}
+
+// For every 100 ATK Odette has over 1,000, her Stellar Glimmer DMG is additionally increased by
+// 1.5% of the original DMG. She can deal up to 30% more additional DMG in this way.
+// Does not affect reaction SSW
+func (c *char) a4StellarGlimmerMult() float64 {
+	if c.Base.Ascension < 4 {
+		return 1
+	}
+
+	scaling := max(c.TotalAtk()-1000, 0)
+	buff := min(scaling/100*0.015, 0.3)
+
+	return 1.0 + buff
 }

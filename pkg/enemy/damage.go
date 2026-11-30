@@ -3,18 +3,16 @@ package enemy
 import (
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
-	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (float64, bool) {
 	var isCrit bool
 
-	if atk.Info.AttackTag == attacks.AttackTagDirectLunarCharged ||
-		atk.Info.AttackTag == attacks.AttackTagDirectLunarBloom ||
-		atk.Info.AttackTag == attacks.AttackTagDirectLunarCrystallize || atk.Info.IsDirectStarDamage() {
-		return e.calcDirectSpecial(atk, evt, grpMult)
+	if atk.Info.AttackTag.IsDirect() && !atk.Info.IsStarDiffusionReaction {
+		return e.calcDirectReaction(atk, evt, grpMult)
 	}
 
 	elePer := 0.0
@@ -22,12 +20,12 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	st := attributes.EleToDmgP(atk.Info.Element)
 
 	// skip DMG% for reaction damage
-	if atk.Info.AttackTag < attacks.AttackTagNoneStat {
+	if !atk.Info.AttackTag.IsReaction() {
 		// if st < 0 {
 		// 	log.Println(atk)
 		// }
 
-		if st > -1 {
+		if st != attributes.NoStat {
 			elePer = atk.Snapshot.Stats[st]
 			// Generally not needed except for sim issues
 			// e.Core.Log.NewEvent("ele lookup ok",
@@ -87,7 +85,7 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	resmod := 1 - res/2
 	if res >= 0 && res < 0.75 {
 		resmod = 1 - res
-	} else if res > 0.75 {
+	} else if res >= 0.75 {
 		resmod = 1 / (4*res + 1)
 	}
 	damage *= resmod
@@ -183,10 +181,10 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	return damage, isCrit
 }
 
-func (e *Enemy) calcDirectSpecial(atk *info.AttackEvent, evt glog.Event, grpMult float64) (float64, bool) {
+func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMult float64) (float64, bool) {
 	var isCrit bool
 
-	// Direct Lunar and Star damage use reaction bonuses instead of DMG%.
+	// no DMG% for direct reaction damage
 
 	// calculate using HP/Def/EM/Atk
 	var a float64
@@ -201,42 +199,45 @@ func (e *Enemy) calcDirectSpecial(atk *info.AttackEvent, evt glog.Event, grpMult
 		a = atk.Snapshot.Stats.TotalATK()
 	}
 
+	// BaseDmgBonus affects only multiplier damage
+	damage := atk.Info.Mult * a * (1 + atk.Info.BaseDmgBonus)
+
 	mult := 1.0
-	// Keep reaction coefficients separate from the talent multiplier.
+	// special 3x mult for direct lunarcharged // FIXME: SAME AS REACTION
 	switch atk.Info.AttackTag {
 	case attacks.AttackTagDirectLunarCharged:
 		mult = 3
 	case attacks.AttackTagDirectLunarCrystallize:
 		mult = 1.6
-	case attacks.AttackTagReactionStarSuperconduct:
-		if e.Core.StarReactions.SuperconductActive {
+	case attacks.AttackTagDirectStellarConduct:
+		char := e.Core.Player.Chars()[atk.Info.ActorIndex]
+		stacks := char.Tags[reactable.PolestarFieldStacksKey]
+		mult = reactable.StellarconductMult[stacks]
+		if e.Core.StarReactions.SuperconductActive && e.Core.StarReactions.SuperconductCoefficient > 0 {
 			mult = e.Core.StarReactions.SuperconductCoefficient
-			if mult <= 0 {
-				mult = 1
-			}
 		}
-	case attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
-		// Independent of the reaction's 0.75 Anemo coefficient and its
-		// 2/3 Cryo vortex coefficient.
-		mult = 1
 	}
-	base := atk.Info.Mult * a * (1 + atk.Info.BaseDmgBonus) * mult
+	damage *= mult
+
+	base := damage
 
 	// calculate em bonus
 	em := atk.Snapshot.Stats[attributes.EM]
 	emBonus := (6 * em) / (2000 + em)
 	reactBonus := e.Core.Player.ByIndex(atk.Info.ActorIndex).ReactBonus(atk.Info)
-	preampdmg := base
-	damage := combat.CalcSpecialReactionDmg(atk.Info.Mult*a, mult, reactBonus, atk.Info, em)
+	preampdmg := damage
+	damage *= 1 + emBonus + reactBonus
 
-	// Direct Lunar and Star damage ignore enemy defense.
+	// add flat damage
+	damage += atk.Info.FlatDmg
 
+	// Direct Lunar and Stellar damage ignores enemy defense.
 	// apply resist mod
 	res := e.resist(&atk.Info, evt)
 	resmod := 1 - res/2
 	if res >= 0 && res < 0.75 {
 		resmod = 1 - res
-	} else if res > 0.75 {
+	} else if res >= 0.75 {
 		resmod = 1 / (4*res + 1)
 	}
 	damage *= resmod
@@ -245,6 +246,7 @@ func (e *Enemy) calcDirectSpecial(atk *info.AttackEvent, evt glog.Event, grpMult
 	damage *= grpMult
 
 	elevation := atk.Info.Elevation
+	damage *= 1 + elevation
 
 	// make sure 0 <= cr <= 1
 	if atk.Snapshot.Stats[attributes.CR] < 0 {

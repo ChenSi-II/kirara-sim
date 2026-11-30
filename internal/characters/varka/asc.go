@@ -51,7 +51,7 @@ func (c *char) a1Init() {
 	// the buff updates every 1s
 	c.a1UpdateBuff()
 
-	elementCount := make([]int, attributes.EndEleType)
+	elementCount := make(map[attributes.Element]int)
 	for _, char := range c.Core.Player.Chars() {
 		elementCount[char.Base.Element] += 1
 	}
@@ -114,12 +114,13 @@ func (c *char) a4Init() {
 	c.Core.Events.Subscribe(event.OnSwirlHydro, a4Hook, "varka-a4-hydro")
 	c.Core.Events.Subscribe(event.OnSwirlElectro, a4Hook, "varka-a4-electro")
 	c.Core.Events.Subscribe(event.OnSwirlCryo, a4Hook, "varka-a4-cryo")
+	c.Core.Events.Subscribe(event.OnStellarSwirl, a4Hook, "varka-a4-cryo")
 
 	m := make([]float64, attributes.EndStatType)
 	c.AddAttackMod(character.AttackMod{
 		Base: modifier.NewBase("varka-a4", -1),
 		Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
-			if atk.Info.AttackTag != attacks.AttackTagNormal && atk.Info.AttackTag != attacks.AttackTagExtra && !slices.Contains(atk.Info.AdditionalTags, attacks.AdditionalTagVarkaSpecial) {
+			if atk.Info.AttackTag != attacks.AttackTagNormal && atk.Info.AttackTag != attacks.AttackTagExtra && !slices.Contains(atk.Info.AdditionalTags, attacks.AttackTagVarkaSpecial) {
 				return nil
 			}
 			if !c.StatusIsActive(a4Key) {

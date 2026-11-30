@@ -54,7 +54,7 @@ func TestSkillOwnerChargedExtensionAndWrongAttack(t *testing.T) {
 	}
 
 	c.Events.Emit(event.OnSkill)
-	if holder.StatusIsActive(buffStatusKey) {
+	if holder.StatusIsActive(buffKey) {
 		t.Fatal("teammate skill triggered holder passive")
 	}
 	c.Player.SetActive(holderIndex)
@@ -67,24 +67,24 @@ func TestSkillOwnerChargedExtensionAndWrongAttack(t *testing.T) {
 	}
 
 	emit := func(actor int, tag attacks.AttackTag) {
-		c.Events.Emit(event.OnEnemyDamage, nil, &info.AttackEvent{
+		c.Events.Emit(event.OnEnemyHit, nil, &info.AttackEvent{
 			Info: info.AttackInfo{ActorIndex: actor, AttackTag: tag},
 		})
 	}
 	emit(holderIndex, attacks.AttackTagNormal)
-	if got := holder.StatusDuration(buffStatusKey); got != 6*60 {
+	if got := holder.StatusDuration(buffKey); got != 6*60 {
 		t.Fatalf("normal attack extended duration to %d", got)
 	}
 	emit(teammateIndex, attacks.AttackTagExtra)
-	if got := holder.StatusDuration(buffStatusKey); got != 6*60 {
+	if got := holder.StatusDuration(buffKey); got != 6*60 {
 		t.Fatalf("teammate charged attack extended duration to %d", got)
 	}
 	emit(holderIndex, attacks.AttackTagExtra)
-	if got := holder.StatusDuration(buffStatusKey); got != 12*60 {
+	if got := holder.StatusDuration(buffKey); got != 12*60 {
 		t.Fatalf("charged attack extension: got duration %d", got)
 	}
 	emit(holderIndex, attacks.AttackTagExtra)
-	if got := holder.StatusDuration(buffStatusKey); got != 12*60 {
+	if got := holder.StatusDuration(buffKey); got != 12*60 {
 		t.Fatalf("duration extended more than once: got %d", got)
 	}
 }

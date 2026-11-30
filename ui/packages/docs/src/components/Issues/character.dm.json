@@ -8,6 +8,12 @@
   "chasca": [
     "Cannot jump while in Nightsoul Blessing"
   ],
+  "iansan": [
+    "Movement must be provided by the user in the action params or by using the `movement` system function to generate Nightsoul points."
+  ],
+  "jahoda": [
+    "Smoke Bomb skill is not implemented, since it only trigger when no enemies are nearby."
+  ],
   "kinich": [
     "The actual Kinich's circular movement is not simulated, so Loop Shots/Scalespiker Cannon will damage the Primary target, which does not depend on attack angle."
   ],
@@ -22,11 +28,8 @@
     "Animation, hitmarks and periodic attack intervals are unmeasured placeholders; see PLACEHOLDER_FRAMES.md.",
     "Skill particle generation is not modeled because its count and delay are unconfirmed."
   ],
-  "sandrone": [
-    "E/Q and held-charge hit timelines use user images 1/6 (2026-10-04); see PLACEHOLDER_FRAMES.md for measured and inferred values.",
-    "Recommended rotations use charge[rays=N] (Chinese alias charge[射线=N]); only emitted condensing rays count, not sweeps, overdrive shots or C6 extra segments. See README.md for the C0/C1 rotations.",
-    "Legacy charge without rays or duration defaults to 360 frames and may cancel into the next E early. Explicit rays disables that early cancel. Release recovery remains 0 unmeasured frames.",
-    "The fitted power model enters overdrive on C0 ray 3 and C1 ray 6 from zero power, as confirmed by the user. E clears the entire power bar. Gauge gain/decay and unrecorded power histories still need measurements; C1 E-to-charge rays 4-6 extend the combined recording at 60-frame intervals."
+  "mualani": [
+    "Doing Mualani E-> Shark Bite -> Swap will trigger 2 or 3 yelan/xq waves. In game it only does 1. Do Mualani E -> Shark Bite -> Walk -> Swap to workaround this issue."
   ],
   "valeriy": [
     "Animation, hitmarks and barrage intervals are unmeasured placeholders; see PLACEHOLDER_FRAMES.md.",

@@ -1,42 +1,56 @@
 use: pipeline
 kind: character
 name: sandrone
-source: community
-version: 6.7.54
+
+shortcuts:
+    - marionette
+
 override:
-  id: 10000133
+    icd_group:
+        SandroneSweepingFire:
+            name: Avatar_Marionette_MachineGun
 
-# Exact local labels used by the community-data generator.
-talents:
-  - attack:
-      - 'attack(1-Hit DMG|{param1:F1P})'
-      - 'attack(2-Hit DMG|{param2:F1P})'
-      - 'attack(3-Hit DMG|{param3:F1P})'
-  - collision: 'attack(Plunge DMG|{param8:F1P})'
-  - lowPlunge: 'attack(Low/High Plunge DMG|{param9:P}/{param10:P}|0)'
-  - highPlunge: 'attack(Low/High Plunge DMG|{param9:P}/{param10:P}|1)'
-  - skill: 'skill(Prism Shot DMG|{param1:F1P})'
-  - burst: 'burst(Bombardment DMG|{param1:F1P} ×3)'
-
-docs:
-  issues:
-    - E/Q and held-charge hit timelines use user images 1/6 (2026-10-04); see PLACEHOLDER_FRAMES.md for measured and inferred values.
-    - Recommended rotations use charge[rays=N] (Chinese alias charge[射线=N]); only emitted condensing rays count, not sweeps, overdrive shots or C6 extra segments. See README.md for the C0/C1 rotations.
-    - Legacy charge without rays or duration defaults to 360 frames and may cancel into the next E early. Explicit rays disables that early cancel. Release recovery remains 0 unmeasured frames.
-    - The fitted power model enters overdrive on C0 ray 3 and C1 ray 6 from zero power, as confirmed by the user. E clears the entire power bar. Gauge gain/decay and unrecorded power histories still need measurements; C1 E-to-charge rays 4-6 extend the combined recording at 60-frame intervals.
+combat:
+    icd_tags:
+        - SandroneExtraAttackSweepingFire
+        - SandroneExtraAttackLaser
+        - SandroneBeam
+    icd_groups:
+        - SandroneSweepingFire
 
 abilities:
-  - name: attack
-  - name: low_plunge
-    params:
-      collision: 0 to omit plunge collision damage (default), 1 to include it.
-  - name: high_plunge
-    params:
-      collision: 0 to omit plunge collision damage (default), 1 to include it.
-  - name: skill
-  - name: burst
-  - name: charge
-    params:
-      rays: "Number of condensing rays before releasing (C0: 1-3, C1+: 1-6). Mutually exclusive with duration. Requires not starting in overdrive; residual power can cause early overdrive and fewer rays, logged as a warning."
-      射线: Chinese alias for rays.
-      duration: Held-charge duration in frames (default 360, minimum 1). An explicit value also disables the inferred early cancel into the next E.
+    - name: default
+      params:
+          community_frames: Use the recorded community timings and kit (1 to enable).
+    - name: attack
+    - name: charge
+      params:
+          rays: Alias for beams.
+          射线: Alias for beams.
+          duration: Alias for frames.
+          beams: How many beams to fire. Default 3 beams (6 at c1+).
+          frames: How many frames to hold the CA for. Cannot be used with beams param.
+    - name: skill
+      params:
+          travel: Projectile travel time. Default 10 frames.
+    - name: burst
+
+talents:
+    - attack:
+          - attack(1-Hit DMG)
+          - attack(2-Hit DMG)
+          - attack(3-Hit DMG)
+    - chargeSweep: attack(Charged Attack Sweeping Fire DMG)
+    - chargeBeam: attack(Charged Attack Condensed Beam DMG)
+    - chargeBeamSSC: attack(Charged Attack Condensed Beam Stellar-Conduct DMG)
+    - chargeBeamSSw: attack(Charged Attack Condensed Beam Stellar Swirl DMG)
+    - chargeOverdrive: attack(DMG When in Power Overdrive)
+
+    - skill: skill(Prism Shot DMG)
+    - skillSSC: skill(Prism Shot Stellar-Conduct DMG)
+    - skillSSw: skill(Prism Shot Stellar Swirl DMG)
+
+    - burst: burst(Bombardment DMG)
+    - burstRay: burst(Convective Inhibition Ray DMG)
+    - burstRaySSC: burst(Convective Inhibition Ray Stellar-Conduct DMG)
+    - burstRaySSw: burst(Convective Inhibition Ray Stellar Swirl DMG)

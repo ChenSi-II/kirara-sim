@@ -77,7 +77,7 @@ func TestUserRotationTiming(t *testing.T) {
 		if step == 'E' && !ch.StatusIsActive(skillKey) {
 			t.Fatal("special E fell outside Sturm und Drang")
 		}
-		if step == 'z' && ch.fourWindsCharges() > 0 {
+		if step == 'z' && ch.Charges(action.ActionSpecialSkill) > 0 {
 			t.Fatal("rotation unexpectedly consumed E charge for Azure Devour")
 		}
 		if err := c.Player.Exec(a, keys.Varka, nil); err != nil {

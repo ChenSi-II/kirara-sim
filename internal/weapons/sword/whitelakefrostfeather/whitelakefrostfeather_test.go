@@ -52,7 +52,7 @@ func TestSkillHitOwnershipICDStacksAndExpiry(t *testing.T) {
 		t.Fatal(err)
 	}
 	emit := func(actor int, tag attacks.AttackTag) {
-		c.Events.Emit(event.OnEnemyDamage, nil, &info.AttackEvent{
+		c.Events.Emit(event.OnEnemyHit, nil, &info.AttackEvent{
 			Info: info.AttackInfo{ActorIndex: actor, AttackTag: tag},
 		})
 	}

@@ -9,40 +9,118 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-const nightsoulKey = "iansan-nightsoul"
+var (
+	skillHitmark = 9
+	skillFrames  []int
 
-func (c *char) Skill(map[string]int) (action.Info, error) {
-	lvl := c.TalentLvlSkill()
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Thunderbolt Rush", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypePierce, Element: attributes.Electro, Durability: 25, Mult: skill[0][lvl]}
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 2.5), 22, 22, c.skillParticle)
-	c.restoreNightsoul(int(skillParam[1][lvl]))
-	c.AddStatus(nightsoulKey, 20*60, true)
-	c.a1Buff()
-	c.SetCD(action.ActionSkill, int(skillParam[2][lvl]*60))
-	f := frames.InitAbilSlice(48)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 48, CanQueueAfter: 30, State: action.SkillState}, nil
+	fastSkill = "fast-skill"
+)
+
+func init() {
+	skillFrames = frames.InitAbilSlice(137) // E -> E
+	skillFrames[action.ActionAttack] = 32
+	skillFrames[action.ActionBurst] = 31
+	skillFrames[action.ActionDash] = 27
+	skillFrames[action.ActionJump] = 32
+	skillFrames[action.ActionWalk] = 38
+	skillFrames[action.ActionSwap] = 33
 }
 
-func (c *char) skillParticle(a info.AttackCB) {
-	if a.Target.Type() == info.TargettableEnemy && !c.StatusIsActive("iansan-particle-icd") {
-		c.AddStatus("iansan-particle-icd", 4*60, true)
-		c.Core.QueueParticle(c.Base.Key.String(), 4, attributes.Electro, c.ParticleDelay)
+func (c *char) Skill(p map[string]int) (action.Info, error) {
+	ai := info.AttackInfo{
+		ActorIndex:         c.Index(),
+		Abil:               "Thunderbolt Rush",
+		AdditionalTags:     []attacks.AttackTag{attacks.AttackTagNightsoul},
+		AttackTag:          attacks.AttackTagElementalArt,
+		ICDTag:             attacks.ICDTagNone,
+		ICDGroup:           attacks.ICDGroupDefault,
+		StrikeType:         attacks.StrikeTypeSpear,
+		Element:            attributes.Electro,
+		Durability:         25,
+		Mult:               skill[c.TalentLvlSkill()],
+		HitlagFactor:       0.01,
+		CanBeDefenseHalted: true,
+		IsDeployable:       true,
+	}
+
+	c.Core.QueueAttack(
+		ai,
+		combat.NewCircleHit(
+			c.Core.Combat.Player(),
+			c.Core.Combat.PrimaryTarget(),
+			nil,
+			0.8,
+		),
+		skillHitmark,
+		skillHitmark,
+		c.particleCB,
+	)
+
+	c.AddStatus(fastSkill, 5*60, true)
+	c.Core.Tasks.Add(func() {
+		c.enterNightsoul(c.nightsoulState.MaxPoints)
+	}, 3)
+	c.particleGenerated = false
+	c.SetCD(action.ActionSkill, 16*60)
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(skillFrames),
+		AnimationLength: skillFrames[action.InvalidAction],
+		CanQueueAfter:   skillFrames[action.ActionDash], // earliest cancel
+		State:           action.SkillState,
+	}, nil
+}
+
+func (c *char) particleCB(a info.AttackCB) {
+	if a.Target.Type() != info.TargettableEnemy {
+		return
+	}
+	if c.particleGenerated {
+		return
+	}
+	c.particleGenerated = true
+
+	count := 4.0
+	c.Core.QueueParticle(c.Base.Key.String(), count, attributes.Electro, c.ParticleDelay)
+}
+
+func (c *char) enterNightsoul(points float64) {
+	c.nightsoulSrc = c.Core.F
+	c.nightsoulState.EnterTimedBlessing(points, 16*60, c.exitNightsoul)
+	c.nightsoulPointReduceTask(c.nightsoulSrc)
+}
+
+func (c *char) exitNightsoul() {
+	c.nightsoulSrc = -1
+	c.burstSrc = -1
+	c.nightsoulState.ExitBlessing()
+	c.nightsoulState.ClearPoints()
+	c.DeleteStatus(burstStatus)
+	c.DeleteStatus(a1Key)
+}
+
+func (c *char) reduceNightsoulPoints(points float64) {
+	c.nightsoulState.ConsumePoints(points)
+	c.c1(points)
+	if c.nightsoulState.Points() <= 0.2 {
+		c.exitNightsoul()
 	}
 }
 
-func (c *char) restoreNightsoul(amount int) {
-	before := c.nightsoul
-	if c.Base.Cons >= 4 && c.surging > 0 {
-		amount += 4
-		c.surging--
-	}
-	overflow := max(before+amount-54, 0)
-	c.nightsoul = min(54, c.nightsoul+amount)
-	if c.Base.Ascension >= 4 && c.nightsoul > before && !c.StatusIsActive("iansan-a4-heal-icd") {
-		c.AddStatus("iansan-a4-heal-icd", 168, true)
-		c.Core.Player.Heal(info.HealInfo{Caller: c.Index(), Target: c.Core.Player.Active(), Message: "Kinetic Energy Gradient Test", Src: .6 * c.TotalAtk(), Bonus: c.Stat(attributes.Heal)})
-	}
-	if c.Base.Cons >= 6 && overflow > 0 {
-		c.c6Buff()
-	}
+func (c *char) nightsoulPointReduceTask(src int) {
+	// reduce 0.6 point every 6f, which is 6 per second
+	const tickInterval = .1
+
+	c.QueueCharTask(func() {
+		if c.nightsoulSrc != src {
+			return
+		}
+
+		c.reduceNightsoulPoints(0.6)
+		if c.nightsoulState.Points() <= 0.2 {
+			return
+		}
+
+		c.nightsoulPointReduceTask(src)
+	}, 60*tickInterval)
 }

@@ -9,36 +9,82 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-func (c *char) Skill(map[string]int) (action.Info, error) {
-	c.skillStart = c.Core.F
-	lvl := c.TalentLvlSkill()
-	first := info.AttackInfo{ActorIndex: c.Index(), Abil: "Prism Shot 1", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: skill[0][lvl]}
-	// Images 1/6: E shots at .600/.800s. They remain scheduled after
-	// the .616s animation finishes; see PLACEHOLDER_FRAMES.md.
-	c.Core.QueueAttack(first, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 2), 36, 36, c.particleCB)
-	second := first
-	second.Abil = "Prism Shot 2"
-	if c.SuperconductRadiance() {
-		second.AttackTag, second.ICDTag, second.Mult = attacks.AttackTagReactionStarSuperconduct, attacks.ICDTagNone, skill[1][lvl]
-	} else if c.DiffusionRadiance() {
-		second.AttackTag, second.ICDTag, second.Mult = attacks.AttackTagReactionStarDiffusionCryo, attacks.ICDTagNone, skill[2][lvl]
+var skillFrames []int
+
+const skillParticleICDKey = "sandrone-particle-icd"
+
+func init() {
+	skillFrames = frames.InitAbilSlice(46) // E -> CA
+	skillFrames[action.ActionAttack] = 10
+	skillFrames[action.ActionBurst] = 6
+	skillFrames[action.ActionDash] = 26
+	skillFrames[action.ActionSwap] = 27
+}
+
+// When Sandrone starts hovering, if there are opponents nearby, she will also summon a Prismatic
+// Resonance Cannon and fire 2 Prism Shots at any opponents who have yet to cool down, dealing Cryo
+// DMG.
+// Radiance: Stellar Glimmer: The second Prism Shot will instead deal Cryo DMG that is considered
+// the corresponding Stellar Glimmer reaction DMG.
+// When on the Tea Party Tactical Assault Hovermech, Sandrone will also elegantly and quietly repair
+// Fagio, causing Decoding Power to swiftly decrease.
+func (c *char) Skill(p map[string]int) (action.Info, error) {
+	travel, ok := p["travel"]
+	if !ok {
+		travel = 10
 	}
-	if c.Base.Ascension >= 1 && c.resolutionPower > 50 && (c.SuperconductRadiance() || c.DiffusionRadiance()) {
-		second.Mult *= 4
+
+	bonusMult := 1 + c.a1OnSkillBonusMult()
+
+	c.QueueCharTask(func() {
+		ai := info.AttackInfo{
+			ActorIndex: c.Index(),
+			Abil:       "Prism Shot",
+			AttackTag:  attacks.AttackTagElementalArt,
+			ICDTag:     attacks.ICDTagNone,
+			ICDGroup:   attacks.ICDGroupDefault,
+			StrikeType: attacks.StrikeTypeDefault,
+			Element:    attributes.Cryo,
+			Durability: 25,
+			Mult:       skill[c.TalentLvlSkill()],
+		}
+
+		ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 0.5)
+		c.Core.QueueAttack(ai, ap, 5, 5+travel, c.particleCB)
+
+		c.toStellar(&ai, skillSSC[c.TalentLvlSkill()], skillSSw[c.TalentLvlSkill()])
+		ai.Mult *= bonusMult
+		c.Core.QueueAttack(ai, ap, 5, 5+travel, c.particleCB)
+	}, 19)
+
+	// Reduce by 70 on cast and then 10 every 0.1s
+	c.reduceDecode(700)
+	// only queue up to 3 more times because thats how many ticks is needed to reduce to 0
+	for i := range 3 {
+		c.QueueCharTask(func() {
+			if c.Core.Player.CurrentState() == action.SkillState {
+				c.reduceDecode(100)
+			}
+		}, 0.1*60*(i+1))
 	}
-	// E repairs Faggio regardless of Ascension or Stellar status. The repair
-	// removes the entire current decoding-power bar. The reduction still feeds
-	// A1's power-removed tactic counter and exits Overdrive below 50 power.
-	c.reduceResolutionPower(c.resolutionPower)
-	c.Core.QueueAttack(second, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 2), 48, 48)
-	c.SetCD(action.ActionSkill, int(skillParam[2][lvl]*60))
-	f := frames.InitAbilSlice(37)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 37, CanQueueAfter: 37, State: action.SkillState}, nil
+
+	c.SetCD(action.ActionSkill, 4*60)
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(skillFrames),
+		AnimationLength: skillFrames[action.InvalidAction],
+		CanQueueAfter:   skillFrames[action.ActionBurst], // earliest cancel
+		State:           action.SkillState,
+	}, nil
 }
 
 func (c *char) particleCB(a info.AttackCB) {
-	if a.Target.Type() == info.TargettableEnemy && !c.StatusIsActive("sandrone-particle-icd") {
-		c.AddStatus("sandrone-particle-icd", 4*60, true)
-		c.Core.QueueParticle(c.Base.Key.String(), 2, attributes.Cryo, c.ParticleDelay)
+	if a.Target.Type() != info.TargettableEnemy {
+		return
 	}
+	if c.StatusIsActive(skillParticleICDKey) {
+		return
+	}
+	c.AddStatus(skillParticleICDKey, 2.5*60, true)
+	c.Core.QueueParticle(c.Base.Key.String(), 1, attributes.Cryo, c.ParticleDelay)
 }

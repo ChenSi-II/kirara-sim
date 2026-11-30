@@ -58,6 +58,8 @@ func (r *Reactable) settleStarSuperconduct() {
 func (r *Reactable) applyStarSuperconductElementalBonus(stacks int) {
 	bonus := 0.28 + 0.01*float64(stacks)
 	for _, char := range r.core.Player.Chars() {
+		char.AddStatus(PolestarFieldKey, starSuperconductInterval+1, false)
+		char.SetTag(PolestarFieldStacksKey, stacks)
 		buff := make([]float64, attributes.EndStatType)
 		buff[attributes.CryoP] = bonus
 		buff[attributes.ElectroP] = bonus

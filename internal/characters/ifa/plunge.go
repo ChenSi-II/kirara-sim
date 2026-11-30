@@ -1,31 +1,111 @@
 package ifa
 
 import (
+	"errors"
+
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/info"
-	"github.com/genshinsim/gcsim/pkg/core/player"
 )
 
-func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error)  { return c.plunge(p, false) }
-func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) { return c.plunge(p, true) }
+var lowPlungeFrames []int
 
-// TODO: replace conservative hitmarks/cancels when verified frame data is available.
-func (c *char) plunge(p map[string]int, high bool) (action.Info, error) {
-	c.Core.Player.SetAirborne(player.Grounded)
-	if p["collision"] != 0 {
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Plunge Collision", AttackTag: attacks.AttackTagPlunge, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Anemo, Mult: collision[c.TalentLvlAttack()]}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 1), 30, 30)
+const (
+	lowPlungeHitmark = 38
+	collisionHitmark = lowPlungeHitmark - 6
+)
+
+func init() {
+	lowPlungeFrames = frames.InitAbilSlice(71)
+	lowPlungeFrames[action.ActionAttack] = 50
+	lowPlungeFrames[action.ActionCharge] = 50
+	lowPlungeFrames[action.ActionSkill] = lowPlungeHitmark // assuming it's the same as burst
+	lowPlungeFrames[action.ActionBurst] = 50
+	lowPlungeFrames[action.ActionDash] = 61 - 19
+	lowPlungeFrames[action.ActionWalk] = 69
+	lowPlungeFrames[action.ActionSwap] = 57
+}
+
+func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
+	// Not in falling state
+	if !c.StatusIsActive(plungeAvailableKey) {
+		return action.Info{}, errors.New("only plunge after skill ends")
 	}
-	mult, radius, abil := lowPlunge[c.TalentLvlAttack()], 3.0, "Low Plunge"
-	if high {
-		mult, radius, abil = highPlunge[c.TalentLvlAttack()], 5.0, "High Plunge"
+	c.DeleteStatus(plungeAvailableKey)
+
+	collision, ok := p["collision"]
+	if !ok {
+		collision = 0
 	}
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: abil, AttackTag: attacks.AttackTagPlunge, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Anemo, Mult: mult}
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, radius), 40, 40)
-	f := frames.InitAbilSlice(65)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 65, CanQueueAfter: 40, State: action.PlungeAttackState}, nil
+
+	if collision > 0 {
+		c.plungeCollision(collisionHitmark)
+	}
+
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Low Plunge Attack",
+		AttackTag:  attacks.AttackTagPlunge,
+		ICDTag:     attacks.ICDTagNone,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeDefault,
+		Element:    attributes.Anemo,
+		Durability: 25,
+		Mult:       plungeLow[c.TalentLvlAttack()],
+	}
+
+	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 3),
+		lowPlungeHitmark, lowPlungeHitmark)
+
+	return action.Info{
+		Frames:          frames.NewAbilFunc(lowPlungeFrames),
+		AnimationLength: lowPlungeFrames[action.InvalidAction],
+		CanQueueAfter:   lowPlungeHitmark,
+		State:           action.PlungeAttackState,
+	}, nil
+}
+
+// High plunge uses the community timing until measured cancels are available.
+func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
+	if !c.StatusIsActive(plungeAvailableKey) {
+		return action.Info{}, errors.New("only plunge after skill ends")
+	}
+	c.DeleteStatus(plungeAvailableKey)
+	if p["collision"] > 0 {
+		c.plungeCollision(30)
+	}
+	const hitmark = 40
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(), Abil: "High Plunge Attack", AttackTag: attacks.AttackTagPlunge,
+		ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault,
+		Element: attributes.Anemo, Durability: 25, Mult: plungeHigh[c.TalentLvlAttack()],
+	}
+	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 3.5), hitmark, hitmark)
+	return action.Info{
+		Frames: frames.NewAbilFunc(frames.InitAbilSlice(65)), AnimationLength: 65,
+		CanQueueAfter: hitmark, State: action.PlungeAttackState,
+	}, nil
+}
+
+func (c *char) plungeCollision(fullDelay int) {
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Plunge Collision",
+		AttackTag:  attacks.AttackTagPlunge,
+		ICDTag:     attacks.ICDTagNone,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeDefault,
+		Element:    attributes.Anemo,
+		Durability: 0,
+		Mult:       collision[c.TalentLvlAttack()],
+	}
+
+	if c.nightsoulState.HasBlessing() {
+		ai.AdditionalTags = []attacks.AttackTag{attacks.AttackTagNightsoul}
+	}
+
+	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 1.5), fullDelay, fullDelay)
 }

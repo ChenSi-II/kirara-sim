@@ -19,6 +19,8 @@ const (
 	GadgetTypSourcewaterDropletSigewinne
 	GadgetTypCrystallizeShard
 	GadgetTypYumemiSnack
+	GadgetTypPolestarField
+	GadgetTypStellarVortex
 	GadgetTypTest
 	EndGadgetTyp
 )

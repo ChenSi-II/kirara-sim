@@ -2,6 +2,7 @@ package vodyanitsa
 
 import (
 	"fmt"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
@@ -46,7 +47,7 @@ func (c *char) Skill(map[string]int) (action.Info, error) {
 		dur += 9 * 60
 	}
 	c.AddStatus(microphoneKey, dur, true)
-	if c.Base.Ascension >= 1 && c.Core.StarReactions.DiffusionStacks > 0 {
+	if c.Base.Ascension >= 1 && (c.Core.StarReactions.DiffusionStacks > 0 || c.Core.Flags.Custom[reactable.StellarSwirlStacksKey] > 0) {
 		c.flowingVortex = true
 		c.shredAnemo()
 	}

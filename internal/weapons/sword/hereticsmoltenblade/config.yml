@@ -1,8 +1,7 @@
 use: pipeline
 kind: weapon
 name: hereticsmoltenblade
-source: community
-version: 6.7.54
 
-override:
-  id: 11435
+shortcuts:
+  - heretics
+  - hmb

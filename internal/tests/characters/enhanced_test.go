@@ -1,6 +1,7 @@
 package characters
 
 import (
+	"github.com/genshinsim/gcsim/pkg/reactable"
 	"math"
 	"strings"
 	"testing"
@@ -52,6 +53,13 @@ func enhancedCore(t *testing.T, cons int, params map[string]int, team ...keys.Ch
 				p.Params = params
 			}
 		}
+		switch key {
+		case keys.Sandrone, keys.Zibai, keys.Odette, keys.Prune, keys.Alyosha:
+			if p.Params == nil {
+				p.Params = make(map[string]int)
+			}
+			p.Params["community_frames"] = 1
+		}
 		p.Talents = info.TalentProfile{Attack: 10, Skill: 10, Burst: 10}
 		if _, err := c.AddChar(p); err != nil {
 			t.Fatal(err)
@@ -79,7 +87,22 @@ func closeEnh(t *testing.T, got, want float64) {
 		t.Fatalf("got %.9f, want %.9f", got, want)
 	}
 }
+func setTestField(c *core.Core, active bool) {
+	c.StarReactions.SuperconductActive = active
+	for _, ch := range c.Player.Chars() {
+		if active {
+			ch.AddStatus(reactable.PolestarFieldKey, -1, false)
+		} else {
+			ch.DeleteStatus(reactable.PolestarFieldKey)
+		}
+	}
+}
 func enhancedReaction(c *core.Core, e *enemy.Enemy, ev event.Event, actor int) {
+	if ev == event.OnStellarSwirl {
+		for _, ch := range c.Player.Chars() {
+			ch.AddStatus(reactable.RadianceSwirlKey, 8*60, false)
+		}
+	}
 	c.Events.Emit(ev, e, &info.AttackEvent{Info: info.AttackInfo{ActorIndex: actor}})
 }
 func enhancedHit(c *core.Core, e *enemy.Enemy, actor int, tag attacks.AttackTag) {
@@ -134,15 +157,15 @@ func TestEnhancedBeidouHold(t *testing.T) {
 func TestEnhancedCynoSharedDuration(t *testing.T) {
 	for _, burst := range []bool{false, true} {
 		c, _, ch := enhancedCore(t, 2, nil, keys.Cyno, keys.Qiqi)
-		c.StarReactions.SuperconductActive = true
-		duration := 360
+		setTestField(c, true)
+		duration := 379
 		if burst {
 			_, _ = ch.Burst(nil)
 			duration = 712
 		} else {
 			_, _ = ch.Skill(nil)
 		}
-		if ch.StatusDuration("cyno-q") != duration || ch.StatusDuration("cyno-shared-sunrise") != duration {
+		if ch.StatusDuration("cyno-q") != duration || ch.StatusDuration("cyno-together-we-rise") != duration {
 			t.Fatal("sunrise must match pactsworn")
 		}
 		enhancedAdvance(c, 100)
@@ -150,22 +173,22 @@ func TestEnhancedCynoSharedDuration(t *testing.T) {
 		if burst {
 			duration += 240
 		}
-		if ch.StatusDuration("cyno-q") != duration-100 || ch.StatusDuration("cyno-shared-sunrise") != duration-100 {
+		if ch.StatusDuration("cyno-q") != duration-100 || ch.StatusDuration("cyno-together-we-rise") != duration-100 {
 			t.Fatal("skill extension mismatched or E state extended")
 		}
 		enhancedAdvance(c, 50)
 		c.Player.SetActive(1)
 		c.Events.Emit(event.OnCharacterSwap, 0, 1)
 		other := c.Player.ByIndex(1)
-		if ch.StatusIsActive("cyno-q") || ch.StatusIsActive("cyno-shared-sunrise") {
+		if ch.StatusIsActive("cyno-q") || ch.StatusIsActive("cyno-together-we-rise") {
 			t.Fatal("Cyno retained state after swap")
 		}
-		if other.StatusDuration("cyno-shared-sunrise") != duration-150 {
+		if other.StatusDuration("cyno-together-we-rise") != duration-150 {
 			t.Fatal("swap reset remaining duration")
 		}
 		closeEnh(t, other.Stat(attributes.EM), 300)
 		enhancedAdvance(c, duration-150+1)
-		if other.StatusIsActive("cyno-shared-sunrise") {
+		if other.StatusIsActive("cyno-together-we-rise") {
 			t.Fatal("transferred sunrise outlived state")
 		}
 	}
@@ -208,12 +231,12 @@ func TestEnhancedQiqiReactionsAndCharges(t *testing.T) {
 	}
 	star := info.AttackInfo{AttackTag: attacks.AttackTagReactionStarSuperconduct}
 	closeEnh(t, c.Player.ByIndex(1).ReactBonus(star), 0)
-	c.StarReactions.SuperconductActive = true
+	setTestField(c, true)
 	closeEnh(t, c.Player.ByIndex(1).ReactBonus(star), .5)
 	enhancedReaction(c, e, event.OnStarDiffusion, 1)
-	closeEnh(t, c.Player.ByIndex(1).ReactBonus(info.AttackInfo{AttackTag: attacks.AttackTagReactionStarDiffusionCryo}), 0)
-	c.StarReactions.SuperconductActive = false
-	closeEnh(t, c.Player.ByIndex(1).ReactBonus(info.AttackInfo{AttackTag: attacks.AttackTagReactionStarDiffusionCryo}), .5)
+	closeEnh(t, c.Player.ByIndex(1).ReactBonus(info.AttackInfo{AttackTag: attacks.AttackTagDirectStellarSwirl}), 0)
+	setTestField(c, false)
+	closeEnh(t, c.Player.ByIndex(1).ReactBonus(info.AttackInfo{AttackTag: attacks.AttackTagDirectStellarSwirl}), .5)
 	_, _ = ch.Burst(nil)
 	c.Player.SetActive(1)
 	c.Events.Emit(event.OnCharacterSwap, 0, 1)
@@ -227,18 +250,19 @@ func TestEnhancedQiqiReactionsAndCharges(t *testing.T) {
 		closeEnh(t, a.Info.FlatDmg, want)
 	}
 	enhancedAdvance(c, 481)
-	closeEnh(t, c.Player.ByIndex(1).ReactBonus(info.AttackInfo{AttackTag: attacks.AttackTagReactionStarDiffusionCryo}), 0)
+	closeEnh(t, c.Player.ByIndex(1).ReactBonus(info.AttackInfo{AttackTag: attacks.AttackTagDirectStellarSwirl}), 0)
 }
 
 func TestEnhancedDionaExtraPaws(t *testing.T) {
 	c, e, ch := enhancedCore(t, 6, nil, keys.Diona)
 	count := 0
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
-		if args[1].(*info.AttackEvent).Info.Abil == "Icy Paw (Stellar)" {
+		if args[1].(*info.AttackEvent).Info.Abil == "Icy Paw (Revelation)" {
 			count++
 		}
 	}, "test")
 	_, _ = ch.Skill(nil)
+	enhancedAdvance(c, 35)
 	enhancedReaction(c, e, event.OnSuperconduct, 0)
 	enhancedReaction(c, e, event.OnStarDiffusion, 0)
 	enhancedAdvance(c, 20)
@@ -261,7 +285,7 @@ func TestEnhancedDionaExtraPaws(t *testing.T) {
 
 func TestEnhancedWriothesleyRadiantAttacks(t *testing.T) {
 	c, _, ch := enhancedCore(t, 6, nil, keys.Wriothesley)
-	c.StarReactions.SuperconductActive = true
+	setTestField(c, true)
 	_, _ = ch.Skill(nil)
 	enhancedAdvance(c, 30)
 	var normals []info.AttackInfo
@@ -322,7 +346,7 @@ func TestEnhancedMizukiEmpowerAndExpiry(t *testing.T) {
 	extra := 0
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		a := args[1].(*info.AttackEvent)
-		if a.Info.Abil == "Dreamdrifter (Stellar)" {
+		if a.Info.Abil == "Dreamdrifter (Stellar Swirl)" {
 			extra++
 			closeEnh(t, a.Info.Mult, 10)
 		}
@@ -332,16 +356,16 @@ func TestEnhancedMizukiEmpowerAndExpiry(t *testing.T) {
 	if extra != 1 {
 		t.Fatalf("expected one empowered cloud, got %d", extra)
 	}
-	if !e.ResistModIsActive("mizuki-c2-res-anemo") { // Reapply via a hit to inspect the live aura.
+	if !e.ResistModIsActive("mizuki-c2-anemo") { // Reapply via a hit to inspect the live aura.
 		enhancedHit(c, e, 0, attacks.AttackTagNormal)
 	}
-	if !e.ResistModIsActive("mizuki-c2-res-anemo") {
+	if !e.ResistModIsActive("mizuki-c2-anemo") {
 		t.Fatal("dream resistance shred did not apply")
 	}
 	c.Player.SetActive(1)
 	c.Events.Emit(event.OnCharacterSwap, 0, 1)
-	enhancedHit(c, e, 1, attacks.AttackTagNormal)
-	if e.ResistModIsActive("mizuki-c2-res-anemo") {
+	enhancedAdvance(c, 61) // Allow the last periodic shred to expire.
+	if e.ResistModIsActive("mizuki-c2-anemo") {
 		t.Fatal("shred persisted after leaving dream")
 	}
 	closeEnh(t, ch.Stat(attributes.EM), baseEM)
@@ -552,7 +576,7 @@ func TestEnhancedSucroseBuffRecipients(t *testing.T) {
 
 func TestEnhancedCynoConstellationReactions(t *testing.T) {
 	c, e, ch := enhancedCore(t, 6, nil, keys.Cyno, keys.Qiqi)
-	c.StarReactions.SuperconductActive = true
+	setTestField(c, true)
 	c.Player.ByIndex(1).Energy = 0
 	// E's short Pactsworn state does not enable the original Q-only C4 refund.
 	_, _ = ch.Skill(nil)
@@ -564,7 +588,7 @@ func TestEnhancedCynoConstellationReactions(t *testing.T) {
 	bolts := 0
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		a := args[1].(*info.AttackEvent)
-		if a.Info.Abil == "Raiment: Just Scales (C6)" {
+		if a.Info.Abil == "Raiment: Just Scales (C6) (Stellar-Conduct)" {
 			bolts++
 			if a.Info.AttackTag != attacks.AttackTagReactionStarSuperconduct {
 				t.Fatal("C6 bolt not converted")
@@ -598,7 +622,7 @@ func TestEnhancedCynoConstellationReactions(t *testing.T) {
 
 func TestEnhancedYaeEmpoweredTickAndC6(t *testing.T) {
 	c, e, ch := enhancedCore(t, 6, nil, keys.YaeMiko, keys.Qiqi)
-	c.StarReactions.SuperconductActive = true
+	setTestField(c, true)
 	_, _ = ch.Skill(nil)
 	enhancedAdvance(c, 35)
 	enhancedReaction(c, e, event.OnSuperconduct, 1)
@@ -606,7 +630,7 @@ func TestEnhancedYaeEmpoweredTickAndC6(t *testing.T) {
 	count := 0
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		a := args[1].(*info.AttackEvent)
-		if a.Info.Abil == "Sesshou Sakura (Stellar)" {
+		if a.Info.Abil == "Sesshou Sakura (Stellar-Conduct)" {
 			count++
 			closeEnh(t, a.Info.Mult, 2)
 			closeEnh(t, a.Snapshot.Stats[attributes.CD], ch.Stat(attributes.CD)+2)
@@ -624,14 +648,14 @@ func TestEnhancedYaeEmpoweredTickAndC6(t *testing.T) {
 func TestEnhancedWriothesleyC2AndC6Multipliers(t *testing.T) {
 	for _, radiance := range []bool{false, true} {
 		c, _, ch := enhancedCore(t, 6, nil, keys.Wriothesley)
-		c.StarReactions.SuperconductActive = radiance
+		setTestField(c, radiance)
 		_, _ = ch.Skill(nil)
 		enhancedAdvance(c, 30)
 		var first, full float64
 		var firstCrit, fullCrit float64
 		c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 			a := args[1].(*info.AttackEvent)
-			if a.Info.Abil == "Normal 2 (Enhanced)" {
+			if (!radiance && a.Info.Abil == "Normal 2 (Enhanced)") || (radiance && a.Info.Abil == "Normal 3 (Enhanced) (Stellar-Conduct)") {
 				if first == 0 {
 					first = a.Info.Mult
 					firstCrit = a.Snapshot.Stats[attributes.CR]
@@ -666,7 +690,7 @@ func TestEnhancedQiqiCoordinatedICD(t *testing.T) {
 	count := 0
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		a := args[1].(*info.AttackEvent)
-		if a.Info.Abil == "Herald of Frost (Coordinated)" {
+		if a.Info.Abil == "Herald of Frost: Coordinated Attack" {
 			count++
 			closeEnh(t, a.Info.Mult, .432)
 		}
@@ -690,7 +714,7 @@ func TestEnhancedDisabledStellarKit(t *testing.T) {
 	for _, key := range []keys.Char{keys.Beidou, keys.Qiqi, keys.Diona, keys.YaeMiko, keys.Cyno, keys.Wriothesley, keys.YumemizukiMizuki} {
 		t.Run(key.String(), func(t *testing.T) {
 			c, e, ch := enhancedCore(t, 6, map[string]int{"enhanced": 0}, key)
-			c.StarReactions.SuperconductActive = true
+			setTestField(c, true)
 			enhancedReaction(c, e, event.OnStarDiffusion, 0)
 			if ch.StatusIsActive("stellar-diffusion-radiance") {
 				t.Fatal("disabled kit gained radiance")
@@ -710,7 +734,7 @@ func TestEnhancedDisabledStellarKit(t *testing.T) {
 
 func TestEnhancedBeidouC6TracksActiveAndDomain(t *testing.T) {
 	c, e, ch := enhancedCore(t, 6, nil, keys.Beidou, keys.Qiqi)
-	c.StarReactions.SuperconductActive = true
+	setTestField(c, true)
 	_, _ = ch.Burst(nil)
 	closeEnh(t, ch.Stat(attributes.EM), 300)
 	closeEnh(t, c.Player.ByIndex(1).Stat(attributes.EM), 100)
@@ -721,7 +745,7 @@ func TestEnhancedBeidouC6TracksActiveAndDomain(t *testing.T) {
 	if !e.ResistModIsActive("beidou-c6-cryo") {
 		t.Fatal("missing Cryo shred")
 	}
-	c.StarReactions.SuperconductActive = false
+	setTestField(c, false)
 	enhancedHit(c, e, 1, attacks.AttackTagNormal)
 	if e.ResistModIsActive("beidou-c6-cryo") {
 		t.Fatal("Cryo shred persisted without domain")
@@ -734,7 +758,7 @@ func TestEnhancedWriothesleyC4DoesNotStackLegacyOverheal(t *testing.T) {
 	base := ch.Stat(attributes.AtkSpd)
 	c.Player.Heal(info.HealInfo{Caller: 0, Target: 0, Message: "Test overheal", Src: 1000})
 	closeEnh(t, ch.Stat(attributes.AtkSpd)-base, .2)
-	c.StarReactions.SuperconductActive = true
+	setTestField(c, true)
 	closeEnh(t, ch.Stat(attributes.AtkSpd)-base, .2)
 	closeEnh(t, c.Player.ByIndex(1).Stat(attributes.AtkSpd), .1)
 }

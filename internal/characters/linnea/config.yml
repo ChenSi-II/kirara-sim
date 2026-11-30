@@ -22,10 +22,10 @@ talents:
       - 'skill(Lumi Pound-Pound Pummeler DMG|{param1:F1P} DEF ×2)'
   - skillHeavy: 'skill(Lumi Heavy Overdrive Hammer DMG|{param2:F1P} DEF)'
   - skillMillion: 'skill(Lumi Million Ton Crush DMG|{param3:F1P} DEF)'
-  - burstInitialFlat: 'burst(Initial Healing|{param1:I})'
-  - burstInitialDef: 'burst(Initial Healing|{param2:F1P} DEF + {param1:I})'
-  - burstContinuousFlat: 'burst(Continuous Healing|{param3:I})'
-  - burstContinuousDef: 'burst(Continuous Healing|{param4:F1P} DEF + {param3:I})'
+  - burstInitialFlat: 'burst(Initial Healing Amount|{param2:F1P} DEF+{param1:I}|1)'
+  - burstInitialDef: 'burst(Initial Healing Amount|{param2:F1P} DEF+{param1:I}|0)'
+  - burstContinuousFlat: 'burst(Continuous Healing|{param4:F1P} DEF+{param3:I}|1)'
+  - burstContinuousDef: 'burst(Continuous Healing|{param4:F1P} DEF+{param3:I}|0)'
 
 docs:
   fields:
