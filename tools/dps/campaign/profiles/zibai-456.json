@@ -1,0 +1,379 @@
+{
+  "profile": "zibai.json",
+  "references": "../../../../reports/dps-campaign-2026-12-06/zibai",
+  "caps": [
+    4,
+    5,
+    6
+  ],
+  "add": {
+    "zibai": {
+      "weapons": [
+        "lightbearingmoonshard@2",
+        "lightbearingmoonshard@3",
+        "urakumisugiri",
+        "cinnabarspindle",
+        "favoniussword",
+        "primordialjadecutter"
+      ],
+      "sets": [
+        "huskofopulentdreams"
+      ],
+      "artifacts": [
+        {
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 11,
+            "cd": 13,
+            "er": 8
+          }
+        },
+        {
+          "mains": [
+            "def%",
+            "geo%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 15,
+            "cd": 9,
+            "def%": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 15,
+            "cd": 9,
+            "def%": 8
+          }
+        }
+      ]
+    },
+    "linnea": {
+      "weapons": [
+        "goldenfrostboundoath@2",
+        "goldenfrostboundoath@3",
+        "elegyfortheend",
+        "favoniuswarbow",
+        "sacrificialbow"
+      ],
+      "sets": [
+        "silkenmoonsserenade"
+      ],
+      "artifacts": [
+        {
+          "mains": [
+            "def%",
+            "def%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "def%": 8
+          }
+        },
+        {
+          "mains": [
+            "def%",
+            "geo%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 15,
+            "cd": 9,
+            "def%": 8
+          }
+        }
+      ]
+    },
+    "columbina": {
+      "weapons": [
+        "nocturnescurtaincall@2",
+        "nocturnescurtaincall@3",
+        "athousandfloatingdreams",
+        "favoniuscodex",
+        "etherlightspindlelute"
+      ],
+      "artifacts": [
+        {
+          "mains": [
+            "hp%",
+            "hydro%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        }
+      ]
+    },
+    "illuga": {
+      "weapons": [
+        "prospectorsshovel",
+        "skywardspine",
+        "balladofthefjords"
+      ],
+      "sets": [
+        "noblesseoblige"
+      ],
+      "artifacts": [
+        {
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 16,
+            "cr": 4
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 12,
+            "cr": 8
+          }
+        },
+        {
+          "mains": [
+            "er",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 18,
+            "er": 12,
+            "cr": 2
+          }
+        }
+      ]
+    }
+  },
+  "layout": [
+    "@order",
+    "@entry",
+    "@finish"
+  ],
+  "slots": {
+    "order": {
+      "CLI": [
+        "@C",
+        "@L",
+        "@I"
+      ],
+      "CIL": [
+        "@C",
+        "@I",
+        "@L"
+      ],
+      "LCI": [
+        "@L",
+        "@C",
+        "@I"
+      ],
+      "LIC": [
+        "@L",
+        "@I",
+        "@C"
+      ],
+      "ICL": [
+        "@I",
+        "@C",
+        "@L"
+      ],
+      "ILC": [
+        "@I",
+        "@L",
+        "@C"
+      ]
+    },
+    "C": {
+      "EQ": [
+        "columbina skill;",
+        "if .columbina.burst.ready { columbina burst; }"
+      ],
+      "QE": [
+        "if .columbina.burst.ready { columbina burst; }",
+        "columbina skill;"
+      ],
+      "E": [
+        "columbina skill;"
+      ]
+    },
+    "L": {
+      "tap": [
+        "linnea skill;"
+      ],
+      "five": [
+        "linnea skill[taps=5];"
+      ],
+      "EQ": [
+        "linnea skill;",
+        "if .linnea.burst.ready { linnea burst; }"
+      ]
+    },
+    "I": {
+      "EQ": [
+        "illuga skill;",
+        "if .illuga.burst.ready { illuga burst; }"
+      ],
+      "QE": [
+        "if .illuga.burst.ready { illuga burst; }",
+        "illuga skill;"
+      ],
+      "ready": [
+        "if .illuga.skill.ready { illuga skill; }",
+        "if .illuga.burst.ready { illuga burst; }"
+      ]
+    },
+    "entry": {
+      "EQ": [
+        "zibai skill;",
+        "if .zibai.burst.ready { zibai burst; }"
+      ],
+      "C1-EQ": [
+        "zibai skill;",
+        "if .zibai.cons > 0 { zibai skill; }",
+        "if .zibai.burst.ready { zibai burst; }"
+      ],
+      "Q-C1E": [
+        "zibai skill;",
+        "if .zibai.burst.ready { zibai burst; }",
+        "if .zibai.cons > 0 { zibai skill; }"
+      ],
+      "AQA": [
+        "zibai skill;",
+        "zibai attack;",
+        "if .zibai.burst.ready { zibai burst; }",
+        "zibai attack, skill;"
+      ],
+      "E": [
+        "zibai skill;"
+      ],
+      "lateQ": [
+        "zibai skill;",
+        "zibai attack:2, skill;",
+        "if .zibai.burst.ready { zibai burst; }"
+      ]
+    },
+    "finish": {
+      "4x4": [
+        "zibai attack:4, skill;",
+        "zibai attack:4, skill;",
+        "zibai attack:4, skill;",
+        "zibai attack:4, skill;"
+      ],
+      "4x3": [
+        "zibai attack:4, skill;",
+        "zibai attack:4, skill;",
+        "zibai attack:4, skill;"
+      ],
+      "3x4": [
+        "zibai attack:3, skill;",
+        "zibai attack:3, skill;",
+        "zibai attack:3, skill;",
+        "zibai attack:3, skill;"
+      ],
+      "2-4-4-4": [
+        "zibai attack:2, skill;",
+        "zibai attack:4, skill;",
+        "zibai attack:4, skill;",
+        "zibai attack:4, skill;"
+      ],
+      "4-3-4-3": [
+        "zibai attack:4, skill;",
+        "zibai attack:3, skill;",
+        "zibai attack:4, skill;",
+        "zibai attack:3, skill;"
+      ],
+      "3-3-4": [
+        "zibai attack:3, skill;",
+        "zibai attack:3, skill;",
+        "zibai attack:4, skill;"
+      ],
+      "charge": [
+        "zibai attack:2, charge, skill;",
+        "zibai attack:2, charge, skill;",
+        "zibai attack:2, charge, skill;",
+        "zibai attack:2, charge, skill;"
+      ],
+      "radiance-N1": [
+        "while .zibai.status.zibai-skill > 0 {",
+        "  if .zibai.radiance >= 70 { zibai skill; } else { zibai attack; }",
+        "}"
+      ],
+      "radiance-N4": [
+        "while .zibai.status.zibai-skill > 0 {",
+        "  if .zibai.radiance >= 70 { zibai skill; } else { zibai attack:4; }",
+        "}"
+      ],
+      "4x4-recheck": [
+        "zibai attack:4, skill;",
+        "if .zibai.burst.ready { zibai burst; }",
+        "zibai attack:4, skill;",
+        "zibai attack:4, skill;",
+        "zibai attack:4, skill;"
+      ]
+    }
+  },
+  "anchors": [
+    {},
+    {
+      "entry": "C1-EQ"
+    },
+    {
+      "L": "five"
+    },
+    {
+      "entry": "AQA",
+      "finish": "4x3"
+    },
+    {
+      "entry": "Q-C1E",
+      "finish": "radiance-N1"
+    }
+  ]
+}

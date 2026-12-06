@@ -49,6 +49,16 @@ func (c *char) Skill(map[string]int) (action.Info, error) {
 	c.AddStatus(microphoneKey, dur, true)
 	if c.Base.Ascension >= 1 && (c.Core.StarReactions.DiffusionStacks > 0 || c.Core.Flags.Custom[reactable.StellarSwirlStacksKey] > 0) {
 		c.flowingVortex = true
+		state := &c.Core.StarReactions
+		if state.EnhancedVortex && c.Core.F >= state.VortexUpgradeReady {
+			if state.DiffusionStacks > 0 {
+				state.DiffusionStacks = max(state.DiffusionStacks, 3)
+			}
+			if c.Core.Flags.Custom[reactable.StellarSwirlStacksKey] > 0 {
+				c.Core.Flags.Custom[reactable.StellarSwirlStacksKey] = max(c.Core.Flags.Custom[reactable.StellarSwirlStacksKey], 3)
+			}
+			state.VortexUpgradeReady = c.Core.F + 60
+		}
 		c.shredAnemo()
 	}
 	for _, delay := range microphoneAttackFrames {

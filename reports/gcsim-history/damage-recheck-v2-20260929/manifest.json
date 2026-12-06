@@ -1,0 +1,595 @@
+{
+  "server": "https://caomao.wiki",
+  "createdAt": "2026-09-29T05:24:53.477Z",
+  "maxJobs": 3,
+  "iterations": 1000,
+  "maxSeconds": 180,
+  "cases": [
+    {
+      "id": "zibai-b",
+      "label": "兹白队 B（全员 0 命）",
+      "source": "/Users/yiliu/Documents/GitHub/Ysin/.gcsim-runs/zibai-user-seed-probe-20260929/c0-b-columbina-ready",
+      "configSha256": "a746b282bdd1d8a3b055f5e3a3506ef3fb4c70ccf24622eb1f757166f6c14582",
+      "previousResultSha256": "880c084a894923d6ab60fa35c35663db3f332287095d8b89a0ccacf4ed16b3a7",
+      "team": [
+        "columbina",
+        "zibai",
+        "illuga",
+        "linnea"
+      ],
+      "catalog": {
+        "schemaVersion": 1,
+        "catalogVersion": "cat1-ea69a7feecbabd4b",
+        "simulatorVersion": "40809965549d7c4bd898faefd0b417f40b184daf",
+        "characters": [
+          {
+            "character": "columbina",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          },
+          {
+            "character": "zibai",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "high_plunge",
+                "key": "high_plunge",
+                "label": "高空下落攻击"
+              },
+              {
+                "action": "low_plunge",
+                "key": "low_plunge",
+                "label": "低空下落攻击"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          },
+          {
+            "character": "illuga",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "high_plunge",
+                "key": "high_plunge",
+                "label": "高空下落攻击"
+              },
+              {
+                "action": "low_plunge",
+                "key": "low_plunge",
+                "label": "低空下落攻击"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          },
+          {
+            "character": "linnea",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "high_plunge",
+                "key": "high_plunge",
+                "label": "高空下落攻击"
+              },
+              {
+                "action": "low_plunge",
+                "key": "low_plunge",
+                "label": "低空下落攻击"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "flins-c0",
+      "label": "菲林斯 0 命（两段 EQ）",
+      "source": "/Users/yiliu/Documents/GitHub/Ysin/.gcsim-runs/flins-sucrose-probe-20260929/c0-c-both-ready",
+      "configSha256": "baf3fcfaa198060c9f457e2ddc098139edd5cc481039de2e7bcb4e22e741468e",
+      "previousResultSha256": "4e0c14647908026fef075f19d9c1e17bfeda6a3fd255692ef82088c6299fed35",
+      "team": [
+        "flins",
+        "ineffa",
+        "columbina",
+        "sucrose"
+      ],
+      "catalog": {
+        "schemaVersion": 1,
+        "catalogVersion": "cat1-ea69a7feecbabd4b",
+        "simulatorVersion": "40809965549d7c4bd898faefd0b417f40b184daf",
+        "characters": [
+          {
+            "character": "flins",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          },
+          {
+            "character": "ineffa",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          },
+          {
+            "character": "columbina",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          },
+          {
+            "character": "sucrose",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "flins-c1",
+      "label": "菲林斯 1 命（三段 EQ）",
+      "source": "/Users/yiliu/Documents/GitHub/Ysin/.gcsim-runs/flins-sucrose-probe-20260929/flins-c1-c-both-ready",
+      "configSha256": "2e956617e83ac59095e43bf1957a9ddb6aa24d7cd62c08d467fb388fef9c3592",
+      "previousResultSha256": "f033e5f9aaee148b474daa6f10c7b3b28be2b363c2e6fbd6696c1798c3c3fbe3",
+      "team": [
+        "flins",
+        "ineffa",
+        "columbina",
+        "sucrose"
+      ],
+      "catalog": {
+        "schemaVersion": 1,
+        "catalogVersion": "cat1-ea69a7feecbabd4b",
+        "simulatorVersion": "40809965549d7c4bd898faefd0b417f40b184daf",
+        "characters": [
+          {
+            "character": "flins",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          },
+          {
+            "character": "ineffa",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          },
+          {
+            "character": "columbina",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          },
+          {
+            "character": "sucrose",
+            "supported": true,
+            "actions": [
+              {
+                "action": "attack",
+                "key": "attack",
+                "label": "普攻"
+              },
+              {
+                "action": "charge",
+                "key": "charge",
+                "label": "重击"
+              },
+              {
+                "action": "skill",
+                "key": "skill",
+                "label": "战技"
+              },
+              {
+                "action": "burst",
+                "key": "burst",
+                "label": "爆发"
+              },
+              {
+                "action": "dash",
+                "key": "dash",
+                "label": "冲刺"
+              },
+              {
+                "action": "jump",
+                "key": "jump",
+                "label": "跳跃"
+              },
+              {
+                "action": "walk",
+                "key": "walk",
+                "label": "行走"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "requiredEngine": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+  "notes": [
+    "Fresh rerun against the current engine; original configurations and historical baselines unchanged."
+  ]
+}

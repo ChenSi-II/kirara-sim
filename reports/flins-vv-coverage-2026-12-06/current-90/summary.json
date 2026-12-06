@@ -1,0 +1,256 @@
+{
+  "runs": 200,
+  "seconds": 90.0,
+  "meanDps": 157072.6035102924,
+  "timeFraction": {
+    "electro": {
+      "mean": 0.8757083333333333,
+      "sd": 0.02102565499001721,
+      "min": 0.8024074074074075,
+      "max": 0.902962962962963
+    },
+    "hydro": {
+      "mean": 0.44183055555555556,
+      "sd": 0.04660885068700211,
+      "min": 0.32796296296296296,
+      "max": 0.5027777777777778
+    },
+    "both": {
+      "mean": 0.44183055555555556,
+      "sd": 0.04660885068700211,
+      "min": 0.32796296296296296,
+      "max": 0.5027777777777778
+    }
+  },
+  "firstProcSeconds": {
+    "electro": {
+      "mean": 4.133333333333334,
+      "sd": 0.0,
+      "min": 4.133333333333334,
+      "max": 4.133333333333334
+    },
+    "hydro": {
+      "mean": 20.766666666666666,
+      "sd": 0.0,
+      "min": 20.766666666666666,
+      "max": 20.766666666666666
+    }
+  },
+  "runsWithProc": {
+    "electro": 200,
+    "hydro": 200
+  },
+  "sameFrameExceptions": 2,
+  "damage": {
+    "element/electro": {
+      "hitFraction": 0.8973684210526316,
+      "actualDamageFraction": 0.9383427266020551,
+      "hits": 52060,
+      "coveredHits": 46717,
+      "dps": 148629.54101825165,
+      "fixedHitPerfectCoverageGainDps": 2545.5811793259477
+    },
+    "character/ineffa/electro": {
+      "hitFraction": 0.8907757153278755,
+      "actualDamageFraction": 0.9365628323155302,
+      "hits": 24674,
+      "coveredHits": 21979,
+      "dps": 57067.484940378024,
+      "fixedHitPerfectCoverageGainDps": 1005.6110031926996
+    },
+    "source/Cleaning Mode: Carrier Frequency/electro": {
+      "hitFraction": 0.7958333333333333,
+      "actualDamageFraction": 0.8542484548172414,
+      "hits": 1200,
+      "coveredHits": 955,
+      "dps": 396.0488275391037,
+      "fixedHitPerfectCoverageGainDps": 16.034646828234504
+    },
+    "element/hydro": {
+      "hitFraction": 0.46478268338773404,
+      "actualDamageFraction": 0.5131313722430745,
+      "hits": 11642,
+      "coveredHits": 5411,
+      "dps": 8167.341111120714,
+      "fixedHitPerfectCoverageGainDps": 1104.56171088724
+    },
+    "character/columbina/hydro": {
+      "hitFraction": 0.4230555555555556,
+      "actualDamageFraction": 0.49080386329473047,
+      "hits": 10800,
+      "coveredHits": 4569,
+      "dps": 7809.215099162633,
+      "fixedHitPerfectCoverageGainDps": 1104.5617108872416
+    },
+    "source/Skill/hydro": {
+      "hitFraction": 0.3641666666666667,
+      "actualDamageFraction": 0.4472597280787814,
+      "hits": 1200,
+      "coveredHits": 437,
+      "dps": 1228.729340685247,
+      "fixedHitPerfectCoverageGainDps": 188.6578305244286
+    },
+    "character/columbina/electro": {
+      "hitFraction": 0.8576475783895187,
+      "actualDamageFraction": 0.9236493481110617,
+      "hits": 6793,
+      "coveredHits": 5826,
+      "dps": 34747.98932993929,
+      "fixedHitPerfectCoverageGainDps": 736.9532325474271
+    },
+    "source/lunarcharged/electro": {
+      "hitFraction": 0.8830105809542823,
+      "actualDamageFraction": 0.9284203616674307,
+      "hits": 10018,
+      "coveredHits": 8846,
+      "dps": 32618.943553841473,
+      "fixedHitPerfectCoverageGainDps": 648.5700506595731
+    },
+    "source/Birgitta/electro": {
+      "hitFraction": 0.8767474122292178,
+      "actualDamageFraction": 0.9039706821466426,
+      "hits": 9371,
+      "coveredHits": 8216,
+      "dps": 3526.262646580089,
+      "fixedHitPerfectCoverageGainDps": 94.06238792301681
+    },
+    "source/Birgitta (A1)/electro": {
+      "hitFraction": 0.8956020030481167,
+      "actualDamageFraction": 0.9322639142205673,
+      "hits": 9186,
+      "coveredHits": 8227,
+      "dps": 37881.28656417035,
+      "fixedHitPerfectCoverageGainDps": 712.7583544849758
+    },
+    "source/Skill (DoT)/hydro": {
+      "hitFraction": 0.4358888888888889,
+      "actualDamageFraction": 0.5115714180049629,
+      "hits": 9000,
+      "coveredHits": 3923,
+      "dps": 5457.125688128681,
+      "fixedHitPerfectCoverageGainDps": 740.3933782281616
+    },
+    "source/Burst/hydro": {
+      "hitFraction": 0.34833333333333333,
+      "actualDamageFraction": 0.4375464961215758,
+      "hits": 600,
+      "coveredHits": 209,
+      "dps": 1123.3600703487016,
+      "fixedHitPerfectCoverageGainDps": 175.51050213465
+    },
+    "character/sucrose/electro": {
+      "hitFraction": 1.0,
+      "actualDamageFraction": 1.0,
+      "hits": 1889,
+      "coveredHits": 1889,
+      "dps": 797.7860755759006,
+      "fixedHitPerfectCoverageGainDps": 0.0
+    },
+    "source/swirl-electro/electro": {
+      "hitFraction": 1.0,
+      "actualDamageFraction": 1.0,
+      "hits": 1889,
+      "coveredHits": 1889,
+      "dps": 797.7860755759006,
+      "fixedHitPerfectCoverageGainDps": 0.0
+    },
+    "character/flins/electro": {
+      "hitFraction": 0.9101261762189906,
+      "actualDamageFraction": 0.9483924858592852,
+      "hits": 18704,
+      "coveredHits": 17023,
+      "dps": 56016.280672358305,
+      "fixedHitPerfectCoverageGainDps": 803.0169435858282
+    },
+    "source/Northland Spearstorm/electro": {
+      "hitFraction": 0.9325,
+      "actualDamageFraction": 0.9437577099160409,
+      "hits": 2000,
+      "coveredHits": 1865,
+      "dps": 1497.5171118007006,
+      "fixedHitPerfectCoverageGainDps": 23.39549772432987
+    },
+    "source/Thunderous Symphony/electro": {
+      "hitFraction": 0.9272818455366099,
+      "actualDamageFraction": 0.9507876121399436,
+      "hits": 3988,
+      "coveredHits": 3698,
+      "dps": 45295.96088938156,
+      "fixedHitPerfectCoverageGainDps": 619.2006654950533
+    },
+    "source/Normal 0 (Skill)/electro": {
+      "hitFraction": 0.9276447105788423,
+      "actualDamageFraction": 0.9427636853853262,
+      "hits": 2004,
+      "coveredHits": 1859,
+      "dps": 522.2966436462494,
+      "fixedHitPerfectCoverageGainDps": 8.303981949423587
+    },
+    "source/Normal 1 (Skill)/electro": {
+      "hitFraction": 0.9265,
+      "actualDamageFraction": 0.9414230094678935,
+      "hits": 2000,
+      "coveredHits": 1853,
+      "dps": 527.4519274880818,
+      "fixedHitPerfectCoverageGainDps": 8.582374045169638
+    },
+    "source/Normal 2 (Skill)/electro": {
+      "hitFraction": 0.9265,
+      "actualDamageFraction": 0.9423973079154203,
+      "hits": 2000,
+      "coveredHits": 1853,
+      "dps": 651.6232395980511,
+      "fixedHitPerfectCoverageGainDps": 10.426459118256336
+    },
+    "source/Normal 3 (Skill)/electro": {
+      "hitFraction": 0.865,
+      "actualDamageFraction": 0.8912503460523473,
+      "hits": 4000,
+      "coveredHits": 3460,
+      "dps": 736.13343047304,
+      "fixedHitPerfectCoverageGainDps": 22.237293284233758
+    },
+    "source/Gravity Interference (Lunar-Charged)/electro": {
+      "hitFraction": 0.9132142857142858,
+      "actualDamageFraction": 0.9425841670146495,
+      "hits": 2800,
+      "coveredHits": 2557,
+      "dps": 22109.917607887626,
+      "fixedHitPerfectCoverageGainDps": 352.62759352620446
+    },
+    "source/Normal 4 (Skill)/electro": {
+      "hitFraction": 0.8655378486055777,
+      "actualDamageFraction": 0.8924441351572784,
+      "hits": 1004,
+      "coveredHits": 869,
+      "dps": 443.6671193620645,
+      "fixedHitPerfectCoverageGainDps": 13.25527797924051
+    },
+    "source/Supreme Instruction: Cyclonic Exterminator/electro": {
+      "hitFraction": 0.95,
+      "actualDamageFraction": 0.964265588421987,
+      "hits": 600,
+      "coveredHits": 570,
+      "dps": 1624.6453809071452,
+      "fixedHitPerfectCoverageGainDps": 16.126596308237133
+    },
+    "character/sucrose/hydro": {
+      "hitFraction": 1.0,
+      "actualDamageFraction": 1.0,
+      "hits": 842,
+      "coveredHits": 842,
+      "dps": 358.12601195808554,
+      "fixedHitPerfectCoverageGainDps": 0.0
+    },
+    "source/swirl-hydro/hydro": {
+      "hitFraction": 1.0,
+      "actualDamageFraction": 1.0,
+      "hits": 842,
+      "coveredHits": 842,
+      "dps": 358.12601195808554,
+      "fixedHitPerfectCoverageGainDps": 0.0
+    }
+  },
+  "configSha256": "a8bf2f88030575b40e2fff154cbb06cd6530ddfd2f4aca4b68200ef91aca29ee",
+  "binarySha256": "4c159f07bdabfb16b1adcf6129df59e9118d7d1438c26731b0ed8d1cab52a1b4"
+}

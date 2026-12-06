@@ -1,0 +1,102 @@
+{
+  "team": [
+    {
+      "name": "zibai",
+      "cons": [0, 1, 2, 3],
+      "weapons": ["fluteofezpitzal", "lightbearingmoonshard", "peakpatrolsong", "wolffang"],
+      "sets": ["nightoftheskysunveiling"],
+      "artifacts": [
+        {
+          "mains": ["def%", "def%", "cd"],
+          "rolls": {"cr": 15, "cd": 9, "def%": 8}
+        },
+        {
+          "mains": ["def%", "def%", "cd"],
+          "rolls": {"cr": 11, "cd": 13, "def%": 8}
+        },
+        {
+          "mains": ["def%", "def%", "cd"],
+          "rolls": {"cr": 15, "cd": 5, "def%": 12}
+        },
+        {
+          "mains": ["def%", "def%", "cd"],
+          "rolls": {"cr": 15, "cd": 9, "em": 8}
+        }
+      ]
+    },
+    {
+      "name": "linnea",
+      "cons": [0, 1, 2, 3],
+      "weapons": ["covenantoffrostandsnow", "goldenfrostboundoath", "skywardharp"],
+      "sets": ["aubadeofmorningstarandmoon", "huskofopulentdreams"],
+      "artifacts": [
+        {
+          "mains": ["def%", "def%", "cd"],
+          "rolls": {"cr": 18, "cd": 6, "def%": 8}
+        },
+        {
+          "mains": ["def%", "def%", "cd"],
+          "rolls": {"cr": 10, "cd": 14, "def%": 8}
+        },
+        {
+          "mains": ["def%", "def%", "cd"],
+          "rolls": {"cr": 14, "cd": 10, "def%": 8}
+        }
+      ]
+    },
+    {
+      "name": "columbina",
+      "cons": [0, 1, 2, 3],
+      "weapons": ["sacrificialjade", "nocturnescurtaincall", "prototypeamber"],
+      "sets": ["aubadeofmorningstarandmoon", "silkenmoonsserenade"],
+      "artifacts": [
+        {
+          "mains": ["hp%", "hp%", "cd"],
+          "rolls": {"cr": 4, "cd": 20, "em": 8}
+        },
+        {
+          "mains": ["hp%", "hp%", "cd"],
+          "rolls": {"cr": 14, "cd": 10, "em": 8}
+        },
+        {
+          "mains": ["hp%", "hp%", "cd"],
+          "rolls": {"cr": 4, "cd": 20, "er": 8}
+        },
+        {
+          "mains": ["hp%", "hp%", "cr"],
+          "rolls": {"cr": 8, "cd": 16, "em": 8}
+        }
+      ]
+    },
+    {
+      "name": "illuga",
+      "cons": [6],
+      "weapons": ["dragonsbane", "favoniuslance", "kitaincrossspear"],
+      "sets": ["silkenmoonsserenade"],
+      "artifacts": [
+        {
+          "mains": ["em", "em", "em"],
+          "rolls": {"em": 12, "er": 20}
+        },
+        {
+          "mains": ["em", "em", "em"],
+          "rolls": {"em": 12, "cr": 10, "er": 10}
+        }
+      ]
+    }
+  ],
+  "caps": [3, 4, 5, 6],
+  "active": "columbina",
+  "drops": 1,
+  "blocks": {
+    "support": ["columbina skill;", "if .columbina.burst.ready { columbina burst; }", "linnea skill;", "illuga skill;", "if .illuga.burst.ready { illuga burst; }"],
+    "stance": ["zibai skill;", "if .zibai.burst.ready { zibai burst; }"],
+    "stride": ["zibai attack:4, skill;"],
+    "early-stride": ["zibai skill;"]
+  },
+  "rotations": {
+    "4N4E": ["support", "stance", "stride", "stride", "stride", "stride"],
+    "E+4N4E": ["support", "stance", "early-stride", "stride", "stride", "stride", "stride"],
+    "3N4E": ["support", "stance", "stride", "stride", "stride"]
+  }
+}

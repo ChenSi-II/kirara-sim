@@ -38,6 +38,10 @@ func (r *Reactable) activateStarSuperconductDomain() {
 }
 
 func (r *Reactable) settleStarSuperconduct() {
+	r.settleStarSuperconductNow()
+	r.core.Tasks.Add(r.settleStarSuperconduct, starSuperconductInterval)
+}
+func (r *Reactable) settleStarSuperconductNow() {
 	state := &r.core.StarReactions
 	stacks := min(state.SuperconductStacks, starSuperconductMaxStacks)
 	state.SuperconductStacks = 0
@@ -52,11 +56,10 @@ func (r *Reactable) settleStarSuperconduct() {
 		Write("stacks", stacks).
 		Write("coefficient", state.SuperconductCoefficient).
 		Write("elemental_bonus", 0.28+0.01*float64(stacks))
-	r.core.Tasks.Add(r.settleStarSuperconduct, starSuperconductInterval)
 }
 
 func (r *Reactable) applyStarSuperconductElementalBonus(stacks int) {
-	bonus := 0.28 + 0.01*float64(stacks)
+	bonus := 0.28 + 0.01*float64(stacks) + r.core.StarReactions.PolestarBonus
 	for _, char := range r.core.Player.Chars() {
 		char.AddStatus(PolestarFieldKey, starSuperconductInterval+1, false)
 		char.SetTag(PolestarFieldStacksKey, stacks)
@@ -91,6 +94,9 @@ func (r *Reactable) tryStarSuperconduct(a *info.AttackEvent, frozen bool) bool {
 	a.Reacted = true
 	if !r.core.StarReactions.BeaconSuperconduct {
 		r.activateStarSuperconductDomain()
+		if r.core.StarReactions.PrismImmediateSettlement {
+			r.settleStarSuperconductNow()
+		}
 	}
 	// The interaction creates the domain and triggers reaction-dependent kit
 	// effects. Star Superconduct damage comes exclusively from talent attacks.

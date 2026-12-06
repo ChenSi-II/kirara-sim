@@ -1,0 +1,62 @@
+{
+  "artifactEditor.js": {
+    "source": "9ceb3945f9707088b766c714283973f621ad602ad7c0d2f244e1a3ab026a952f",
+    "compiled": "b40a1bb60a7d0674bba0f0fc6fd06977f3415a535864707968ca0eb4f63aeefc"
+  },
+  "buildFormat.js": {
+    "source": "7a6afe59c37a4c4cc5b76ecb1a82c982ea176d2b09340913094c0043a0459f7d",
+    "compiled": "109f600cebc88690d8e2e1a287181e13becb7321c9ad53aeb7cb52f5eceb6391"
+  },
+  "buildPreferences.js": {
+    "source": "2ad2412740df4e8021167cd2eb9f163c17e6d88d096252f4378d7be1cdaeaacf",
+    "compiled": "0cc6fa33c05f50d7b8a23433adcd4106b0bced6a2c03555e7a05f3f8c093993e"
+  },
+  "customAvatarStore.js": {
+    "source": "45d0ef8e0438dcaca700cd26b45186b8e1ed2d49a967e6a06d9b88ce3f46c425",
+    "compiled": "8a5c74eafbcf00a11c848e4b53041dc823158dabc8a103a0ec9040b6e53a0cf2"
+  },
+  "defaultBuild.js": {
+    "source": "0a426d0aacadbed80b02e711a0e4ed79b910bebf342a14582df246bf943b2fef",
+    "compiled": "85ac7461c5ca869152647f5b805359f19f412b8e9fa92518085ae1972b5ed62d"
+  },
+  "defaultBuildAvatarMeta.js": {
+    "source": "cc2e5881ff3c1780bbeb75d13fea00d896654752b5765aa7547eb4184f464e44",
+    "compiled": "6921d457065b3e093e4a091a1b67108222cede053adac04dd6630d4ebde9edff"
+  },
+  "defaultBuildContent.js": {
+    "source": "e15c55625c8c9f363f672d38bb4bc48ad01853221a84ed96f33c0952214f66d2",
+    "compiled": "12f19ebb181ae3bb90004fbd5fd747e704da7b1df5f6a60bbbaa3ef3abdb7c93"
+  },
+  "defaultBuildHelper.js": {
+    "source": "47160c4b0ba75b1938079816bd45effaaa31e788db01760170d72c144e7f9a5c",
+    "compiled": "520b0cfff1aba5072d3812f0eb02942e2032bc62c0e6b7536135dc1a16279764"
+  },
+  "doubleCritRebalance.js": {
+    "source": "1ab8760d7f524631df35560e3b3b86aaec3756b90ad69a894cf2dae54d6cd9ba",
+    "compiled": "97771b7134c8d5a00c67754871100a6b24e0283ac4976df96547af99dc396ad6"
+  },
+  "gcsimRotation.js": {
+    "source": "508a80b5be041b3cee00d6bec313f55ba447cb873c829e117a1ac46de53f2c2d",
+    "compiled": "1adc426c4eb125c53a7478cf9e1709fb7b474000abb4ea0e74c551a1af557045"
+  },
+  "index.js": {
+    "source": "1690d7a01da6bc13a2067cb463e5298ba4dbcf2b4206c104adde4a065c1845fd",
+    "compiled": "5e72e9e582174966f8fa436e0d381c0f9be7f3e3063097600cd81661faeaac79"
+  },
+  "pointDict.js": {
+    "source": "b0bbdb5bbe0009afcaf6b9c7fd63798a97bebc313d4b215583fe8fe6dbd77c45",
+    "compiled": "541c4db8ba3d7bd2cfa47cf7551a153e06e2499bf4ee0258303f73c881d75e75"
+  },
+  "storage.js": {
+    "source": "43e2609bca344a1dbdc9ddd529ae8a5c595a5c67d0c0c6f571a887de7088cdbe",
+    "compiled": "012910b9e04352cbdf92cd1af1acf11be1b20b265fcee235095d21bac4763c55"
+  },
+  "traveler.js": {
+    "source": "3f562fa0e37b48311be13b40083a5772ffa22ebea44fecdb9b8a443939044420",
+    "compiled": "12d9b1e9d7e9a8348e9039b1ecbe4cf176841b6352c0087100f71c2ef93493da"
+  },
+  "travelerStorage.js": {
+    "source": "14287ef2ad34dbfd4208cea4bf1a68bcba687df5c54e186647aac78304c62a3a",
+    "compiled": "3775e1c1f388d60f86a471c778029db1f9f61e253f7a6ae8c9542a5b97077f7b"
+  }
+}

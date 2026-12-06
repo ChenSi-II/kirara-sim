@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "server": "https://caomao.wiki",
+  "submittedAt": "2026-09-28T21:04:48.763Z",
+  "configSha256": "37987d356dbc6b49b29cadb430d35dc58159a0dda5911672a12cb5d0a4fe6b4b",
+  "status": "done",
+  "jobId": "7d197968a500",
+  "pollAfterMs": 1000,
+  "completedAt": "2026-09-28T21:04:58.227Z"
+}

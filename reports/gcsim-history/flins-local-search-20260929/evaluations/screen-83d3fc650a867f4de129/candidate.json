@@ -1,0 +1,123 @@
+{
+  "key": "83d3fc650a867f4de1295ee4a72311fbaeb787677c469be457b89eed108d8df6",
+  "candidate": {
+    "order": [
+      "ineffa",
+      "columbina",
+      "sucrose",
+      "flins"
+    ],
+    "choices": {
+      "ineffa": 1,
+      "columbina": 1,
+      "sucrose": 0,
+      "flins": 0
+    }
+  },
+  "stage": "screen",
+  "iterations": 1000,
+  "status": "pending",
+  "configSha256": "e4c74c280d04d21162c2f4614291d68e04cbd26d356582270e9513a21efe576a",
+  "tokens": [
+    {
+      "character": "ineffa",
+      "actionKey": "skill",
+      "action": "skill"
+    },
+    {
+      "character": "columbina",
+      "actionKey": "skill",
+      "action": "skill"
+    },
+    {
+      "character": "sucrose",
+      "actionKey": "skill",
+      "action": "skill"
+    },
+    {
+      "character": "flins",
+      "actionKey": "skill",
+      "action": "skill"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "skill",
+      "action": "skill"
+    },
+    {
+      "character": "flins",
+      "actionKey": "burst",
+      "action": "burst"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "skill",
+      "action": "skill"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "skill",
+      "action": "skill"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    },
+    {
+      "character": "flins",
+      "actionKey": "attack",
+      "action": "attack"
+    }
+  ]
+}

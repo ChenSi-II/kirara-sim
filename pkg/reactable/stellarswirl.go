@@ -72,6 +72,10 @@ func (r *Reactable) queueStellarSwirl(charIndex int, mod info.ReactionModKey) {
 	r.setSSwOwner(charIndex)
 
 	r.addSSwStack()
+	if r.core.StarReactions.EnhancedVortex && r.core.F >= r.core.StarReactions.VortexUpgradeReady && r.nearbySSwVortex() == nil {
+		r.core.Flags.Custom[StellarSwirlStacksKey] = max(3, r.core.Flags.Custom[StellarSwirlStacksKey])
+		r.core.StarReactions.VortexUpgradeReady = r.core.F + 60
+	}
 
 	vortex := r.nearbySSwVortex()
 	if vortex == nil {
@@ -93,6 +97,10 @@ func (r *Reactable) nearbySSwVortex() info.Gadget {
 }
 
 func (r *Reactable) calcStellarSwirlDmg(target info.Target, ai info.AttackInfo, ap info.AttackPattern, contribMap [info.MaxChars]bool, mult float64) (info.AttackInfo, info.Snapshot) {
+	if r.core.StarReactions.DiffusionBaseMultiplier > 0 {
+		mult *= r.core.StarReactions.DiffusionBaseMultiplier
+	}
+
 	contributions := []sswContribution{}
 	for charInd, char := range r.core.Player.Chars() {
 		if !contribMap[charInd] {

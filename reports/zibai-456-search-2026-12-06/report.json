@@ -1,0 +1,5267 @@
+{
+  "stages": [
+    {
+      "stage": "investments and opening policies",
+      "added": 976,
+      "total": 976
+    },
+    {
+      "stage": "gear and rotations 1",
+      "added": 911,
+      "total": 1887
+    },
+    {
+      "stage": "gear and rotations 2",
+      "added": 689,
+      "total": 2576
+    },
+    {
+      "stage": "gear and rotations 3",
+      "added": 595,
+      "total": 3171
+    },
+    {
+      "stage": "catalog weapon swaps",
+      "added": 1530,
+      "total": 4701
+    },
+    {
+      "stage": "adjust gear and policy after weapon swaps",
+      "added": 1286,
+      "total": 5987
+    },
+    {
+      "stage": "roll transfer 4",
+      "added": 246,
+      "total": 6233
+    },
+    {
+      "stage": "roll transfer 2",
+      "added": 232,
+      "total": 6465
+    },
+    {
+      "stage": "roll transfer 1",
+      "added": 285,
+      "total": 6750
+    },
+    {
+      "stage": "two changes proposed by local additive model",
+      "added": 35,
+      "total": 6785
+    }
+  ],
+  "selectionCount": 28,
+  "caps": {
+    "4": {
+      "balanced": {
+        "gold": 4,
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+        "build": "cap-4-balanced/build.json",
+        "config": "cap-4-balanced/best.gcsim",
+        "mean": 237488.7791352151,
+        "mean95HalfWidth": 65.4163828854223,
+        "replicates": [
+          {
+            "id": "verify-a-5600c613f451ce6126812dba2cdadef6a98cb2b2c5ac9f779aa549bcfd5837c7",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              34,
+              0,
+              30,
+              0,
+              20,
+              332
+            ],
+            "gold": 4,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 237549.56319695027,
+            "sd": 2587.7220835925973,
+            "median": 237654.5450859844,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-5600c613f451ce6126812dba2cdadef6a98cb2b2c5ac9f779aa549bcfd5837c7",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              34,
+              0,
+              30,
+              0,
+              20,
+              332
+            ],
+            "gold": 4,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 237427.9950734799,
+            "sd": 2582.8176615170023,
+            "median": 237548.55022812728,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-7697933c3a2305e6a1dbc8830973efb1552af1164dea55df8ad9b465fe8e67bf",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            34,
+            0,
+            30,
+            0,
+            20,
+            332
+          ],
+          "gold": 4,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 240753.89785497845,
+          "sd": 2072.3251888306077,
+          "median": 241024.28718946094,
+          "warnings": {
+            "swap_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "short": {
+        "gold": 4,
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+        "build": "cap-4-short/build.json",
+        "config": "cap-4-short/best.gcsim",
+        "mean": 237653.9800280076,
+        "mean95HalfWidth": 84.1075803954194,
+        "replicates": [
+          {
+            "id": "verify-a-6822bba13f5320697377f2cf50390675d3b816ddb09ed8e128e57df2c93d24e8",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              1,
+              0,
+              31,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              34,
+              0,
+              30,
+              0,
+              8,
+              332
+            ],
+            "gold": 4,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 237630.96232022776,
+            "sd": 3300.2351447251067,
+            "median": 237911.0151126932,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-6822bba13f5320697377f2cf50390675d3b816ddb09ed8e128e57df2c93d24e8",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              1,
+              0,
+              31,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              34,
+              0,
+              30,
+              0,
+              8,
+              332
+            ],
+            "gold": 4,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 237676.99773578744,
+            "sd": 3347.5000601180973,
+            "median": 237987.78686605606,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-d1088bf55e6799c8b4f56b93dca8065eac2c88c44325a6cbcb021402407b2185",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            1,
+            0,
+            31,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            34,
+            0,
+            30,
+            0,
+            8,
+            332
+          ],
+          "gold": 4,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 240696.06571324408,
+          "sd": 2699.354166678124,
+          "median": 240948.98579647773,
+          "warnings": {
+            "swap_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "long": {
+        "gold": 4,
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+        "build": "cap-4-balanced/build.json",
+        "config": "cap-4-balanced/best.gcsim",
+        "mean": 237488.7791352151,
+        "mean95HalfWidth": 65.4163828854223,
+        "replicates": [
+          {
+            "id": "verify-a-5600c613f451ce6126812dba2cdadef6a98cb2b2c5ac9f779aa549bcfd5837c7",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              34,
+              0,
+              30,
+              0,
+              20,
+              332
+            ],
+            "gold": 4,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 237549.56319695027,
+            "sd": 2587.7220835925973,
+            "median": 237654.5450859844,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-5600c613f451ce6126812dba2cdadef6a98cb2b2c5ac9f779aa549bcfd5837c7",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              34,
+              0,
+              30,
+              0,
+              20,
+              332
+            ],
+            "gold": 4,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 237427.9950734799,
+            "sd": 2582.8176615170023,
+            "median": 237548.55022812728,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-7697933c3a2305e6a1dbc8830973efb1552af1164dea55df8ad9b465fe8e67bf",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            34,
+            0,
+            30,
+            0,
+            20,
+            332
+          ],
+          "gold": 4,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 240753.89785497845,
+          "sd": 2072.3251888306077,
+          "median": 241024.28718946094,
+          "warnings": {
+            "swap_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "reference": {
+        "gold": 4,
+        "rotation": "CLI/EQ/tap/EQ/EQ/4x4",
+        "build": "cap-4-reference/build.json",
+        "config": "cap-4-reference/best.gcsim",
+        "mean": 230390.65573951264,
+        "mean95HalfWidth": 54.08338301542178,
+        "replicates": [
+          {
+            "id": "verify-a-ef0453c55350599f3cb1ce8c20b0b675e345944c7b7cbc0afef1b4affcb9c58c",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 4,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 230352.4658132593,
+            "sd": 2155.7685782173794,
+            "median": 230547.56180383798,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-ef0453c55350599f3cb1ce8c20b0b675e345944c7b7cbc0afef1b4affcb9c58c",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 4,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 230428.845665766,
+            "sd": 2118.8483448841707,
+            "median": 230580.61406750025,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-e161034aec657744405ddb4fb3bbf32c395bcec45012d8707fed86a052c5ccb2",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 4,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 226556.09592621174,
+          "sd": 3171.2773162797694,
+          "median": 227070.8826336643,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "controls": {
+        "winnerGearOldRotation": [
+          236199.6664047352,
+          239429.61369389374
+        ],
+        "oldGearWinnerRotation": [
+          233085.67694859018,
+          229896.09854134108
+        ]
+      }
+    },
+    "5": {
+      "balanced": {
+        "gold": 5,
+        "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+        "build": "cap-5-balanced/build.json",
+        "config": "cap-5-balanced/best.gcsim",
+        "mean": 278865.0414457992,
+        "mean95HalfWidth": 117.44069742988918,
+        "replicates": [
+          {
+            "id": "verify-a-d45acadd3a074a5fe90511078e0cbccbfba49c4e7ddce8a2564352f5f23f0f9a",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              56,
+              0,
+              31,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              2,
+              28
+            ],
+            "gold": 5,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 278887.19855034637,
+            "sd": 4653.865999222003,
+            "median": 279446.25717152865,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-d45acadd3a074a5fe90511078e0cbccbfba49c4e7ddce8a2564352f5f23f0f9a",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              56,
+              0,
+              31,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              2,
+              28
+            ],
+            "gold": 5,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 278842.88434125204,
+            "sd": 4628.668481259741,
+            "median": 279308.1555886514,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-2fc79e2109f2e5bcd361bd75cb5876bb87445dee9135dc493cafe007c826e9af",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            56,
+            0,
+            31,
+            0,
+            0,
+            0,
+            11,
+            2,
+            0,
+            0,
+            5,
+            0,
+            30,
+            0,
+            2,
+            28
+          ],
+          "gold": 5,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 284393.79917681223,
+          "sd": 3798.8851419722646,
+          "median": 284644.40334609407,
+          "warnings": {
+            "swap_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "short": {
+        "gold": 5,
+        "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+        "build": "cap-5-balanced/build.json",
+        "config": "cap-5-balanced/best.gcsim",
+        "mean": 278865.0414457992,
+        "mean95HalfWidth": 117.44069742988918,
+        "replicates": [
+          {
+            "id": "verify-a-d45acadd3a074a5fe90511078e0cbccbfba49c4e7ddce8a2564352f5f23f0f9a",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              56,
+              0,
+              31,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              2,
+              28
+            ],
+            "gold": 5,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 278887.19855034637,
+            "sd": 4653.865999222003,
+            "median": 279446.25717152865,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-d45acadd3a074a5fe90511078e0cbccbfba49c4e7ddce8a2564352f5f23f0f9a",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              56,
+              0,
+              31,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              2,
+              28
+            ],
+            "gold": 5,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 278842.88434125204,
+            "sd": 4628.668481259741,
+            "median": 279308.1555886514,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-2fc79e2109f2e5bcd361bd75cb5876bb87445dee9135dc493cafe007c826e9af",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            56,
+            0,
+            31,
+            0,
+            0,
+            0,
+            11,
+            2,
+            0,
+            0,
+            5,
+            0,
+            30,
+            0,
+            2,
+            28
+          ],
+          "gold": 5,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 284393.79917681223,
+          "sd": 3798.8851419722646,
+          "median": 284644.40334609407,
+          "warnings": {
+            "swap_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "long": {
+        "gold": 5,
+        "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+        "build": "cap-5-balanced/build.json",
+        "config": "cap-5-balanced/best.gcsim",
+        "mean": 278865.0414457992,
+        "mean95HalfWidth": 117.44069742988918,
+        "replicates": [
+          {
+            "id": "verify-a-d45acadd3a074a5fe90511078e0cbccbfba49c4e7ddce8a2564352f5f23f0f9a",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              56,
+              0,
+              31,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              2,
+              28
+            ],
+            "gold": 5,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 278887.19855034637,
+            "sd": 4653.865999222003,
+            "median": 279446.25717152865,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-d45acadd3a074a5fe90511078e0cbccbfba49c4e7ddce8a2564352f5f23f0f9a",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              56,
+              0,
+              31,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              2,
+              28
+            ],
+            "gold": 5,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 278842.88434125204,
+            "sd": 4628.668481259741,
+            "median": 279308.1555886514,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-2fc79e2109f2e5bcd361bd75cb5876bb87445dee9135dc493cafe007c826e9af",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            56,
+            0,
+            31,
+            0,
+            0,
+            0,
+            11,
+            2,
+            0,
+            0,
+            5,
+            0,
+            30,
+            0,
+            2,
+            28
+          ],
+          "gold": 5,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 284393.79917681223,
+          "sd": 3798.8851419722646,
+          "median": 284644.40334609407,
+          "warnings": {
+            "swap_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "reference": {
+        "gold": 5,
+        "rotation": "CLI/EQ/tap/EQ/EQ/4x4",
+        "build": "cap-5-reference/build.json",
+        "config": "cap-5-reference/best.gcsim",
+        "mean": 265398.3047325899,
+        "mean95HalfWidth": 101.07051780372171,
+        "replicates": [
+          {
+            "id": "verify-a-83d07dd54dbd05aa69d07850c9520fbc0cb1c9bee4ec08b3b6fd5169c249d3a7",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 5,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 265416.6098504591,
+            "sd": 3996.0712735906345,
+            "median": 265841.2512247854,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-83d07dd54dbd05aa69d07850c9520fbc0cb1c9bee4ec08b3b6fd5169c249d3a7",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 5,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 265379.99961472076,
+            "sd": 3992.5898503940534,
+            "median": 265732.22236102197,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-a0d8bd7d5b5be4a3423d038493e6db0193c2565302c203df5cc596c57fefe5e6",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 5,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 263174.3372880172,
+          "sd": 3779.1591795060967,
+          "median": 263351.66176068375,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "controls": {
+        "winnerGearOldRotation": [
+          272151.14686413266,
+          277482.1720031863
+        ],
+        "oldGearWinnerRotation": [
+          254092.92615816754,
+          253539.18862973424
+        ]
+      }
+    },
+    "6": {
+      "balanced": {
+        "gold": 6,
+        "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+        "build": "cap-6-balanced/build.json",
+        "config": "cap-6-balanced/best.gcsim",
+        "mean": 314094.1850397171,
+        "mean95HalfWidth": 108.12561914881513,
+        "replicates": [
+          {
+            "id": "verify-a-cf4881eb1489a33f59538f13caf335060b2a8aed7d9fcb719912ec6dba235514",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              26,
+              241
+            ],
+            "gold": 6,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 314138.87903070496,
+            "sd": 4206.503368131978,
+            "median": 314633.71351974533,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-cf4881eb1489a33f59538f13caf335060b2a8aed7d9fcb719912ec6dba235514",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              26,
+              241
+            ],
+            "gold": 6,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 314049.4910487293,
+            "sd": 4338.773460513651,
+            "median": 314672.9630788676,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-3a492d1a5c4a9345962dbad6994f808c93cc33df0eb6dcd811d8901dc4a395dd",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            11,
+            2,
+            0,
+            0,
+            5,
+            0,
+            30,
+            0,
+            26,
+            241
+          ],
+          "gold": 6,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 319694.2729781724,
+          "sd": 3878.531504231048,
+          "median": 320072.4148910808,
+          "warnings": {
+            "swap_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "short": {
+        "gold": 6,
+        "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+        "build": "cap-6-balanced/build.json",
+        "config": "cap-6-balanced/best.gcsim",
+        "mean": 314094.1850397171,
+        "mean95HalfWidth": 108.12561914881513,
+        "replicates": [
+          {
+            "id": "verify-a-cf4881eb1489a33f59538f13caf335060b2a8aed7d9fcb719912ec6dba235514",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              26,
+              241
+            ],
+            "gold": 6,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 314138.87903070496,
+            "sd": 4206.503368131978,
+            "median": 314633.71351974533,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-cf4881eb1489a33f59538f13caf335060b2a8aed7d9fcb719912ec6dba235514",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              11,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              26,
+              241
+            ],
+            "gold": 6,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 314049.4910487293,
+            "sd": 4338.773460513651,
+            "median": 314672.9630788676,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-3a492d1a5c4a9345962dbad6994f808c93cc33df0eb6dcd811d8901dc4a395dd",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            11,
+            2,
+            0,
+            0,
+            5,
+            0,
+            30,
+            0,
+            26,
+            241
+          ],
+          "gold": 6,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 319694.2729781724,
+          "sd": 3878.531504231048,
+          "median": 320072.4148910808,
+          "warnings": {
+            "swap_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "long": {
+        "gold": 6,
+        "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+        "build": "cap-6-long/build.json",
+        "config": "cap-6-long/best.gcsim",
+        "mean": 313976.37576754426,
+        "mean95HalfWidth": 104.56494098738706,
+        "replicates": [
+          {
+            "id": "verify-a-4327360e072fae3b63fa2b6a9292a3ffedc41b01d91b5ffafec1253fafaed31d",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              17,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              0,
+              241
+            ],
+            "gold": 6,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 313972.15169359115,
+            "sd": 4129.266037097493,
+            "median": 314402.6003326792,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-4327360e072fae3b63fa2b6a9292a3ffedc41b01d91b5ffafec1253fafaed31d",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              17,
+              2,
+              0,
+              0,
+              5,
+              0,
+              30,
+              0,
+              0,
+              241
+            ],
+            "gold": 6,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 313980.5998414973,
+            "sd": 4135.594296129353,
+            "median": 314462.34666579927,
+            "warnings": {
+              "swap_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-2132405db0d3bb785cebb5e26009f99b9ad053c510ffad77f6935ff70dc2c2bc",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            17,
+            2,
+            0,
+            0,
+            5,
+            0,
+            30,
+            0,
+            0,
+            241
+          ],
+          "gold": 6,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 319650.4390869692,
+          "sd": 3869.4849038406155,
+          "median": 320054.3558808932,
+          "warnings": {
+            "swap_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "reference": {
+        "gold": 6,
+        "rotation": "CLI/EQ/tap/EQ/EQ/4x4",
+        "build": "cap-6-reference/build.json",
+        "config": "cap-6-reference/best.gcsim",
+        "mean": 300420.85285199713,
+        "mean95HalfWidth": 80.39877561579166,
+        "replicates": [
+          {
+            "id": "verify-a-05b760267d2e404e5e67d44435a688205bb02fd6057e7b2c0e97ec01a1fd6706",
+            "phase": "verify-a",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              1,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 6,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 300476.45925566205,
+            "sd": 3169.658030490613,
+            "median": 300866.52326098667,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          {
+            "id": "verify-b-05b760267d2e404e5e67d44435a688205bb02fd6057e7b2c0e97ec01a1fd6706",
+            "phase": "verify-b",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              1,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 6,
+            "iterations": 3000,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 300365.2464483322,
+            "sd": 3185.0807851895597,
+            "median": 300639.0263688812,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          }
+        ],
+        "sustain": {
+          "id": "sustain-d02a6f45af8319b519131259566b867ecd26c48c96272e3ed61438e98ceaca05",
+          "phase": "sustain",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            1,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 6,
+          "iterations": 3000,
+          "seconds": 180,
+          "drops": 0,
+          "mean": 294891.9851212704,
+          "sd": 3899.6673686701733,
+          "median": 294839.01748119143,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        "passesWaitCheck": true
+      },
+      "controls": {
+        "winnerGearOldRotation": [
+          306986.9495527169,
+          312799.11970967054
+        ],
+        "oldGearWinnerRotation": [
+          294507.0736213185,
+          293692.49940484023
+        ]
+      }
+    }
+  },
+  "selection": [
+    {
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/tap/EQ/EQ/4x4",
+      "means": [
+        265766.17176923895,
+        263375.24167777004
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "fluteofezpitzal",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 15,
+            "cd": 9,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "dragonsbane",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "cr": 10,
+            "er": 10
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 4,
+      "rotation": "CLI/EQ/tap/EQ/EQ/4x4",
+      "means": [
+        230332.74118449417,
+        226726.08218106168
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "dragonsbane",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "cr": 10,
+            "er": 10
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        8,
+        332
+      ],
+      "gold": 4,
+      "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+      "means": [
+        237295.69515935672,
+        240402.8195892504
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "cr": 14,
+            "er": 6
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        0,
+        30,
+        0,
+        8,
+        332
+      ],
+      "gold": 4,
+      "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+      "means": [
+        237566.17269915316,
+        240697.0040655087
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 6,
+            "hp%": 2
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "cr": 14,
+            "er": 6
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        0,
+        30,
+        0,
+        20,
+        332
+      ],
+      "gold": 4,
+      "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+      "means": [
+        237463.8254477847,
+        240867.8484216042
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 6,
+            "hp%": 2
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "cr": 13,
+            "er": 7
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        0,
+        30,
+        0,
+        22,
+        332
+      ],
+      "gold": 4,
+      "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+      "means": [
+        237071.737390357,
+        240421.8576179968
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 6,
+            "hp%": 2
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 11,
+            "cr": 14,
+            "er": 7
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        55,
+        0,
+        30,
+        0,
+        8,
+        332
+      ],
+      "gold": 4,
+      "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+      "means": [
+        237622.10862822656,
+        240427.23576607794
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 7,
+            "hp%": 1
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "cr": 14,
+            "er": 6
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "gold": 6,
+      "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+      "means": [
+        313832.45501758275,
+        319356.2325348193
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 20
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        11,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "gold": 6,
+      "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+      "means": [
+        313832.61143700854,
+        319451.37636499194
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 6,
+            "def%": 10
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 20
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        11,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        26,
+        241
+      ],
+      "gold": 6,
+      "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+      "means": [
+        314010.78307116916,
+        319560.2152809667
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 6,
+            "def%": 10
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 19,
+            "cr": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        11,
+        2,
+        0,
+        0,
+        60,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "gold": 6,
+      "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+      "means": [
+        313453.83781649143,
+        319069.0089716756
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 6,
+            "def%": 10
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 19,
+            "hp%": 9
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 20
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        15,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "gold": 6,
+      "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+      "means": [
+        313889.63091355946,
+        319484.38135176635
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 6,
+            "def%": 9
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 20
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        17,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "gold": 6,
+      "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+      "means": [
+        313811.64416978013,
+        319588.8879373381
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 5,
+            "def%": 11
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 20
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        65,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "gold": 6,
+      "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+      "means": [
+        313627.3348634487,
+        319410.9367682514
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 15,
+            "cd": 6,
+            "def%": 11
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 7,
+            "em": 1
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 20
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 6,
+      "rotation": "CLI/EQ/tap/EQ/EQ/4x4",
+      "means": [
+        300452.5738994349,
+        294856.6019178269
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "huskofopulentdreams",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 14,
+            "cd": 10,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "dragonsbane",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "cr": 10,
+            "er": 10
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        1,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        2,
+        332
+      ],
+      "gold": 4,
+      "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+      "means": [
+        237087.42431953634,
+        240719.76232527307
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "huskofopulentdreams",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 16,
+            "cr": 4
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        31,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        0,
+        30,
+        0,
+        8,
+        332
+      ],
+      "gold": 4,
+      "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+      "means": [
+        237669.9158992057,
+        240626.5938592526
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 6,
+            "hp%": 2
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "cr": 14,
+            "er": 6
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        31,
+        0,
+        0,
+        0,
+        11,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "gold": 6,
+      "rotation": "CLI/EQ/five/ready/EQ/4x4-recheck",
+      "means": [
+        313900.204193982,
+        319426.86533010023
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 6,
+            "def%": 10
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 20
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        0,
+        30,
+        0,
+        8,
+        332
+      ],
+      "gold": 4,
+      "rotation": "CLI/QE/tap/EQ/EQ/4x4-recheck",
+      "means": [
+        237314.5133515281,
+        240134.97387700502
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 7,
+            "def%": 9
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "em": 6,
+            "hp%": 2
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "cr": 14,
+            "er": 6
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        28
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+      "means": [
+        278847.43207525107,
+        283856.612571363
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 16,
+            "cr": 4
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        30,
+        28
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+      "means": [
+        278382.98461670836,
+        284186.38824357453
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 15,
+            "cr": 5
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        11,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        28,
+        28
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+      "means": [
+        278428.4900771962,
+        283716.5864314987
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 6,
+            "def%": 10
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 11,
+            "er": 16,
+            "cr": 5
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        11,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        30,
+        28
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+      "means": [
+        278822.48190252314,
+        284082.403113366
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 6,
+            "def%": 10
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 15,
+            "cr": 5
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        15,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        28
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+      "means": [
+        278689.3194886885,
+        283967.90864760545
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 6,
+            "def%": 9
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 16,
+            "cr": 4
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        16,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        28
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+      "means": [
+        278809.3322070588,
+        284187.71690208226
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 5,
+            "def%": 10
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 16,
+            "cr": 4
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        21,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        28
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+      "means": [
+        278785.8400206043,
+        283684.7030654736
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 15,
+            "cd": 9,
+            "def%": 8
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 16,
+            "cr": 4
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        22,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        28
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+      "means": [
+        278526.73639250564,
+        284089.75438286795
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 17,
+            "cd": 7,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 15,
+            "cd": 8,
+            "def%": 9
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 16,
+            "cr": 4
+          }
+        }
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        31,
+        0,
+        0,
+        0,
+        11,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        28
+      ],
+      "gold": 5,
+      "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck",
+      "means": [
+        278979.5103460257,
+        284353.0087588641
+      ],
+      "members": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "nightoftheskysunveiling",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "def%": 8
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "def%",
+            "def%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 6,
+            "def%": 10
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "set": "aubadeofmorningstarandmoon",
+          "mains": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "hp%": 8
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "silkenmoonsserenade",
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 16,
+            "cr": 4
+          }
+        }
+      ]
+    }
+  ],
+  "additiveModel": [
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        241
+      ],
+      "predicted": [
+        314554.6887264963,
+        318646.817457065
+      ],
+      "measured": [
+        313139.5079945003,
+        319706.37809929403
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        25,
+        241
+      ],
+      "predicted": [
+        314267.22144046496,
+        318229.9886079822
+      ],
+      "measured": [
+        313976.9660450942,
+        319747.75507504906
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        43,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        314728.1547421935,
+        317803.4914894453
+      ],
+      "measured": [
+        312033.6755597342,
+        319055.2210762338
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        60,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        314217.2907245979,
+        318755.67065255705
+      ],
+      "measured": [
+        314429.14601097576,
+        319045.4954837068
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        65,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        313980.06214544,
+        318602.00133108103
+      ],
+      "measured": [
+        313206.054797807,
+        318178.0382156657
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        13,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        241
+      ],
+      "predicted": [
+        314429.2888229698,
+        318501.0634084601
+      ],
+      "measured": [
+        313668.87839011115,
+        319337.48906415165
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        13,
+        2,
+        0,
+        0,
+        43,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        314602.754838667,
+        317657.73744084046
+      ],
+      "measured": [
+        314064.5545094537,
+        318536.856230182
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        13,
+        2,
+        0,
+        0,
+        60,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        314091.8908210712,
+        318609.9166039522
+      ],
+      "measured": [
+        314193.2850733329,
+        319770.30170977185
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        241
+      ],
+      "predicted": [
+        314112.0502643506,
+        318911.69787862373
+      ],
+      "measured": [
+        314540.37103381444,
+        319659.7623914046
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        26,
+        241
+      ],
+      "predicted": [
+        313631.1148532437,
+        318549.528327966
+      ],
+      "measured": [
+        314510.3002062477,
+        320451.89928150363
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        43,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        314285.51628004794,
+        318068.37191100407
+      ],
+      "measured": [
+        313114.589361466,
+        319511.37717597355
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        60,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        313774.6522624522,
+        319020.5510741159
+      ],
+      "measured": [
+        314176.36064285535,
+        318496.41967943974
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        65,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        313537.4236832943,
+        318866.8817526399
+      ],
+      "measured": [
+        314239.10967280925,
+        320926.1570595261
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        31,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        2,
+        241
+      ],
+      "predicted": [
+        314572.7922097744,
+        317358.58122749964
+      ],
+      "measured": [
+        313268.35655242146,
+        320432.2128249504
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        31,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        25,
+        241
+      ],
+      "predicted": [
+        314285.3249237429,
+        316941.75237841683
+      ],
+      "measured": [
+        313730.07871281175,
+        319258.97488749714
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        31,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        43,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        314746.2582254716,
+        316515.25525988
+      ],
+      "measured": [
+        314287.6021725902,
+        317418.0497269276
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        31,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        315152.7081548438,
+        317707.5057478661
+      ],
+      "measured": [
+        313543.26919627987,
+        319774.07176013716
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        31,
+        0,
+        0,
+        0,
+        13,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        315027.3082513171,
+        317561.75169926125
+      ],
+      "measured": [
+        314687.5400804833,
+        319358.3357610528
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        31,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        314710.06969269796,
+        317972.38616942486
+      ],
+      "measured": [
+        312920.5157631284,
+        319699.30225120287
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        33,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        313525.4733753868,
+        318567.66837545775
+      ],
+      "measured": [
+        314272.3534905919,
+        318980.918645755
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        35,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        313323.1181954995,
+        318604.167104744
+      ],
+      "measured": [
+        311805.96850977314,
+        318424.62379064376
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        0,
+        35,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        312880.47973335383,
+        318869.04752630286
+      ],
+      "measured": [
+        313439.09491153,
+        319345.31751752587
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        407
+      ],
+      "predicted": [
+        277190.8541499794,
+        278754.770063836
+      ],
+      "measured": [
+        278987.3981944217,
+        281918.1591986756
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        413
+      ],
+      "predicted": [
+        275900.59196717537,
+        279851.7830078596
+      ],
+      "measured": [
+        277744.53078751365,
+        281810.1192057209
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        25,
+        241
+      ],
+      "predicted": [
+        277600.68870045745,
+        281658.043986493
+      ],
+      "measured": [
+        278162.75422555854,
+        283511.1365791829
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        26,
+        241
+      ],
+      "predicted": [
+        277407.220575382,
+        281712.7032849181
+      ],
+      "measured": [
+        278362.3826775444,
+        283636.4672691388
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        43,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        278061.62200218614,
+        281231.5468679562
+      ],
+      "measured": [
+        278945.70947623736,
+        283856.66997978603
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        60,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        277550.75798459037,
+        282183.7260310679
+      ],
+      "measured": [
+        277745.9503349087,
+        284178.49830471753
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        65,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        277313.52940543264,
+        282030.0567095919
+      ],
+      "measured": [
+        279381.969391836,
+        284689.3136385319
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        10,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        278468.0719315583,
+        282423.7973559423
+      ],
+      "measured": [
+        277260.9556709927,
+        284141.65409883123
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        13,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        278342.67202803167,
+        282278.04330733744
+      ],
+      "measured": [
+        278639.2850026897,
+        283726.7419386517
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        4,
+        0,
+        0,
+        0,
+        19,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        278025.4334694125,
+        282688.6777775012
+      ],
+      "measured": [
+        278507.20617936755,
+        283191.4716206962
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        31,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        278486.17541483627,
+        281135.56112637697
+      ],
+      "measured": [
+        279591.91199214105,
+        283818.8411207593
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        33,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        277301.5790975251,
+        281730.84333240986
+      ],
+      "measured": [
+        278411.33604997274,
+        283939.5902893622
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        56,
+        0,
+        35,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        5,
+        0,
+        30,
+        0,
+        0,
+        241
+      ],
+      "predicted": [
+        276656.585455492,
+        282032.22248325485
+      ],
+      "measured": [
+        278610.6277586401,
+        282905.6227466685
+      ]
+    }
+  ],
+  "batches": 13662,
+  "iterations": 547040
+}

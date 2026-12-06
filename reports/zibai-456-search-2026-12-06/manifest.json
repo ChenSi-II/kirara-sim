@@ -1,0 +1,717 @@
+{
+  "profile": {
+    "team": [
+      {
+        "name": "zibai",
+        "cons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weapons": [
+          "fluteofezpitzal",
+          "lightbearingmoonshard",
+          "peakpatrolsong",
+          "wolffang"
+        ],
+        "sets": [
+          "nightoftheskysunveiling"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 15,
+              "cd": 9,
+              "def%": 8
+            }
+          },
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 11,
+              "cd": 13,
+              "def%": 8
+            }
+          },
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 15,
+              "cd": 5,
+              "def%": 12
+            }
+          },
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 15,
+              "cd": 9,
+              "em": 8
+            }
+          }
+        ]
+      },
+      {
+        "name": "linnea",
+        "cons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weapons": [
+          "covenantoffrostandsnow",
+          "goldenfrostboundoath",
+          "skywardharp"
+        ],
+        "sets": [
+          "aubadeofmorningstarandmoon",
+          "huskofopulentdreams"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 18,
+              "cd": 6,
+              "def%": 8
+            }
+          },
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 10,
+              "cd": 14,
+              "def%": 8
+            }
+          },
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 14,
+              "cd": 10,
+              "def%": 8
+            }
+          }
+        ]
+      },
+      {
+        "name": "columbina",
+        "cons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weapons": [
+          "sacrificialjade",
+          "nocturnescurtaincall",
+          "prototypeamber"
+        ],
+        "sets": [
+          "aubadeofmorningstarandmoon",
+          "silkenmoonsserenade"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 20,
+              "em": 8
+            }
+          },
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 14,
+              "cd": 10,
+              "em": 8
+            }
+          },
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 20,
+              "er": 8
+            }
+          },
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 8,
+              "cd": 16,
+              "em": 8
+            }
+          }
+        ]
+      },
+      {
+        "name": "illuga",
+        "cons": [
+          6
+        ],
+        "weapons": [
+          "dragonsbane",
+          "favoniuslance",
+          "kitaincrossspear"
+        ],
+        "sets": [
+          "silkenmoonsserenade"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "er": 20
+            }
+          },
+          {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "cr": 10,
+              "er": 10
+            }
+          }
+        ]
+      }
+    ],
+    "caps": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "active": "columbina",
+    "drops": 1,
+    "blocks": {
+      "support": [
+        "columbina skill;",
+        "if .columbina.burst.ready { columbina burst; }",
+        "linnea skill;",
+        "illuga skill;",
+        "if .illuga.burst.ready { illuga burst; }"
+      ],
+      "stance": [
+        "zibai skill;",
+        "if .zibai.burst.ready { zibai burst; }"
+      ],
+      "stride": [
+        "zibai attack:4, skill;"
+      ],
+      "early-stride": [
+        "zibai skill;"
+      ]
+    },
+    "rotations": {
+      "4N4E": [
+        "support",
+        "stance",
+        "stride",
+        "stride",
+        "stride",
+        "stride"
+      ],
+      "E+4N4E": [
+        "support",
+        "stance",
+        "early-stride",
+        "stride",
+        "stride",
+        "stride",
+        "stride"
+      ],
+      "3N4E": [
+        "support",
+        "stance",
+        "stride",
+        "stride",
+        "stride"
+      ]
+    }
+  },
+  "profileSha256": "6eaddf1e64d5ce9e9dd5234c9dcf9a248d50d3bf729f35c3d08c9cdc61f52c80",
+  "preset": "experiment",
+  "settings": [
+    60,
+    2,
+    3,
+    3,
+    400,
+    1000,
+    500
+  ],
+  "binarySha256": "9fa9a58462cc722ddd20b605ed70f86385d2d531192e257d92a361d2037639ee",
+  "inputs": {
+    "tools/dps/campaign/run.py": "a141ae2dfab1c50a6646084aee7d327ab12b10d2fa8280736769c23fa6de3d1f",
+    "tools/dps/campaign/model.py": "dca6d2fc792d693cea50eb2593d56925adec20b82a7dcdfe240667d064fd7ecc",
+    "tools/dps/scripts/gcsim-local.cjs": "35ac5929f0fe4329f49df60b36365abbbd7a4c8d477e027cf3d69fc38f03079a",
+    "tools/dps/scripts/lib/gcsim-remote.cjs": "9bff2ba485cd4d7ee5d91de6222cb6f502ee28e14a68c442bb86f9786854d907",
+    "tools/dps/scripts/lib/gcsim-default-build.cjs": "341f0364bca3258c27bb829859a72af032fe494e3f50638918372a9fc7b4e651",
+    "ui/packages/ui/src/data/character.dm.json": "7d05f4811c6035c22c85d4aec05c7ca0a76ee166d89116ebbd388fffe88caab8",
+    "ui/packages/ui/src/data/weapon.dm.json": "49a9e0aba250fd43f3b0bce2c3982464d37ceaaa9630d38f8f50d06c73e66aa5",
+    "ui/packages/ui/src/data/artifact.dm.json": "458bfbb01543655030cecf59f8761bf6da842830f9e5b72a134cc4bc9d5b57c4"
+  },
+  "spec": {
+    "profile": "zibai.json",
+    "references": "../../../../reports/dps-campaign-2026-12-06/zibai",
+    "caps": [
+      4,
+      5,
+      6
+    ],
+    "add": {
+      "zibai": {
+        "weapons": [
+          "lightbearingmoonshard@2",
+          "lightbearingmoonshard@3",
+          "urakumisugiri",
+          "cinnabarspindle",
+          "favoniussword",
+          "primordialjadecutter"
+        ],
+        "sets": [
+          "huskofopulentdreams"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 17,
+              "cd": 7,
+              "def%": 8
+            }
+          },
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 11,
+              "cd": 13,
+              "er": 8
+            }
+          },
+          {
+            "mains": [
+              "def%",
+              "geo%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 15,
+              "cd": 9,
+              "def%": 8
+            }
+          },
+          {
+            "mains": [
+              "em",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 15,
+              "cd": 9,
+              "def%": 8
+            }
+          }
+        ]
+      },
+      "linnea": {
+        "weapons": [
+          "goldenfrostboundoath@2",
+          "goldenfrostboundoath@3",
+          "elegyfortheend",
+          "favoniuswarbow",
+          "sacrificialbow"
+        ],
+        "sets": [
+          "silkenmoonsserenade"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "def%",
+              "def%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 8,
+              "cd": 16,
+              "def%": 8
+            }
+          },
+          {
+            "mains": [
+              "def%",
+              "geo%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 15,
+              "cd": 9,
+              "def%": 8
+            }
+          }
+        ]
+      },
+      "columbina": {
+        "weapons": [
+          "nocturnescurtaincall@2",
+          "nocturnescurtaincall@3",
+          "athousandfloatingdreams",
+          "favoniuscodex",
+          "etherlightspindlelute"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "hp%",
+              "hydro%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 20,
+              "em": 8
+            }
+          },
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 20,
+              "hp%": 8
+            }
+          }
+        ]
+      },
+      "illuga": {
+        "weapons": [
+          "prospectorsshovel",
+          "skywardspine",
+          "balladofthefjords"
+        ],
+        "sets": [
+          "noblesseoblige"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "er": 16,
+              "cr": 4
+            }
+          },
+          {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "er": 12,
+              "cr": 8
+            }
+          },
+          {
+            "mains": [
+              "er",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 18,
+              "er": 12,
+              "cr": 2
+            }
+          }
+        ]
+      }
+    },
+    "layout": [
+      "@order",
+      "@entry",
+      "@finish"
+    ],
+    "slots": {
+      "order": {
+        "CLI": [
+          "@C",
+          "@L",
+          "@I"
+        ],
+        "CIL": [
+          "@C",
+          "@I",
+          "@L"
+        ],
+        "LCI": [
+          "@L",
+          "@C",
+          "@I"
+        ],
+        "LIC": [
+          "@L",
+          "@I",
+          "@C"
+        ],
+        "ICL": [
+          "@I",
+          "@C",
+          "@L"
+        ],
+        "ILC": [
+          "@I",
+          "@L",
+          "@C"
+        ]
+      },
+      "C": {
+        "EQ": [
+          "columbina skill;",
+          "if .columbina.burst.ready { columbina burst; }"
+        ],
+        "QE": [
+          "if .columbina.burst.ready { columbina burst; }",
+          "columbina skill;"
+        ],
+        "E": [
+          "columbina skill;"
+        ]
+      },
+      "L": {
+        "tap": [
+          "linnea skill;"
+        ],
+        "five": [
+          "linnea skill[taps=5];"
+        ],
+        "EQ": [
+          "linnea skill;",
+          "if .linnea.burst.ready { linnea burst; }"
+        ]
+      },
+      "I": {
+        "EQ": [
+          "illuga skill;",
+          "if .illuga.burst.ready { illuga burst; }"
+        ],
+        "QE": [
+          "if .illuga.burst.ready { illuga burst; }",
+          "illuga skill;"
+        ],
+        "ready": [
+          "if .illuga.skill.ready { illuga skill; }",
+          "if .illuga.burst.ready { illuga burst; }"
+        ]
+      },
+      "entry": {
+        "EQ": [
+          "zibai skill;",
+          "if .zibai.burst.ready { zibai burst; }"
+        ],
+        "C1-EQ": [
+          "zibai skill;",
+          "if .zibai.cons > 0 { zibai skill; }",
+          "if .zibai.burst.ready { zibai burst; }"
+        ],
+        "Q-C1E": [
+          "zibai skill;",
+          "if .zibai.burst.ready { zibai burst; }",
+          "if .zibai.cons > 0 { zibai skill; }"
+        ],
+        "AQA": [
+          "zibai skill;",
+          "zibai attack;",
+          "if .zibai.burst.ready { zibai burst; }",
+          "zibai attack, skill;"
+        ],
+        "E": [
+          "zibai skill;"
+        ],
+        "lateQ": [
+          "zibai skill;",
+          "zibai attack:2, skill;",
+          "if .zibai.burst.ready { zibai burst; }"
+        ]
+      },
+      "finish": {
+        "4x4": [
+          "zibai attack:4, skill;",
+          "zibai attack:4, skill;",
+          "zibai attack:4, skill;",
+          "zibai attack:4, skill;"
+        ],
+        "4x3": [
+          "zibai attack:4, skill;",
+          "zibai attack:4, skill;",
+          "zibai attack:4, skill;"
+        ],
+        "3x4": [
+          "zibai attack:3, skill;",
+          "zibai attack:3, skill;",
+          "zibai attack:3, skill;",
+          "zibai attack:3, skill;"
+        ],
+        "2-4-4-4": [
+          "zibai attack:2, skill;",
+          "zibai attack:4, skill;",
+          "zibai attack:4, skill;",
+          "zibai attack:4, skill;"
+        ],
+        "4-3-4-3": [
+          "zibai attack:4, skill;",
+          "zibai attack:3, skill;",
+          "zibai attack:4, skill;",
+          "zibai attack:3, skill;"
+        ],
+        "3-3-4": [
+          "zibai attack:3, skill;",
+          "zibai attack:3, skill;",
+          "zibai attack:4, skill;"
+        ],
+        "charge": [
+          "zibai attack:2, charge, skill;",
+          "zibai attack:2, charge, skill;",
+          "zibai attack:2, charge, skill;",
+          "zibai attack:2, charge, skill;"
+        ],
+        "radiance-N1": [
+          "while .zibai.status.zibai-skill > 0 {",
+          "  if .zibai.radiance >= 70 { zibai skill; } else { zibai attack; }",
+          "}"
+        ],
+        "radiance-N4": [
+          "while .zibai.status.zibai-skill > 0 {",
+          "  if .zibai.radiance >= 70 { zibai skill; } else { zibai attack:4; }",
+          "}"
+        ],
+        "4x4-recheck": [
+          "zibai attack:4, skill;",
+          "if .zibai.burst.ready { zibai burst; }",
+          "zibai attack:4, skill;",
+          "zibai attack:4, skill;",
+          "zibai attack:4, skill;"
+        ]
+      }
+    },
+    "anchors": [
+      {},
+      {
+        "entry": "C1-EQ"
+      },
+      {
+        "L": "five"
+      },
+      {
+        "entry": "AQA",
+        "finish": "4x3"
+      },
+      {
+        "entry": "Q-C1E",
+        "finish": "radiance-N1"
+      }
+    ]
+  },
+  "specSha256": "56aeaeabdebdc62c14f79637f5e4c7fea1a3413eb603c96febcbbfe55f401c4c",
+  "references": {
+    "4": "97cc5c46dfbf1cd7cbb24337b3d9ce68d46f5d77040159a109204bac4f348094",
+    "5": "d257cfe49b778bc722ba08c9873c0cd5b35b6af1c6bdc3cfd34b488f5d4e5184",
+    "6": "3f6994ad71f4742f8fe778d09b80c3773b40bd30162c13203d362d175ab8408a"
+  },
+  "searchSha256": "15307272e36619b9fed0ea266bce2dbb57614f5aa59f855456993d726e454650",
+  "scenarios": [
+    [
+      90,
+      1
+    ],
+    [
+      180,
+      0
+    ]
+  ],
+  "search": {
+    "screen": 32,
+    "select": 600,
+    "verify": 3000,
+    "width": 3,
+    "rounds": 3,
+    "finalists": 4,
+    "seed": 20261206
+  }
+}

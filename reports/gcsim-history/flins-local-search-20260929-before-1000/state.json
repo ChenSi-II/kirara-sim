@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "inputSha256": "3d77a3b5496e195d889fcc8411cca68c9e1873c168480c57857eba1dffccd7d6",
+  "server": "https://caomao.wiki",
+  "settings": {
+    "maxCandidates": 24,
+    "maxSeconds": 300,
+    "beamWidth": 3,
+    "finalists": 3,
+    "screenIterations": 20,
+    "confirmIterations": 200,
+    "validationIterations": 1000,
+    "maxJobs": 29
+  },
+  "phase": "screen",
+  "screen": [],
+  "confirm": [],
+  "validation": [],
+  "submittedJobs": 0,
+  "usedMs": 0,
+  "createdAt": "2026-09-28T20:44:35.583Z"
+}

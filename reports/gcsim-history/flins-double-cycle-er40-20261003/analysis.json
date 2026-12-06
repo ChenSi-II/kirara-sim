@@ -1,0 +1,185 @@
+{
+  "duration": {
+    "min": 131.45,
+    "max": 138.41666666666666,
+    "mean": 134.14108333333348,
+    "sd": 0.7631734797207278,
+    "q1": 134.41666666666666,
+    "q2": 134.41666666666666,
+    "q3": 134.41666666666666,
+    "histogram": [
+      3,
+      0,
+      0,
+      133,
+      0,
+      0,
+      36,
+      5,
+      3,
+      1,
+      1,
+      785,
+      2,
+      1,
+      12,
+      7,
+      0,
+      3,
+      4,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "dps": {
+    "min": 116313.96132290247,
+    "max": 131587.53984128742,
+    "mean": 122938.54475710969,
+    "sd": 2840.920995220257,
+    "q1": 120725.52585513666,
+    "q2": 122403.23846540874,
+    "q3": 125146.645856915,
+    "histogram": [
+      6,
+      13,
+      49,
+      89,
+      148,
+      144,
+      119,
+      92,
+      72,
+      67,
+      83,
+      68,
+      33,
+      11,
+      3,
+      3
+    ]
+  },
+  "characters": [
+    {
+      "name": "flins",
+      "er": 1.56524,
+      "actions": {
+        "attack": {
+          "min": 72,
+          "mean": 72.03399999999989,
+          "max": 74
+        },
+        "burst": {
+          "min": 15,
+          "mean": 15.97400000000001,
+          "max": 16
+        },
+        "skill": {
+          "min": 24,
+          "mean": 24,
+          "max": 24
+        },
+        "swap": {
+          "min": 7,
+          "mean": 7.8560000000000105,
+          "max": 8
+        }
+      },
+      "waits": {
+        "insufficient_energy": 0,
+        "insufficient_stamina": 0,
+        "swap_cd": 0,
+        "skill_cd": 6.151783333333326,
+        "dash_cd": 0,
+        "burst_cd": 0
+      }
+    },
+    {
+      "name": "ineffa",
+      "er": 1.4,
+      "actions": {
+        "burst": {
+          "min": 4,
+          "mean": 4,
+          "max": 4
+        },
+        "skill": {
+          "min": 8,
+          "mean": 8,
+          "max": 8
+        },
+        "swap": {
+          "min": 8,
+          "mean": 8,
+          "max": 8
+        }
+      },
+      "waits": {
+        "insufficient_energy": 0,
+        "insufficient_stamina": 0,
+        "swap_cd": 0.7772000000000001,
+        "skill_cd": 3.751783333333334,
+        "dash_cd": 0,
+        "burst_cd": 0
+      }
+    },
+    {
+      "name": "columbina",
+      "er": 1.56524,
+      "actions": {
+        "burst": {
+          "min": 4,
+          "mean": 4,
+          "max": 4
+        },
+        "skill": {
+          "min": 8,
+          "mean": 8,
+          "max": 8
+        },
+        "swap": {
+          "min": 8,
+          "mean": 8,
+          "max": 8
+        }
+      },
+      "waits": {
+        "insufficient_energy": 0.11383333333333344,
+        "insufficient_stamina": 0,
+        "swap_cd": 0.5846,
+        "skill_cd": 17.366750000000017,
+        "dash_cd": 0,
+        "burst_cd": 0
+      }
+    },
+    {
+      "name": "sucrose",
+      "er": 1.9508,
+      "actions": {
+        "skill": {
+          "min": 8,
+          "mean": 9.317000000000021,
+          "max": 10
+        },
+        "swap": {
+          "min": 7,
+          "mean": 8.460999999999983,
+          "max": 10
+        }
+      },
+      "waits": {
+        "insufficient_energy": 0,
+        "insufficient_stamina": 0,
+        "swap_cd": 0.5640666666666657,
+        "skill_cd": 0,
+        "dash_cd": 0,
+        "burst_cd": 0
+      }
+    }
+  ]
+}

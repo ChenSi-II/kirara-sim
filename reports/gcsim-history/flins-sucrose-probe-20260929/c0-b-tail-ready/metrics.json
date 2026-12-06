@@ -1,0 +1,76 @@
+{
+  "startedAt": "2026-09-28T22:09:44.671Z",
+  "requests": [
+    {
+      "method": "POST",
+      "elapsedMs": 29,
+      "status": "queued"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 32,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 31,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 42,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 31,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 33,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 35,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 33,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 36,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 37,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 36,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 30,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 35,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 148,
+      "status": "done"
+    }
+  ],
+  "elapsedMs": 12626
+}

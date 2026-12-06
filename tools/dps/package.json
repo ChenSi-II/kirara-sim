@@ -1,0 +1,21 @@
+{
+  "name": "kirara-dps-tools",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=16.20"
+  },
+  "scripts": {
+    "test": "node tests/gcsim-default-build-cli.test.cjs && node tests/gcsim-search.test.cjs && node tests/gcsim-policy-probe.test.cjs && node tests/gcsim-crit-balance.test.cjs",
+    "gcsim:default": "node scripts/gcsim-default-build.cjs",
+    "gcsim:optimize": "node scripts/gcsim-optimize.cjs",
+    "gcsim:probe": "node scripts/gcsim-policy-probe.cjs",
+    "compile:rules": "node scripts/compile-rules.cjs",
+    "history": "node scripts/history-report.cjs"
+  },
+  "devDependencies": {
+    "@babel/core": "7.28.6",
+    "@babel/plugin-transform-modules-commonjs": "7.28.6",
+    "@babel/plugin-transform-block-scoping": "7.28.6"
+  }
+}

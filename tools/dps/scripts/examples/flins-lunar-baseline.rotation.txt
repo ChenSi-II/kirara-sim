@@ -1,0 +1,4 @@
+ineffa skill, burst;
+columbina skill, burst;
+sucrose skill;
+flins skill, attack:3, skill, burst, attack:3, skill, attack:3, skill, attack:3;

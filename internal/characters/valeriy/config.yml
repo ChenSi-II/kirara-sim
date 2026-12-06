@@ -2,7 +2,7 @@ use: pipeline
 kind: character
 name: valeriy
 source: community
-version: 7.1.51
+version: 7.2.54
 override:
   id: 10000137
 

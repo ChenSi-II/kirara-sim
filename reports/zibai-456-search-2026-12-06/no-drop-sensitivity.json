@@ -1,0 +1,62 @@
+{
+  "4-90": {
+    "config": "options iteration=1500 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nzibai char lvl=90/90 cons=0 talent=10,10,10;\nzibai add weapon=\"lightbearingmoonshard\" refine=1 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats atk=311.000000 cd=1.084700 cr=0.561850 def%=1.661920 hp=4780.000000;\nlinnea char lvl=90/90 cons=0 talent=10,10,10;\nlinnea add weapon=\"covenantoffrostandsnow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats atk=311.000000 cd=1.018600 cr=0.594900 def%=1.661920 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 em=118.881000 hp=4780.000000 hp%=1.031180;\nilluga char lvl=90/90 cons=6 talent=10,10,10;\nilluga add weapon=\"frostbreath\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats atk=311.000000 cr=0.429650 em=797.262000 er=0.385560 hp=4780.000000;\nactive columbina;\nwhile 1 {\n  if .columbina.burst.ready { columbina burst; }\n  columbina skill;\n  linnea skill;\n  illuga skill;\n  if .illuga.burst.ready { illuga burst; }\n  zibai skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  wait(1);\n}\n",
+    "mean": 237563.88299001363,
+    "sd": 2527.2783192940137,
+    "iterations": 1500,
+    "seconds": 90,
+    "warnings": {
+      "swap_cd": true
+    }
+  },
+  "4-240": {
+    "config": "options iteration=1500 duration=240 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nzibai char lvl=90/90 cons=0 talent=10,10,10;\nzibai add weapon=\"lightbearingmoonshard\" refine=1 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats atk=311.000000 cd=1.084700 cr=0.561850 def%=1.661920 hp=4780.000000;\nlinnea char lvl=90/90 cons=0 talent=10,10,10;\nlinnea add weapon=\"covenantoffrostandsnow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats atk=311.000000 cd=1.018600 cr=0.594900 def%=1.661920 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 em=118.881000 hp=4780.000000 hp%=1.031180;\nilluga char lvl=90/90 cons=6 talent=10,10,10;\nilluga add weapon=\"frostbreath\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats atk=311.000000 cr=0.429650 em=797.262000 er=0.385560 hp=4780.000000;\nactive columbina;\nwhile 1 {\n  if .columbina.burst.ready { columbina burst; }\n  columbina skill;\n  linnea skill;\n  illuga skill;\n  if .illuga.burst.ready { illuga burst; }\n  zibai skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  wait(1);\n}\n",
+    "mean": 242591.5393341046,
+    "sd": 1773.9720999757342,
+    "iterations": 1500,
+    "seconds": 240,
+    "warnings": {
+      "swap_cd": true
+    }
+  },
+  "5-90": {
+    "config": "options iteration=1500 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nzibai char lvl=90/90 cons=0 talent=10,10,10;\nzibai add weapon=\"newbough\" refine=5 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats atk=311.000000 cd=1.150800 cr=0.528800 def%=1.661920 hp=4780.000000;\nlinnea char lvl=90/90 cons=0 talent=10,10,10;\nlinnea add weapon=\"covenantoffrostandsnow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats atk=311.000000 cd=1.018600 cr=0.528800 def%=1.785900 hp=4780.000000;\ncolumbina char lvl=90/90 cons=2 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 hp=4780.000000 hp%=1.328720;\nilluga char lvl=90/90 cons=6 talent=10,10,10;\nilluga add weapon=\"frostbreath\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats atk=311.000000 cr=0.132200 em=797.262000 er=0.881280 hp=4780.000000;\nactive columbina;\nwhile 1 {\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  linnea skill[taps=5];\n  illuga skill;\n  if .illuga.burst.ready { illuga burst; }\n  zibai skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  wait(1);\n}\n",
+    "mean": 278968.3246731114,
+    "sd": 4647.300711400547,
+    "iterations": 1500,
+    "seconds": 90,
+    "warnings": {
+      "swap_cd": true
+    }
+  },
+  "5-240": {
+    "config": "options iteration=1500 duration=240 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nzibai char lvl=90/90 cons=0 talent=10,10,10;\nzibai add weapon=\"newbough\" refine=5 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats atk=311.000000 cd=1.150800 cr=0.528800 def%=1.661920 hp=4780.000000;\nlinnea char lvl=90/90 cons=0 talent=10,10,10;\nlinnea add weapon=\"covenantoffrostandsnow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats atk=311.000000 cd=1.018600 cr=0.528800 def%=1.785900 hp=4780.000000;\ncolumbina char lvl=90/90 cons=2 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 hp=4780.000000 hp%=1.328720;\nilluga char lvl=90/90 cons=6 talent=10,10,10;\nilluga add weapon=\"frostbreath\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats atk=311.000000 cr=0.132200 em=797.262000 er=0.881280 hp=4780.000000;\nactive columbina;\nwhile 1 {\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  linnea skill[taps=5];\n  illuga skill;\n  if .illuga.burst.ready { illuga burst; }\n  zibai skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  wait(1);\n}\n",
+    "mean": 282950.7976316831,
+    "sd": 3017.2076016024503,
+    "iterations": 1500,
+    "seconds": 240,
+    "warnings": {
+      "swap_cd": true
+    }
+  },
+  "6-90": {
+    "config": "options iteration=1500 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nzibai char lvl=90/90 cons=0 talent=10,10,10;\nzibai add weapon=\"lightbearingmoonshard\" refine=1 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats atk=311.000000 cd=1.084700 cr=0.561850 def%=1.661920 hp=4780.000000;\nlinnea char lvl=90/90 cons=0 talent=10,10,10;\nlinnea add weapon=\"covenantoffrostandsnow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats atk=311.000000 cd=1.018600 cr=0.528800 def%=1.785900 hp=4780.000000;\ncolumbina char lvl=90/90 cons=2 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 hp=4780.000000 hp%=1.328720;\nilluga char lvl=90/90 cons=6 talent=10,10,10;\nilluga add weapon=\"frostbreath\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats atk=311.000000 cr=0.033050 em=797.262000 er=1.046520 hp=4780.000000;\nactive columbina;\nwhile 1 {\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  linnea skill[taps=5];\n  if .illuga.skill.ready { illuga skill; }\n  if .illuga.burst.ready { illuga burst; }\n  zibai skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  wait(1);\n}\n",
+    "mean": 314094.65040326974,
+    "sd": 4167.241461658423,
+    "iterations": 1500,
+    "seconds": 90,
+    "warnings": {
+      "swap_cd": true
+    }
+  },
+  "6-240": {
+    "config": "options iteration=1500 duration=240 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nzibai char lvl=90/90 cons=0 talent=10,10,10;\nzibai add weapon=\"lightbearingmoonshard\" refine=1 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats atk=311.000000 cd=1.084700 cr=0.561850 def%=1.661920 hp=4780.000000;\nlinnea char lvl=90/90 cons=0 talent=10,10,10;\nlinnea add weapon=\"covenantoffrostandsnow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats atk=311.000000 cd=1.018600 cr=0.528800 def%=1.785900 hp=4780.000000;\ncolumbina char lvl=90/90 cons=2 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 hp=4780.000000 hp%=1.328720;\nilluga char lvl=90/90 cons=6 talent=10,10,10;\nilluga add weapon=\"frostbreath\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats atk=311.000000 cr=0.033050 em=797.262000 er=1.046520 hp=4780.000000;\nactive columbina;\nwhile 1 {\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  linnea skill[taps=5];\n  if .illuga.skill.ready { illuga skill; }\n  if .illuga.burst.ready { illuga burst; }\n  zibai skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  wait(1);\n}\n",
+    "mean": 318148.86944074737,
+    "sd": 2867.531560159022,
+    "iterations": 1500,
+    "seconds": 240,
+    "warnings": {
+      "swap_cd": true
+    }
+  }
+}

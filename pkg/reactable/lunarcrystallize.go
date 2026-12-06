@@ -147,11 +147,16 @@ func DoLCrAttackWithContrib(contribMap [info.MaxChars]bool, target info.Target, 
 }
 
 func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core *core.Core, owner int) {
+	chars := core.Player.Chars()
+	if !slices.Contains(contribMap[:len(chars)], true) {
+		return
+	}
 	contributions := []lcrContribution{}
 
 	ap := combat.NewSingleTargetHit(target.Key())
 
 	ai := info.AttackInfo{
+		ActorIndex:       owner,
 		DamageSrc:        target.Key(),
 		Abil:             string(info.ReactionTypeLunarCrystallize),
 		AttackTag:        attacks.AttackTagReactionLunarCrystallize,
@@ -162,16 +167,20 @@ func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core 
 		IgnoreDefPercent: 1,
 	}
 
-	for charInd, char := range core.Player.Chars() {
+	// A Moondrift projectile spends one Field Catalog stack. Each contributor
+	// receives that same flat bonus before their own elevation and crit.
+	contributorInfo := ai
+	core.Events.Emit(event.OnMoondriftHit, target, &contributorInfo)
+	for charInd, char := range chars {
 		if !contribMap[charInd] {
 			continue
 		}
 
-		ai.ActorIndex = charInd
-		snap := char.Snapshot(&ai)
+		contributorInfo.ActorIndex = charInd
+		snap := char.Snapshot(&contributorInfo)
 
 		ae := info.AttackEvent{
-			Info:        ai,
+			Info:        contributorInfo,
 			Pattern:     ap,
 			SourceFrame: core.F,
 			Snapshot:    snap,
@@ -193,10 +202,6 @@ func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core 
 		}
 
 		contributions = append(contributions, lcrContribution{flatdmg, isCrit, charInd, ae})
-	}
-
-	if len(contributions) == 0 {
-		return
 	}
 
 	slices.SortStableFunc(contributions, func(i, j lcrContribution) int {
@@ -235,7 +240,6 @@ func doSingleLCrAttack(contribMap [info.MaxChars]bool, target info.Target, core 
 		snap.Stats[attributes.CR] = 1.0
 	}
 	// LCr is owned by the character that last triggered Lunar Crystallize for this instance of Lunar Crystallize
-	ai.ActorIndex = owner
 	core.QueueAttackWithSnap(
 		ai,
 		snap,

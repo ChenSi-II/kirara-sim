@@ -1,0 +1,282 @@
+{
+  "gold": 5,
+  "members": [
+    {
+      "name": "zibai",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "nightoftheskysunveiling",
+      "mains": [
+        "def%",
+        "def%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 16,
+        "cd": 8,
+        "def%": 8
+      },
+      "pieces": [
+        {
+          "slot": "flower",
+          "main": "hp",
+          "substats": {
+            "cr": 6,
+            "cd": 1,
+            "def%": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "plume",
+          "main": "atk",
+          "substats": {
+            "cr": 6,
+            "cd": 1,
+            "def%": 1,
+            "hp": 1
+          }
+        },
+        {
+          "slot": "sands",
+          "main": "def%",
+          "substats": {
+            "cr": 4,
+            "cd": 3,
+            "hp": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "goblet",
+          "main": "def%",
+          "substats": {
+            "cd": 3,
+            "hp": 4,
+            "atk": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "circlet",
+          "main": "cd",
+          "substats": {
+            "def%": 6,
+            "hp": 1,
+            "atk": 1,
+            "def": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "linnea",
+      "cons": 0,
+      "weapon": "covenantoffrostandsnow",
+      "refine": 5,
+      "set": "aubadeofmorningstarandmoon",
+      "mains": [
+        "def%",
+        "def%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 16,
+        "cd": 6,
+        "def%": 10
+      },
+      "pieces": [
+        {
+          "slot": "flower",
+          "main": "hp",
+          "substats": {
+            "cr": 6,
+            "cd": 1,
+            "def%": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "plume",
+          "main": "atk",
+          "substats": {
+            "cr": 4,
+            "cd": 1,
+            "def%": 3,
+            "hp": 1
+          }
+        },
+        {
+          "slot": "sands",
+          "main": "def%",
+          "substats": {
+            "cr": 6,
+            "cd": 1,
+            "hp": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "goblet",
+          "main": "def%",
+          "substats": {
+            "cd": 3,
+            "hp": 4,
+            "atk": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "circlet",
+          "main": "cd",
+          "substats": {
+            "def%": 6,
+            "hp": 1,
+            "atk": 1,
+            "def": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "columbina",
+      "cons": 2,
+      "weapon": "sacrificialjade",
+      "refine": 5,
+      "set": "aubadeofmorningstarandmoon",
+      "mains": [
+        "hp%",
+        "hp%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 4,
+        "cd": 20,
+        "hp%": 8
+      },
+      "pieces": [
+        {
+          "slot": "flower",
+          "main": "hp",
+          "substats": {
+            "cr": 4,
+            "cd": 3,
+            "hp%": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "plume",
+          "main": "atk",
+          "substats": {
+            "cd": 6,
+            "hp%": 1,
+            "hp": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "sands",
+          "main": "hp%",
+          "substats": {
+            "cd": 6,
+            "hp": 1,
+            "atk": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "goblet",
+          "main": "hp%",
+          "substats": {
+            "cd": 5,
+            "hp": 2,
+            "atk": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "circlet",
+          "main": "cd",
+          "substats": {
+            "hp%": 6,
+            "hp": 1,
+            "atk": 1,
+            "def": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "illuga",
+      "cons": 6,
+      "weapon": "frostbreath",
+      "refine": 5,
+      "set": "silkenmoonsserenade",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "em": 12,
+        "er": 16,
+        "cr": 4
+      },
+      "pieces": [
+        {
+          "slot": "flower",
+          "main": "hp",
+          "substats": {
+            "em": 6,
+            "er": 1,
+            "cr": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "plume",
+          "main": "atk",
+          "substats": {
+            "em": 6,
+            "er": 1,
+            "cr": 1,
+            "hp": 1
+          }
+        },
+        {
+          "slot": "sands",
+          "main": "em",
+          "substats": {
+            "er": 6,
+            "cr": 1,
+            "hp": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "goblet",
+          "main": "em",
+          "substats": {
+            "er": 6,
+            "cr": 1,
+            "hp": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "circlet",
+          "main": "em",
+          "substats": {
+            "er": 2,
+            "hp": 5,
+            "atk": 1,
+            "def": 1
+          }
+        }
+      ]
+    }
+  ],
+  "rotation": "CLI/EQ/five/EQ/EQ/4x4-recheck"
+}

@@ -1,0 +1,248 @@
+[
+  {
+    "label": "both-fallback-180",
+    "config": "options iteration=2000 duration=180 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  wait(1);\n}\n",
+    "configSha256": "fb592ef6b5dbc866c438e3aaebd71830c5b6a6d3f42c17907ac85ca5f6ce3949",
+    "n": 2000,
+    "seconds": 180,
+    "mean": 155134.91555179947,
+    "sd": 2443.3667496581847,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "attack": 4.079499999999999,
+      "skill": 16.920500000000043,
+      "swap": 21
+    }
+  },
+  {
+    "label": "both-fallback-90",
+    "config": "options iteration=2000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  wait(1);\n}\n",
+    "configSha256": "0a77c559d15d0858dd2571dfe8e48846230f64489669e2775af152b9880e3634",
+    "n": 2000,
+    "seconds": 90,
+    "mean": 158933.17858446884,
+    "sd": 3220.785472567177,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "attack": 1.6604999999999994,
+      "skill": 9.339499999999994,
+      "swap": 10.97900000000001
+    }
+  },
+  {
+    "label": "current-180",
+    "config": "options iteration=2000 duration=180 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  wait(1);\n}\n",
+    "configSha256": "4d38f2c7263f79dc9d5df27a2fe4dfee7b6be1b99debd7dbf0f53fc2d207f3e7",
+    "n": 2000,
+    "seconds": 180,
+    "mean": 151146.90394675892,
+    "sd": 2654.235271290606,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "skill": 16.986500000000003,
+      "swap": 16.986500000000003
+    }
+  },
+  {
+    "label": "current-90",
+    "config": "options iteration=2000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  wait(1);\n}\n",
+    "configSha256": "b3622b2d20bb64f9f824a604d0261e35fb9cf72b8abfdc31b5593923e6c96d82",
+    "n": 2000,
+    "seconds": 90,
+    "mean": 156367.74345787242,
+    "sd": 3556.383149490846,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "skill": 9.407000000000002,
+      "swap": 9.399500000000012
+    }
+  },
+  {
+    "label": "no-exit-180",
+    "config": "options iteration=2000 duration=180 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  wait(1);\n}\n",
+    "configSha256": "62373c1096a3918cfa902adb6d59a9b9cafc282479996c8437680d2ff0ddb078",
+    "n": 2000,
+    "seconds": 180,
+    "mean": 142576.52785817266,
+    "sd": 2542.4781394660126,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "skill": 11,
+      "swap": 11
+    }
+  },
+  {
+    "label": "no-exit-90",
+    "config": "options iteration=2000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  wait(1);\n}\n",
+    "configSha256": "7906b31d368aaec68a07954f22d5e59b83d6ad410baeb2d587daa63e4fa2c2a1",
+    "n": 2000,
+    "seconds": 90,
+    "mean": 144692.7157339247,
+    "sd": 3387.2165952057308,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "skill": 6,
+      "swap": 6
+    }
+  },
+  {
+    "label": "pre-fallback-180",
+    "config": "options iteration=2000 duration=180 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  wait(1);\n}\n",
+    "configSha256": "3662128a8d83626a98bbad8d60d713104e246e83005c1a018200a0dd1c86379f",
+    "n": 2000,
+    "seconds": 180,
+    "mean": 153667.0424099946,
+    "sd": 2531.6654484262635,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "attack": 2.337000000000008,
+      "skill": 16.917000000000005,
+      "swap": 19.254
+    }
+  },
+  {
+    "label": "pre-fallback-90",
+    "config": "options iteration=2000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  wait(1);\n}\n",
+    "configSha256": "d7c3ee7f389d5761a53d4cbb7d8b9e3ac29090bf62e7a26e19d87108f8f30323",
+    "n": 2000,
+    "seconds": 90,
+    "mean": 158060.3461874738,
+    "sd": 3573.798921044571,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "attack": 1.1789999999999983,
+      "skill": 9.334999999999976,
+      "swap": 10.498000000000003
+    }
+  },
+  {
+    "label": "reserve-180",
+    "config": "options iteration=2000 duration=180 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  sucrose attack;\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  sucrose attack;\n  wait(1);\n}\n",
+    "configSha256": "01055cfd01398360354018e1dda313cc8e4d28d5d879d9afc0b013dac26cbcab",
+    "n": 2000,
+    "seconds": 180,
+    "mean": 150393.99277297274,
+    "sd": 2792.8717906896554,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "attack": 10,
+      "skill": 11,
+      "swap": 21
+    }
+  },
+  {
+    "label": "reserve-90",
+    "config": "options iteration=2000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  sucrose attack;\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  sucrose attack;\n  wait(1);\n}\n",
+    "configSha256": "7257cf7aeffea43edd373a411a2e38c4f9e22eb3ce257421a235adfe25474f7c",
+    "n": 2000,
+    "seconds": 90,
+    "mean": 153698.19360558892,
+    "sd": 3645.068671503175,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "attack": 5,
+      "skill": 6,
+      "swap": 10.927499999999995
+    }
+  },
+  {
+    "label": "verify-both-fallback-180",
+    "config": "options iteration=5000 duration=180 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  wait(1);\n}\n",
+    "configSha256": "3cac634230bda4b42cd1f5bcb2e5c1989207061ece71f3ede3e9e213d8733874",
+    "n": 5000,
+    "seconds": 180,
+    "mean": 155220.52091169226,
+    "sd": 2512.0930399245717,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "attack": 4.0834,
+      "skill": 16.91660000000001,
+      "swap": 21
+    }
+  },
+  {
+    "label": "verify-both-fallback-90",
+    "config": "options iteration=5000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; } else { sucrose attack; }\n  wait(1);\n}\n",
+    "configSha256": "a9e39e69d7540f2bc69cbe76456b655e380f94b4e09cbd97fe3930eca387d3ca",
+    "n": 5000,
+    "seconds": 90,
+    "mean": 158864.99685547678,
+    "sd": 3256.767254010239,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "attack": 1.656600000000002,
+      "skill": 9.343400000000043,
+      "swap": 10.982799999999958
+    }
+  },
+  {
+    "label": "verify-current-180",
+    "config": "options iteration=5000 duration=180 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  wait(1);\n}\n",
+    "configSha256": "1b6a726d3f8b7576916a354e8d6cac2beb30e47fc6b65d8129191cedb480b760",
+    "n": 5000,
+    "seconds": 180,
+    "mean": 151221.79988585334,
+    "sd": 2639.3677108399797,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "skill": 16.970999999999993,
+      "swap": 16.970999999999993
+    }
+  },
+  {
+    "label": "verify-current-90",
+    "config": "options iteration=5000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"silkenmoonsserenade\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 er=0.440640 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive ineffa;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  wait(1);\n}\n",
+    "configSha256": "7bab910591442576cb68a1ba793dd4086f03da48f501ecc36893bf7016c16897",
+    "n": 5000,
+    "seconds": 90,
+    "mean": 156268.0373094431,
+    "sd": 3528.0614404830685,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "sucroseActions": {
+      "skill": 9.40400000000001,
+      "swap": 9.396199999999991
+    }
+  }
+]

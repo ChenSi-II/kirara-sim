@@ -1,0 +1,3587 @@
+{
+  "manifestHash": "9d595dc3ac6e633947a8eb92f02150a89fae9148364f1ff1a0e2c46a0fd01da7",
+  "rows": [
+    {
+      "id": "zibai-b",
+      "label": "兹白队 B（全员 0 命）",
+      "before": {
+        "engine": "40809965549d7c4bd898faefd0b417f40b184daf",
+        "modified": false,
+        "buildDate": "2026-09-02T23:06:34Z",
+        "sampleSeed": "852441120474028207",
+        "median": 82214.85104662657,
+        "mean": 82205.32674087014,
+        "p25": 80972.6414063468,
+        "p75": 83427.17147077036,
+        "sources": [
+          {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 512.1523202341145,
+            "hits": 2.000999999999997,
+            "damagePerInstance": 23035.33674216411
+          },
+          {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Crystallize)",
+            "meanDps": 17648.1191779851,
+            "hits": 14,
+            "damagePerInstance": 113452.1947156185
+          },
+          {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 649.686254455196,
+            "hits": 4.454000000000001,
+            "damagePerInstance": 13127.92162123207
+          },
+          {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3418.3657734232697,
+            "hits": 45,
+            "damagePerInstance": 6836.7315468465395
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Fourth-Hit Additional DMG",
+            "meanDps": 3088.139154907424,
+            "hits": 16,
+            "damagePerInstance": 17370.78274635426
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 1-1",
+            "meanDps": 1289.83098265773,
+            "hits": 16,
+            "damagePerInstance": 7255.299277449731
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 2-1",
+            "meanDps": 1233.9210822582884,
+            "hits": 16,
+            "damagePerInstance": 6940.806087702872
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 3-1",
+            "meanDps": 897.4078410148122,
+            "hits": 16,
+            "damagePerInstance": 5047.919105708319
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 3-2",
+            "meanDps": 898.9078556209643,
+            "hits": 16,
+            "damagePerInstance": 5056.356687867924
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 4-1",
+            "meanDps": 1889.7212640008522,
+            "hits": 16,
+            "damagePerInstance": 10629.682110004795
+          },
+          {
+            "character": "zibai",
+            "source": "Spirit Steed's Stride 1",
+            "meanDps": 3467.3060560255394,
+            "hits": 15.899999999999993,
+            "damagePerInstance": 19626.260694484194
+          },
+          {
+            "character": "zibai",
+            "source": "Spirit Steed's Stride 2",
+            "meanDps": 13207.865152197934,
+            "hits": 15.899999999999993,
+            "damagePerInstance": 74761.50086149777
+          },
+          {
+            "character": "zibai",
+            "source": "lunarcrystallize",
+            "meanDps": 10622.174433206887,
+            "hits": 38.409999999999975,
+            "damagePerInstance": 24889.2397549758
+          },
+          {
+            "character": "illuga",
+            "source": "Dawnbearing Songbird",
+            "meanDps": 522.2561080561503,
+            "hits": 4.452999999999991,
+            "damagePerInstance": 10555.367106457134
+          },
+          {
+            "character": "illuga",
+            "source": "Shadowless Reflection",
+            "meanDps": 959.664866731897,
+            "hits": 4.300999999999999,
+            "damagePerInstance": 20081.338759793245
+          },
+          {
+            "character": "illuga",
+            "source": "lunarcrystallize",
+            "meanDps": 2952.945443996105,
+            "hits": 11.57400000000002,
+            "damagePerInstance": 22962.25073091835
+          },
+          {
+            "character": "linnea",
+            "source": "Heavy Overdrive Hammer",
+            "meanDps": 4869.587132854377,
+            "hits": 16,
+            "damagePerInstance": 27391.427622305873
+          },
+          {
+            "character": "linnea",
+            "source": "Lumi Pound-Pound Pummeler",
+            "meanDps": 4239.095869013685,
+            "hits": 83.69599999999996,
+            "damagePerInstance": 4558.3854450778035
+          },
+          {
+            "character": "linnea",
+            "source": "lunarcrystallize",
+            "meanDps": 9838.179972229687,
+            "hits": 41.79100000000007,
+            "damagePerInstance": 21187.245997958184
+          }
+        ],
+        "characters": [
+          {
+            "name": "columbina",
+            "meanDps": 22228.323526097647,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 2,
+                  "max": 3,
+                  "mean": 2.000999999999997,
+                  "sd": 0.03162277660168375
+                },
+                "skill": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.900000000000006,
+                  "sd": 0.30015011259383206
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.454000000000001,
+                  "sd": 0.4981286301068547
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 1.1333333333333333,
+                "max": 1.7,
+                "mean": 1.3900333333333328,
+                "sd": 0.28221993449215826
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "zibai",
+            "meanDps": 36595.27382189036,
+            "actions": {
+              "sources": {
+                "attack": {
+                  "min": 64,
+                  "max": 64,
+                  "mean": 64,
+                  "sd": 0
+                },
+                "skill": {
+                  "min": 20,
+                  "max": 20,
+                  "mean": 20,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 3,
+                  "max": 4,
+                  "mean": 3.8999999999999995,
+                  "sd": 0.300150112593832
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 3.1999999999999997,
+                "mean": 0.40920000000000073,
+                "sd": 0.9355589936666903
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "illuga",
+            "meanDps": 4434.866418784155,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.452999999999991,
+                  "sd": 0.49803517851557355
+                },
+                "skill": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.454000000000001,
+                  "sd": 0.4981286301068547
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 4,
+                  "mean": 4,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 3.8,
+                "mean": 1.9878666666666684,
+                "sd": 1.7071804313033305
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "linnea",
+            "meanDps": 18946.86297409776,
+            "actions": {
+              "sources": {
+                "skill": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.454000000000001,
+                  "sd": 0.4981286301068547
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.454000000000001,
+                  "sd": 0.4981286301068547
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0.8,
+                "max": 1,
+                "mean": 0.8907999999999999,
+                "sd": 0.09962572602137101
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "engine": "40809965549d7c4bd898faefd0b417f40b184daf",
+        "modified": false,
+        "buildDate": "2026-09-02T23:06:34Z",
+        "sampleSeed": "17204465984781692320",
+        "median": 82084.36846295214,
+        "mean": 82028.82180722457,
+        "p25": 80757.38379519462,
+        "p75": 83405.53437425628,
+        "sources": [
+          {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 511.85040747887786,
+            "hits": 2,
+            "damagePerInstance": 23033.268336549503
+          },
+          {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Crystallize)",
+            "meanDps": 17642.201836950608,
+            "hits": 14,
+            "damagePerInstance": 113414.15466611106
+          },
+          {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 644.3627010092579,
+            "hits": 4.419999999999999,
+            "damagePerInstance": 13120.507486613851
+          },
+          {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3418.3543405419387,
+            "hits": 45,
+            "damagePerInstance": 6836.708681083876
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Fourth-Hit Additional DMG",
+            "meanDps": 3065.0329152011814,
+            "hits": 16,
+            "damagePerInstance": 17240.810148006643
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 1-1",
+            "meanDps": 1281.898712293668,
+            "hits": 16,
+            "damagePerInstance": 7210.680256651883
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 2-1",
+            "meanDps": 1234.9374955068708,
+            "hits": 16,
+            "damagePerInstance": 6946.523412226148
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 3-1",
+            "meanDps": 900.6310800128471,
+            "hits": 16,
+            "damagePerInstance": 5066.049825072265
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 3-2",
+            "meanDps": 898.5499953408716,
+            "hits": 16,
+            "damagePerInstance": 5054.343723792403
+          },
+          {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 4-1",
+            "meanDps": 1882.1236018214258,
+            "hits": 16,
+            "damagePerInstance": 10586.94526024552
+          },
+          {
+            "character": "zibai",
+            "source": "Spirit Steed's Stride 1",
+            "meanDps": 3454.52459428305,
+            "hits": 15.883000000000003,
+            "damagePerInstance": 19574.841874046117
+          },
+          {
+            "character": "zibai",
+            "source": "Spirit Steed's Stride 2",
+            "meanDps": 13165.715705558385,
+            "hits": 15.883000000000003,
+            "damagePerInstance": 74602.68296293235
+          },
+          {
+            "character": "zibai",
+            "source": "lunarcrystallize",
+            "meanDps": 10557.264866257434,
+            "hits": 38.192,
+            "damagePerInstance": 24878.347244532077
+          },
+          {
+            "character": "illuga",
+            "source": "Dawnbearing Songbird",
+            "meanDps": 519.0463505845098,
+            "hits": 4.419999999999999,
+            "damagePerInstance": 10568.81709334975
+          },
+          {
+            "character": "illuga",
+            "source": "Shadowless Reflection",
+            "meanDps": 960.9317563301104,
+            "hits": 4.281000000000005,
+            "damagePerInstance": 20201.788850668032
+          },
+          {
+            "character": "illuga",
+            "source": "lunarcrystallize",
+            "meanDps": 2970.4671649312522,
+            "hits": 11.643000000000006,
+            "damagePerInstance": 22961.61168460127
+          },
+          {
+            "character": "linnea",
+            "source": "Heavy Overdrive Hammer",
+            "meanDps": 4875.123984832535,
+            "hits": 16,
+            "damagePerInstance": 27422.57241468301
+          },
+          {
+            "character": "linnea",
+            "source": "Lumi Pound-Pound Pummeler",
+            "meanDps": 4241.936159606792,
+            "hits": 83.72199999999994,
+            "damagePerInstance": 4560.023104615412
+          },
+          {
+            "character": "linnea",
+            "source": "lunarcrystallize",
+            "meanDps": 9803.868138682868,
+            "hits": 41.663999999999994,
+            "damagePerInstance": 21177.710553030392
+          }
+        ],
+        "characters": [
+          {
+            "name": "columbina",
+            "meanDps": 22216.769285980696,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 2,
+                  "max": 2,
+                  "mean": 2,
+                  "sd": 0
+                },
+                "skill": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.882999999999996,
+                  "sd": 0.3215811163834319
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.419999999999999,
+                  "sd": 0.4938054716625201
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 1.1333333333333333,
+                "max": 1.7,
+                "mean": 1.3713333333333333,
+                "sd": 0.2798231006087613
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "zibai",
+            "meanDps": 36440.678966275766,
+            "actions": {
+              "sources": {
+                "attack": {
+                  "min": 64,
+                  "max": 64,
+                  "mean": 64,
+                  "sd": 0
+                },
+                "skill": {
+                  "min": 20,
+                  "max": 20,
+                  "mean": 20,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 3,
+                  "max": 4,
+                  "mean": 3.883000000000001,
+                  "sd": 0.321581116383432
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 3.1999999999999997,
+                "mean": 0.46699999999999997,
+                "sd": 0.9997552252979277
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "illuga",
+            "meanDps": 4450.445271845876,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.419999999999999,
+                  "sd": 0.4938054716625201
+                },
+                "skill": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.419999999999999,
+                  "sd": 0.4938054716625201
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 4,
+                  "mean": 4,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 3.8,
+                "mean": 2.0751,
+                "sd": 1.6906591372356268
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "linnea",
+            "meanDps": 18920.928283122204,
+            "actions": {
+              "sources": {
+                "skill": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.419999999999999,
+                  "sd": 0.4938054716625201
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 5,
+                  "mean": 4.419999999999999,
+                  "sd": 0.4938054716625201
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0.8,
+                "max": 1,
+                "mean": 0.8840000000000006,
+                "sd": 0.09876109433250395
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "key": "columbina/Burst",
+          "before": {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 512.1523202341145,
+            "hits": 2.000999999999997,
+            "damagePerInstance": 23035.33674216411
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 511.85040747887786,
+            "hits": 2,
+            "damagePerInstance": 23033.268336549503
+          },
+          "meanDpsChangePercent": -0.058949797415475125,
+          "damagePerInstanceChangePercent": -0.008979272314346698
+        },
+        {
+          "key": "columbina/Gravity Interference (Lunar-Crystallize)",
+          "before": {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Crystallize)",
+            "meanDps": 17648.1191779851,
+            "hits": 14,
+            "damagePerInstance": 113452.1947156185
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Crystallize)",
+            "meanDps": 17642.201836950608,
+            "hits": 14,
+            "damagePerInstance": 113414.15466611106
+          },
+          "meanDpsChangePercent": -0.03352958451160459,
+          "damagePerInstanceChangePercent": -0.03352958451160459
+        },
+        {
+          "key": "columbina/Skill",
+          "before": {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 649.686254455196,
+            "hits": 4.454000000000001,
+            "damagePerInstance": 13127.92162123207
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 644.3627010092579,
+            "hits": 4.419999999999999,
+            "damagePerInstance": 13120.507486613851
+          },
+          "meanDpsChangePercent": -0.8194037367163176,
+          "damagePerInstanceChangePercent": -0.056476073152567086
+        },
+        {
+          "key": "columbina/Skill (DoT)",
+          "before": {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3418.3657734232697,
+            "hits": 45,
+            "damagePerInstance": 6836.7315468465395
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3418.3543405419387,
+            "hits": 45,
+            "damagePerInstance": 6836.708681083876
+          },
+          "meanDpsChangePercent": -0.0003344545928873899,
+          "damagePerInstanceChangePercent": -0.00033445459290959434
+        },
+        {
+          "key": "zibai/Lunar Phase Fourth-Hit Additional DMG",
+          "before": {
+            "character": "zibai",
+            "source": "Lunar Phase Fourth-Hit Additional DMG",
+            "meanDps": 3088.139154907424,
+            "hits": 16,
+            "damagePerInstance": 17370.78274635426
+          },
+          "after": {
+            "character": "zibai",
+            "source": "Lunar Phase Fourth-Hit Additional DMG",
+            "meanDps": 3065.0329152011814,
+            "hits": 16,
+            "damagePerInstance": 17240.810148006643
+          },
+          "meanDpsChangePercent": -0.7482253404780703,
+          "damagePerInstanceChangePercent": -0.7482253404780814
+        },
+        {
+          "key": "zibai/Lunar Phase Normal 1-1",
+          "before": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 1-1",
+            "meanDps": 1289.83098265773,
+            "hits": 16,
+            "damagePerInstance": 7255.299277449731
+          },
+          "after": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 1-1",
+            "meanDps": 1281.898712293668,
+            "hits": 16,
+            "damagePerInstance": 7210.680256651883
+          },
+          "meanDpsChangePercent": -0.6149852554880653,
+          "damagePerInstanceChangePercent": -0.6149852554880653
+        },
+        {
+          "key": "zibai/Lunar Phase Normal 2-1",
+          "before": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 2-1",
+            "meanDps": 1233.9210822582884,
+            "hits": 16,
+            "damagePerInstance": 6940.806087702872
+          },
+          "after": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 2-1",
+            "meanDps": 1234.9374955068708,
+            "hits": 16,
+            "damagePerInstance": 6946.523412226148
+          },
+          "meanDpsChangePercent": 0.08237263008119555,
+          "damagePerInstanceChangePercent": 0.08237263008119555
+        },
+        {
+          "key": "zibai/Lunar Phase Normal 3-1",
+          "before": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 3-1",
+            "meanDps": 897.4078410148122,
+            "hits": 16,
+            "damagePerInstance": 5047.919105708319
+          },
+          "after": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 3-1",
+            "meanDps": 900.6310800128471,
+            "hits": 16,
+            "damagePerInstance": 5066.049825072265
+          },
+          "meanDpsChangePercent": 0.3591721456756902,
+          "damagePerInstanceChangePercent": 0.3591721456756902
+        },
+        {
+          "key": "zibai/Lunar Phase Normal 3-2",
+          "before": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 3-2",
+            "meanDps": 898.9078556209643,
+            "hits": 16,
+            "damagePerInstance": 5056.356687867924
+          },
+          "after": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 3-2",
+            "meanDps": 898.5499953408716,
+            "hits": 16,
+            "damagePerInstance": 5054.343723792403
+          },
+          "meanDpsChangePercent": -0.039810563213449335,
+          "damagePerInstanceChangePercent": -0.039810563213449335
+        },
+        {
+          "key": "zibai/Lunar Phase Normal 4-1",
+          "before": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 4-1",
+            "meanDps": 1889.7212640008522,
+            "hits": 16,
+            "damagePerInstance": 10629.682110004795
+          },
+          "after": {
+            "character": "zibai",
+            "source": "Lunar Phase Normal 4-1",
+            "meanDps": 1882.1236018214258,
+            "hits": 16,
+            "damagePerInstance": 10586.94526024552
+          },
+          "meanDpsChangePercent": -0.4020520022800067,
+          "damagePerInstanceChangePercent": -0.4020520022800067
+        },
+        {
+          "key": "zibai/Spirit Steed's Stride 1",
+          "before": {
+            "character": "zibai",
+            "source": "Spirit Steed's Stride 1",
+            "meanDps": 3467.3060560255394,
+            "hits": 15.899999999999993,
+            "damagePerInstance": 19626.260694484194
+          },
+          "after": {
+            "character": "zibai",
+            "source": "Spirit Steed's Stride 1",
+            "meanDps": 3454.52459428305,
+            "hits": 15.883000000000003,
+            "damagePerInstance": 19574.841874046117
+          },
+          "meanDpsChangePercent": -0.3686280223309746,
+          "damagePerInstanceChangePercent": -0.26198989832295627
+        },
+        {
+          "key": "zibai/Spirit Steed's Stride 2",
+          "before": {
+            "character": "zibai",
+            "source": "Spirit Steed's Stride 2",
+            "meanDps": 13207.865152197934,
+            "hits": 15.899999999999993,
+            "damagePerInstance": 74761.50086149777
+          },
+          "after": {
+            "character": "zibai",
+            "source": "Spirit Steed's Stride 2",
+            "meanDps": 13165.715705558385,
+            "hits": 15.883000000000003,
+            "damagePerInstance": 74602.68296293235
+          },
+          "meanDpsChangePercent": -0.319123841391844,
+          "damagePerInstanceChangePercent": -0.21243273173400246
+        },
+        {
+          "key": "zibai/lunarcrystallize",
+          "before": {
+            "character": "zibai",
+            "source": "lunarcrystallize",
+            "meanDps": 10622.174433206887,
+            "hits": 38.409999999999975,
+            "damagePerInstance": 24889.2397549758
+          },
+          "after": {
+            "character": "zibai",
+            "source": "lunarcrystallize",
+            "meanDps": 10557.264866257434,
+            "hits": 38.192,
+            "damagePerInstance": 24878.347244532077
+          },
+          "meanDpsChangePercent": -0.6110760782324642,
+          "damagePerInstanceChangePercent": -0.04376393393673572
+        },
+        {
+          "key": "illuga/Dawnbearing Songbird",
+          "before": {
+            "character": "illuga",
+            "source": "Dawnbearing Songbird",
+            "meanDps": 522.2561080561503,
+            "hits": 4.452999999999991,
+            "damagePerInstance": 10555.367106457134
+          },
+          "after": {
+            "character": "illuga",
+            "source": "Dawnbearing Songbird",
+            "meanDps": 519.0463505845098,
+            "hits": 4.419999999999999,
+            "damagePerInstance": 10568.81709334975
+          },
+          "meanDpsChangePercent": -0.614594529796364,
+          "damagePerInstanceChangePercent": 0.1274232033520395
+        },
+        {
+          "key": "illuga/Shadowless Reflection",
+          "before": {
+            "character": "illuga",
+            "source": "Shadowless Reflection",
+            "meanDps": 959.664866731897,
+            "hits": 4.300999999999999,
+            "damagePerInstance": 20081.338759793245
+          },
+          "after": {
+            "character": "illuga",
+            "source": "Shadowless Reflection",
+            "meanDps": 960.9317563301104,
+            "hits": 4.281000000000005,
+            "damagePerInstance": 20201.788850668032
+          },
+          "meanDpsChangePercent": 0.13201375210574184,
+          "damagePerInstanceChangePercent": 0.599811059987454
+        },
+        {
+          "key": "illuga/lunarcrystallize",
+          "before": {
+            "character": "illuga",
+            "source": "lunarcrystallize",
+            "meanDps": 2952.945443996105,
+            "hits": 11.57400000000002,
+            "damagePerInstance": 22962.25073091835
+          },
+          "after": {
+            "character": "illuga",
+            "source": "lunarcrystallize",
+            "meanDps": 2970.4671649312522,
+            "hits": 11.643000000000006,
+            "damagePerInstance": 22961.61168460127
+          },
+          "meanDpsChangePercent": 0.5933641940717882,
+          "damagePerInstanceChangePercent": -0.002783029958897121
+        },
+        {
+          "key": "linnea/Heavy Overdrive Hammer",
+          "before": {
+            "character": "linnea",
+            "source": "Heavy Overdrive Hammer",
+            "meanDps": 4869.587132854377,
+            "hits": 16,
+            "damagePerInstance": 27391.427622305873
+          },
+          "after": {
+            "character": "linnea",
+            "source": "Heavy Overdrive Hammer",
+            "meanDps": 4875.123984832535,
+            "hits": 16,
+            "damagePerInstance": 27422.57241468301
+          },
+          "meanDpsChangePercent": 0.11370269854709125,
+          "damagePerInstanceChangePercent": 0.11370269854709125
+        },
+        {
+          "key": "linnea/Lumi Pound-Pound Pummeler",
+          "before": {
+            "character": "linnea",
+            "source": "Lumi Pound-Pound Pummeler",
+            "meanDps": 4239.095869013685,
+            "hits": 83.69599999999996,
+            "damagePerInstance": 4558.3854450778035
+          },
+          "after": {
+            "character": "linnea",
+            "source": "Lumi Pound-Pound Pummeler",
+            "meanDps": 4241.936159606792,
+            "hits": 83.72199999999994,
+            "damagePerInstance": 4560.023104615412
+          },
+          "meanDpsChangePercent": 0.06700227314671015,
+          "damagePerInstanceChangePercent": 0.035926306744782366
+        },
+        {
+          "key": "linnea/lunarcrystallize",
+          "before": {
+            "character": "linnea",
+            "source": "lunarcrystallize",
+            "meanDps": 9838.179972229687,
+            "hits": 41.79100000000007,
+            "damagePerInstance": 21187.245997958184
+          },
+          "after": {
+            "character": "linnea",
+            "source": "lunarcrystallize",
+            "meanDps": 9803.868138682868,
+            "hits": 41.663999999999994,
+            "damagePerInstance": 21177.710553030392
+          },
+          "meanDpsChangePercent": -0.34876200317204287,
+          "damagePerInstanceChangePercent": -0.045005589347058006
+        }
+      ],
+      "medianChangePercent": -0.15870926239399674,
+      "meanChangePercent": -0.2147122828207393,
+      "newJob": "6a9e336c3011"
+    },
+    {
+      "id": "flins-c0",
+      "label": "菲林斯 0 命（两段 EQ）",
+      "before": {
+        "engine": "40809965549d7c4bd898faefd0b417f40b184daf",
+        "modified": false,
+        "buildDate": "2026-09-02T23:06:34Z",
+        "sampleSeed": "3089812761546130582",
+        "median": 101000.18862006292,
+        "mean": 100994.56282663153,
+        "p25": 98555.1186751729,
+        "p75": 103568.09789610123,
+        "sources": [
+          {
+            "character": "flins",
+            "source": "Arcane Light (0 dmg)",
+            "meanDps": 0,
+            "hits": null,
+            "damagePerInstance": null
+          },
+          {
+            "character": "flins",
+            "source": "Normal 0 (Skill)",
+            "meanDps": 232.01289140901818,
+            "hits": 5,
+            "damagePerInstance": 4176.232045362327
+          },
+          {
+            "character": "flins",
+            "source": "Normal 1 (Skill)",
+            "meanDps": 234.20200615209905,
+            "hits": 5,
+            "damagePerInstance": 4215.636110737783
+          },
+          {
+            "character": "flins",
+            "source": "Normal 2 (Skill)",
+            "meanDps": 290.07820517499584,
+            "hits": 5,
+            "damagePerInstance": 5221.407693149925
+          },
+          {
+            "character": "flins",
+            "source": "Northland Spearstorm",
+            "meanDps": 1340.819536826489,
+            "hits": 10,
+            "damagePerInstance": 12067.3758314384
+          },
+          {
+            "character": "flins",
+            "source": "Thunderous Symphony",
+            "meanDps": 27300.394682824637,
+            "hits": 16.02599999999997,
+            "damagePerInstance": 153315.5822697006
+          },
+          {
+            "character": "flins",
+            "source": "lunarcharged",
+            "meanDps": 3481.7336632035785,
+            "hits": 6.100999999999996,
+            "damagePerInstance": 51361.42102742538
+          },
+          {
+            "character": "ineffa",
+            "source": "Birgitta",
+            "meanDps": 2544.940044244495,
+            "hits": 46.775,
+            "damagePerInstance": 4896.731244938633
+          },
+          {
+            "character": "ineffa",
+            "source": "Birgitta (A1)",
+            "meanDps": 24826.078974471624,
+            "hits": 44.48799999999998,
+            "damagePerInstance": 50223.59080431683
+          },
+          {
+            "character": "ineffa",
+            "source": "Cleaning Mode: Carrier Frequency",
+            "meanDps": 297.8418927271613,
+            "hits": 6,
+            "damagePerInstance": 4467.628390907419
+          },
+          {
+            "character": "ineffa",
+            "source": "Supreme Instruction: Cyclonic Exterminator",
+            "meanDps": 1104.126380573199,
+            "hits": 2.999000000000001,
+            "damagePerInstance": 33134.836362650174
+          },
+          {
+            "character": "ineffa",
+            "source": "lunarcharged",
+            "meanDps": 11172.341734636608,
+            "hits": 22.965000000000014,
+            "damagePerInstance": 43784.487529601305
+          },
+          {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 475.67921747949845,
+            "hits": 2,
+            "damagePerInstance": 21405.56478657743
+          },
+          {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Charged)",
+            "meanDps": 15324.84291798694,
+            "hits": 14,
+            "damagePerInstance": 98516.84732991605
+          },
+          {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 818.4938801495016,
+            "hits": 6,
+            "damagePerInstance": 12277.408202242523
+          },
+          {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3474.191790758812,
+            "hits": 44,
+            "damagePerInstance": 7106.301390188479
+          },
+          {
+            "character": "columbina",
+            "source": "lunarcharged",
+            "meanDps": 7306.050155497083,
+            "hits": 18.411,
+            "damagePerInstance": 35714.76367360477
+          },
+          {
+            "character": "sucrose",
+            "source": "Astable Anemohypostasis Creation-6308",
+            "meanDps": 141.82880435457335,
+            "hits": 6.100999999999998,
+            "damagePerInstance": 2092.2131440602534
+          },
+          {
+            "character": "sucrose",
+            "source": "swirl-electro",
+            "meanDps": 486.0835232136147,
+            "hits": 6.100999999999998,
+            "damagePerInstance": 7170.548613215102
+          },
+          {
+            "character": "sucrose",
+            "source": "swirl-hydro",
+            "meanDps": 142.82252494754167,
+            "hits": 1.7719999999999996,
+            "damagePerInstance": 7253.965714039929
+          }
+        ],
+        "characters": [
+          {
+            "name": "flins",
+            "meanDps": 32879.24098559089,
+            "actions": {
+              "sources": {
+                "attack": {
+                  "min": 15,
+                  "max": 15,
+                  "mean": 15,
+                  "sd": 0
+                },
+                "burst": {
+                  "min": 7,
+                  "max": 9,
+                  "mean": 8.012999999999986,
+                  "sd": 0.38597924812090645
+                },
+                "skill": {
+                  "min": 15,
+                  "max": 15,
+                  "mean": 15,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 5,
+                  "max": 5,
+                  "mean": 5,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 22.53333333333333,
+                "max": 26.549999999999997,
+                "mean": 23.65429999999998,
+                "sd": 0.6729057065203454
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "ineffa",
+            "meanDps": 39945.32902665311,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 2,
+                  "max": 3,
+                  "mean": 2.999000000000001,
+                  "sd": 0.03162277660168379
+                },
+                "skill": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 1.9333333333333333,
+                "mean": 0.9328333333333333,
+                "sd": 0.3811051065169874
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 4.916666666666666,
+                "mean": 2.1418000000000017,
+                "sd": 1.1815653322657151
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "columbina",
+            "meanDps": 27399.25796187182,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 2,
+                  "max": 3,
+                  "mean": 2.047999999999999,
+                  "sd": 0.21387319079712097
+                },
+                "skill": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 5,
+                  "max": 6,
+                  "mean": 5.951999999999997,
+                  "sd": 0.21387319079712103
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 14.266666666666666,
+                "max": 19.333333333333332,
+                "mean": 15.692166666666663,
+                "sd": 0.9623176449042893
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "sucrose",
+            "meanDps": 770.7348525157282,
+            "actions": {
+              "sources": {
+                "skill": {
+                  "min": 4,
+                  "max": 7,
+                  "mean": 6.100999999999998,
+                  "sd": 0.7009210299957408
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 7,
+                  "mean": 6.100999999999998,
+                  "sd": 0.7009210299957408
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0.26666666666666666,
+                "max": 0.4666666666666666,
+                "mean": 0.4067333333333331,
+                "sd": 0.04672806866638269
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "engine": "40809965549d7c4bd898faefd0b417f40b184daf",
+        "modified": false,
+        "buildDate": "2026-09-02T23:06:34Z",
+        "sampleSeed": "7327899831135806711",
+        "median": 101052.36585044907,
+        "mean": 100787.58652110606,
+        "p25": 98417.0441040598,
+        "p75": 103197.29024165719,
+        "sources": [
+          {
+            "character": "flins",
+            "source": "Arcane Light (0 dmg)",
+            "meanDps": 0,
+            "hits": null,
+            "damagePerInstance": null
+          },
+          {
+            "character": "flins",
+            "source": "Normal 0 (Skill)",
+            "meanDps": 232.20981113280865,
+            "hits": 5,
+            "damagePerInstance": 4179.776600390555
+          },
+          {
+            "character": "flins",
+            "source": "Normal 1 (Skill)",
+            "meanDps": 234.4007838755375,
+            "hits": 5,
+            "damagePerInstance": 4219.214109759675
+          },
+          {
+            "character": "flins",
+            "source": "Normal 2 (Skill)",
+            "meanDps": 290.324407529071,
+            "hits": 5,
+            "damagePerInstance": 5225.839335523278
+          },
+          {
+            "character": "flins",
+            "source": "Northland Spearstorm",
+            "meanDps": 1340.6608212856604,
+            "hits": 10,
+            "damagePerInstance": 12065.947391570942
+          },
+          {
+            "character": "flins",
+            "source": "Thunderous Symphony",
+            "meanDps": 27204.199153662124,
+            "hits": 15.987999999999984,
+            "damagePerInstance": 153138.47409492082
+          },
+          {
+            "character": "flins",
+            "source": "lunarcharged",
+            "meanDps": 3497.6485483614547,
+            "hits": 6.125999999999993,
+            "damagePerInstance": 51385.62999551604
+          },
+          {
+            "character": "ineffa",
+            "source": "Birgitta",
+            "meanDps": 2544.4862954098185,
+            "hits": 46.763000000000055,
+            "damagePerInstance": 4897.114526161354
+          },
+          {
+            "character": "ineffa",
+            "source": "Birgitta (A1)",
+            "meanDps": 24743.26953262405,
+            "hits": 44.43599999999999,
+            "damagePerInstance": 50114.64258565499
+          },
+          {
+            "character": "ineffa",
+            "source": "Cleaning Mode: Carrier Frequency",
+            "meanDps": 298.45998704178993,
+            "hits": 6,
+            "damagePerInstance": 4476.899805626849
+          },
+          {
+            "character": "ineffa",
+            "source": "Supreme Instruction: Cyclonic Exterminator",
+            "meanDps": 1100.1999987090694,
+            "hits": 2.997000000000003,
+            "damagePerInstance": 33039.03900027232
+          },
+          {
+            "character": "ineffa",
+            "source": "lunarcharged",
+            "meanDps": 11125.37665274594,
+            "hits": 22.944999999999986,
+            "damagePerInstance": 43638.435334370675
+          },
+          {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 474.1477759674282,
+            "hits": 2,
+            "damagePerInstance": 21336.64991853427
+          },
+          {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Charged)",
+            "meanDps": 15318.737773338476,
+            "hits": 14,
+            "damagePerInstance": 98477.59997146165
+          },
+          {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 818.1534994943897,
+            "hits": 6,
+            "damagePerInstance": 12272.302492415845
+          },
+          {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3472.1804505240652,
+            "hits": 44,
+            "damagePerInstance": 7102.1872851628605
+          },
+          {
+            "character": "columbina",
+            "source": "lunarcharged",
+            "meanDps": 7325.820709654206,
+            "hits": 18.444,
+            "damagePerInstance": 35747.33592869652
+          },
+          {
+            "character": "sucrose",
+            "source": "Astable Anemohypostasis Creation-6308",
+            "meanDps": 141.5672954159685,
+            "hits": 6.080000000000007,
+            "damagePerInstance": 2095.568517670584
+          },
+          {
+            "character": "sucrose",
+            "source": "swirl-electro",
+            "meanDps": 484.1069325095649,
+            "hits": 6.080000000000007,
+            "damagePerInstance": 7166.056566753419
+          },
+          {
+            "character": "sucrose",
+            "source": "swirl-hydro",
+            "meanDps": 141.63609182456588,
+            "hits": 1.7569999999999977,
+            "damagePerInstance": 7255.121379744421
+          }
+        ],
+        "characters": [
+          {
+            "name": "flins",
+            "meanDps": 32799.44352584676,
+            "actions": {
+              "sources": {
+                "attack": {
+                  "min": 15,
+                  "max": 15,
+                  "mean": 15,
+                  "sd": 0
+                },
+                "burst": {
+                  "min": 7,
+                  "max": 9,
+                  "mean": 7.993999999999992,
+                  "sd": 0.3634502663310289
+                },
+                "skill": {
+                  "min": 15,
+                  "max": 15,
+                  "mean": 15,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 5,
+                  "max": 5,
+                  "mean": 5,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 22.7,
+                "max": 25.666666666666664,
+                "mean": 23.713200000000004,
+                "sd": 0.6685235933802312
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "ineffa",
+            "meanDps": 39811.79246653068,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 2,
+                  "max": 3,
+                  "mean": 2.997000000000003,
+                  "sd": 0.05471740119919803
+                },
+                "skill": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 1.9333333333333333,
+                "mean": 0.9280000000000004,
+                "sd": 0.376319685100691
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 4.916666666666666,
+                "mean": 2.2169666666666656,
+                "sd": 1.1400439314874133
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "columbina",
+            "meanDps": 27409.040208978542,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 2,
+                  "max": 3,
+                  "mean": 2.021999999999996,
+                  "sd": 0.14675672910479287
+                },
+                "skill": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 5,
+                  "max": 6,
+                  "mean": 5.977999999999999,
+                  "sd": 0.1467567291047928
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 14.266666666666666,
+                "max": 19.333333333333332,
+                "mean": 15.600283333333332,
+                "sd": 0.9269804872040132
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "sucrose",
+            "meanDps": 767.3103197500993,
+            "actions": {
+              "sources": {
+                "skill": {
+                  "min": 4,
+                  "max": 7,
+                  "mean": 6.080000000000007,
+                  "sd": 0.7170175131153452
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 7,
+                  "mean": 6.080000000000007,
+                  "sd": 0.7170175131153452
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0.26666666666666666,
+                "max": 0.4666666666666666,
+                "mean": 0.40533333333333305,
+                "sd": 0.04780116754102302
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "key": "flins/Arcane Light (0 dmg)",
+          "before": {
+            "character": "flins",
+            "source": "Arcane Light (0 dmg)",
+            "meanDps": 0,
+            "hits": null,
+            "damagePerInstance": null
+          },
+          "after": {
+            "character": "flins",
+            "source": "Arcane Light (0 dmg)",
+            "meanDps": 0,
+            "hits": null,
+            "damagePerInstance": null
+          },
+          "meanDpsChangePercent": null,
+          "damagePerInstanceChangePercent": null
+        },
+        {
+          "key": "flins/Normal 0 (Skill)",
+          "before": {
+            "character": "flins",
+            "source": "Normal 0 (Skill)",
+            "meanDps": 232.01289140901818,
+            "hits": 5,
+            "damagePerInstance": 4176.232045362327
+          },
+          "after": {
+            "character": "flins",
+            "source": "Normal 0 (Skill)",
+            "meanDps": 232.20981113280865,
+            "hits": 5,
+            "damagePerInstance": 4179.776600390555
+          },
+          "meanDpsChangePercent": 0.08487447511842383,
+          "damagePerInstanceChangePercent": 0.08487447511842383
+        },
+        {
+          "key": "flins/Normal 1 (Skill)",
+          "before": {
+            "character": "flins",
+            "source": "Normal 1 (Skill)",
+            "meanDps": 234.20200615209905,
+            "hits": 5,
+            "damagePerInstance": 4215.636110737783
+          },
+          "after": {
+            "character": "flins",
+            "source": "Normal 1 (Skill)",
+            "meanDps": 234.4007838755375,
+            "hits": 5,
+            "damagePerInstance": 4219.214109759675
+          },
+          "meanDpsChangePercent": 0.08487447511844604,
+          "damagePerInstanceChangePercent": 0.08487447511842383
+        },
+        {
+          "key": "flins/Normal 2 (Skill)",
+          "before": {
+            "character": "flins",
+            "source": "Normal 2 (Skill)",
+            "meanDps": 290.07820517499584,
+            "hits": 5,
+            "damagePerInstance": 5221.407693149925
+          },
+          "after": {
+            "character": "flins",
+            "source": "Normal 2 (Skill)",
+            "meanDps": 290.324407529071,
+            "hits": 5,
+            "damagePerInstance": 5225.839335523278
+          },
+          "meanDpsChangePercent": 0.08487447511840163,
+          "damagePerInstanceChangePercent": 0.08487447511842383
+        },
+        {
+          "key": "flins/Northland Spearstorm",
+          "before": {
+            "character": "flins",
+            "source": "Northland Spearstorm",
+            "meanDps": 1340.819536826489,
+            "hits": 10,
+            "damagePerInstance": 12067.3758314384
+          },
+          "after": {
+            "character": "flins",
+            "source": "Northland Spearstorm",
+            "meanDps": 1340.6608212856604,
+            "hits": 10,
+            "damagePerInstance": 12065.947391570942
+          },
+          "meanDpsChangePercent": -0.011837203774955896,
+          "damagePerInstanceChangePercent": -0.011837203774955896
+        },
+        {
+          "key": "flins/Thunderous Symphony",
+          "before": {
+            "character": "flins",
+            "source": "Thunderous Symphony",
+            "meanDps": 27300.394682824637,
+            "hits": 16.02599999999997,
+            "damagePerInstance": 153315.5822697006
+          },
+          "after": {
+            "character": "flins",
+            "source": "Thunderous Symphony",
+            "meanDps": 27204.199153662124,
+            "hits": 15.987999999999984,
+            "damagePerInstance": 153138.47409492082
+          },
+          "meanDpsChangePercent": -0.35235948153904406,
+          "damagePerInstanceChangePercent": -0.11551870472514825
+        },
+        {
+          "key": "flins/lunarcharged",
+          "before": {
+            "character": "flins",
+            "source": "lunarcharged",
+            "meanDps": 3481.7336632035785,
+            "hits": 6.100999999999996,
+            "damagePerInstance": 51361.42102742538
+          },
+          "after": {
+            "character": "flins",
+            "source": "lunarcharged",
+            "meanDps": 3497.6485483614547,
+            "hits": 6.125999999999993,
+            "damagePerInstance": 51385.62999551604
+          },
+          "meanDpsChangePercent": 0.4570965701963692,
+          "damagePerInstanceChangePercent": 0.04713453718061533
+        },
+        {
+          "key": "ineffa/Birgitta",
+          "before": {
+            "character": "ineffa",
+            "source": "Birgitta",
+            "meanDps": 2544.940044244495,
+            "hits": 46.775,
+            "damagePerInstance": 4896.731244938633
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "Birgitta",
+            "meanDps": 2544.4862954098185,
+            "hits": 46.763000000000055,
+            "damagePerInstance": 4897.114526161354
+          },
+          "meanDpsChangePercent": -0.017829450862805185,
+          "damagePerInstanceChangePercent": 0.007827287297357266
+        },
+        {
+          "key": "ineffa/Birgitta (A1)",
+          "before": {
+            "character": "ineffa",
+            "source": "Birgitta (A1)",
+            "meanDps": 24826.078974471624,
+            "hits": 44.48799999999998,
+            "damagePerInstance": 50223.59080431683
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "Birgitta (A1)",
+            "meanDps": 24743.26953262405,
+            "hits": 44.43599999999999,
+            "damagePerInstance": 50114.64258565499
+          },
+          "meanDpsChangePercent": -0.33355827931074167,
+          "damagePerInstanceChangePercent": -0.21692638243714368
+        },
+        {
+          "key": "ineffa/Cleaning Mode: Carrier Frequency",
+          "before": {
+            "character": "ineffa",
+            "source": "Cleaning Mode: Carrier Frequency",
+            "meanDps": 297.8418927271613,
+            "hits": 6,
+            "damagePerInstance": 4467.628390907419
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "Cleaning Mode: Carrier Frequency",
+            "meanDps": 298.45998704178993,
+            "hits": 6,
+            "damagePerInstance": 4476.899805626849
+          },
+          "meanDpsChangePercent": 0.20752430390806875,
+          "damagePerInstanceChangePercent": 0.20752430390806875
+        },
+        {
+          "key": "ineffa/Supreme Instruction: Cyclonic Exterminator",
+          "before": {
+            "character": "ineffa",
+            "source": "Supreme Instruction: Cyclonic Exterminator",
+            "meanDps": 1104.126380573199,
+            "hits": 2.999000000000001,
+            "damagePerInstance": 33134.836362650174
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "Supreme Instruction: Cyclonic Exterminator",
+            "meanDps": 1100.1999987090694,
+            "hits": 2.997000000000003,
+            "damagePerInstance": 33039.03900027232
+          },
+          "meanDpsChangePercent": -0.35560982268091346,
+          "damagePerInstanceChangePercent": -0.28911373313988964
+        },
+        {
+          "key": "ineffa/lunarcharged",
+          "before": {
+            "character": "ineffa",
+            "source": "lunarcharged",
+            "meanDps": 11172.341734636608,
+            "hits": 22.965000000000014,
+            "damagePerInstance": 43784.487529601305
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "lunarcharged",
+            "meanDps": 11125.37665274594,
+            "hits": 22.944999999999986,
+            "damagePerInstance": 43638.435334370675
+          },
+          "meanDpsChangePercent": -0.4203691849584801,
+          "damagePerInstanceChangePercent": -0.33357063990274716
+        },
+        {
+          "key": "columbina/Burst",
+          "before": {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 475.67921747949845,
+            "hits": 2,
+            "damagePerInstance": 21405.56478657743
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 474.1477759674282,
+            "hits": 2,
+            "damagePerInstance": 21336.64991853427
+          },
+          "meanDpsChangePercent": -0.3219483752485486,
+          "damagePerInstanceChangePercent": -0.3219483752485486
+        },
+        {
+          "key": "columbina/Gravity Interference (Lunar-Charged)",
+          "before": {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Charged)",
+            "meanDps": 15324.84291798694,
+            "hits": 14,
+            "damagePerInstance": 98516.84732991605
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Charged)",
+            "meanDps": 15318.737773338476,
+            "hits": 14,
+            "damagePerInstance": 98477.59997146165
+          },
+          "meanDpsChangePercent": -0.03983822007922466,
+          "damagePerInstanceChangePercent": -0.03983822007922466
+        },
+        {
+          "key": "columbina/Skill",
+          "before": {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 818.4938801495016,
+            "hits": 6,
+            "damagePerInstance": 12277.408202242523
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 818.1534994943897,
+            "hits": 6,
+            "damagePerInstance": 12272.302492415845
+          },
+          "meanDpsChangePercent": -0.04158621870815615,
+          "damagePerInstanceChangePercent": -0.04158621870815615
+        },
+        {
+          "key": "columbina/Skill (DoT)",
+          "before": {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3474.191790758812,
+            "hits": 44,
+            "damagePerInstance": 7106.301390188479
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3472.1804505240652,
+            "hits": 44,
+            "damagePerInstance": 7102.1872851628605
+          },
+          "meanDpsChangePercent": -0.05789375935136842,
+          "damagePerInstanceChangePercent": -0.05789375935136842
+        },
+        {
+          "key": "columbina/lunarcharged",
+          "before": {
+            "character": "columbina",
+            "source": "lunarcharged",
+            "meanDps": 7306.050155497083,
+            "hits": 18.411,
+            "damagePerInstance": 35714.76367360477
+          },
+          "after": {
+            "character": "columbina",
+            "source": "lunarcharged",
+            "meanDps": 7325.820709654206,
+            "hits": 18.444,
+            "damagePerInstance": 35747.33592869652
+          },
+          "meanDpsChangePercent": 0.2706052345157861,
+          "damagePerInstanceChangePercent": 0.09120109372533491
+        },
+        {
+          "key": "sucrose/Astable Anemohypostasis Creation-6308",
+          "before": {
+            "character": "sucrose",
+            "source": "Astable Anemohypostasis Creation-6308",
+            "meanDps": 141.82880435457335,
+            "hits": 6.100999999999998,
+            "damagePerInstance": 2092.2131440602534
+          },
+          "after": {
+            "character": "sucrose",
+            "source": "Astable Anemohypostasis Creation-6308",
+            "meanDps": 141.5672954159685,
+            "hits": 6.080000000000007,
+            "damagePerInstance": 2095.568517670584
+          },
+          "meanDpsChangePercent": -0.18438351771695727,
+          "damagePerInstanceChangePercent": 0.1603743681592107
+        },
+        {
+          "key": "sucrose/swirl-electro",
+          "before": {
+            "character": "sucrose",
+            "source": "swirl-electro",
+            "meanDps": 486.0835232136147,
+            "hits": 6.100999999999998,
+            "damagePerInstance": 7170.548613215102
+          },
+          "after": {
+            "character": "sucrose",
+            "source": "swirl-electro",
+            "meanDps": 484.1069325095649,
+            "hits": 6.080000000000007,
+            "damagePerInstance": 7166.056566753419
+          },
+          "meanDpsChangePercent": -0.40663602234078944,
+          "damagePerInstanceChangePercent": -0.0626457849181028
+        },
+        {
+          "key": "sucrose/swirl-hydro",
+          "before": {
+            "character": "sucrose",
+            "source": "swirl-hydro",
+            "meanDps": 142.82252494754167,
+            "hits": 1.7719999999999996,
+            "damagePerInstance": 7253.965714039929
+          },
+          "after": {
+            "character": "sucrose",
+            "source": "swirl-hydro",
+            "meanDps": 141.63609182456588,
+            "hits": 1.7569999999999977,
+            "damagePerInstance": 7255.121379744421
+          },
+          "meanDpsChangePercent": -0.8307044868528624,
+          "damagePerInstanceChangePercent": 0.015931502161015132
+        }
+      ],
+      "medianChangePercent": 0.051660527667363176,
+      "meanChangePercent": -0.20493806768664413,
+      "newJob": "7b57aa942e83"
+    },
+    {
+      "id": "flins-c1",
+      "label": "菲林斯 1 命（三段 EQ）",
+      "before": {
+        "engine": "40809965549d7c4bd898faefd0b417f40b184daf",
+        "modified": false,
+        "buildDate": "2026-09-02T23:06:34Z",
+        "sampleSeed": "10916856702010505611",
+        "median": 118065.84308962128,
+        "mean": 117919.81432835004,
+        "p25": 114905.70395388773,
+        "p75": 121030.35697934516,
+        "sources": [
+          {
+            "character": "flins",
+            "source": "Arcane Light (0 dmg)",
+            "meanDps": 0,
+            "hits": null,
+            "damagePerInstance": null
+          },
+          {
+            "character": "flins",
+            "source": "Normal 0 (Skill)",
+            "meanDps": 452.4800684863271,
+            "hits": 10,
+            "damagePerInstance": 4072.320616376944
+          },
+          {
+            "character": "flins",
+            "source": "Normal 1 (Skill)",
+            "meanDps": 452.3344026620274,
+            "hits": 10,
+            "damagePerInstance": 4071.0096239582467
+          },
+          {
+            "character": "flins",
+            "source": "Normal 2 (Skill)",
+            "meanDps": 560.2528937258162,
+            "hits": 10,
+            "damagePerInstance": 5042.276043532345
+          },
+          {
+            "character": "flins",
+            "source": "Northland Spearstorm",
+            "meanDps": 2058.0397607999694,
+            "hits": 15,
+            "damagePerInstance": 12348.238564799814
+          },
+          {
+            "character": "flins",
+            "source": "Thunderous Symphony",
+            "meanDps": 41693.10376575249,
+            "hits": 24.90799999999998,
+            "damagePerInstance": 150649.56395205262
+          },
+          {
+            "character": "flins",
+            "source": "lunarcharged",
+            "meanDps": 5787.759113352673,
+            "hits": 10.153000000000015,
+            "damagePerInstance": 51304.867546709334
+          },
+          {
+            "character": "ineffa",
+            "source": "Birgitta",
+            "meanDps": 2551.4373242522806,
+            "hits": 46.716000000000015,
+            "damagePerInstance": 4915.43281065813
+          },
+          {
+            "character": "ineffa",
+            "source": "Birgitta (A1)",
+            "meanDps": 24674.586753951466,
+            "hits": 44.363999999999926,
+            "damagePerInstance": 50056.6406964123
+          },
+          {
+            "character": "ineffa",
+            "source": "Cleaning Mode: Carrier Frequency",
+            "meanDps": 285.13396628805083,
+            "hits": 6,
+            "damagePerInstance": 4277.009494320762
+          },
+          {
+            "character": "ineffa",
+            "source": "Supreme Instruction: Cyclonic Exterminator",
+            "meanDps": 1113.218028116573,
+            "hits": 2.9990000000000028,
+            "damagePerInstance": 33407.6767357424
+          },
+          {
+            "character": "ineffa",
+            "source": "lunarcharged",
+            "meanDps": 8605.738824083392,
+            "hits": 19.01699999999999,
+            "damagePerInstance": 40727.58553754566
+          },
+          {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 474.0748501811382,
+            "hits": 2,
+            "damagePerInstance": 21333.36825815122
+          },
+          {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Charged)",
+            "meanDps": 15348.02773438782,
+            "hits": 14,
+            "damagePerInstance": 98665.89257820742
+          },
+          {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 763.7228507348566,
+            "hits": 5.5680000000000005,
+            "damagePerInstance": 12344.65814765393
+          },
+          {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3591.9081244976846,
+            "hits": 44,
+            "damagePerInstance": 7347.084800108901
+          },
+          {
+            "character": "columbina",
+            "source": "lunarcharged",
+            "meanDps": 8643.681007261655,
+            "hits": 18.464000000000002,
+            "damagePerInstance": 42132.327266765
+          },
+          {
+            "character": "sucrose",
+            "source": "Astable Anemohypostasis Creation-6308",
+            "meanDps": 144.36430406365358,
+            "hits": 6.170999999999996,
+            "damagePerInstance": 2105.458980024118
+          },
+          {
+            "character": "sucrose",
+            "source": "swirl-electro",
+            "meanDps": 492.70926078618356,
+            "hits": 6.170999999999996,
+            "damagePerInstance": 7185.842403298745
+          },
+          {
+            "character": "sucrose",
+            "source": "swirl-hydro",
+            "meanDps": 227.24129496600722,
+            "hits": 2.8659999999999966,
+            "damagePerInstance": 7135.9792557364535
+          }
+        ],
+        "characters": [
+          {
+            "name": "flins",
+            "meanDps": 51003.97000477931,
+            "actions": {
+              "sources": {
+                "attack": {
+                  "min": 30,
+                  "max": 30,
+                  "mean": 30,
+                  "sd": 0
+                },
+                "burst": {
+                  "min": 11,
+                  "max": 14,
+                  "mean": 12.45399999999999,
+                  "sd": 0.5100432767365377
+                },
+                "skill": {
+                  "min": 20,
+                  "max": 20,
+                  "mean": 20,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 5,
+                  "max": 5,
+                  "mean": 5,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 18.583333333333332,
+                "max": 23.766666666666662,
+                "mean": 20.899983333333356,
+                "sd": 0.9462523176862001
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "ineffa",
+            "meanDps": 37230.11489669176,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 2,
+                  "max": 3,
+                  "mean": 2.9990000000000028,
+                  "sd": 0.031622776601683784
+                },
+                "skill": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0.48333333333333334,
+                "max": 1.9333333333333333,
+                "mean": 1.0141833333333345,
+                "sd": 0.2670463591300044
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 5.516666666666667,
+                "mean": 1.4077833333333354,
+                "sd": 1.0653962695427457
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "columbina",
+            "meanDps": 28821.414567063144,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 2,
+                  "max": 3,
+                  "mean": 2.0260000000000007,
+                  "sd": 0.15921478998305827
+                },
+                "skill": {
+                  "min": 5,
+                  "max": 6,
+                  "mean": 5.5680000000000005,
+                  "sd": 0.4956022816953344
+                },
+                "swap": {
+                  "min": 5,
+                  "max": 6,
+                  "mean": 5.503999999999997,
+                  "sd": 0.500234179394245
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 1.1333333333333333,
+                "mean": 0.9055999999999997,
+                "sd": 0.3179880863959473
+              },
+              "skill_cd": {
+                "min": 5.083333333333333,
+                "max": 11.566666666666666,
+                "mean": 6.985566666666669,
+                "sd": 1.0106583653453587
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "sucrose",
+            "meanDps": 864.3148598158442,
+            "actions": {
+              "sources": {
+                "skill": {
+                  "min": 4,
+                  "max": 7,
+                  "mean": 6.170999999999996,
+                  "sd": 0.6900979895893303
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 7,
+                  "mean": 6.170999999999996,
+                  "sd": 0.6900979895893303
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0.26666666666666666,
+                "max": 0.4666666666666666,
+                "mean": 0.4114000000000002,
+                "sd": 0.046006532639288646
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "engine": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+        "modified": true,
+        "buildDate": "2026-09-28T23:04:29Z",
+        "sampleSeed": "13008865598562641754",
+        "median": 118375.60583914249,
+        "mean": 118251.56488170745,
+        "p25": 115493.52626548779,
+        "p75": 121323.31415193864,
+        "sources": [
+          {
+            "character": "flins",
+            "source": "Arcane Light (0 dmg)",
+            "meanDps": 0,
+            "hits": null,
+            "damagePerInstance": null
+          },
+          {
+            "character": "flins",
+            "source": "Normal 0 (Skill)",
+            "meanDps": 453.6719510250588,
+            "hits": 10,
+            "damagePerInstance": 4083.047559225529
+          },
+          {
+            "character": "flins",
+            "source": "Normal 1 (Skill)",
+            "meanDps": 453.6212268716546,
+            "hits": 10,
+            "damagePerInstance": 4082.591041844891
+          },
+          {
+            "character": "flins",
+            "source": "Normal 2 (Skill)",
+            "meanDps": 561.8467300179858,
+            "hits": 10,
+            "damagePerInstance": 5056.620570161873
+          },
+          {
+            "character": "flins",
+            "source": "Northland Spearstorm",
+            "meanDps": 2059.6733693320057,
+            "hits": 15,
+            "damagePerInstance": 12358.040215992036
+          },
+          {
+            "character": "flins",
+            "source": "Thunderous Symphony",
+            "meanDps": 41860.91833240771,
+            "hits": 24.87599999999998,
+            "damagePerInstance": 151450.50047904393
+          },
+          {
+            "character": "flins",
+            "source": "lunarcharged",
+            "meanDps": 5795.175397086192,
+            "hits": 10.118000000000011,
+            "damagePerInstance": 51548.30853308526
+          },
+          {
+            "character": "ineffa",
+            "source": "Birgitta",
+            "meanDps": 2555.2330821397227,
+            "hits": 46.770999999999965,
+            "damagePerInstance": 4916.956605430186
+          },
+          {
+            "character": "ineffa",
+            "source": "Birgitta (A1)",
+            "meanDps": 24783.923286101737,
+            "hits": 44.43599999999997,
+            "damagePerInstance": 50196.982080951435
+          },
+          {
+            "character": "ineffa",
+            "source": "Cleaning Mode: Carrier Frequency",
+            "meanDps": 284.9791675755734,
+            "hits": 6,
+            "damagePerInstance": 4274.687513633601
+          },
+          {
+            "character": "ineffa",
+            "source": "Supreme Instruction: Cyclonic Exterminator",
+            "meanDps": 1118.7128437252802,
+            "hits": 3,
+            "damagePerInstance": 33561.38531175841
+          },
+          {
+            "character": "ineffa",
+            "source": "lunarcharged",
+            "meanDps": 8605.987749446496,
+            "hits": 19.03899999999999,
+            "damagePerInstance": 40681.70058564972
+          },
+          {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 474.8770338303188,
+            "hits": 2,
+            "damagePerInstance": 21369.466522364346
+          },
+          {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Charged)",
+            "meanDps": 15398.473769176195,
+            "hits": 14,
+            "damagePerInstance": 98990.18851613268
+          },
+          {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 761.0149335230859,
+            "hits": 5.536999999999997,
+            "damagePerInstance": 12369.756911157263
+          },
+          {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3597.6457371673328,
+            "hits": 44,
+            "damagePerInstance": 7358.82082602409
+          },
+          {
+            "character": "columbina",
+            "source": "lunarcharged",
+            "meanDps": 8612.192822472696,
+            "hits": 18.32299999999999,
+            "damagePerInstance": 42301.880370165534
+          },
+          {
+            "character": "sucrose",
+            "source": "Astable Anemohypostasis Creation-6308",
+            "meanDps": 145.44444967962968,
+            "hits": 6.219999999999993,
+            "damagePerInstance": 2104.501683467313
+          },
+          {
+            "character": "sucrose",
+            "source": "swirl-electro",
+            "meanDps": 496.6054574852741,
+            "hits": 6.219999999999993,
+            "damagePerInstance": 7185.609513452527
+          },
+          {
+            "character": "sucrose",
+            "source": "swirl-hydro",
+            "meanDps": 231.5675426433992,
+            "hits": 2.9209999999999963,
+            "damagePerInstance": 7134.9123032885855
+          }
+        ],
+        "characters": [
+          {
+            "name": "flins",
+            "meanDps": 51184.90700674066,
+            "actions": {
+              "sources": {
+                "attack": {
+                  "min": 30,
+                  "max": 30,
+                  "mean": 30,
+                  "sd": 0
+                },
+                "burst": {
+                  "min": 11,
+                  "max": 13,
+                  "mean": 12.43799999999999,
+                  "sd": 0.5024026357498621
+                },
+                "skill": {
+                  "min": 20,
+                  "max": 20,
+                  "mean": 20,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 5,
+                  "max": 5,
+                  "mean": 5,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "skill_cd": {
+                "min": 18.583333333333332,
+                "max": 23.83333333333333,
+                "mean": 20.775183333333334,
+                "sd": 0.9433064272158533
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "ineffa",
+            "meanDps": 37348.83612898875,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 3,
+                  "max": 3,
+                  "mean": 3,
+                  "sd": 0
+                },
+                "skill": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                },
+                "swap": {
+                  "min": 6,
+                  "max": 6,
+                  "mean": 6,
+                  "sd": 0
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0.48333333333333334,
+                "max": 1.45,
+                "mean": 0.9872499999999993,
+                "sd": 0.27288573863170423
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 5.516666666666667,
+                "mean": 1.5467333333333326,
+                "sd": 1.134547572272448
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "columbina",
+            "meanDps": 28844.204296169624,
+            "actions": {
+              "sources": {
+                "burst": {
+                  "min": 2,
+                  "max": 3,
+                  "mean": 2.033000000000001,
+                  "sd": 0.17872588772459044
+                },
+                "skill": {
+                  "min": 5,
+                  "max": 6,
+                  "mean": 5.536999999999997,
+                  "sd": 0.49887862239213987
+                },
+                "swap": {
+                  "min": 5,
+                  "max": 6,
+                  "mean": 5.469000000000002,
+                  "sd": 0.49928778103243093
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0,
+                "max": 1.1333333333333333,
+                "mean": 0.9222166666666666,
+                "sd": 0.3201176094734652
+              },
+              "skill_cd": {
+                "min": 4.483333333333333,
+                "max": 12.25,
+                "mean": 6.96214999999999,
+                "sd": 1.0027095367184535
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          },
+          {
+            "name": "sucrose",
+            "meanDps": 873.6174498083031,
+            "actions": {
+              "sources": {
+                "skill": {
+                  "min": 4,
+                  "max": 7,
+                  "mean": 6.219999999999993,
+                  "sd": 0.669363913015968
+                },
+                "swap": {
+                  "min": 4,
+                  "max": 7,
+                  "mean": 6.219999999999993,
+                  "sd": 0.669363913015968
+                }
+              }
+            },
+            "waits": {
+              "insufficient_energy": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "insufficient_stamina": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "swap_cd": {
+                "min": 0.26666666666666666,
+                "max": 0.4666666666666666,
+                "mean": 0.4146666666666669,
+                "sd": 0.04462426086773116
+              },
+              "skill_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "dash_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              },
+              "burst_cd": {
+                "min": 0,
+                "max": 0,
+                "mean": 0,
+                "sd": 0
+              }
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "key": "flins/Arcane Light (0 dmg)",
+          "before": {
+            "character": "flins",
+            "source": "Arcane Light (0 dmg)",
+            "meanDps": 0,
+            "hits": null,
+            "damagePerInstance": null
+          },
+          "after": {
+            "character": "flins",
+            "source": "Arcane Light (0 dmg)",
+            "meanDps": 0,
+            "hits": null,
+            "damagePerInstance": null
+          },
+          "meanDpsChangePercent": null,
+          "damagePerInstanceChangePercent": null
+        },
+        {
+          "key": "flins/Normal 0 (Skill)",
+          "before": {
+            "character": "flins",
+            "source": "Normal 0 (Skill)",
+            "meanDps": 452.4800684863271,
+            "hits": 10,
+            "damagePerInstance": 4072.320616376944
+          },
+          "after": {
+            "character": "flins",
+            "source": "Normal 0 (Skill)",
+            "meanDps": 453.6719510250588,
+            "hits": 10,
+            "damagePerInstance": 4083.047559225529
+          },
+          "meanDpsChangePercent": 0.2634110586835048,
+          "damagePerInstanceChangePercent": 0.2634110586835048
+        },
+        {
+          "key": "flins/Normal 1 (Skill)",
+          "before": {
+            "character": "flins",
+            "source": "Normal 1 (Skill)",
+            "meanDps": 452.3344026620274,
+            "hits": 10,
+            "damagePerInstance": 4071.0096239582467
+          },
+          "after": {
+            "character": "flins",
+            "source": "Normal 1 (Skill)",
+            "meanDps": 453.6212268716546,
+            "hits": 10,
+            "damagePerInstance": 4082.591041844891
+          },
+          "meanDpsChangePercent": 0.2844851512628921,
+          "damagePerInstanceChangePercent": 0.2844851512628921
+        },
+        {
+          "key": "flins/Normal 2 (Skill)",
+          "before": {
+            "character": "flins",
+            "source": "Normal 2 (Skill)",
+            "meanDps": 560.2528937258162,
+            "hits": 10,
+            "damagePerInstance": 5042.276043532345
+          },
+          "after": {
+            "character": "flins",
+            "source": "Normal 2 (Skill)",
+            "meanDps": 561.8467300179858,
+            "hits": 10,
+            "damagePerInstance": 5056.620570161873
+          },
+          "meanDpsChangePercent": 0.28448515126271445,
+          "damagePerInstanceChangePercent": 0.28448515126273666
+        },
+        {
+          "key": "flins/Northland Spearstorm",
+          "before": {
+            "character": "flins",
+            "source": "Northland Spearstorm",
+            "meanDps": 2058.0397607999694,
+            "hits": 15,
+            "damagePerInstance": 12348.238564799814
+          },
+          "after": {
+            "character": "flins",
+            "source": "Northland Spearstorm",
+            "meanDps": 2059.6733693320057,
+            "hits": 15,
+            "damagePerInstance": 12358.040215992036
+          },
+          "meanDpsChangePercent": 0.07937691793677981,
+          "damagePerInstanceChangePercent": 0.07937691793680202
+        },
+        {
+          "key": "flins/Thunderous Symphony",
+          "before": {
+            "character": "flins",
+            "source": "Thunderous Symphony",
+            "meanDps": 41693.10376575249,
+            "hits": 24.90799999999998,
+            "damagePerInstance": 150649.56395205262
+          },
+          "after": {
+            "character": "flins",
+            "source": "Thunderous Symphony",
+            "meanDps": 41860.91833240771,
+            "hits": 24.87599999999998,
+            "damagePerInstance": 151450.50047904393
+          },
+          "meanDpsChangePercent": 0.40249957786320234,
+          "damagePerInstanceChangePercent": 0.5316553901518306
+        },
+        {
+          "key": "flins/lunarcharged",
+          "before": {
+            "character": "flins",
+            "source": "lunarcharged",
+            "meanDps": 5787.759113352673,
+            "hits": 10.153000000000015,
+            "damagePerInstance": 51304.867546709334
+          },
+          "after": {
+            "character": "flins",
+            "source": "lunarcharged",
+            "meanDps": 5795.175397086192,
+            "hits": 10.118000000000011,
+            "damagePerInstance": 51548.30853308526
+          },
+          "meanDpsChangePercent": 0.12813739459904827,
+          "damagePerInstanceChangePercent": 0.47449881076935263
+        },
+        {
+          "key": "ineffa/Birgitta",
+          "before": {
+            "character": "ineffa",
+            "source": "Birgitta",
+            "meanDps": 2551.4373242522806,
+            "hits": 46.716000000000015,
+            "damagePerInstance": 4915.43281065813
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "Birgitta",
+            "meanDps": 2555.2330821397227,
+            "hits": 46.770999999999965,
+            "damagePerInstance": 4916.956605430186
+          },
+          "meanDpsChangePercent": 0.14876939564072433,
+          "damagePerInstanceChangePercent": 0.031000215662646546
+        },
+        {
+          "key": "ineffa/Birgitta (A1)",
+          "before": {
+            "character": "ineffa",
+            "source": "Birgitta (A1)",
+            "meanDps": 24674.586753951466,
+            "hits": 44.363999999999926,
+            "damagePerInstance": 50056.6406964123
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "Birgitta (A1)",
+            "meanDps": 24783.923286101737,
+            "hits": 44.43599999999997,
+            "damagePerInstance": 50196.982080951435
+          },
+          "meanDpsChangePercent": 0.44311393435094715,
+          "damagePerInstanceChangePercent": 0.2803651675115093
+        },
+        {
+          "key": "ineffa/Cleaning Mode: Carrier Frequency",
+          "before": {
+            "character": "ineffa",
+            "source": "Cleaning Mode: Carrier Frequency",
+            "meanDps": 285.13396628805083,
+            "hits": 6,
+            "damagePerInstance": 4277.009494320762
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "Cleaning Mode: Carrier Frequency",
+            "meanDps": 284.9791675755734,
+            "hits": 6,
+            "damagePerInstance": 4274.687513633601
+          },
+          "meanDpsChangePercent": -0.05428981839401548,
+          "damagePerInstanceChangePercent": -0.054289818394004374
+        },
+        {
+          "key": "ineffa/Supreme Instruction: Cyclonic Exterminator",
+          "before": {
+            "character": "ineffa",
+            "source": "Supreme Instruction: Cyclonic Exterminator",
+            "meanDps": 1113.218028116573,
+            "hits": 2.9990000000000028,
+            "damagePerInstance": 33407.6767357424
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "Supreme Instruction: Cyclonic Exterminator",
+            "meanDps": 1118.7128437252802,
+            "hits": 3,
+            "damagePerInstance": 33561.38531175841
+          },
+          "meanDpsChangePercent": 0.49359743284105306,
+          "damagePerInstanceChangePercent": 0.4600995670302144
+        },
+        {
+          "key": "ineffa/lunarcharged",
+          "before": {
+            "character": "ineffa",
+            "source": "lunarcharged",
+            "meanDps": 8605.738824083392,
+            "hits": 19.01699999999999,
+            "damagePerInstance": 40727.58553754566
+          },
+          "after": {
+            "character": "ineffa",
+            "source": "lunarcharged",
+            "meanDps": 8605.987749446496,
+            "hits": 19.03899999999999,
+            "damagePerInstance": 40681.70058564972
+          },
+          "meanDpsChangePercent": 0.0028925507523869243,
+          "damagePerInstanceChangePercent": -0.11266307906625528
+        },
+        {
+          "key": "columbina/Burst",
+          "before": {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 474.0748501811382,
+            "hits": 2,
+            "damagePerInstance": 21333.36825815122
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Burst",
+            "meanDps": 474.8770338303188,
+            "hits": 2,
+            "damagePerInstance": 21369.466522364346
+          },
+          "meanDpsChangePercent": 0.16921033648464867,
+          "damagePerInstanceChangePercent": 0.16921033648464867
+        },
+        {
+          "key": "columbina/Gravity Interference (Lunar-Charged)",
+          "before": {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Charged)",
+            "meanDps": 15348.02773438782,
+            "hits": 14,
+            "damagePerInstance": 98665.89257820742
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Gravity Interference (Lunar-Charged)",
+            "meanDps": 15398.473769176195,
+            "hits": 14,
+            "damagePerInstance": 98990.18851613268
+          },
+          "meanDpsChangePercent": 0.32868089412783075,
+          "damagePerInstanceChangePercent": 0.32868089412783075
+        },
+        {
+          "key": "columbina/Skill",
+          "before": {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 763.7228507348566,
+            "hits": 5.5680000000000005,
+            "damagePerInstance": 12344.65814765393
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Skill",
+            "meanDps": 761.0149335230859,
+            "hits": 5.536999999999997,
+            "damagePerInstance": 12369.756911157263
+          },
+          "meanDpsChangePercent": -0.3545680490200209,
+          "damagePerInstanceChangePercent": 0.20331679665104296
+        },
+        {
+          "key": "columbina/Skill (DoT)",
+          "before": {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3591.9081244976846,
+            "hits": 44,
+            "damagePerInstance": 7347.084800108901
+          },
+          "after": {
+            "character": "columbina",
+            "source": "Skill (DoT)",
+            "meanDps": 3597.6457371673328,
+            "hits": 44,
+            "damagePerInstance": 7358.82082602409
+          },
+          "meanDpsChangePercent": 0.15973717786699204,
+          "damagePerInstanceChangePercent": 0.15973717786699204
+        },
+        {
+          "key": "columbina/lunarcharged",
+          "before": {
+            "character": "columbina",
+            "source": "lunarcharged",
+            "meanDps": 8643.681007261655,
+            "hits": 18.464000000000002,
+            "damagePerInstance": 42132.327266765
+          },
+          "after": {
+            "character": "columbina",
+            "source": "lunarcharged",
+            "meanDps": 8612.192822472696,
+            "hits": 18.32299999999999,
+            "damagePerInstance": 42301.880370165534
+          },
+          "meanDpsChangePercent": -0.3642913795928515,
+          "damagePerInstanceChangePercent": 0.4024299496369954
+        },
+        {
+          "key": "sucrose/Astable Anemohypostasis Creation-6308",
+          "before": {
+            "character": "sucrose",
+            "source": "Astable Anemohypostasis Creation-6308",
+            "meanDps": 144.36430406365358,
+            "hits": 6.170999999999996,
+            "damagePerInstance": 2105.458980024118
+          },
+          "after": {
+            "character": "sucrose",
+            "source": "Astable Anemohypostasis Creation-6308",
+            "meanDps": 145.44444967962968,
+            "hits": 6.219999999999993,
+            "damagePerInstance": 2104.501683467313
+          },
+          "meanDpsChangePercent": 0.74820823816657,
+          "damagePerInstanceChangePercent": -0.045467357278750065
+        },
+        {
+          "key": "sucrose/swirl-electro",
+          "before": {
+            "character": "sucrose",
+            "source": "swirl-electro",
+            "meanDps": 492.70926078618356,
+            "hits": 6.170999999999996,
+            "damagePerInstance": 7185.842403298745
+          },
+          "after": {
+            "character": "sucrose",
+            "source": "swirl-electro",
+            "meanDps": 496.6054574852741,
+            "hits": 6.219999999999993,
+            "damagePerInstance": 7185.609513452527
+          },
+          "meanDpsChangePercent": 0.7907699345601094,
+          "damagePerInstanceChangePercent": -0.003240953991856532
+        },
+        {
+          "key": "sucrose/swirl-hydro",
+          "before": {
+            "character": "sucrose",
+            "source": "swirl-hydro",
+            "meanDps": 227.24129496600722,
+            "hits": 2.8659999999999966,
+            "damagePerInstance": 7135.9792557364535
+          },
+          "after": {
+            "character": "sucrose",
+            "source": "swirl-hydro",
+            "meanDps": 231.5675426433992,
+            "hits": 2.9209999999999963,
+            "damagePerInstance": 7134.9123032885855
+          },
+          "meanDpsChangePercent": 1.9038122793830992,
+          "damagePerInstanceChangePercent": -0.014951731355028475
+        }
+      ],
+      "medianChangePercent": 0.2623644073638465,
+      "meanChangePercent": 0.28133571550039704,
+      "newJob": "2fb8e64e93f0"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+use: pipeline
+kind: character
+name: anastasya
+source: community
+version: 7.2.54
+override:
+  id: 10000149
+shortcuts:
+  - anna
+  - 安娜
+  - 安娜丝塔夏
+docs:
+  issues:
+    - Animation frames, hitmarks, hitboxes and ICD are unmeasured assumptions; see README.md.
+    - Particle generation is unconfirmed and not modeled.
+    - Seal shortening and release window are configurable assumptions because Nanoka supplies no numeric values.
+    - The additional Polestar Field buff magnitude is unspecified by Nanoka; see polestar_bonus parameter.
+  params:
+    seal_reduction: Frames removed per qualifying input or damage event; unmeasured default 60.
+    seal_icd: Minimum frames between seal reductions; unmeasured default 6.
+    release_window: Frames to use a release after unsealing; unmeasured default 600.
+    polestar_bonus: Additional Cryo/Electro DMG bonus from A4, in percent; unknown default 0.
+abilities:
+  - name: attack
+  - name: charge
+  - name: aim
+  - name: skill
+    params:
+      hold: 1 grants Glory; 0 grants Mercy or performs an available release stage.
+  - name: burst
+  - name: low_plunge
+  - name: high_plunge

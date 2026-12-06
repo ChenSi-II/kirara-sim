@@ -21,3 +21,7 @@ Here are a few ways to help improve the quality of gcsim:
 - Use gcsim for gear, rotation, and team comparisons, while scrutinizing both expected and unexpected results. This is the best way potential issues can be spotted.
 
 gcsim is always looking for volunteers and developers. If you would like to contribute, please inquire on our [Discord](https://discord.gg/m7jvjdxx7q) and look at the [contributing guidelines](CONTRIBUTING.md).
+
+## Automated DPS runs
+
+[Remote DPS tools and rotation search](tools/dps/README.md) generate team builds, submit simulations to caomao.wiki, and preserve results. [Imported Columbina team experiments](reports/gcsim-history/README.md) include original configurations, engine versions and DPS reports.

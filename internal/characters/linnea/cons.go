@@ -15,7 +15,9 @@ func (c *char) initConstellations() {
 		c.Core.Events.Subscribe(event.OnMoondriftHarmony, func(...any) {
 			c.onMoondriftHarmony()
 		}, "linnea-harmony")
-		c.Core.Events.Subscribe(event.OnLunarReactionAttack, c.c1LunarCrystallize, "linnea-c1")
+		c.Core.Events.Subscribe(event.OnMoondriftHit, func(args ...any) {
+			c.applyFieldCatalogBonus(args[1].(*info.AttackInfo))
+		}, "linnea-c1")
 		c.Core.Events.Subscribe(event.OnApplyAttack, c.c1DirectLunarCrystallize, "linnea-c1-direct")
 	}
 	if c.Base.Cons >= 6 {
@@ -46,24 +48,16 @@ func (c *char) addFieldCatalog() {
 	}, 10*60)
 }
 
-func (c *char) c1LunarCrystallize(args ...any) {
-	atk := args[1].(*info.AttackEvent)
-	if atk.Info.AttackTag != attacks.AttackTagReactionLunarCrystallize {
-		return
-	}
-	c.applyFieldCatalogBonus(atk)
-}
-
 func (c *char) c1DirectLunarCrystallize(args ...any) {
 	atk := args[0].(*info.AttackEvent)
 	if atk.Info.AttackTag != attacks.AttackTagDirectLunarCrystallize ||
 		atk.Info.Abil == "Million Ton Crush" {
 		return
 	}
-	c.applyFieldCatalogBonus(atk)
+	c.applyFieldCatalogBonus(&atk.Info)
 }
 
-func (c *char) applyFieldCatalogBonus(atk *info.AttackEvent) {
+func (c *char) applyFieldCatalogBonus(atk *info.AttackInfo) {
 	if !c.StatusIsActive("linnea-field-catalog") || c.fieldCatalogStacks == 0 {
 		return
 	}
@@ -73,7 +67,7 @@ func (c *char) applyFieldCatalogBonus(atk *info.AttackEvent) {
 	}
 	consume = min(consume, c.fieldCatalogStacks)
 	c.fieldCatalogStacks -= consume
-	atk.Info.FlatDmg += bonusScale * c.TotalDef(false)
+	atk.FlatDmg += bonusScale * c.TotalDef(false)
 }
 
 func (c *char) consumeCatalogForMillion() float64 {

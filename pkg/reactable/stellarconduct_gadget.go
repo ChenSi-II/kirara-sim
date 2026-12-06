@@ -137,7 +137,7 @@ func (p *PolestarField) refreshBuffs() {
 					return nil
 				}
 
-				buff := stellarConductBuff[newStacks]
+				buff := stellarConductBuff[newStacks] + p.Core.StarReactions.PolestarBonus
 				p.mCryo[attributes.CryoP] = buff
 				return p.mCryo
 			},
@@ -151,7 +151,7 @@ func (p *PolestarField) refreshBuffs() {
 					return nil
 				}
 
-				buff := stellarConductBuff[newStacks]
+				buff := stellarConductBuff[newStacks] + p.Core.StarReactions.PolestarBonus
 				p.mElectro[attributes.ElectroP] = buff
 				return p.mElectro
 			},

@@ -1,0 +1,810 @@
+{
+  "sourceSha256": "880c084a894923d6ab60fa35c35663db3f332287095d8b89a0ccacf4ed16b3a7",
+  "configSha256": "a746b282bdd1d8a3b055f5e3a3506ef3fb4c70ccf24622eb1f757166f6c14582",
+  "engine": "40809965549d7c4bd898faefd0b417f40b184daf",
+  "iterations": 1000,
+  "duration": 90,
+  "dps": {
+    "min": 76851.7136999896,
+    "max": 87712.54198930105,
+    "mean": 82205.32674087014,
+    "sd": 1807.6343291576607,
+    "q1": 80972.6414063468,
+    "q2": 82214.85104662657,
+    "q3": 83427.17147077036,
+    "histogram": [
+      3,
+      9,
+      19,
+      27,
+      42,
+      64,
+      110,
+      111,
+      124,
+      129,
+      122,
+      87,
+      67,
+      45,
+      22,
+      15,
+      3,
+      1
+    ]
+  },
+  "meanTotalDamage": 7398479.406678315,
+  "characters": [
+    {
+      "id": "columbina",
+      "name": "哥伦比娅",
+      "meanDps": 22228.323526097647,
+      "meanDamage": 2000549.1173487883,
+      "teamPercent": 27.040003862725797,
+      "fieldSeconds": 8.376033333333318,
+      "actions": {
+        "burst": {
+          "min": 2,
+          "max": 3,
+          "mean": 2.000999999999997,
+          "sd": 0.03162277660168375
+        },
+        "skill": {
+          "min": 4,
+          "max": 5,
+          "mean": 4.900000000000006,
+          "sd": 0.30015011259383206
+        },
+        "swap": {
+          "min": 4,
+          "max": 5,
+          "mean": 4.454000000000001,
+          "sd": 0.4981286301068547
+        }
+      },
+      "waits": {
+        "insufficient_energy": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "insufficient_stamina": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "swap_cd": {
+          "min": 1.1333333333333333,
+          "max": 1.7,
+          "mean": 1.3900333333333328,
+          "sd": 0.28221993449215826
+        },
+        "skill_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "dash_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "burst_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        }
+      },
+      "energySources": {
+        "sources": {
+          "columbina": {
+            "min": 51.73665599999997,
+            "max": 83.19813599999998,
+            "mean": 67.19822555999997,
+            "sd": 5.485645211895811
+          },
+          "illuga": {
+            "min": 8.389727999999995,
+            "max": 8.389728000000003,
+            "mean": 8.389727999999996,
+            "sd": 2.016214537478318e-15
+          },
+          "linnea": {
+            "min": 18.876887999999987,
+            "max": 20.275176000000002,
+            "mean": 19.714462512000015,
+            "sd": 0.6856452694498351
+          },
+          "zibai": {
+            "min": 16.77945599999999,
+            "max": 16.779455999999996,
+            "mean": 16.779455999999996,
+            "sd": 1.726765907299873e-15
+          }
+        }
+      },
+      "endingEnergy": {
+        "min": 5.593152,
+        "max": 60,
+        "mean": 33.53254619999999,
+        "sd": 5.501330707052794
+      },
+      "snapshot": {
+        "hp": 37540.212070052075,
+        "def": 514.9314279,
+        "em": 254.51584608389572,
+        "er": 1.16524,
+        "cr": 1.218105,
+        "cd": 1.094405
+      },
+      "sources": [
+        {
+          "key": "Gravity Interference (Lunar-Crystallize)",
+          "label": "引力干涉·月结晶",
+          "category": "lunar_skill",
+          "meanDps": 17648.1191779851,
+          "teamPercent": 21.468340164398324,
+          "personalPercent": 79.39473778697229,
+          "meanDamageInstances": 14,
+          "pooledDamagePerInstance": 113452.1947156185
+        },
+        {
+          "key": "Skill (DoT)",
+          "label": "E 持续伤害",
+          "category": "other",
+          "meanDps": 3418.3657734232697,
+          "teamPercent": 4.158326362717023,
+          "personalPercent": 15.378423700779157,
+          "meanDamageInstances": 45,
+          "pooledDamagePerInstance": 6836.7315468465395
+        },
+        {
+          "key": "Skill",
+          "label": "E 施放伤害",
+          "category": "other",
+          "meanDps": 649.686254455196,
+          "teamPercent": 0.7903213577669422,
+          "personalPercent": 2.9227856688895937,
+          "meanDamageInstances": 4.454000000000001,
+          "pooledDamagePerInstance": 13127.92162123207
+        },
+        {
+          "key": "Burst",
+          "label": "Q 直接伤害",
+          "category": "other",
+          "meanDps": 512.1523202341145,
+          "teamPercent": 0.6230159778435466,
+          "personalPercent": 2.3040528433591088,
+          "meanDamageInstances": 2.000999999999997,
+          "pooledDamagePerInstance": 23035.33674216411
+        }
+      ]
+    },
+    {
+      "id": "zibai",
+      "name": "兹白",
+      "meanDps": 36595.27382189036,
+      "meanDamage": 3293574.6439701323,
+      "teamPercent": 44.51691304293088,
+      "fieldSeconds": 64.17586666666669,
+      "actions": {
+        "attack": {
+          "min": 64,
+          "max": 64,
+          "mean": 64,
+          "sd": 0
+        },
+        "skill": {
+          "min": 20,
+          "max": 20,
+          "mean": 20,
+          "sd": 0
+        },
+        "swap": {
+          "min": 3,
+          "max": 4,
+          "mean": 3.8999999999999995,
+          "sd": 0.300150112593832
+        }
+      },
+      "waits": {
+        "insufficient_energy": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "insufficient_stamina": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "swap_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "skill_cd": {
+          "min": 0,
+          "max": 3.1999999999999997,
+          "mean": 0.40920000000000073,
+          "sd": 0.9355589936666903
+        },
+        "dash_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "burst_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        }
+      },
+      "energySources": {
+        "sources": {
+          "columbina": {
+            "min": 21.60000000000001,
+            "max": 33.80000000000001,
+            "mean": 27.364200000000007,
+            "sd": 2.0753470614394662
+          },
+          "illuga": {
+            "min": 21.600000000000023,
+            "max": 21.600000000000023,
+            "mean": 21.600000000000023,
+            "sd": 0
+          },
+          "linnea": {
+            "min": 70.20000000000002,
+            "max": 73.80000000000001,
+            "mean": 71.52840000000005,
+            "sd": 1.7379913849193998
+          },
+          "na-ca-on-hit": {
+            "min": 9,
+            "max": 26,
+            "mean": 16.060000000000016,
+            "sd": 2.2193073976638114
+          },
+          "zibai": {
+            "min": 72,
+            "max": 72,
+            "mean": 72,
+            "sd": 0
+          }
+        }
+      },
+      "endingEnergy": {
+        "min": 60,
+        "max": 60,
+        "mean": 60,
+        "sd": 0
+      },
+      "snapshot": {
+        "hp": 17699.435971400002,
+        "def": 3375.290006281766,
+        "em": 219.25400000000002,
+        "er": 1,
+        "cr": 0.347585,
+        "cd": 2.100405
+      },
+      "sources": [
+        {
+          "key": "Spirit Steed's Stride 2",
+          "label": "灵驹飞踏·第二段",
+          "category": "lunar_skill",
+          "meanDps": 13207.865152197934,
+          "teamPercent": 16.066921300406875,
+          "personalPercent": 36.091723801496265,
+          "meanDamageInstances": 15.899999999999993,
+          "pooledDamagePerInstance": 74761.50086149777
+        },
+        {
+          "key": "lunarcrystallize",
+          "label": "独立 lunarcrystallize 反应条目",
+          "category": "reaction",
+          "meanDps": 10622.174433206887,
+          "teamPercent": 12.921515982401473,
+          "personalPercent": 29.026082670962204,
+          "meanDamageInstances": 38.409999999999975,
+          "pooledDamagePerInstance": 24889.2397549758
+        },
+        {
+          "key": "Spirit Steed's Stride 1",
+          "label": "灵驹飞踏·第一段",
+          "category": "other",
+          "meanDps": 3467.3060560255394,
+          "teamPercent": 4.217860561463707,
+          "personalPercent": 9.47473729230982,
+          "meanDamageInstances": 15.899999999999993,
+          "pooledDamagePerInstance": 19626.260694484194
+        },
+        {
+          "key": "Lunar Phase Fourth-Hit Additional DMG",
+          "label": "第四击追加伤害",
+          "category": "lunar_skill",
+          "meanDps": 3088.139154907424,
+          "teamPercent": 3.7566168487377225,
+          "personalPercent": 8.43862835932704,
+          "meanDamageInstances": 16,
+          "pooledDamagePerInstance": 17370.78274635426
+        },
+        {
+          "key": "Lunar Phase Normal 4-1",
+          "label": "强化普攻 4-1",
+          "category": "other",
+          "meanDps": 1889.7212640008522,
+          "teamPercent": 2.2987820119706877,
+          "personalPercent": 5.1638396619141265,
+          "meanDamageInstances": 16,
+          "pooledDamagePerInstance": 10629.682110004795
+        },
+        {
+          "key": "Lunar Phase Normal 1-1",
+          "label": "强化普攻 1-1",
+          "category": "other",
+          "meanDps": 1289.83098265773,
+          "teamPercent": 1.5690357715182741,
+          "personalPercent": 3.5245834993211225,
+          "meanDamageInstances": 16,
+          "pooledDamagePerInstance": 7255.299277449731
+        },
+        {
+          "key": "Lunar Phase Normal 2-1",
+          "label": "强化普攻 2-1",
+          "category": "other",
+          "meanDps": 1233.9210822582884,
+          "teamPercent": 1.50102326841652,
+          "personalPercent": 3.37180448017358,
+          "meanDamageInstances": 16,
+          "pooledDamagePerInstance": 6940.806087702872
+        },
+        {
+          "key": "Lunar Phase Normal 3-2",
+          "label": "强化普攻 3-2",
+          "category": "other",
+          "meanDps": 898.9078556209643,
+          "teamPercent": 1.0934910075286557,
+          "personalPercent": 2.4563495821781784,
+          "meanDamageInstances": 16,
+          "pooledDamagePerInstance": 5056.356687867924
+        },
+        {
+          "key": "Lunar Phase Normal 3-1",
+          "label": "强化普攻 3-1",
+          "category": "other",
+          "meanDps": 897.4078410148122,
+          "teamPercent": 1.0916662904870456,
+          "personalPercent": 2.4522506523178564,
+          "meanDamageInstances": 16,
+          "pooledDamagePerInstance": 5047.919105708319
+        }
+      ]
+    },
+    {
+      "id": "illuga",
+      "name": "叶洛亚",
+      "meanDps": 4434.866418784155,
+      "meanDamage": 399137.97769057396,
+      "teamPercent": 5.394865022267792,
+      "fieldSeconds": 12.103299999999999,
+      "actions": {
+        "burst": {
+          "min": 4,
+          "max": 5,
+          "mean": 4.452999999999991,
+          "sd": 0.49803517851557355
+        },
+        "skill": {
+          "min": 4,
+          "max": 5,
+          "mean": 4.454000000000001,
+          "sd": 0.4981286301068547
+        },
+        "swap": {
+          "min": 4,
+          "max": 4,
+          "mean": 4,
+          "sd": 0
+        }
+      },
+      "waits": {
+        "insufficient_energy": {
+          "min": 0,
+          "max": 3.8,
+          "mean": 1.9878666666666684,
+          "sd": 1.7071804313033305
+        },
+        "insufficient_stamina": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "swap_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "skill_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "dash_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "burst_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        }
+      },
+      "energySources": {
+        "sources": {
+          "columbina": {
+            "min": 28.012799999999995,
+            "max": 43.41983999999999,
+            "mean": 35.531785680000034,
+            "sd": 2.5959170400275964
+          },
+          "illuga": {
+            "min": 63.02879999999999,
+            "max": 63.028800000000004,
+            "mean": 63.02879999999999,
+            "sd": 6.027981417906388e-15
+          },
+          "linnea": {
+            "min": 91.39175999999998,
+            "max": 103.99752000000001,
+            "mean": 96.30800640000005,
+            "sd": 3.0608633244971775
+          },
+          "zibai": {
+            "min": 75.63455999999996,
+            "max": 75.63456,
+            "mean": 75.63456,
+            "sd": 9.962726346684387e-15
+          }
+        }
+      },
+      "endingEnergy": {
+        "min": 43.06968,
+        "max": 60,
+        "mean": 51.71828496000002,
+        "sd": 7.598555956470091
+      },
+      "snapshot": {
+        "hp": 16742.4064649,
+        "def": 813.5656577999999,
+        "em": 1074.147,
+        "er": 1.7508,
+        "cr": 0.05,
+        "cd": 0.5
+      },
+      "sources": [
+        {
+          "key": "lunarcrystallize",
+          "label": "独立 lunarcrystallize 反应条目",
+          "category": "reaction",
+          "meanDps": 2952.945443996105,
+          "teamPercent": 3.592158271330105,
+          "personalPercent": 66.58476637512055,
+          "meanDamageInstances": 11.57400000000002,
+          "pooledDamagePerInstance": 22962.25073091835
+        },
+        {
+          "key": "Shadowless Reflection",
+          "label": "Q 鉴照无影直接伤害",
+          "category": "other",
+          "meanDps": 959.664866731897,
+          "teamPercent": 1.167399856893676,
+          "personalPercent": 21.639092953672204,
+          "meanDamageInstances": 4.300999999999999,
+          "pooledDamagePerInstance": 20081.338759793245
+        },
+        {
+          "key": "Dawnbearing Songbird",
+          "label": "E 衔莺破晓",
+          "category": "other",
+          "meanDps": 522.2561080561503,
+          "teamPercent": 0.6353068940440079,
+          "personalPercent": 11.776140671207182,
+          "meanDamageInstances": 4.452999999999991,
+          "pooledDamagePerInstance": 10555.367106457134
+        }
+      ]
+    },
+    {
+      "id": "linnea",
+      "name": "莉奈娅",
+      "meanDps": 18946.86297409776,
+      "meanDamage": 1705217.6676687982,
+      "teamPercent": 23.048218072075276,
+      "fieldSeconds": 5.344799999999998,
+      "actions": {
+        "skill": {
+          "min": 4,
+          "max": 5,
+          "mean": 4.454000000000001,
+          "sd": 0.4981286301068547
+        },
+        "swap": {
+          "min": 4,
+          "max": 5,
+          "mean": 4.454000000000001,
+          "sd": 0.4981286301068547
+        }
+      },
+      "waits": {
+        "insufficient_energy": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "insufficient_stamina": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "swap_cd": {
+          "min": 0.8,
+          "max": 1,
+          "mean": 0.8907999999999999,
+          "sd": 0.09962572602137101
+        },
+        "skill_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "dash_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "burst_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        }
+      },
+      "energySources": {
+        "sources": {
+          "columbina": {
+            "min": 19.33276933039997,
+            "max": 30.04416855399996,
+            "mean": 24.712765530682766,
+            "sd": 1.8593111709089678
+          },
+          "illuga": {
+            "min": 28.215393076800012,
+            "max": 28.215393076800012,
+            "mean": 28.215393076800012,
+            "sd": 0
+          },
+          "linnea": {
+            "min": 63.48463442280003,
+            "max": 68.18719993560002,
+            "mean": 64.66968093202568,
+            "sd": 2.0426933721273675
+          },
+          "zibai": {
+            "min": 56.430786153600025,
+            "max": 56.430786153600025,
+            "mean": 56.430786153600025,
+            "sd": 0
+          }
+        }
+      },
+      "endingEnergy": {
+        "min": 60,
+        "max": 60,
+        "mean": 60,
+        "sd": 0
+      },
+      "snapshot": {
+        "hp": 14674.69552967,
+        "def": 2301.5069216779143,
+        "em": 159.25400000000002,
+        "er": 1.3062681980000002,
+        "cr": 0.850585,
+        "cd": 1.094405
+      },
+      "sources": [
+        {
+          "key": "lunarcrystallize",
+          "label": "独立 lunarcrystallize 反应条目",
+          "category": "reaction",
+          "meanDps": 9838.179972229687,
+          "teamPercent": 11.967813233370954,
+          "personalPercent": 51.92511280458119,
+          "meanDamageInstances": 41.79100000000007,
+          "pooledDamagePerInstance": 21187.245997958184
+        },
+        {
+          "key": "Heavy Overdrive Hammer",
+          "label": "露米加力重锤",
+          "category": "lunar_skill",
+          "meanDps": 4869.587132854377,
+          "teamPercent": 5.923688069757842,
+          "personalPercent": 25.70128437362737,
+          "meanDamageInstances": 16,
+          "pooledDamagePerInstance": 27391.427622305873
+        },
+        {
+          "key": "Lumi Pound-Pound Pummeler",
+          "label": "露米捶捶乱打",
+          "category": "other",
+          "meanDps": 4239.095869013685,
+          "teamPercent": 5.156716768946468,
+          "personalPercent": 22.373602821791394,
+          "meanDamageInstances": 83.69599999999996,
+          "pooledDamagePerInstance": 4558.3854450778035
+        }
+      ]
+    }
+  ],
+  "groupMeanDps": {
+    "reaction": 23413.29984943268,
+    "lunar_skill": 38813.71061794484,
+    "other": 19978.3162734925
+  },
+  "lunarSkillClassification": {
+    "Gravity Interference (Lunar-Crystallize)": [
+      "10000125",
+      "11252_9"
+    ],
+    "Spirit Steed's Stride 2": [
+      "10000126",
+      "11262_9"
+    ],
+    "Lunar Phase Fourth-Hit Additional DMG": [
+      "10000126",
+      "11262_10"
+    ],
+    "Heavy Overdrive Hammer": [
+      "10000130",
+      "11302_3"
+    ]
+  },
+  "columbinaStaticCritRateParts": {
+    "base": 0.05,
+    "ascension": 0.192,
+    "weapon": 0.36752,
+    "artifacts": 0.608585
+  },
+  "elements": {
+    "geo": {
+      "min": 72342.90779352696,
+      "max": 83047.16098148716,
+      "mean": 77625.1223927575,
+      "sd": 1783.4700623034023
+    },
+    "hydro": {
+      "min": 4508.805906462624,
+      "max": 4978.726644384801,
+      "mean": 4580.204348112579,
+      "sd": 78.96178407124665
+    }
+  },
+  "reactionCounts": [
+    {},
+    {
+      "sources": {
+        "lunarcrystallize": {
+          "min": 33,
+          "max": 36,
+          "mean": 33.95900000000003,
+          "sd": 1.2864579176848239
+        }
+      }
+    },
+    {
+      "sources": {
+        "lunarcrystallize": {
+          "min": 7,
+          "max": 9,
+          "mean": 8.151000000000002,
+          "sd": 0.36101153628288585
+        }
+      }
+    },
+    {
+      "sources": {
+        "lunarcrystallize": {
+          "min": 38,
+          "max": 41,
+          "mean": 39.260000000000026,
+          "sd": 0.8735921034230808
+        }
+      }
+    }
+  ],
+  "targetAuraUptime": [
+    {
+      "sources": {
+        "hydro": {
+          "min": 58.24074074074074,
+          "max": 66.42592592592592,
+          "mean": 63.565722222222234,
+          "sd": 2.261810887426159
+        }
+      }
+    }
+  ],
+  "tenSecondIntervals": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "meanDps": 40889.15566730106
+    },
+    {
+      "start": 10.0,
+      "end": 20.0,
+      "meanDps": 111573.56571577105
+    },
+    {
+      "start": 20.0,
+      "end": 30.0,
+      "meanDps": 76612.4748381656
+    },
+    {
+      "start": 30.0,
+      "end": 40.0,
+      "meanDps": 84949.91554750167
+    },
+    {
+      "start": 40.0,
+      "end": 50.0,
+      "meanDps": 69054.85664649992
+    },
+    {
+      "start": 50.0,
+      "end": 60.0,
+      "meanDps": 92105.92746157889
+    },
+    {
+      "start": 60.0,
+      "end": 70.0,
+      "meanDps": 67814.88985400886
+    },
+    {
+      "start": 70.0,
+      "end": 80.0,
+      "meanDps": 101065.97618910212
+    },
+    {
+      "start": 80.0,
+      "end": 90.0,
+      "meanDps": 95781.17874790101
+    }
+  ],
+  "notes": [
+    "Shares are ratios of mean damage, not a decomposition of median DPS or marginal support value.",
+    "Lunar skill classification uses local skill tags; server source labels are retained.",
+    "Per-instance damage is pooled damage / pooled instances, including crit and buff variation.",
+    "Time curves use mean damage buckets; snapshots do not describe dynamic buff uptime."
+  ]
+}

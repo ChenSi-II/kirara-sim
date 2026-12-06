@@ -36,6 +36,9 @@ func doStarDiffusionAttack(
 	durability info.Durability,
 	pattern info.AttackPattern,
 ) {
+	if c.StarReactions.DiffusionBaseMultiplier > 0 {
+		mult *= c.StarReactions.DiffusionBaseMultiplier
+	}
 	contributions := make([]starContribution, 0, len(c.Player.Chars()))
 	ai := info.AttackInfo{
 		DamageSrc:               target.Key(),

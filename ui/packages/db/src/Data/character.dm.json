@@ -2173,6 +2173,22 @@
         "attack": 11261,
         "burst_energy_cost": 60
       }
+    },
+    "anastasya": {
+      "id": 10000149,
+      "key": "anastasya",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_LADY",
+      "region": "ASSOC_TYPE_SNEZHNAYA_STAR",
+      "element": "Ice",
+      "weapon_class": "WEAPON_BOW",
+      "icon_name": "UI_AvatarIcon_Anastasya",
+      "skill_details": {
+        "attack": 11491,
+        "skill": 11492,
+        "burst": 11495,
+        "burst_energy_cost": 50
+      }
     }
   }
 }

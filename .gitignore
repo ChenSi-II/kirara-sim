@@ -59,3 +59,6 @@ server_darwin_amd64
 server_linux_arm64
 server_linux_amd64
 .venv
+
+# New remote DPS experiments; curated historical records live in reports/gcsim-history.
+/.gcsim-runs/

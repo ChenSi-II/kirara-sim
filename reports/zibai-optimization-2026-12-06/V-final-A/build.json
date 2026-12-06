@@ -1,0 +1,79 @@
+{
+  "build": {
+    "z": {
+      "name": "zibai",
+      "weapon": "fluteofezpitzal",
+      "set": "nightoftheskysunveiling",
+      "mains": [
+        "def",
+        "def",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 15,
+        "cd": 9,
+        "def%": 8
+      }
+    },
+    "l": {
+      "name": "linnea",
+      "weapon": "covenantoffrostandsnow",
+      "set": "aubadeofmorningstarandmoon",
+      "mains": [
+        "def",
+        "def",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 18,
+        "cd": 6,
+        "def%": 8
+      }
+    },
+    "c": {
+      "name": "columbina",
+      "weapon": "sacrificialjade",
+      "set": "aubadeofmorningstarandmoon",
+      "mains": [
+        "hp",
+        "hp",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 4,
+        "cd": 20,
+        "em": 8
+      }
+    },
+    "i": {
+      "name": "illuga",
+      "weapon": "dragonsbane",
+      "set": "silkenmoonsserenade",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "em": 12,
+        "er": 20
+      }
+    }
+  },
+  "rotation": {
+    "zibaiQ": true
+  },
+  "iterations": 5000,
+  "rollValues": {
+    "cr": 0.03305,
+    "cd": 0.0661,
+    "def%": 0.06199,
+    "hp%": 0.04959,
+    "atk%": 0.04959,
+    "er": 0.05508,
+    "em": 19.8135,
+    "def": 19.675,
+    "hp": 253.94,
+    "atk": 16.535
+  }
+}

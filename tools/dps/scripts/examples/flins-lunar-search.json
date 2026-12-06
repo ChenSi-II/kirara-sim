@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "name": "菲林斯／伊涅芙／哥伦比娅／砂糖：E/Q 就绪才执行",
+  "team": ["flins", "ineffa", "columbina", "sucrose"],
+  "fixedLast": "flins",
+  "actionPolicy": { "skill": "ready", "burst": "ready" },
+  "notes": "固定配装，搜索辅助顺序、辅助爆发取舍、菲林斯战技／爆发时机和普攻段数。E/Q 在各自位置检查引擎 .ready，不满足就跳过；每轮末尾 wait(1)。条件版尚待真实模拟验证，旧版无条件评分不可复用。",
+  "baseline": {
+    "order": ["ineffa", "columbina", "sucrose", "flins"],
+    "choices": { "ineffa": 0, "columbina": 0, "sucrose": 0, "flins": 0 }
+  },
+  "seeds": [
+    { "order": ["ineffa", "columbina", "sucrose", "flins"], "choices": { "ineffa": 1, "columbina": 1, "sucrose": 0, "flins": 0 } },
+    { "order": ["columbina", "ineffa", "sucrose", "flins"], "choices": { "ineffa": 1, "columbina": 0, "sucrose": 0, "flins": 2 } }
+  ],
+  "blocks": {
+    "ineffa": [
+      { "label": "战技→爆发", "actions": ["skill", "burst"] },
+      { "label": "仅战技", "actions": ["skill"] },
+      { "label": "爆发→战技", "actions": ["burst", "skill"] },
+      { "label": "战技→普攻→爆发", "actions": ["skill", "attack", "burst"] }
+    ],
+    "columbina": [
+      { "label": "战技→爆发", "actions": ["skill", "burst"] },
+      { "label": "仅战技", "actions": ["skill"] },
+      { "label": "爆发→战技", "actions": ["burst", "skill"] },
+      { "label": "战技→普攻→爆发", "actions": ["skill", "attack", "burst"] }
+    ],
+    "sucrose": [
+      { "label": "仅战技", "actions": ["skill"] },
+      { "label": "战技→爆发", "actions": ["skill", "burst"] },
+      { "label": "普攻→战技→普攻", "actions": ["attack", "skill", "attack"] },
+      { "label": "战技→三段普攻", "actions": ["skill", "attack:3"] }
+    ],
+    "flins": [
+      { "label": "E N3 E Q N3 E N3 E N3", "actions": ["skill", "attack:3", "skill", "burst", "attack:3", "skill", "attack:3", "skill", "attack:3"] },
+      { "label": "E N5 E Q N5 E N5", "actions": ["skill", "attack:5", "skill", "burst", "attack:5", "skill", "attack:5"] },
+      { "label": "E N3 E Q N3 E N3", "actions": ["skill", "attack:3", "skill", "burst", "attack:3", "skill", "attack:3"] },
+      { "label": "Q E N3 E N3 E N3", "actions": ["burst", "skill", "attack:3", "skill", "attack:3", "skill", "attack:3"] },
+      { "label": "E Q N3 E N3 E N3", "actions": ["skill", "burst", "attack:3", "skill", "attack:3", "skill", "attack:3"] },
+      { "label": "E N3 E Q N5 E N5 E N5", "actions": ["skill", "attack:3", "skill", "burst", "attack:5", "skill", "attack:5", "skill", "attack:5"] }
+    ]
+  },
+  "quality": {
+    "maxEnergyWaitRatio": 0.2,
+    "minSkillCasts": { "flins": 3, "ineffa": 2, "columbina": 2, "sucrose": 2 },
+    "minBurstCasts": { "flins": 2 }
+  }
+}

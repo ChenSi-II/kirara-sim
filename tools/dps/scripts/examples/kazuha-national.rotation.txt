@@ -1,0 +1,10 @@
+xingqiu skill, burst, attack;
+bennett burst, skill;
+kazuha skill, burst;
+xiangling burst, skill;
+bennett attack:3, skill;
+xiangling attack:3;
+xingqiu attack:3;
+bennett attack:3, skill;
+xiangling attack:3;
+kazuha attack:3;

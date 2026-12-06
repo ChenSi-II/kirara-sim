@@ -1,0 +1,36 @@
+{
+  "startedAt": "2026-09-28T21:55:32.004Z",
+  "requests": [
+    {
+      "method": "POST",
+      "elapsedMs": 26,
+      "status": "queued"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 35,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 5035,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 28,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 40,
+      "status": "running"
+    },
+    {
+      "method": "GET",
+      "elapsedMs": 5069,
+      "status": "done"
+    }
+  ],
+  "elapsedMs": 14251
+}

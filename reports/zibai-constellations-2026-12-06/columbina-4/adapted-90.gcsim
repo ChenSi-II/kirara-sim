@@ -1,0 +1,34 @@
+options iteration=2000 workers=4 duration=90 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;
+zibai char lvl=90/90 cons=0 talent=10,10,10;
+zibai add weapon="fluteofezpitzal" refine=5 lvl=90/90;
+zibai add set="nightoftheskysunveiling" count=4;
+zibai add stats atk=311.000000 cd=1.084700 cr=0.561850 def%=1.661920 hp=4780.000000;
+linnea char lvl=90/90 cons=0 talent=10,10,10;
+linnea add weapon="covenantoffrostandsnow" refine=5 lvl=90/90;
+linnea add set="aubadeofmorningstarandmoon" count=4;
+linnea add stats atk=311.000000 cd=1.018600 cr=0.594900 def%=1.661920 hp=4780.000000;
+columbina char lvl=90/90 cons=4 talent=10,10,10;
+columbina add weapon="sacrificialjade" refine=5 lvl=90/90;
+columbina add set="aubadeofmorningstarandmoon" count=4;
+columbina add stats atk=311.000000 cd=1.944000 cr=0.132200 em=118.881000 hp=4780.000000 hp%=1.031180;
+illuga char lvl=90/90 cons=6 talent=10,10,10;
+illuga add weapon="frostbreath" refine=5 lvl=90/90;
+illuga add set="silkenmoonsserenade" count=4;
+illuga add stats atk=311.000000 cr=0.429650 em=797.262000 er=0.385560 hp=4780.000000;
+active columbina;
+while 1 {
+  columbina skill;
+  if .columbina.burst.ready { columbina burst; }
+  linnea skill[taps=5];
+  illuga skill;
+  if .illuga.burst.ready { illuga burst; }
+  zibai skill;
+  if .zibai.burst.ready { zibai burst; }
+  zibai attack:4, skill;
+  if .zibai.burst.ready { zibai burst; }
+  zibai attack:4, skill;
+  zibai attack:4, skill;
+  zibai attack:4, skill;
+  wait(1);
+}

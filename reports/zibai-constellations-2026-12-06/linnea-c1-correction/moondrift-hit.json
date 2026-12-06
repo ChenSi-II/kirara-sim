@@ -1,0 +1,88 @@
+{
+  "binarySha256": "9c7d5596714710243c0ede2400443efc9524001bc0aefbad156aee36eefeed64",
+  "config": "linnea-1/adapted-90.gcsim",
+  "seed": "1027758545016219108",
+  "frame": 912,
+  "contributors": [
+    {
+      "character": "columbina",
+      "base_damage_bonus": 0.35000000000000003,
+      "cd": 2.7439999999999998,
+      "contrib_map": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "cr": 0.89172,
+      "crit": true,
+      "damage": 47400.131939829655,
+      "elevation": 0,
+      "em": 478.881,
+      "flat_dmg": 2162.4014197477572,
+      "mult": 0.6,
+      "react_bonus": 1.2000000000000002,
+      "target": 1
+    },
+    {
+      "character": "zibai",
+      "base_damage_bonus": 0.35000000000000003,
+      "cd": 2.2687,
+      "contrib_map": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "cr": 1.0118500000000001,
+      "crit": true,
+      "damage": 35358.57296714819,
+      "elevation": 0,
+      "em": 484.1600946498505,
+      "flat_dmg": 2162.4014197477572,
+      "mult": 0.3,
+      "react_bonus": 0.6000000000000001,
+      "target": 1
+    },
+    {
+      "character": "linnea",
+      "base_damage_bonus": 0.35000000000000003,
+      "cd": 1.8186,
+      "contrib_map": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "cr": 0.9369,
+      "crit": true,
+      "damage": 31964.70203566171,
+      "elevation": 0,
+      "em": 280,
+      "flat_dmg": 2162.4014197477572,
+      "mult": 0.05,
+      "react_bonus": 1.2000000000000002,
+      "target": 1
+    },
+    {
+      "character": "illuga",
+      "base_damage_bonus": 0.35000000000000003,
+      "cd": 0.5,
+      "contrib_map": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "cr": 0.47964999999999997,
+      "crit": false,
+      "damage": 13468.15294917224,
+      "elevation": 0,
+      "em": 1013.262,
+      "flat_dmg": 2162.4014197477572,
+      "mult": 0.05,
+      "react_bonus": 0.6000000000000001,
+      "target": 1
+    }
+  ]
+}

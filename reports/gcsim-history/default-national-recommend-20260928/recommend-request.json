@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "cat1-ea69a7feecbabd4b",
+  "simulatorVersion": "40809965549d7c4bd898faefd0b417f40b184daf",
+  "characters": [
+    "kazuha",
+    "bennett",
+    "xiangling",
+    "xingqiu"
+  ],
+  "baseConfig": "options iteration=100 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nkazuha char lvl=90/90 cons=0 talent=9,9,9;\nkazuha add weapon=\"xiphosmoonlight\" refine=5 lvl=90/90;\nkazuha add set=\"viridescentvenerer\" count=4;\nkazuha add stats atk=311 em=718.008 hp=4780;\n\nbennett char lvl=90/90 cons=0 talent=9,9,9;\nbennett add weapon=\"thealleyflash\" refine=5 lvl=90/90;\nbennett add set=\"noblesseoblige\" count=4;\nbennett add stats atk=311 cr=0.608585 er=1.01372 hp=4780 hp%=0.76333;\n\nxiangling char lvl=90/90 cons=0 talent=9,9,9;\nxiangling add weapon=\"wavebreakersfin\" refine=5 lvl=90/90;\nxiangling add set=\"emblemofseveredfate\" count=4;\nxiangling add stats atk=311 atk%=0.148665 cd=0.39627 cr=0.608585 em=59.4405 er=1.01372 hp=4780 pyro%=0.466;\n\nxingqiu char lvl=90/90 cons=0 talent=9,9,9;\nxingqiu add weapon=\"sacrificialsword\" refine=5 lvl=90/90;\nxingqiu add set=\"emblemofseveredfate\" count=4;\nxingqiu add stats atk=311 atk%=0.19822 cd=0.39627 cr=0.608585 er=1.01372 hp=4780 hydro%=0.466;\n"
+}

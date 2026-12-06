@@ -9,6 +9,7 @@ func TestIsStarReactionAvatar(t *testing.T) {
 		subID int32
 		want  bool
 	}{
+		{name: "Anastasya", id: 10000149, want: true},
 		{name: "avatar 10000150", id: 10000150, want: true},
 		{name: "avatar 10000133", id: 10000133, want: true},
 		{name: "cryo lumine placeholder", id: 10000007, subID: 705, want: true},

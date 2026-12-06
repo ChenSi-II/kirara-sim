@@ -1,0 +1,665 @@
+{
+  "phase": "screen",
+  "stopReason": "本地墙钟预算耗尽；已提交任务仍由服务器执行",
+  "submittedJobs": 22,
+  "usedSeconds": 300.03,
+  "settings": {
+    "maxCandidates": 24,
+    "maxSeconds": 300,
+    "beamWidth": 3,
+    "finalists": 3,
+    "screenIterations": 1000,
+    "confirmIterations": 1000,
+    "validationIterations": 1000,
+    "maxJobs": 29
+  },
+  "baseConfigSha256": "dfc0ad26362cf5b17bb1fcdd88c78e53b47b28940a4c2019b188cf713f129ac9",
+  "catalogVersion": "cat1-ea69a7feecbabd4b",
+  "simulatorVersion": "40809965549d7c4bd898faefd0b417f40b184daf",
+  "profile": "菲林斯／伊涅芙／哥伦比娅／砂糖：顺序循环搜索",
+  "screen": [
+    {
+      "key": "7ac654529c0ae470165ef031e78a59d0addcf8ca1ba2ed676eaeae4b58c7f6ee",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 0,
+          "columbina": 0,
+          "sucrose": 0,
+          "flins": 0
+        }
+      },
+      "meanDps": 46648.30424669289,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.99 次，少于 2",
+          "sucrose skill 平均 2.00 次，少于 2",
+          "能量等待占比 53.7% 超限"
+        ],
+        "energyWait": 48.30109999999998,
+        "energyWaitRatio": 0.5366788888888886,
+        "stderr": 151.20969585067948,
+        "lowerBound": 46345.88485499153
+      }
+    },
+    {
+      "key": "83d3fc650a867f4de1295ee4a72311fbaeb787677c469be457b89eed108d8df6",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 0
+        }
+      },
+      "meanDps": 84177.10259152165,
+      "quality": {
+        "eligible": true,
+        "reasons": [],
+        "energyWait": 0,
+        "energyWaitRatio": 0,
+        "stderr": 12.91815016988501,
+        "lowerBound": 84151.26629118188
+      }
+    },
+    {
+      "key": "b4e6cf3cbaa518c17821cd4853067987b6a0f8ef9a196f08ed3c8fc06cedfb94",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "columbina",
+          "ineffa",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 0,
+          "sucrose": 0,
+          "flins": 2
+        }
+      },
+      "meanDps": 29484.58155464313,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.52 次，少于 2",
+          "ineffa skill 平均 1.52 次，少于 2",
+          "sucrose skill 平均 1.52 次，少于 2",
+          "能量等待占比 72.0% 超限"
+        ],
+        "energyWait": 64.84499999999994,
+        "energyWaitRatio": 0.7204999999999994,
+        "stderr": 255.59076987597055,
+        "lowerBound": 28973.400014891187
+      }
+    },
+    {
+      "key": "130e92df7cbac87f8891a13eed2134ca830d05cfb0dc2dffd953bcbcc081a9f8",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 1
+        }
+      },
+      "meanDps": 84440.0665379027,
+      "quality": {
+        "eligible": true,
+        "reasons": [],
+        "energyWait": 0,
+        "energyWaitRatio": 0,
+        "stderr": 13.043404857591543,
+        "lowerBound": 84413.97972818752
+      }
+    },
+    {
+      "key": "feec712a2f6f6acf7247d2f509b60eadf61219f681d193a5b300453ff63ac717",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 0,
+          "columbina": 0,
+          "sucrose": 0,
+          "flins": 1
+        }
+      },
+      "meanDps": 47558.42393820237,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.99 次，少于 2",
+          "sucrose skill 平均 2.00 次，少于 2",
+          "能量等待占比 55.6% 超限"
+        ],
+        "energyWait": 50.06966666666667,
+        "energyWaitRatio": 0.5563296296296296,
+        "stderr": 155.8407887829523,
+        "lowerBound": 47246.74236063647
+      }
+    },
+    {
+      "key": "4899f7b5317eba190723fed013950004f77b29dbe1b0c4733c8c4c148c92f79e",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 0,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 1
+        }
+      },
+      "meanDps": 67581.49034678383,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "能量等待占比 36.6% 超限"
+        ],
+        "energyWait": 32.93013333333339,
+        "energyWaitRatio": 0.365890370370371,
+        "stderr": 210.1027467144166,
+        "lowerBound": 67161.284853355
+      }
+    },
+    {
+      "key": "43e973ed591426f6a3d02311ae9c15bad3b55ec65d78e8d9cee306eb6cd84235",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 0,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 0
+        }
+      },
+      "meanDps": 71770.58131179848,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "能量等待占比 29.4% 超限"
+        ],
+        "energyWait": 26.418566666666674,
+        "energyWaitRatio": 0.2935396296296297,
+        "stderr": 217.05246472406924,
+        "lowerBound": 71336.47638235035
+      }
+    },
+    {
+      "key": "fd12f798749f5c99011911befabce5d5a1267b25640866fe12de7a4d5de55346",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 0,
+          "sucrose": 0,
+          "flins": 1
+        }
+      },
+      "meanDps": 41038.23509961615,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.88 次，少于 2",
+          "sucrose skill 平均 1.88 次，少于 2",
+          "能量等待占比 62.8% 超限"
+        ],
+        "energyWait": 56.55295000000006,
+        "energyWaitRatio": 0.6283661111111117,
+        "stderr": 174.89875440023764,
+        "lowerBound": 40688.43759081567
+      }
+    },
+    {
+      "key": "0db15fe2f5f0d0ea733bce6721235e192435b8e0893483cc984efb81a9856608",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 0,
+          "sucrose": 0,
+          "flins": 0
+        }
+      },
+      "meanDps": 41826.69811373541,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.91 次，少于 2",
+          "sucrose skill 平均 1.91 次，少于 2",
+          "能量等待占比 60.8% 超限"
+        ],
+        "energyWait": 54.71968333333332,
+        "energyWaitRatio": 0.6079964814814813,
+        "stderr": 173.64766841979485,
+        "lowerBound": 41479.40277689582
+      }
+    },
+    {
+      "key": "6feb8f38531cb0d4a6f89cfe2291406ffb7c6f10f6b0103bbb75f98f695003a6",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 1,
+          "sucrose": 1,
+          "flins": 1
+        }
+      },
+      "meanDps": 30884.32436440171,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.08 次，少于 2",
+          "能量等待占比 76.7% 超限"
+        ],
+        "energyWait": 68.98920000000005,
+        "energyWaitRatio": 0.7665466666666673,
+        "stderr": 145.78001995395218,
+        "lowerBound": 30592.764324493804
+      }
+    },
+    {
+      "key": "fb1772c15100f66fc33dd0cc4f636daf870dd0a1b169c93a9e5df00322d82e0a",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 1,
+          "sucrose": 1,
+          "flins": 0
+        }
+      },
+      "meanDps": 32106.14480845602,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.12 次，少于 2",
+          "能量等待占比 75.5% 超限"
+        ],
+        "energyWait": 67.90866666666669,
+        "energyWaitRatio": 0.754540740740741,
+        "stderr": 171.52560580777157,
+        "lowerBound": 31763.093596840477
+      }
+    },
+    {
+      "key": "4b8972501d85cc4619cc91ef79e8d12337ff3ba2522a57ac5b68a839c550af6e",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 0,
+          "columbina": 1,
+          "sucrose": 1,
+          "flins": 0
+        }
+      },
+      "meanDps": 40908.28280455747,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.51 次，少于 2",
+          "能量等待占比 63.2% 超限"
+        ],
+        "energyWait": 56.84406666666664,
+        "energyWaitRatio": 0.6316007407407405,
+        "stderr": 201.8548743023813,
+        "lowerBound": 40504.57305595271
+      }
+    },
+    {
+      "key": "99c2990e2258380da74e85f849b801eaa19d5c47f373ea1577748c365554e055",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "columbina",
+          "ineffa",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 1
+        }
+      },
+      "meanDps": 84624.43955182034,
+      "quality": {
+        "eligible": true,
+        "reasons": [],
+        "energyWait": 0,
+        "energyWaitRatio": 0,
+        "stderr": 12.94016305961062,
+        "lowerBound": 84598.55922570112
+      }
+    },
+    {
+      "key": "20493e7c5d52072076211edb2926bdb73e2433eaa43a5f9704352c539b468e02",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "columbina",
+          "ineffa",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 0
+        }
+      },
+      "meanDps": 83521.51979663008,
+      "quality": {
+        "eligible": true,
+        "reasons": [],
+        "energyWait": 0,
+        "energyWaitRatio": 0,
+        "stderr": 13.471339088732668,
+        "lowerBound": 83494.57711845261
+      }
+    },
+    {
+      "key": "8ada5b9e7a42d8f09989f9dcc095d18acd3c84a663120bcac38b5651325ca7bf",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "columbina",
+          "ineffa",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 0,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 1
+        }
+      },
+      "meanDps": 70894.08095174476,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "能量等待占比 33.9% 超限"
+        ],
+        "energyWait": 30.538249999999984,
+        "energyWaitRatio": 0.3393138888888887,
+        "stderr": 144.39355011190364,
+        "lowerBound": 70605.29385152095
+      }
+    },
+    {
+      "key": "33163111577bddd6381382ec7312c204bdc3929b26f2eea96353a4e31ebdc8ba",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "columbina",
+          "ineffa",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 0,
+          "sucrose": 0,
+          "flins": 1
+        }
+      },
+      "meanDps": 26919.27913855401,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.33 次，少于 2",
+          "ineffa skill 平均 1.33 次，少于 2",
+          "sucrose skill 平均 1.33 次，少于 2",
+          "能量等待占比 74.0% 超限"
+        ],
+        "energyWait": 66.61826666666666,
+        "energyWaitRatio": 0.7402029629629628,
+        "stderr": 217.98939724026135,
+        "lowerBound": 26483.30034407349
+      }
+    },
+    {
+      "key": "7ede12325d9222ba5c7ba7d434caa03538cdef2600c1e73a6cabc1b9d5f961af",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "columbina",
+          "ineffa",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 1,
+          "sucrose": 1,
+          "flins": 1
+        }
+      },
+      "meanDps": 31529.104295192585,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.11 次，少于 2",
+          "能量等待占比 75.6% 超限"
+        ],
+        "energyWait": 68.08466666666672,
+        "energyWaitRatio": 0.7564962962962969,
+        "stderr": 174.23659806451397,
+        "lowerBound": 31180.631099063557
+      }
+    },
+    {
+      "key": "6259152c03e00ac872059db64ba5cf213494530169c696ad39ccba7e724aa879",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "columbina",
+          "ineffa",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 2
+        }
+      },
+      "meanDps": 80938.63015651042,
+      "quality": {
+        "eligible": true,
+        "reasons": [],
+        "energyWait": 0,
+        "energyWaitRatio": 0,
+        "stderr": 13.65156099109502,
+        "lowerBound": 80911.32703452824
+      }
+    },
+    {
+      "key": "d7506e8da159c016c4880b8578ad8139ed0125b24d393b49f2e9d30f8a176a0e",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 1,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 2
+        }
+      },
+      "meanDps": 81943.12968364409,
+      "quality": {
+        "eligible": true,
+        "reasons": [],
+        "energyWait": 0,
+        "energyWaitRatio": 0,
+        "stderr": 12.904353523670183,
+        "lowerBound": 81917.32097659675
+      }
+    },
+    {
+      "key": "626918c29689d29912fdae922e4d177b627dc44153dcd532f14cc55abcc6f834",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "columbina",
+          "ineffa",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 2,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 1
+        }
+      },
+      "meanDps": 31626.851067177293,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.64 次，少于 2",
+          "ineffa skill 平均 1.65 次，少于 2",
+          "sucrose skill 平均 1.65 次，少于 2",
+          "能量等待占比 68.0% 超限"
+        ],
+        "energyWait": 61.17533333333327,
+        "energyWaitRatio": 0.6797259259259252,
+        "stderr": 407.9166888767711,
+        "lowerBound": 30811.017689423752
+      }
+    },
+    {
+      "key": "8e4376a6ce998c824dc27afd66c312371f90ad4ee8f1416ee073ef5014c010c6",
+      "status": "done",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 2,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 1
+        }
+      },
+      "meanDps": 21969.903059440174,
+      "quality": {
+        "eligible": false,
+        "reasons": [
+          "flins burst 平均 1.11 次，少于 2",
+          "ineffa skill 平均 1.11 次，少于 2",
+          "columbina skill 平均 1.11 次，少于 2",
+          "sucrose skill 平均 1.11 次，少于 2",
+          "能量等待占比 78.9% 超限"
+        ],
+        "energyWait": 71.01870000000001,
+        "energyWaitRatio": 0.7890966666666668,
+        "stderr": 268.5541685722282,
+        "lowerBound": 21432.79472229572
+      }
+    },
+    {
+      "key": "d8af00a1ff83ba1ad5059809b5a306204badf66605af30fdb7edcc36916c99ea",
+      "status": "pending",
+      "candidate": {
+        "order": [
+          "ineffa",
+          "columbina",
+          "sucrose",
+          "flins"
+        ],
+        "choices": {
+          "ineffa": 2,
+          "columbina": 1,
+          "sucrose": 0,
+          "flins": 0
+        }
+      }
+    }
+  ],
+  "validation": [],
+  "decision": null,
+  "warning": "仅在定义的连招搜索空间内寻找较优候选，不宣称全局最优；没有真实独立验证不会导出推荐。"
+}

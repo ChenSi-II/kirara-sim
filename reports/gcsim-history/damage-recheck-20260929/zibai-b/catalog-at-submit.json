@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "cat1-ea69a7feecbabd4b",
+  "simulatorVersion": "40809965549d7c4bd898faefd0b417f40b184daf",
+  "characters": [
+    {
+      "character": "columbina",
+      "supported": true,
+      "actions": [
+        {
+          "action": "attack",
+          "key": "attack",
+          "label": "普攻"
+        },
+        {
+          "action": "charge",
+          "key": "charge",
+          "label": "重击"
+        },
+        {
+          "action": "skill",
+          "key": "skill",
+          "label": "战技"
+        },
+        {
+          "action": "burst",
+          "key": "burst",
+          "label": "爆发"
+        },
+        {
+          "action": "dash",
+          "key": "dash",
+          "label": "冲刺"
+        },
+        {
+          "action": "jump",
+          "key": "jump",
+          "label": "跳跃"
+        },
+        {
+          "action": "walk",
+          "key": "walk",
+          "label": "行走"
+        }
+      ]
+    },
+    {
+      "character": "zibai",
+      "supported": true,
+      "actions": [
+        {
+          "action": "attack",
+          "key": "attack",
+          "label": "普攻"
+        },
+        {
+          "action": "charge",
+          "key": "charge",
+          "label": "重击"
+        },
+        {
+          "action": "skill",
+          "key": "skill",
+          "label": "战技"
+        },
+        {
+          "action": "burst",
+          "key": "burst",
+          "label": "爆发"
+        },
+        {
+          "action": "high_plunge",
+          "key": "high_plunge",
+          "label": "高空下落攻击"
+        },
+        {
+          "action": "low_plunge",
+          "key": "low_plunge",
+          "label": "低空下落攻击"
+        },
+        {
+          "action": "dash",
+          "key": "dash",
+          "label": "冲刺"
+        },
+        {
+          "action": "jump",
+          "key": "jump",
+          "label": "跳跃"
+        },
+        {
+          "action": "walk",
+          "key": "walk",
+          "label": "行走"
+        }
+      ]
+    },
+    {
+      "character": "illuga",
+      "supported": true,
+      "actions": [
+        {
+          "action": "attack",
+          "key": "attack",
+          "label": "普攻"
+        },
+        {
+          "action": "charge",
+          "key": "charge",
+          "label": "重击"
+        },
+        {
+          "action": "skill",
+          "key": "skill",
+          "label": "战技"
+        },
+        {
+          "action": "burst",
+          "key": "burst",
+          "label": "爆发"
+        },
+        {
+          "action": "high_plunge",
+          "key": "high_plunge",
+          "label": "高空下落攻击"
+        },
+        {
+          "action": "low_plunge",
+          "key": "low_plunge",
+          "label": "低空下落攻击"
+        },
+        {
+          "action": "dash",
+          "key": "dash",
+          "label": "冲刺"
+        },
+        {
+          "action": "jump",
+          "key": "jump",
+          "label": "跳跃"
+        },
+        {
+          "action": "walk",
+          "key": "walk",
+          "label": "行走"
+        }
+      ]
+    },
+    {
+      "character": "linnea",
+      "supported": true,
+      "actions": [
+        {
+          "action": "attack",
+          "key": "attack",
+          "label": "普攻"
+        },
+        {
+          "action": "charge",
+          "key": "charge",
+          "label": "重击"
+        },
+        {
+          "action": "skill",
+          "key": "skill",
+          "label": "战技"
+        },
+        {
+          "action": "burst",
+          "key": "burst",
+          "label": "爆发"
+        },
+        {
+          "action": "high_plunge",
+          "key": "high_plunge",
+          "label": "高空下落攻击"
+        },
+        {
+          "action": "low_plunge",
+          "key": "low_plunge",
+          "label": "低空下落攻击"
+        },
+        {
+          "action": "dash",
+          "key": "dash",
+          "label": "冲刺"
+        },
+        {
+          "action": "jump",
+          "key": "jump",
+          "label": "跳跃"
+        },
+        {
+          "action": "walk",
+          "key": "walk",
+          "label": "行走"
+        }
+      ]
+    }
+  ]
+}

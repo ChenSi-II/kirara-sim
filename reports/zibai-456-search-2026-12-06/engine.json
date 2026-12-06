@@ -1,0 +1,11 @@
+{
+  "previousFingerprint": "../zibai-optimization-2026-12-06/source-fingerprint.json",
+  "head": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+  "baselineSourcesChecked": 2157,
+  "changes": {
+    "internal/weapons/spear/frostbreath/frostbreath.go": "ac07e723ed64093a925b7f8374cca8cd6ebac3d5f83d64e300c4add4595426e7"
+  },
+  "binarySha256": "9fa9a58462cc722ddd20b605ed70f86385d2d531192e257d92a361d2037639ee",
+  "toolchain": "go1.25.0 darwin/arm64",
+  "modfile": "temporary modfile with go directive changed from 1.27.0 to 1.25.0; repository go.mod unchanged"
+}

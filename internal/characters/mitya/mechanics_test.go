@@ -160,14 +160,14 @@ func TestCoreBuffsFollowActiveCharacter(t *testing.T) {
 	baseAlly := ally.Stat(attributes.EM)
 	baseCD := ch.Stat(attributes.CD)
 	ch.Skill(map[string]int{"hold": 1})
-	if ch.Stat(attributes.EM)-baseSelf != 200 || ally.Stat(attributes.EM) != baseAlly {
+	if ch.Stat(attributes.EM)-baseSelf != 234 || ally.Stat(attributes.EM) != baseAlly {
 		t.Fatal("overload EM applies to the active character only")
 	}
-	if ch.Stat(attributes.CD)-baseCD < .499 {
+	if ch.Stat(attributes.CD)-baseCD < .399 {
 		t.Fatal("C1 crit damage missing")
 	}
 	c.Player.SetActive(1)
-	if ch.Stat(attributes.EM) != baseSelf || ally.Stat(attributes.EM)-baseAlly != 200 {
+	if ch.Stat(attributes.EM) != baseSelf || ally.Stat(attributes.EM)-baseAlly != 234 {
 		t.Fatal("buff did not follow swap")
 	}
 }
@@ -215,12 +215,70 @@ func TestCoreC4TriggersEveryFiveIncludingExpiry(t *testing.T) {
 		t.Fatalf("C4 missing: %v", hits)
 	}
 	// Refresh all carried beacons shortly before natural core expiry.
-	advanceTo(t, c, 1100)
+	advanceTo(t, c, 1400)
 	for i := 0; i < 5; i++ {
 		ch.addBeacon()
 	}
-	advanceTo(t, c, 1201)
+	advanceTo(t, c, 1501)
 	if len(hits["Steady Core Detonation"]) != 1 || len(hits["Core Fission C4"]) != 2 {
 		t.Fatalf("expiry failed to consume/C4: %v", hits)
+	}
+}
+
+func TestLatestCoreSwitchKeepsBeaconsLifetimeAndCooldown(t *testing.T) {
+	c, ch, _ := setupTiming(t, 0)
+	ch.Skill(nil)
+	ch.addBeacon()
+	until := ch.reactorUntil
+	if until != 1500 || ch.Cooldown(action.ActionSkill) != 1080 {
+		t.Fatalf("latest duration/CD: %d/%d", until, ch.Cooldown(action.ActionSkill))
+	}
+	advanceTo(t, c, 89)
+	if ok, _ := ch.ActionReady(action.ActionSkill, nil); ok {
+		t.Fatal("switch permitted before 1.5s")
+	}
+	advanceTo(t, c, 90)
+	if ok, _ := ch.ActionReady(action.ActionSkill, nil); !ok {
+		t.Fatal("switch blocked by normal E cooldown")
+	}
+	ch.Skill(nil)
+	if !ch.overloaded || ch.reactorUntil != until || ch.beaconCount() != 1 || ch.Cooldown(action.ActionSkill) != 990 {
+		t.Fatal("switch rebuilt core or reset ordinary CD")
+	}
+	advanceTo(t, c, 180)
+	ch.Skill(nil)
+	if ch.overloaded || ch.beaconCount() != 1 {
+		t.Fatal("return to steady failed")
+	}
+	advanceTo(t, c, 360)
+	if ok, _ := ch.ActionReady(action.ActionSkill, nil); ok {
+		t.Fatal("six-second recast window did not close")
+	}
+}
+func TestSteadyDetonationUsesEMAndLatestC4(t *testing.T) {
+	c, ch, _ := setupTiming(t, 4)
+	ch.Skill(nil)
+	ch.addBeacon()
+	n := ch.beaconCount()
+	var det, extra *info.AttackInfo
+	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
+		a := args[1].(*info.AttackEvent)
+		copy := a.Info
+		switch a.Info.Abil {
+		case "Steady Core Detonation":
+			det = &copy
+		case "Core Fission C4":
+			extra = &copy
+		}
+	}, "latest-scaling")
+	ch.finishCore()
+	ch.reactorUntil = c.F + 100
+	ch.onConsumed(5)
+	advanceTo(t, c, 1)
+	if det == nil || !det.UseEM || math.Abs(det.Mult-skillParams[ch.TalentLvlSkill()][4]*float64(n)) > 1e-9 {
+		t.Fatalf("detonation not EM: %+v", det)
+	}
+	if extra == nil || extra.Mult != 3 || !extra.UseEM {
+		t.Fatalf("C4 latest scaling: %+v", extra)
 	}
 }

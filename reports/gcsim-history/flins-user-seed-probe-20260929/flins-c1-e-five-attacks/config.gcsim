@@ -1,0 +1,47 @@
+options iteration=1000 duration=90 swap_delay=12;
+
+target lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;
+
+flins char lvl=90/90 cons=1 talent=9,9,9;
+flins add weapon="deathmatch" refine=5 lvl=90/90;
+flins add set="nightoftheskysunveiling" count=4;
+flins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;
+
+ineffa char lvl=90/90 cons=0 talent=9,9,9;
+ineffa add weapon="sacrificersstaff" refine=5 lvl=90/90;
+ineffa add set="aubadeofmorningstarandmoon" count=4;
+ineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;
+
+columbina char lvl=90/90 cons=0 talent=9,9,9;
+columbina add weapon="sacrificialjade" refine=5 lvl=90/90;
+columbina add set="aubadeofmorningstarandmoon" count=4;
+columbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;
+
+sucrose char lvl=90/90 cons=0 talent=9,9,9;
+sucrose add weapon="sacrificialfragments" refine=5 lvl=90/90;
+sucrose add set="viridescentvenerer" count=4;
+sucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;
+
+active ineffa;
+
+while 1 {
+  ineffa skill;
+  if .ineffa.burst.ready {
+    ineffa burst;
+  }
+  columbina skill;
+  if .columbina.burst.ready {
+    columbina burst;
+  }
+  sucrose skill;
+  flins skill, skill;
+  if .flins.burst.ready {
+    flins burst;
+  }
+  flins attack, attack, attack, attack, attack, skill;
+  if .flins.burst.ready {
+    flins burst;
+  }
+  sucrose skill;
+  wait(1);
+}

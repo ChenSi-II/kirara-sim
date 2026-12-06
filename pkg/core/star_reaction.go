@@ -18,6 +18,14 @@ const (
 // StarReactionState is shared across all reactable targets. Both domains are
 // team mechanics, so their counters must not live on an individual enemy.
 type StarReactionState struct {
+	PolestarBonus float64
+
+	// Anastasya A4 modifies the shared reaction rules only at Ascension 4+.
+	EnhancedVortex           bool
+	PrismImmediateSettlement bool
+	DiffusionBaseMultiplier  float64
+	VortexUpgradeReady       int
+
 	Enabled bool
 	// Characters such as Mitya convert only Superconduct, not Cryo Swirl.
 	SuperconductEnabled bool
@@ -37,7 +45,7 @@ type StarReactionState struct {
 
 func isStarReactionAvatar(id, subID int32) bool {
 	switch id {
-	case starReactionAvatar150, starReactionAvatar133, starReactionVesnaID:
+	case starReactionAvatar150, starReactionAvatar133, starReactionVesnaID, 10000149:
 		return true
 	case starReactionLumineID:
 		return subID == starReactionLumineCryoSubID

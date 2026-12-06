@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "sourceConfigSha256": "ccf4d02d446a01bd67ed220e81f66f55edbc9142d2912ce1be5506f0ef540183",
+  "configSha256": "323fc18ad164b6116971de039d9fdedc1daec19aa3855cf075ded8fa85a155ab",
+  "simulatorVersion": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+  "characters": [
+    {
+      "name": "flins",
+      "status": "balanced",
+      "before": {
+        "atk": 311,
+        "atk%": 1.22933,
+        "cd": 1.216405,
+        "cr": 0.297585,
+        "em": 59.4405,
+        "er": 0.16524,
+        "hp": 4780
+      },
+      "after": {
+        "atk": 311,
+        "atk%": 1.22933,
+        "cd": 1.246708,
+        "cr": 0.282414,
+        "em": 59.4405,
+        "er": 0.16524,
+        "hp": 4780
+      },
+      "artifactData": {
+        "activeSetIds": [
+          "2150410",
+          "2150411"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_ATTACK_PERCENT",
+            "value": 0.466
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_ATTACK_PERCENT",
+            "value": 0.466
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_CRITICAL_HURT",
+            "value": 0.622
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 28.2414,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 62.4708,
+          "FIGHT_PROP_ELEMENT_MASTERY": 59.4405,
+          "FIGHT_PROP_HP_PERCENT": 0,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 29.732999999999997,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 16.524,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "initialPanel": {
+        "critRate": 0.715105,
+        "critDamage": 2.100405
+      },
+      "assumedBonus": {
+        "critRate": 0.3
+      },
+      "rebalanceMeta": {
+        "stepUnit": 0.1,
+        "searchMode": "lightweight",
+        "evaluatedCount": 0,
+        "totalDoubleCritSteps": 153,
+        "currentCritRateSteps": 76.5,
+        "currentCritDamageSteps": 76.5,
+        "bestCritRateSteps": 72.6,
+        "bestCritDamageSteps": 80.4,
+        "critRateStepShift": -3.9,
+        "critDamageStepShift": 3.9,
+        "currentPanelCritRatePercent": 101.51,
+        "currentPanelCritDamagePercent": 210.04,
+        "bestPanelCritRatePercent": 99.99,
+        "bestPanelCritDamagePercent": 213.07,
+        "expectedDeltaToBest": 0.030162373271999776,
+        "expectedIncreasePercentToBest": {
+          "value": 0.97,
+          "text": "+0.97%"
+        }
+      }
+    },
+    {
+      "name": "ineffa",
+      "status": "balanced",
+      "before": {
+        "atk": 311,
+        "atk%": 1.22933,
+        "cd": 0.594405,
+        "cr": 0.6085849999999999,
+        "em": 79.254,
+        "hp": 4780
+      },
+      "after": {
+        "atk": 311,
+        "atk%": 1.22933,
+        "cd": 0.9867900000000001,
+        "cr": 0.41214,
+        "em": 79.254,
+        "hp": 4780
+      },
+      "artifactData": {
+        "activeSetIds": [
+          "2150430",
+          "2150431"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_ATTACK_PERCENT",
+            "value": 0.466
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_ATTACK_PERCENT",
+            "value": 0.466
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_CRITICAL",
+            "value": 0.311
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 10.114,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 98.679,
+          "FIGHT_PROP_ELEMENT_MASTERY": 79.254,
+          "FIGHT_PROP_HP_PERCENT": 0,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 29.732999999999997,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 0,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "initialPanel": {
+        "critRate": 0.942465,
+        "critDamage": 1.094405
+      },
+      "assumedBonus": {},
+      "rebalanceMeta": {
+        "stepUnit": 0.1,
+        "searchMode": "lightweight",
+        "evaluatedCount": 0,
+        "totalDoubleCritSteps": 153,
+        "currentCritRateSteps": 76.5,
+        "currentCritDamageSteps": 76.5,
+        "bestCritRateSteps": 26,
+        "bestCritDamageSteps": 127,
+        "critRateStepShift": -50.5,
+        "critDamageStepShift": 50.5,
+        "currentPanelCritRatePercent": 94.25,
+        "currentPanelCritDamagePercent": 109.44,
+        "bestPanelCritRatePercent": 74.6,
+        "bestPanelCritDamagePercent": 148.68,
+        "expectedDeltaToBest": 0.07773666747499952,
+        "expectedIncreasePercentToBest": {
+          "value": 3.83,
+          "text": "+3.83%"
+        }
+      }
+    },
+    {
+      "name": "columbina",
+      "status": "balanced",
+      "before": {
+        "atk": 311,
+        "cd": 0.594405,
+        "cr": 0.6085849999999999,
+        "em": 59.4405,
+        "er": 0.16524,
+        "hp": 4780,
+        "hp%": 1.22933
+      },
+      "after": {
+        "atk": 311,
+        "cd": 1.18881,
+        "cr": 0.311,
+        "em": 59.4405,
+        "er": 0.16524,
+        "hp": 4780,
+        "hp%": 1.22933
+      },
+      "artifactData": {
+        "activeSetIds": [
+          "2150430",
+          "2150431"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_HP_PERCENT",
+            "value": 0.466
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_HP_PERCENT",
+            "value": 0.466
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_CRITICAL",
+            "value": 0.311
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 0,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 118.881,
+          "FIGHT_PROP_ELEMENT_MASTERY": 59.4405,
+          "FIGHT_PROP_HP_PERCENT": 29.732999999999997,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 0,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 16.524,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "initialPanel": {
+        "critRate": 1.218105,
+        "critDamage": 1.094405
+      },
+      "assumedBonus": {
+        "critRate": 0.15
+      },
+      "rebalanceMeta": {
+        "stepUnit": 0.1,
+        "searchMode": "lightweight",
+        "evaluatedCount": 0,
+        "totalDoubleCritSteps": 153,
+        "currentCritRateSteps": 76.5,
+        "currentCritDamageSteps": 76.5,
+        "bestCritRateSteps": 0,
+        "bestCritDamageSteps": 153,
+        "critRateStepShift": -76.5,
+        "critDamageStepShift": 76.5,
+        "currentPanelCritRatePercent": 136.81,
+        "currentPanelCritDamagePercent": 109.44,
+        "bestPanelCritRatePercent": 107.05,
+        "bestPanelCritDamagePercent": 168.88,
+        "expectedDeltaToBest": 0.5944050000000001,
+        "expectedIncreasePercentToBest": {
+          "value": 28.38,
+          "text": "+28.38%"
+        }
+      }
+    },
+    {
+      "name": "sucrose",
+      "status": "no_crit_substats",
+      "before": {
+        "atk": 311,
+        "em": 757.635,
+        "er": 0.5508,
+        "hp": 4780
+      }
+    }
+  ],
+  "method": "Ysin optimizeDoubleCritBuild; fixed main stats and substat budget; initial simulator panel plus explicit bonuses",
+  "limitations": [
+    "仅优化双暴副词条，不换主词条或装备。",
+    "指定战斗加成按持续生效建模；未做覆盖率、反应贡献排序或双暴转化的全队优化。"
+  ],
+  "sourceHashes": {
+    "src/utils/artifactEditor.js": "9ceb3945f9707088b766c714283973f621ad602ad7c0d2f244e1a3ab026a952f",
+    "src/utils/buildFormat.js": "7a6afe59c37a4c4cc5b76ecb1a82c982ea176d2b09340913094c0043a0459f7d",
+    "src/utils/buildPreferences.js": "2ad2412740df4e8021167cd2eb9f163c17e6d88d096252f4378d7be1cdaeaacf",
+    "src/utils/customAvatarStore.js": "45d0ef8e0438dcaca700cd26b45186b8e1ed2d49a967e6a06d9b88ce3f46c425",
+    "src/utils/defaultBuild.js": "4cbea86222c65f5955e7a770c5ffccc4e84814093e7be92b5f4c66d3ae801f93",
+    "src/utils/defaultBuildAvatarMeta.js": "6fa9d8fa0be9b037a3df1ef65a4bb7635332edbe357560a5eb41c12fd83b920d",
+    "src/utils/defaultBuildContent.js": "ece1065ba8ef6dd746bf103a557b5f5ac737f9067bce57975d62a64909e22bac",
+    "src/utils/defaultBuildHelper.js": "47160c4b0ba75b1938079816bd45effaaa31e788db01760170d72c144e7f9a5c",
+    "src/utils/doubleCritRebalance.js": "1ab8760d7f524631df35560e3b3b86aaec3756b90ad69a894cf2dae54d6cd9ba",
+    "src/utils/gcsimRotation.js": "508a80b5be041b3cee00d6bec313f55ba447cb873c829e117a1ac46de53f2c2d",
+    "src/utils/index.js": "9b1f7c4db3bcb62eaaaa10d74254928cf1fa470843364fd8a31e70d7afb9f993",
+    "src/utils/pointDict.js": "387ccdd506a99342dbccde9f1611d2b73f995ab334613dcded689f70ed380161",
+    "src/utils/storage.js": "64738706a67297cd3976650abe74622f4c4e4764c0b451a63e2797a4b7071629"
+  }
+}

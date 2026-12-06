@@ -1,0 +1,328 @@
+{
+  "z": {
+    "name": "zibai",
+    "effectiveRolls": 32,
+    "critRolls": 24,
+    "artifacts": [
+      {
+        "slot": "flower",
+        "main": "hp",
+        "substatRolls": {
+          "atk%": 1,
+          "def%": 1,
+          "cr": 1,
+          "cd": 6
+        },
+        "countedRolls": {
+          "def%": 1,
+          "cr": 1,
+          "cd": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "plume",
+        "main": "atk",
+        "substatRolls": {
+          "hp": 3,
+          "atk%": 1,
+          "def%": 1,
+          "cr": 4
+        },
+        "countedRolls": {
+          "def%": 1,
+          "cr": 4
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "sands",
+        "main": "def%",
+        "substatRolls": {
+          "atk": 1,
+          "atk%": 1,
+          "cr": 4,
+          "cd": 3
+        },
+        "countedRolls": {
+          "cr": 4,
+          "cd": 3
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "goblet",
+        "main": "def%",
+        "substatRolls": {
+          "atk": 1,
+          "er": 1,
+          "em": 1,
+          "cr": 6
+        },
+        "countedRolls": {
+          "cr": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "circlet",
+        "main": "cd",
+        "substatRolls": {
+          "hp": 1,
+          "atk": 1,
+          "def": 1,
+          "def%": 6
+        },
+        "countedRolls": {
+          "def%": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      }
+    ]
+  },
+  "l": {
+    "name": "linnea",
+    "effectiveRolls": 32,
+    "critRolls": 24,
+    "artifacts": [
+      {
+        "slot": "flower",
+        "main": "hp",
+        "substatRolls": {
+          "atk": 2,
+          "def%": 2,
+          "cr": 2,
+          "cd": 3
+        },
+        "countedRolls": {
+          "def%": 2,
+          "cr": 2,
+          "cd": 3
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "plume",
+        "main": "atk",
+        "substatRolls": {
+          "hp%": 3,
+          "def%": 1,
+          "cr": 4,
+          "cd": 1
+        },
+        "countedRolls": {
+          "def%": 1,
+          "cr": 4,
+          "cd": 1
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "sands",
+        "main": "def%",
+        "substatRolls": {
+          "atk": 2,
+          "hp%": 1,
+          "cr": 5,
+          "cd": 1
+        },
+        "countedRolls": {
+          "cr": 5,
+          "cd": 1
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "goblet",
+        "main": "def%",
+        "substatRolls": {
+          "atk": 2,
+          "er": 1,
+          "cr": 5,
+          "cd": 1
+        },
+        "countedRolls": {
+          "cr": 5,
+          "cd": 1
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "circlet",
+        "main": "cd",
+        "substatRolls": {
+          "atk": 1,
+          "def": 1,
+          "def%": 5,
+          "cr": 2
+        },
+        "countedRolls": {
+          "def%": 5,
+          "cr": 2
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      }
+    ]
+  },
+  "c": {
+    "name": "columbina",
+    "effectiveRolls": 32,
+    "critRolls": 24,
+    "artifacts": [
+      {
+        "slot": "flower",
+        "main": "hp",
+        "substatRolls": {
+          "atk%": 1,
+          "em": 1,
+          "cr": 1,
+          "cd": 6
+        },
+        "countedRolls": {
+          "em": 1,
+          "cr": 1,
+          "cd": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "plume",
+        "main": "atk",
+        "substatRolls": {
+          "hp": 1,
+          "atk%": 1,
+          "em": 1,
+          "cd": 6
+        },
+        "countedRolls": {
+          "em": 1,
+          "cd": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "sands",
+        "main": "hp%",
+        "substatRolls": {
+          "def": 1,
+          "atk%": 1,
+          "er": 1,
+          "cd": 6
+        },
+        "countedRolls": {
+          "cd": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "goblet",
+        "main": "hp%",
+        "substatRolls": {
+          "atk": 1,
+          "er": 1,
+          "em": 5,
+          "cd": 2
+        },
+        "countedRolls": {
+          "em": 5,
+          "cd": 2
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "circlet",
+        "main": "cd",
+        "substatRolls": {
+          "hp": 4,
+          "hp%": 1,
+          "em": 1,
+          "cr": 3
+        },
+        "countedRolls": {
+          "em": 1,
+          "cr": 3
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      }
+    ]
+  },
+  "i": {
+    "name": "illuga",
+    "effectiveRolls": 32,
+    "critRolls": 0,
+    "artifacts": [
+      {
+        "slot": "flower",
+        "main": "hp",
+        "substatRolls": {
+          "atk": 1,
+          "def%": 1,
+          "er": 1,
+          "em": 6
+        },
+        "countedRolls": {
+          "er": 1,
+          "em": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "plume",
+        "main": "atk",
+        "substatRolls": {
+          "hp%": 1,
+          "def%": 1,
+          "er": 1,
+          "em": 6
+        },
+        "countedRolls": {
+          "er": 1,
+          "em": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "sands",
+        "main": "em",
+        "substatRolls": {
+          "hp%": 1,
+          "atk%": 1,
+          "er": 6,
+          "cd": 1
+        },
+        "countedRolls": {
+          "er": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "goblet",
+        "main": "em",
+        "substatRolls": {
+          "hp%": 1,
+          "atk%": 1,
+          "er": 6,
+          "cd": 1
+        },
+        "countedRolls": {
+          "er": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      },
+      {
+        "slot": "circlet",
+        "main": "em",
+        "substatRolls": {
+          "hp": 1,
+          "def%": 1,
+          "er": 6,
+          "cr": 1
+        },
+        "countedRolls": {
+          "er": 6
+        },
+        "unusedSubstats": "All subs absent from countedRolls are not added to simulator stats; this understates the legal artifact."
+      }
+    ]
+  }
+}

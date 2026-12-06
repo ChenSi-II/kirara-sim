@@ -179,6 +179,7 @@ const (
 	Vesna                         // vesna
 	Mitya                         // mitya
 	Valeriy                       // valeriy
+	Anastasya                     // anastasya
 	InvalidChar                   // invalidchar
 )
 
@@ -320,6 +321,7 @@ var _CharNames = [...]string{
 	"vesna",
 	"mitya",
 	"valeriy",
+	"anastasya",
 	"invalidchar",
 }
 
@@ -461,5 +463,6 @@ var _CharValues = [...]Char{
 	Vesna,
 	Mitya,
 	Valeriy,
+	Anastasya,
 	InvalidChar,
 }

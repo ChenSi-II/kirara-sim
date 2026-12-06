@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "preferences": {
+    "usageMode": "damage",
+    "buildPreset": "0+0",
+    "artifactScore": 180
+  },
+  "environment": {
+    "duration": 90,
+    "iterations": 100,
+    "swapDelay": 12,
+    "targetLevel": 100,
+    "targetResist": 0.1,
+    "particleThreshold": 250000,
+    "particleDropCount": 1
+  },
+  "characters": [
+    {
+      "avatarId": "10000047",
+      "name": "枫原万叶",
+      "gcsimName": "kazuha",
+      "level": 90,
+      "constellation": 0,
+      "talents": [
+        9,
+        9,
+        9
+      ],
+      "weapon": {
+        "itemId": 11418,
+        "level": 90,
+        "ascension": 6,
+        "refinement": 5,
+        "name": "西福斯的月光",
+        "gcsimName": "xiphosmoonlight"
+      },
+      "sets": [
+        {
+          "id": "15002",
+          "name": "翠绿之影",
+          "gcsimName": "viridescentvenerer",
+          "count": 4
+        }
+      ],
+      "artifactData": {
+        "activeSetIds": [
+          "2150020",
+          "2150021"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_ELEMENT_MASTERY",
+            "value": 186.5
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_ELEMENT_MASTERY",
+            "value": 186.5
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_ELEMENT_MASTERY",
+            "value": 186.5
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 0,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 0,
+          "FIGHT_PROP_ELEMENT_MASTERY": 158.508,
+          "FIGHT_PROP_HP_PERCENT": 0,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 0,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 0,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "artifactStats": {
+        "atk": 311,
+        "em": 718.008,
+        "hp": 4780
+      },
+      "config": "kazuha char lvl=90/90 cons=0 talent=9,9,9;\nkazuha add weapon=\"xiphosmoonlight\" refine=5 lvl=90/90;\nkazuha add set=\"viridescentvenerer\" count=4;\nkazuha add stats atk=311 em=718.008 hp=4780;"
+    },
+    {
+      "avatarId": "10000032",
+      "name": "班尼特",
+      "gcsimName": "bennett",
+      "level": 90,
+      "constellation": 0,
+      "talents": [
+        9,
+        9,
+        9
+      ],
+      "weapon": {
+        "itemId": 11410,
+        "level": 90,
+        "ascension": 6,
+        "refinement": 5,
+        "name": "暗巷闪光",
+        "gcsimName": "thealleyflash"
+      },
+      "sets": [
+        {
+          "id": "15007",
+          "name": "昔日宗室之仪",
+          "gcsimName": "noblesseoblige",
+          "count": 4
+        }
+      ],
+      "artifactData": {
+        "activeSetIds": [
+          "2150070",
+          "2150071"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "value": 0.518
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_HP_PERCENT",
+            "value": 0.466
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_CRITICAL",
+            "value": 0.311
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 29.7585,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 0,
+          "FIGHT_PROP_ELEMENT_MASTERY": 0,
+          "FIGHT_PROP_HP_PERCENT": 29.732999999999997,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 0,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 49.572,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "artifactStats": {
+        "atk": 311,
+        "cr": 0.6085849999999999,
+        "er": 1.0137200000000002,
+        "hp": 4780,
+        "hp%": 0.7633300000000001
+      },
+      "config": "bennett char lvl=90/90 cons=0 talent=9,9,9;\nbennett add weapon=\"thealleyflash\" refine=5 lvl=90/90;\nbennett add set=\"noblesseoblige\" count=4;\nbennett add stats atk=311 cr=0.608585 er=1.01372 hp=4780 hp%=0.76333;"
+    },
+    {
+      "avatarId": "10000023",
+      "name": "香菱",
+      "gcsimName": "xiangling",
+      "level": 90,
+      "constellation": 0,
+      "talents": [
+        9,
+        9,
+        9
+      ],
+      "weapon": {
+        "itemId": 13416,
+        "level": 90,
+        "ascension": 6,
+        "refinement": 5,
+        "name": "断浪长鳍",
+        "gcsimName": "wavebreakersfin"
+      },
+      "sets": [
+        {
+          "id": "15020",
+          "name": "绝缘之旗印",
+          "gcsimName": "emblemofseveredfate",
+          "count": 4
+        }
+      ],
+      "artifactData": {
+        "activeSetIds": [
+          "2150200",
+          "2150201"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "value": 0.518
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_FIRE_ADD_HURT",
+            "value": 0.466
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_CRITICAL",
+            "value": 0.311
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 29.7585,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 39.627,
+          "FIGHT_PROP_ELEMENT_MASTERY": 59.4405,
+          "FIGHT_PROP_HP_PERCENT": 0,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 14.866499999999998,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 49.572,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "artifactStats": {
+        "atk": 311,
+        "atk%": 0.148665,
+        "cd": 0.39627,
+        "cr": 0.6085849999999999,
+        "em": 59.4405,
+        "er": 1.0137200000000002,
+        "hp": 4780,
+        "pyro%": 0.466
+      },
+      "config": "xiangling char lvl=90/90 cons=0 talent=9,9,9;\nxiangling add weapon=\"wavebreakersfin\" refine=5 lvl=90/90;\nxiangling add set=\"emblemofseveredfate\" count=4;\nxiangling add stats atk=311 atk%=0.148665 cd=0.39627 cr=0.608585 em=59.4405 er=1.01372 hp=4780 pyro%=0.466;"
+    },
+    {
+      "avatarId": "10000025",
+      "name": "行秋",
+      "gcsimName": "xingqiu",
+      "level": 90,
+      "constellation": 0,
+      "talents": [
+        9,
+        9,
+        9
+      ],
+      "weapon": {
+        "itemId": 11403,
+        "level": 90,
+        "ascension": 6,
+        "refinement": 5,
+        "name": "祭礼剑",
+        "gcsimName": "sacrificialsword"
+      },
+      "sets": [
+        {
+          "id": "15020",
+          "name": "绝缘之旗印",
+          "gcsimName": "emblemofseveredfate",
+          "count": 4
+        }
+      ],
+      "artifactData": {
+        "activeSetIds": [
+          "2150200",
+          "2150201"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_CHARGE_EFFICIENCY",
+            "value": 0.518
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_WATER_ADD_HURT",
+            "value": 0.466
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_CRITICAL",
+            "value": 0.311
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 29.7585,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 39.627,
+          "FIGHT_PROP_ELEMENT_MASTERY": 0,
+          "FIGHT_PROP_HP_PERCENT": 0,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 19.822,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 49.572,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "artifactStats": {
+        "atk": 311,
+        "atk%": 0.19821999999999998,
+        "cd": 0.39627,
+        "cr": 0.6085849999999999,
+        "er": 1.0137200000000002,
+        "hp": 4780,
+        "hydro%": 0.466
+      },
+      "config": "xingqiu char lvl=90/90 cons=0 talent=9,9,9;\nxingqiu add weapon=\"sacrificialsword\" refine=5 lvl=90/90;\nxingqiu add set=\"emblemofseveredfate\" count=4;\nxingqiu add stats atk=311 atk%=0.19822 cd=0.39627 cr=0.608585 er=1.01372 hp=4780 hydro%=0.466;"
+    }
+  ],
+  "baseConfigSha256": "1c56a81be9091060430b33d543094f60e19e52655123abf66bd8c7d1ff6a5150",
+  "generatedAt": "2026-09-27T17:54:22.390Z",
+  "sourceHashes": {
+    "src/utils/buildPreferences.js": "2ad2412740df4e8021167cd2eb9f163c17e6d88d096252f4378d7be1cdaeaacf",
+    "src/utils/customAvatarStore.js": "45d0ef8e0438dcaca700cd26b45186b8e1ed2d49a967e6a06d9b88ce3f46c425",
+    "src/utils/defaultBuild.js": "4cbea86222c65f5955e7a770c5ffccc4e84814093e7be92b5f4c66d3ae801f93",
+    "src/utils/defaultBuildAvatarMeta.js": "6fa9d8fa0be9b037a3df1ef65a4bb7635332edbe357560a5eb41c12fd83b920d",
+    "src/utils/defaultBuildContent.js": "ece1065ba8ef6dd746bf103a557b5f5ac737f9067bce57975d62a64909e22bac",
+    "src/utils/defaultBuildHelper.js": "47160c4b0ba75b1938079816bd45effaaa31e788db01760170d72c144e7f9a5c",
+    "src/utils/gcsimRotation.js": "508a80b5be041b3cee00d6bec313f55ba447cb873c829e117a1ac46de53f2c2d",
+    "src/utils/index.js": "9b1f7c4db3bcb62eaaaa10d74254928cf1fa470843364fd8a31e70d7afb9f993",
+    "src/utils/pointDict.js": "387ccdd506a99342dbccde9f1611d2b73f995ab334613dcded689f70ed380161",
+    "scripts/gcsim-default-build.cjs": "a0ca1e230435ab02a3df0ecb248c41bf4cc7675001d5081020370f9158c8ce15",
+    "scripts/lib/default-build-runtime.cjs": "a3255907a29b029ccc24f68f8bdddfa1652efcb871d7e2943760e1c50c99f858",
+    "scripts/lib/gcsim-default-build.cjs": "4877b03ed59f4800edd8c03d567e85c0eaeabafa85ed45ec4a1968b3c7356f5b",
+    "scripts/lib/gcsim-remote.cjs": "85a29bac65a891cf66f67be854d5d360a85b111b4fb64850d42e343dd250e34f"
+  },
+  "rulesSha256": "443d3ad8f9513ea576d66e90759d13916f2ac77ba900288623f65f60bcc92133",
+  "manualConfigSha256": "12bf7da1e07a93207a79a5852207c44b2a848af210451fbf19d19f6e94c96aec",
+  "notes": [
+    "仅导出圣遗物主副词条；引擎自行计算角色、武器、套装属性。",
+    "养成档位按原规则作用于所有队员，包括四星角色；不自动补命座或额外充能。",
+    "默认配装是确定性起点，不保证本队循环充能足够；生成文件不表示引擎已支持该角色或装备。"
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "old": {
+    "seed": "9842957068884255129",
+    "energyEvents": {
+      "zibai": [
+        {
+          "frame": 260,
+          "amount": 12
+        },
+        {
+          "frame": 1370,
+          "amount": 12
+        },
+        {
+          "frame": 2567,
+          "amount": 12
+        },
+        {
+          "frame": 3676,
+          "amount": 12
+        },
+        {
+          "frame": 4728,
+          "amount": 12
+        },
+        {
+          "frame": 5886,
+          "amount": 12
+        },
+        {
+          "frame": 7083,
+          "amount": 12
+        },
+        {
+          "frame": 8192,
+          "amount": 12
+        },
+        {
+          "frame": 9389,
+          "amount": 12
+        },
+        {
+          "frame": 10499,
+          "amount": 12
+        }
+      ],
+      "linnea": [
+        {
+          "frame": 260,
+          "amount": 12
+        },
+        {
+          "frame": 1370,
+          "amount": 12
+        },
+        {
+          "frame": 2567,
+          "amount": 12
+        },
+        {
+          "frame": 3676,
+          "amount": 12
+        },
+        {
+          "frame": 4728,
+          "amount": 12
+        },
+        {
+          "frame": 5886,
+          "amount": 12
+        },
+        {
+          "frame": 7083,
+          "amount": 12
+        },
+        {
+          "frame": 8192,
+          "amount": 12
+        },
+        {
+          "frame": 9389,
+          "amount": 12
+        },
+        {
+          "frame": 10499,
+          "amount": 12
+        }
+      ],
+      "columbina": [
+        {
+          "frame": 260,
+          "amount": 12
+        },
+        {
+          "frame": 1370,
+          "amount": 12
+        },
+        {
+          "frame": 2567,
+          "amount": 12
+        },
+        {
+          "frame": 3676,
+          "amount": 12
+        },
+        {
+          "frame": 4728,
+          "amount": 12
+        },
+        {
+          "frame": 5886,
+          "amount": 12
+        },
+        {
+          "frame": 7083,
+          "amount": 12
+        },
+        {
+          "frame": 8192,
+          "amount": 12
+        },
+        {
+          "frame": 9389,
+          "amount": 12
+        },
+        {
+          "frame": 10499,
+          "amount": 12
+        }
+      ],
+      "illuga": [
+        {
+          "frame": 260,
+          "amount": 12
+        },
+        {
+          "frame": 1370,
+          "amount": 12
+        },
+        {
+          "frame": 2567,
+          "amount": 12
+        },
+        {
+          "frame": 3676,
+          "amount": 12
+        },
+        {
+          "frame": 4728,
+          "amount": 12
+        },
+        {
+          "frame": 5886,
+          "amount": 12
+        },
+        {
+          "frame": 7083,
+          "amount": 12
+        },
+        {
+          "frame": 8192,
+          "amount": 12
+        },
+        {
+          "frame": 9389,
+          "amount": 12
+        },
+        {
+          "frame": 10499,
+          "amount": 12
+        }
+      ]
+    }
+  },
+  "corrected": {
+    "seed": "13083339008748515370",
+    "energyEvents": {
+      "zibai": [
+        {
+          "frame": 260,
+          "amount": 12
+        },
+        {
+          "frame": 1370,
+          "amount": 12
+        },
+        {
+          "frame": 2567,
+          "amount": 12
+        },
+        {
+          "frame": 3676,
+          "amount": 12
+        },
+        {
+          "frame": 4728,
+          "amount": 12
+        },
+        {
+          "frame": 5886,
+          "amount": 12
+        },
+        {
+          "frame": 7083,
+          "amount": 12
+        },
+        {
+          "frame": 8192,
+          "amount": 12
+        },
+        {
+          "frame": 9292,
+          "amount": 12
+        },
+        {
+          "frame": 10402,
+          "amount": 12
+        }
+      ],
+      "linnea": [
+        {
+          "frame": 260,
+          "amount": 12
+        },
+        {
+          "frame": 1370,
+          "amount": 12
+        },
+        {
+          "frame": 2567,
+          "amount": 12
+        },
+        {
+          "frame": 3676,
+          "amount": 12
+        },
+        {
+          "frame": 4728,
+          "amount": 12
+        },
+        {
+          "frame": 5886,
+          "amount": 12
+        },
+        {
+          "frame": 7083,
+          "amount": 12
+        },
+        {
+          "frame": 8192,
+          "amount": 12
+        },
+        {
+          "frame": 9292,
+          "amount": 12
+        },
+        {
+          "frame": 10402,
+          "amount": 12
+        }
+      ],
+      "columbina": [
+        {
+          "frame": 260,
+          "amount": 12
+        },
+        {
+          "frame": 1370,
+          "amount": 12
+        },
+        {
+          "frame": 2567,
+          "amount": 12
+        },
+        {
+          "frame": 3676,
+          "amount": 12
+        },
+        {
+          "frame": 4728,
+          "amount": 12
+        },
+        {
+          "frame": 5886,
+          "amount": 12
+        },
+        {
+          "frame": 7083,
+          "amount": 12
+        },
+        {
+          "frame": 8192,
+          "amount": 12
+        },
+        {
+          "frame": 9292,
+          "amount": 12
+        },
+        {
+          "frame": 10402,
+          "amount": 12
+        }
+      ],
+      "illuga": []
+    }
+  },
+  "config": "options iteration=32 duration=180 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;\nzibai char lvl=90/90 cons=0 talent=10,10,10;\nzibai add weapon=\"fluteofezpitzal\" refine=5 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats atk=311.000000 cd=1.216900 cr=0.495750 def%=1.661920 hp=4780.000000;\nlinnea char lvl=90/90 cons=0 talent=10,10,10;\nlinnea add weapon=\"covenantoffrostandsnow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats atk=311.000000 cd=1.018600 cr=0.594900 def%=1.661920 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 em=158.508000 hp=4780.000000 hp%=0.932000;\nilluga char lvl=90/90 cons=6 talent=10,10,10;\nilluga add weapon=\"frostbreath\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive columbina;\nwhile 1 {\n  if .columbina.burst.ready { columbina burst; }\n  columbina skill;\n  linnea skill;\n  illuga skill;\n  if .illuga.burst.ready { illuga burst; }\n  zibai skill;\n  if .zibai.cons > 0 { zibai skill; }\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  if .zibai.burst.ready { zibai burst; }\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  zibai attack:4, skill;\n  wait(1);\n}\n\n",
+  "nanokaR5": {
+    "name": "万顷一掷",
+    "desc": "触发冰元素或水元素相关反应后的15秒内，装备者的攻击力提升<color=#99FFFFFF>40%</color>，并为队伍中自己的其他角色恢复<color=#99FFFFFF>12</color>点元素能量。该效果每16秒至多触发一次。",
+    "param_list": [
+      0.4,
+      15.0,
+      12.0,
+      16.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "nanokaVersion": "7.2.54"
+}

@@ -40,6 +40,10 @@ func (r *Reactable) tryStarDiffusion(a *info.AttackEvent, aura attributes.Elemen
 	state.DiffusionStacks = min(state.DiffusionStacks+1, starDiffusionMaxStacks)
 	state.DiffusionOwner = a.Info.ActorIndex
 	state.DiffusionTarget = r.self
+	if newVortex && state.EnhancedVortex && r.core.F >= state.VortexUpgradeReady {
+		state.DiffusionStacks = max(state.DiffusionStacks, 3)
+		state.VortexUpgradeReady = r.core.F + 60
+	}
 	if newVortex {
 		r.core.Events.Emit(event.OnStarDiffusionVortex, r.self, false)
 	}

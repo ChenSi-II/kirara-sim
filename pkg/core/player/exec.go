@@ -37,6 +37,14 @@ func (h *Handler) ReadyCheck(t action.Action, k keys.Char, param map[string]int)
 		return ErrPlayerNotReady
 	}
 	char := h.chars[h.active]
+	if t == action.ActionSwap {
+		if err := h.checkSwap(k); err != nil {
+			return err
+		}
+		if h.swapController(k) != nil {
+			return nil
+		}
+	}
 	// check for energy, cd, etc..
 	// TODO: make sure there is a default check for charge attack/dash stams in char implementation
 	// this should deal with Ayaka/Mona's drain vs straight up consumption
@@ -104,6 +112,20 @@ func (h *Handler) Exec(t action.Action, k keys.Char, param map[string]int) error
 	// special airborne handler; if airborne the next action MUST be attack otherwise error
 	if h.airborne != Grounded && t != action.ActionLowPlunge && t != action.ActionHighPlunge {
 		return ErrInvalidAirborneAction
+	}
+
+	if t == action.ActionSwap {
+		if err := h.checkSwap(k); err != nil {
+			return err
+		}
+		if controller := h.swapController(k); controller != nil {
+			err := h.useAbility(action.ActionSkill, param, func(map[string]int) (action.Info, error) { return controller.ExecuteSwapOverride(k) })
+			if err == nil {
+				h.ResetAllNormalCounter()
+				h.Events.Emit(event.OnActionExec, h.active, action.ActionSkill, param)
+			}
+			return err
+		}
 	}
 
 	var err error

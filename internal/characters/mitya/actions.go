@@ -46,6 +46,24 @@ func (c *char) Attack(map[string]int) (action.Info, error) {
 	return actionInfo(normalFrames, action.NormalAttackState), nil
 }
 func (c *char) Skill(p map[string]int) (action.Info, error) {
+	if c.canSwitch(p) {
+		c.overloaded = !c.overloaded
+		c.switchReady = c.Core.F + 90
+		// Invalidate the old periodic loop, but retain the core lifetime and beacons.
+		c.reactorSrc++
+		src := c.reactorSrc
+		if !c.overloaded {
+			c.QueueCharTask(c.steadyTick(src), steadyInterval)
+		}
+		c.QueueCharTask(func() {
+			if c.reactorSrc == src {
+				c.finishCore()
+			}
+		}, c.reactorUntil-c.Core.F)
+		c.refreshShred()
+		return actionInfo(skillFrames, action.SkillState), nil
+	}
+	c.switchUntil, c.switchReady = c.Core.F+360, c.Core.F+90
 	if c.reactorActive() {
 		c.finishCore()
 	}
@@ -145,4 +163,17 @@ func (c *char) plunge(p map[string]int, high bool) (action.Info, error) {
 	}
 	c.hit("Plunge", v[idx], attacks.AttackTagPlunge, attacks.ICDTagNone, 40)
 	return actionInfo(65, action.PlungeAttackState), nil
+}
+
+func (c *char) canSwitch(p map[string]int) bool {
+	return p["hold"] == 0 && c.reactorActive() && c.Core.F < c.switchUntil
+}
+func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Failure) {
+	if a == action.ActionSkill && c.canSwitch(p) {
+		if c.Core.F >= c.switchReady {
+			return true, action.NoFailure
+		}
+		return false, action.SkillCD
+	}
+	return c.Character.ActionReady(a, p)
 }

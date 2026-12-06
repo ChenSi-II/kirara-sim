@@ -1,0 +1,259 @@
+[
+  {
+    "name": "original-control",
+    "jobId": "39984b2dc897",
+    "engine": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+    "dps": {
+      "min": 91108.19141184221,
+      "max": 111602.20024783481,
+      "mean": 100945.43198440994,
+      "sd": 3515.574580698419,
+      "q1": 98628.36163998298,
+      "q2": 101057.69656056794,
+      "q3": 103545.15681808678,
+      "histogram": [
+        11,
+        6,
+        22,
+        49,
+        65,
+        77,
+        106,
+        134,
+        131,
+        106,
+        129,
+        86,
+        34,
+        23,
+        15,
+        5,
+        1
+      ]
+    },
+    "flinsActions": {
+      "attack": 15,
+      "burst": 8.01599999999999,
+      "skill": 15,
+      "swap": 5
+    },
+    "flinsFieldTime": 45.443933333333284,
+    "sources": {
+      "Arcane Light (0 dmg)": 0.0,
+      "菲林斯普攻": 756.6413089327882,
+      "Northland Spearstorm": 1339.9366257604593,
+      "Thunderous Symphony": 27268.805987260046,
+      "lunarcharged": 21972.40463065444,
+      "Birgitta": 2547.4595483568737,
+      "Birgitta (A1)": 24783.141134035566,
+      "Cleaning Mode: Carrier Frequency": 298.1787721272406,
+      "Supreme Instruction: Cyclonic Exterminator": 1101.9330889888874,
+      "Burst": 475.5333659069205,
+      "Gravity Interference (Lunar-Charged)": 15332.018904831619,
+      "Skill": 819.6284823332041,
+      "Skill (DoT)": 3476.647743045454,
+      "Astable Anemohypostasis Creation-6308": 142.11305320088275,
+      "swirl-electro": 485.64841499178556,
+      "swirl-hydro": 145.34092398385263
+    },
+    "skillWait": [
+      23.63846666666665,
+      2.199000000000003,
+      15.653550000000012,
+      0
+    ]
+  },
+  {
+    "name": "original-fill",
+    "jobId": "d5b3109ec3cd",
+    "engine": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+    "dps": {
+      "min": 95131.28692680049,
+      "max": 115778.1764399441,
+      "mean": 106363.25215629535,
+      "sd": 3786.914454915198,
+      "q1": 103495.50582677315,
+      "q2": 106812.51509600175,
+      "q3": 109300.5687256316,
+      "histogram": [
+        7,
+        9,
+        16,
+        28,
+        52,
+        99,
+        86,
+        84,
+        114,
+        122,
+        137,
+        123,
+        79,
+        28,
+        10,
+        6
+      ]
+    },
+    "flinsActions": {
+      "attack": 46.562,
+      "burst": 8.917000000000018,
+      "skill": 15,
+      "swap": 5
+    },
+    "flinsFieldTime": 47.18078333333333,
+    "sources": {
+      "Arcane Light (0 dmg)": 0.0,
+      "菲林斯普攻": 2545.670676606902,
+      "Northland Spearstorm": 1349.1112779430628,
+      "Thunderous Symphony": 30030.8797386493,
+      "lunarcharged": 22053.015866497102,
+      "Birgitta": 2551.7213611186444,
+      "Birgitta (A1)": 25039.046779286324,
+      "Cleaning Mode: Carrier Frequency": 298.4718037270995,
+      "Supreme Instruction: Cyclonic Exterminator": 1109.1447876499535,
+      "Burst": 472.4704828827795,
+      "Gravity Interference (Lunar-Charged)": 15501.584691556634,
+      "Skill": 827.003396527277,
+      "Skill (DoT)": 3678.3957545918083,
+      "Astable Anemohypostasis Creation-6308": 141.07838740031627,
+      "swirl-electro": 482.20249824510194,
+      "swirl-hydro": 283.4546536130702
+    },
+    "skillWait": [
+      4.617183333333327,
+      1.7232166666666675,
+      14.45956666666668,
+      0
+    ]
+  },
+  {
+    "name": "balanced-control",
+    "jobId": "709850eda5ee",
+    "engine": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+    "dps": {
+      "min": 97940.14448319921,
+      "max": 121125.9242967191,
+      "mean": 110745.43122504702,
+      "sd": 3892.783169054465,
+      "q1": 108107.36905834175,
+      "q2": 110748.11687320063,
+      "q3": 113511.86246637769,
+      "histogram": [
+        1,
+        4,
+        5,
+        14,
+        32,
+        45,
+        70,
+        89,
+        119,
+        127,
+        117,
+        118,
+        103,
+        67,
+        44,
+        20,
+        19,
+        6
+      ]
+    },
+    "flinsActions": {
+      "attack": 15,
+      "burst": 8.017000000000003,
+      "skill": 15,
+      "swap": 5
+    },
+    "flinsFieldTime": 45.495133333333364,
+    "sources": {
+      "Arcane Light (0 dmg)": 0.0,
+      "菲林斯普攻": 764.8721786243827,
+      "Northland Spearstorm": 1353.2300730979107,
+      "Thunderous Symphony": 27546.09962470114,
+      "lunarcharged": 24708.98419356587,
+      "Birgitta": 2647.896165151457,
+      "Birgitta (A1)": 25725.170996144596,
+      "Cleaning Mode: Carrier Frequency": 309.60751943911765,
+      "Supreme Instruction: Cyclonic Exterminator": 1147.2841930064565,
+      "Burst": 597.1193870679399,
+      "Gravity Interference (Lunar-Charged)": 19677.421677253133,
+      "Skill": 1046.7485137459869,
+      "Skill (DoT)": 4443.319232045278,
+      "Astable Anemohypostasis Creation-6308": 142.7042908012061,
+      "swirl-electro": 488.3370462403157,
+      "swirl-hydro": 146.63613416228537
+    },
+    "skillWait": [
+      23.674549999999982,
+      2.153999999999999,
+      15.589983333333342,
+      0
+    ]
+  },
+  {
+    "name": "balanced-fill",
+    "jobId": "1b3243c6b638",
+    "engine": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+    "dps": {
+      "min": 101704.99925420368,
+      "max": 127804.52412686755,
+      "mean": 115983.04300129591,
+      "sd": 4195.577598881701,
+      "q1": 113238.95235956305,
+      "q2": 116382.74288614854,
+      "q3": 118998.08765563328,
+      "histogram": [
+        1,
+        3,
+        6,
+        18,
+        35,
+        45,
+        66,
+        80,
+        103,
+        118,
+        148,
+        142,
+        114,
+        66,
+        33,
+        13,
+        5,
+        4
+      ]
+    },
+    "flinsActions": {
+      "attack": 46.483999999999945,
+      "burst": 8.916999999999978,
+      "skill": 15,
+      "swap": 5
+    },
+    "flinsFieldTime": 47.08700000000001,
+    "sources": {
+      "Arcane Light (0 dmg)": 0.0,
+      "菲林斯普攻": 2565.0229479991494,
+      "Northland Spearstorm": 1358.5013991828985,
+      "Thunderous Symphony": 30286.024034321308,
+      "lunarcharged": 24447.975456990025,
+      "Birgitta": 2645.723683041519,
+      "Birgitta (A1)": 26066.979510249927,
+      "Cleaning Mode: Carrier Frequency": 309.3685347257121,
+      "Supreme Instruction: Cyclonic Exterminator": 1156.6960902211872,
+      "Burst": 593.2808616057171,
+      "Gravity Interference (Lunar-Charged)": 19875.9768464387,
+      "Skill": 1057.6152135455095,
+      "Skill (DoT)": 4708.098282604353,
+      "Astable Anemohypostasis Creation-6308": 141.14660712343044,
+      "swirl-electro": 483.43476311752124,
+      "swirl-hydro": 287.1987701290222
+    },
+    "skillWait": [
+      4.5994499999999965,
+      1.7073999999999987,
+      14.554633333333346,
+      0
+    ]
+  }
+]

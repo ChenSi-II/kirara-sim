@@ -1,0 +1,349 @@
+{
+  "job_id": "aeb5930893d1",
+  "seed": "12717422654367763365",
+  "engine": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+  "build_date": "2026-09-28T23:04:29Z",
+  "iterations": 1,
+  "total_seconds": 86.25,
+  "dps": 108352.17668648493,
+  "boundary_method": "Inferred from four executed wait(1) events and engine script evaluation; user print events filtered by server.",
+  "overhead_frames": 2,
+  "cycles": [
+    {
+      "cycle": 1,
+      "start_frame": 1,
+      "end_frame": 1310,
+      "duration_seconds": 21.816666666666666,
+      "preparation_seconds": 6.266666666666667,
+      "zibai_segment_seconds": 15.55,
+      "columbina_burst": true,
+      "illuga_e_to_q_seconds": 0.8,
+      "damage": 2259357.3649901203,
+      "action_frames": {
+        "columbina_e": 1,
+        "columbina_q": [
+          29
+        ],
+        "linnea_e": 163,
+        "illuga_e": 235,
+        "illuga_q": 283,
+        "zibai_e": [
+          377,
+          587,
+          813,
+          1039,
+          1265
+        ]
+      },
+      "stride_damage": [
+        {
+          "frame": 605,
+          "source_frame": 587,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 7910.634907171666,
+          "crit": false
+        },
+        {
+          "frame": 621,
+          "source_frame": 587,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 227729.19997077045,
+          "crit": true
+        },
+        {
+          "frame": 831,
+          "source_frame": 813,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 25317.235510086735,
+          "crit": true
+        },
+        {
+          "frame": 847,
+          "source_frame": 813,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 227729.19997077045,
+          "crit": true
+        },
+        {
+          "frame": 1057,
+          "source_frame": 1039,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 25107.78462081314,
+          "crit": true
+        },
+        {
+          "frame": 1073,
+          "source_frame": 1039,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 63042.09418538339,
+          "crit": false
+        },
+        {
+          "frame": 1283,
+          "source_frame": 1265,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 23232.94258447506,
+          "crit": true
+        },
+        {
+          "frame": 1299,
+          "source_frame": 1265,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 192803.49820704423,
+          "crit": true
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "start_frame": 1310,
+      "end_frame": 2554,
+      "duration_seconds": 20.733333333333334,
+      "preparation_seconds": 5.183333333333334,
+      "zibai_segment_seconds": 15.55,
+      "columbina_burst": false,
+      "illuga_e_to_q_seconds": 0.8,
+      "damage": 2196978.831021534,
+      "action_frames": {
+        "columbina_e": 1335,
+        "columbina_q": [],
+        "linnea_e": 1407,
+        "illuga_e": 1479,
+        "illuga_q": 1527,
+        "zibai_e": [
+          1621,
+          1831,
+          2057,
+          2283,
+          2509
+        ]
+      },
+      "stride_damage": [
+        {
+          "frame": 1849,
+          "source_frame": 1831,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 25317.235510086735,
+          "crit": true
+        },
+        {
+          "frame": 1865,
+          "source_frame": 1831,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 200650.1258872698,
+          "crit": true
+        },
+        {
+          "frame": 2075,
+          "source_frame": 2057,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 25107.78462081314,
+          "crit": true
+        },
+        {
+          "frame": 2091,
+          "source_frame": 2057,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 174681.15935787128,
+          "crit": true
+        },
+        {
+          "frame": 2301,
+          "source_frame": 2283,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 25107.78462081314,
+          "crit": true
+        },
+        {
+          "frame": 2317,
+          "source_frame": 2283,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 174681.15935787128,
+          "crit": true
+        },
+        {
+          "frame": 2527,
+          "source_frame": 2509,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 7845.189787171667,
+          "crit": false
+        },
+        {
+          "frame": 2543,
+          "source_frame": 2509,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 54580.95439729387,
+          "crit": false
+        }
+      ]
+    },
+    {
+      "cycle": 3,
+      "start_frame": 2554,
+      "end_frame": 3840,
+      "duration_seconds": 21.433333333333334,
+      "preparation_seconds": 5.883333333333334,
+      "zibai_segment_seconds": 15.55,
+      "columbina_burst": false,
+      "illuga_e_to_q_seconds": 1.5,
+      "damage": 2156263.502077411,
+      "action_frames": {
+        "columbina_e": 2579,
+        "columbina_q": [],
+        "linnea_e": 2651,
+        "illuga_e": 2723,
+        "illuga_q": 2813,
+        "zibai_e": [
+          2907,
+          3117,
+          3343,
+          3569,
+          3795
+        ]
+      },
+      "stride_damage": [
+        {
+          "frame": 3135,
+          "source_frame": 3117,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 7910.634907171666,
+          "crit": false
+        },
+        {
+          "frame": 3151,
+          "source_frame": 3117,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 200650.1258872698,
+          "crit": true
+        },
+        {
+          "frame": 3361,
+          "source_frame": 3343,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 7845.189787171667,
+          "crit": false
+        },
+        {
+          "frame": 3377,
+          "source_frame": 3343,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 174681.15935787128,
+          "crit": true
+        },
+        {
+          "frame": 3587,
+          "source_frame": 3569,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 25107.78462081314,
+          "crit": true
+        },
+        {
+          "frame": 3603,
+          "source_frame": 3569,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 174681.15935787128,
+          "crit": true
+        },
+        {
+          "frame": 3813,
+          "source_frame": 3795,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 23232.94258447506,
+          "crit": true
+        },
+        {
+          "frame": 3829,
+          "source_frame": 3795,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 51782.32883761387,
+          "crit": false
+        }
+      ]
+    },
+    {
+      "cycle": 4,
+      "start_frame": 3840,
+      "end_frame": 5174,
+      "duration_seconds": 22.233333333333334,
+      "preparation_seconds": 6.683333333333334,
+      "zibai_segment_seconds": 15.55,
+      "columbina_burst": true,
+      "illuga_e_to_q_seconds": 0.8,
+      "damage": 2732775.541120249,
+      "action_frames": {
+        "columbina_e": 3865,
+        "columbina_q": [
+          3893
+        ],
+        "linnea_e": 4027,
+        "illuga_e": 4099,
+        "illuga_q": 4147,
+        "zibai_e": [
+          4241,
+          4451,
+          4677,
+          4903,
+          5129
+        ]
+      },
+      "stride_damage": [
+        {
+          "frame": 4469,
+          "source_frame": 4451,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 25317.235510086735,
+          "crit": true
+        },
+        {
+          "frame": 4485,
+          "source_frame": 4451,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 71156.36926288094,
+          "crit": false
+        },
+        {
+          "frame": 4695,
+          "source_frame": 4677,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 25317.235510086735,
+          "crit": true
+        },
+        {
+          "frame": 4711,
+          "source_frame": 4677,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 227729.19997077045,
+          "crit": true
+        },
+        {
+          "frame": 4921,
+          "source_frame": 4903,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 23232.94258447506,
+          "crit": true
+        },
+        {
+          "frame": 4937,
+          "source_frame": 4903,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 192803.49820704423,
+          "crit": true
+        },
+        {
+          "frame": 5147,
+          "source_frame": 5129,
+          "abil": "Spirit Steed's Stride 1",
+          "damage": 23232.94258447506,
+          "crit": true
+        },
+        {
+          "frame": 5163,
+          "source_frame": 5129,
+          "abil": "Spirit Steed's Stride 2",
+          "damage": 192803.49820704423,
+          "crit": true
+        }
+      ]
+    }
+  ]
+}

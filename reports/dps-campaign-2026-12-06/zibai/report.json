@@ -1,0 +1,1863 @@
+{
+  "preset": "experiment",
+  "team": [
+    "zibai",
+    "linnea",
+    "columbina",
+    "illuga"
+  ],
+  "screenCount": 760,
+  "selectionCount": 13,
+  "baseline": {
+    "gold": 3,
+    "rotation": "4N4E",
+    "build": "baseline/build.json",
+    "config": "baseline/best.gcsim",
+    "mean": 202716.34680911058,
+    "mean95HalfWidth": 127.26412330679841,
+    "replicates": [
+      {
+        "id": "verify-a-3461864553e162281895b91aa189cc882503bfb78094c268434580514d0a227d",
+        "phase": "verify-a",
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gold": 3,
+        "iterations": 1000,
+        "seconds": 90,
+        "drops": 1,
+        "mean": 202695.794601017,
+        "sd": 3001.8589729317323,
+        "median": 202855.6420625946,
+        "warnings": {
+          "swap_cd": true,
+          "skill_cd": true
+        },
+        "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+        "energyWait": 0,
+        "staminaWait": 0
+      },
+      {
+        "id": "verify-b-3461864553e162281895b91aa189cc882503bfb78094c268434580514d0a227d",
+        "phase": "verify-b",
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gold": 3,
+        "iterations": 1000,
+        "seconds": 90,
+        "drops": 1,
+        "mean": 202736.89901720415,
+        "sd": 2802.287103735168,
+        "median": 202910.40288688126,
+        "warnings": {
+          "swap_cd": true,
+          "skill_cd": true
+        },
+        "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+        "energyWait": 0,
+        "staminaWait": 0
+      }
+    ],
+    "sustain": {
+      "id": "sustain-9f3a8d516f6ec90d159865defbd640f63f5d3b5a10d51aa5c73d481a9f9e14f9",
+      "phase": "sustain",
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gold": 3,
+      "iterations": 500,
+      "seconds": 180,
+      "drops": 0,
+      "mean": 203385.28464329094,
+      "sd": 2320.5921746122876,
+      "median": 203459.39954871498,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    "passesWaitCheck": true
+  },
+  "caps": {
+    "3": {
+      "gold": 3,
+      "rotation": "4N4E",
+      "build": "cap-3/build.json",
+      "config": "cap-3/best.gcsim",
+      "mean": 203083.97698397582,
+      "mean95HalfWidth": 153.2938988467702,
+      "replicates": [
+        {
+          "id": "verify-a-b6f38650c6c1e01dbd97fc788e3845f542971371c580fa443c963cd076d5e781",
+          "phase": "verify-a",
+          "candidate": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 3,
+          "iterations": 1000,
+          "seconds": 90,
+          "drops": 1,
+          "mean": 203049.31880201283,
+          "sd": 3552.945435313276,
+          "median": 203242.6752601338,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        {
+          "id": "verify-b-b6f38650c6c1e01dbd97fc788e3845f542971371c580fa443c963cd076d5e781",
+          "phase": "verify-b",
+          "candidate": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 3,
+          "iterations": 1000,
+          "seconds": 90,
+          "drops": 1,
+          "mean": 203118.63516593882,
+          "sd": 3441.588149005701,
+          "median": 203237.39494410952,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        }
+      ],
+      "sustain": {
+        "id": "sustain-7abaa7519297c883e5ea290fe0d8c1780788d7768470c05c9265774c09d60d0f",
+        "phase": "sustain",
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "gold": 3,
+        "iterations": 500,
+        "seconds": 180,
+        "drops": 0,
+        "mean": 200005.7041077644,
+        "sd": 3426.4546018420424,
+        "median": 200066.40049182344,
+        "warnings": {
+          "swap_cd": true,
+          "skill_cd": true
+        },
+        "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+        "energyWait": 0,
+        "staminaWait": 0
+      },
+      "passesWaitCheck": true,
+      "gainVsBaselinePercent": 0.18135201262847733,
+      "controls": [
+        {
+          "axis": "linnea.artifacts",
+          "original": {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 18,
+              "cd": 6,
+              "def%": 8
+            }
+          },
+          "selected": {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 14,
+              "cd": 10,
+              "def%": 8
+            }
+          },
+          "control": {
+            "id": "control-4f5d1dda7f7be128335ad99c804c577cdfbc7b3ca942cac8f2e21423a48c6151",
+            "phase": "control",
+            "candidate": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 3,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 202927.47726660693,
+            "sd": 3050.139613566845,
+            "median": 203176.13190088415,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 156.49971736888983
+        },
+        {
+          "axis": "illuga.artifacts",
+          "original": {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "er": 20
+            }
+          },
+          "selected": {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "cr": 10,
+              "er": 10
+            }
+          },
+          "control": {
+            "id": "control-2ed91ccf81062f7a4e9bcbfad3aaabba26d02b96324bbedc3724ebe0434c3c41",
+            "phase": "control",
+            "candidate": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gold": 3,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 202667.02407805776,
+            "sd": 3120.0549191427003,
+            "median": 202787.94706546288,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 416.95290591806406
+        }
+      ]
+    },
+    "4": {
+      "gold": 4,
+      "rotation": "4N4E",
+      "build": "cap-4/build.json",
+      "config": "cap-4/best.gcsim",
+      "mean": 230365.56100964447,
+      "mean95HalfWidth": 92.82981616369912,
+      "replicates": [
+        {
+          "id": "verify-a-97cc5c46dfbf1cd7cbb24337b3d9ce68d46f5d77040159a109204bac4f348094",
+          "phase": "verify-a",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 4,
+          "iterations": 1000,
+          "seconds": 90,
+          "drops": 1,
+          "mean": 230462.47471938003,
+          "sd": 2086.341654759339,
+          "median": 230587.92270126677,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        {
+          "id": "verify-b-97cc5c46dfbf1cd7cbb24337b3d9ce68d46f5d77040159a109204bac4f348094",
+          "phase": "verify-b",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 4,
+          "iterations": 1000,
+          "seconds": 90,
+          "drops": 1,
+          "mean": 230268.64729990892,
+          "sd": 2149.3887336592566,
+          "median": 230528.6945780092,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        }
+      ],
+      "sustain": {
+        "id": "sustain-ffaea2126489ccaa76d8b48a3a3623dde786eccfb47be0a43788460e94181759",
+        "phase": "sustain",
+        "candidate": [
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "gold": 4,
+        "iterations": 500,
+        "seconds": 180,
+        "drops": 0,
+        "mean": 226270.53986556813,
+        "sd": 3157.933728208766,
+        "median": 226876.4111065347,
+        "warnings": {
+          "swap_cd": true,
+          "skill_cd": true
+        },
+        "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+        "energyWait": 0,
+        "staminaWait": 0
+      },
+      "passesWaitCheck": true,
+      "gainVsBaselinePercent": 13.63936092759701,
+      "controls": [
+        {
+          "axis": "zibai.weapon",
+          "original": [
+            "fluteofezpitzal",
+            5
+          ],
+          "selected": [
+            "lightbearingmoonshard",
+            1
+          ],
+          "control": {
+            "id": "control-386304f1cf70cb6f43d4ba671a4d47b81486337d8d7d0557365921d10d64147a",
+            "phase": "control",
+            "candidate": [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 3,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 202901.14550818186,
+            "sd": 2176.635519656842,
+            "median": 202986.18562156922,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 27464.415501462616
+        },
+        {
+          "axis": "zibai.artifacts",
+          "original": {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 15,
+              "cd": 9,
+              "def%": 8
+            }
+          },
+          "selected": {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 17,
+              "cd": 7,
+              "def%": 8
+            }
+          },
+          "control": {
+            "id": "control-1426a9c1f8b89860f86874418a8c996a72b16db28af455b31edf33327a4a00b5",
+            "phase": "control",
+            "candidate": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 4,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 229046.78422538703,
+            "sd": 3702.2339309054564,
+            "median": 229365.3539666156,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 1318.7767842574394
+        },
+        {
+          "axis": "illuga.artifacts",
+          "original": {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "er": 20
+            }
+          },
+          "selected": {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "cr": 10,
+              "er": 10
+            }
+          },
+          "control": {
+            "id": "control-123d8dad290665356ce5ad1cce2dbf7761abe4e29daa1b16957ec1c8c7b5b398",
+            "phase": "control",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gold": 4,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 229860.60814107684,
+            "sd": 1994.8660755957942,
+            "median": 229988.4192417594,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 504.95286856763414
+        }
+      ]
+    },
+    "5": {
+      "gold": 5,
+      "rotation": "4N4E",
+      "build": "cap-5/build.json",
+      "config": "cap-5/best.gcsim",
+      "mean": 265279.05347115017,
+      "mean95HalfWidth": 176.24404574205496,
+      "replicates": [
+        {
+          "id": "verify-a-d257cfe49b778bc722ba08c9873c0cd5b35b6af1c6bdc3cfd34b488f5d4e5184",
+          "phase": "verify-a",
+          "candidate": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 5,
+          "iterations": 1000,
+          "seconds": 90,
+          "drops": 1,
+          "mean": 265351.86105510005,
+          "sd": 3940.039875360716,
+          "median": 265589.4833156944,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        {
+          "id": "verify-b-d257cfe49b778bc722ba08c9873c0cd5b35b6af1c6bdc3cfd34b488f5d4e5184",
+          "phase": "verify-b",
+          "candidate": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 5,
+          "iterations": 1000,
+          "seconds": 90,
+          "drops": 1,
+          "mean": 265206.2458872003,
+          "sd": 4101.075686439657,
+          "median": 265517.83842575655,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        }
+      ],
+      "sustain": {
+        "id": "sustain-9955c9e047f8f50a8d485abba8cd4e7bcd66c3ac473e3be453a74e8c50bc06fb",
+        "phase": "sustain",
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "gold": 5,
+        "iterations": 500,
+        "seconds": 180,
+        "drops": 0,
+        "mean": 262994.19316762727,
+        "sd": 3900.5215452031534,
+        "median": 263297.8304990551,
+        "warnings": {
+          "swap_cd": true,
+          "skill_cd": true
+        },
+        "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+        "energyWait": 0,
+        "staminaWait": 0
+      },
+      "passesWaitCheck": true,
+      "gainVsBaselinePercent": 30.862191257300164,
+      "controls": [
+        {
+          "axis": "linnea.cons",
+          "original": 0,
+          "selected": 2,
+          "control": {
+            "candidate": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "drops": 1,
+            "energyWait": 0,
+            "gold": 3,
+            "id": "control-4f5d1dda7f7be128335ad99c804c577cdfbc7b3ca942cac8f2e21423a48c6151",
+            "iterations": 400,
+            "mean": 202927.47726660693,
+            "median": 203176.13190088415,
+            "phase": "control",
+            "sd": 3050.139613566845,
+            "seconds": 90,
+            "staminaWait": 0,
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "warnings": {
+              "skill_cd": true,
+              "swap_cd": true
+            }
+          },
+          "deltaMean": 62351.576204543235
+        },
+        {
+          "axis": "illuga.artifacts",
+          "original": {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "er": 20
+            }
+          },
+          "selected": {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "cr": 10,
+              "er": 10
+            }
+          },
+          "control": {
+            "id": "control-428b700f12093cebd5ff5612d86960f8d801b5df56325e4164bea46e684bb8e8",
+            "phase": "control",
+            "candidate": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gold": 5,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 264351.15395303606,
+            "sd": 3845.081685980582,
+            "median": 264631.00866322493,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 927.8995181141072
+        }
+      ]
+    },
+    "6": {
+      "gold": 6,
+      "rotation": "4N4E",
+      "build": "cap-6/build.json",
+      "config": "cap-6/best.gcsim",
+      "mean": 300472.70712851547,
+      "mean95HalfWidth": 138.8624352658839,
+      "replicates": [
+        {
+          "id": "verify-a-3f6994ad71f4742f8fe778d09b80c3773b40bd30162c13203d362d175ab8408a",
+          "phase": "verify-a",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            1,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 6,
+          "iterations": 1000,
+          "seconds": 90,
+          "drops": 1,
+          "mean": 300426.80308126006,
+          "sd": 3213.499947207804,
+          "median": 300786.3305185239,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        },
+        {
+          "id": "verify-b-3f6994ad71f4742f8fe778d09b80c3773b40bd30162c13203d362d175ab8408a",
+          "phase": "verify-b",
+          "candidate": [
+            0,
+            1,
+            0,
+            4,
+            0,
+            0,
+            1,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "gold": 6,
+          "iterations": 1000,
+          "seconds": 90,
+          "drops": 1,
+          "mean": 300518.6111757709,
+          "sd": 3122.703514523929,
+          "median": 300880.7884339413,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+          "energyWait": 0,
+          "staminaWait": 0
+        }
+      ],
+      "sustain": {
+        "id": "sustain-e198bb36697d6902a43bb3aedbcbfd80eefb7a777e4c3d93f0ed7e970cc61f52",
+        "phase": "sustain",
+        "candidate": [
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          1,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "gold": 6,
+        "iterations": 500,
+        "seconds": 180,
+        "drops": 0,
+        "mean": 295064.0608121456,
+        "sd": 3826.9541714361867,
+        "median": 295381.7573747906,
+        "warnings": {
+          "swap_cd": true,
+          "skill_cd": true
+        },
+        "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+        "energyWait": 0,
+        "staminaWait": 0
+      },
+      "passesWaitCheck": true,
+      "gainVsBaselinePercent": 48.22322514101831,
+      "controls": [
+        {
+          "axis": "zibai.weapon",
+          "original": [
+            "fluteofezpitzal",
+            5
+          ],
+          "selected": [
+            "lightbearingmoonshard",
+            1
+          ],
+          "control": {
+            "id": "control-f5f4124be9ac49000564b7d609152f86003c59c7e5aa77fc86974f971e779f8c",
+            "phase": "control",
+            "candidate": [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              1,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 5,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 264607.3623653307,
+            "sd": 3172.199566724897,
+            "median": 265114.5128818564,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 35865.34476318478
+        },
+        {
+          "axis": "zibai.artifacts",
+          "original": {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 15,
+              "cd": 9,
+              "def%": 8
+            }
+          },
+          "selected": {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 17,
+              "cd": 7,
+              "def%": 8
+            }
+          },
+          "control": {
+            "id": "control-fab8bb8ee57aaf15a3e4a98c7ca5cbba95d3e022eaa778092d689daf6b6d83df",
+            "phase": "control",
+            "candidate": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 6,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 298776.4723431905,
+            "sd": 4978.715809780637,
+            "median": 299462.31114689517,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 1696.234785324952
+        },
+        {
+          "axis": "linnea.set",
+          "original": "aubadeofmorningstarandmoon",
+          "selected": "huskofopulentdreams",
+          "control": {
+            "id": "control-66fe1cfdc8501c9507b00f618f6c808fe1501f154b4f84f249a6dd3cc7578178",
+            "phase": "control",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              0,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 6,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 299852.4947931297,
+            "sd": 3169.3927664838798,
+            "median": 300186.7524581467,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 620.2123353857896
+        },
+        {
+          "axis": "linnea.artifacts",
+          "original": {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 18,
+              "cd": 6,
+              "def%": 8
+            }
+          },
+          "selected": {
+            "mains": [
+              "def%",
+              "def%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 14,
+              "cd": 10,
+              "def%": 8
+            }
+          },
+          "control": {
+            "id": "control-9f6b45916712618714e0a78b320af07460deb7025ce77595904ccccafd06f608",
+            "phase": "control",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 6,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 300591.4973466075,
+            "sd": 2908.644191565492,
+            "median": 301004.4490466267,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": -118.7902180920355
+        },
+        {
+          "axis": "columbina.cons",
+          "original": 0,
+          "selected": 2,
+          "control": {
+            "id": "control-f3523b9fc3b6d4ccb19a1933e87d54fff45713f26574d386c193200d764d76c8",
+            "phase": "control",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "gold": 4,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 230288.37831318675,
+            "sd": 2505.415414102417,
+            "median": 230447.60179085273,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 70184.32881532871
+        },
+        {
+          "axis": "illuga.artifacts",
+          "original": {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "er": 20
+            }
+          },
+          "selected": {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "cr": 10,
+              "er": 10
+            }
+          },
+          "control": {
+            "id": "control-0c26dbc6328ae778368378f95d6487dd29bc7a09fddbe675a7b041739937a974",
+            "phase": "control",
+            "candidate": [
+              0,
+              1,
+              0,
+              4,
+              0,
+              0,
+              1,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gold": 6,
+            "iterations": 400,
+            "seconds": 90,
+            "drops": 1,
+            "mean": 299772.3173519438,
+            "sd": 2559.456251574282,
+            "median": 299757.48240891733,
+            "warnings": {
+              "swap_cd": true,
+              "skill_cd": true
+            },
+            "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+            "energyWait": 0,
+            "staminaWait": 0
+          },
+          "deltaMean": 700.3897765716538
+        }
+      ]
+    }
+  },
+  "jobs": 800,
+  "iterations": 68100,
+  "selection": [
+    {
+      "id": "select-21140a476cacd0e39a6bbdca16c2440ebbc9332887b32ed861e0a4dc27d71b88",
+      "phase": "select",
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gold": 3,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 202309.5988737255,
+      "sd": 3116.0701850098308,
+      "median": 202861.45988570387,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-dd2a04bf992b7971d98042e75981a8de6958a3de64670ae74b383286b3d52f11",
+      "phase": "select",
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 3,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 203101.12302615555,
+      "sd": 3322.7287286759024,
+      "median": 203459.55654562922,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-256626f57d1643d98d872f4d8bee26c32ef7cc5f23527ab26c3ad0e2125f8d41",
+      "phase": "select",
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "gold": 3,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 203008.15490523053,
+      "sd": 3496.7082852127223,
+      "median": 203322.59149221235,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-c7260cf16fd116e4f5d7844fb1c8e93ceafa1d4a25752b77b8d8cd7450149112",
+      "phase": "select",
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gold": 3,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 202663.9081751273,
+      "sd": 2966.7566713900133,
+      "median": 202963.1438384661,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-f45cad2f71b5db2f8a9acdf7b7709cc3abca24e5a4dd1cfd1d0ecb6049c3ddf0",
+      "phase": "select",
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 5,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 265353.84845204244,
+      "sd": 3491.362050025222,
+      "median": 265645.03398904414,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-965a7faa2562e85f487aaa29c2419cfe156325b59c7732d5e4e86ae7f33c17bd",
+      "phase": "select",
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 5,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 265606.24664341734,
+      "sd": 3762.394140376751,
+      "median": 265800.19929634,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-cf76aa6fb613f8452a22157df9f6a8dc97675da2001dc314b30544e4dbbe3074",
+      "phase": "select",
+      "candidate": [
+        0,
+        0,
+        0,
+        4,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 5,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 265410.6308501237,
+      "sd": 2935.383241275001,
+      "median": 265727.26022873074,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-1426a9c1f8b89860f86874418a8c996a72b16db28af455b31edf33327a4a00b5",
+      "phase": "select",
+      "candidate": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 4,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 229394.61132291087,
+      "sd": 3823.698110912479,
+      "median": 229598.67146953836,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-fab8bb8ee57aaf15a3e4a98c7ca5cbba95d3e022eaa778092d689daf6b6d83df",
+      "phase": "select",
+      "candidate": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 6,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 298726.0993010588,
+      "sd": 5432.995159155283,
+      "median": 299400.3498994892,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-9583f86f179f11d88fe69e82d70db119a1d2e84f1e1d284defc220c3274ae3f2",
+      "phase": "select",
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 4,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 230598.8606394724,
+      "sd": 2074.1894755303215,
+      "median": 230600.61791691137,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-bd364da5758fd952955d565afa8bd8698c06aa86eb1ff3594e0c2ad2ea48352d",
+      "phase": "select",
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gold": 4,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 230278.00460824347,
+      "sd": 1873.850278117112,
+      "median": 230326.84688444925,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-9f6b45916712618714e0a78b320af07460deb7025ce77595904ccccafd06f608",
+      "phase": "select",
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 6,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 300490.5038457644,
+      "sd": 2864.946999379007,
+      "median": 300969.37760305114,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    },
+    {
+      "id": "select-c4499a72b8cfae8ab8060c016bc87d553cac3e480842f836e3c42c874f4bfae2",
+      "phase": "select",
+      "candidate": [
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "gold": 6,
+      "iterations": 400,
+      "seconds": 90,
+      "drops": 1,
+      "mean": 300630.1887582198,
+      "sd": 3117.4263882786163,
+      "median": 300995.0228539458,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "version": "4d4b1a5f325c8a7b1960531ac3f335482cc06405",
+      "energyWait": 0,
+      "staminaWait": 0
+    }
+  ]
+}

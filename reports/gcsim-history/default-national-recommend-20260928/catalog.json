@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "cat1-ea69a7feecbabd4b",
+  "simulatorVersion": "40809965549d7c4bd898faefd0b417f40b184daf",
+  "characters": [
+    {
+      "character": "kazuha",
+      "supported": true,
+      "actions": [
+        {
+          "action": "attack",
+          "key": "attack",
+          "label": "普攻"
+        },
+        {
+          "action": "charge",
+          "key": "charge",
+          "label": "重击"
+        },
+        {
+          "action": "skill",
+          "key": "skill",
+          "label": "战技"
+        },
+        {
+          "action": "burst",
+          "key": "burst",
+          "label": "爆发"
+        },
+        {
+          "action": "dash",
+          "key": "dash",
+          "label": "冲刺"
+        },
+        {
+          "action": "jump",
+          "key": "jump",
+          "label": "跳跃"
+        },
+        {
+          "action": "walk",
+          "key": "walk",
+          "label": "行走"
+        },
+        {
+          "action": "skill[glide_cancel=1]",
+          "key": "skill_glide_cancel_1",
+          "label": "战技·滑翔取消",
+          "verifiedBehaviorChanged": true
+        },
+        {
+          "action": "skill[hold=1]",
+          "description": "长按形态，引擎读取该参数决定分支行为",
+          "key": "skill_hold_1",
+          "label": "战技·长按",
+          "verifiedBehaviorChanged": true
+        }
+      ]
+    },
+    {
+      "character": "bennett",
+      "supported": true,
+      "actions": [
+        {
+          "action": "attack",
+          "key": "attack",
+          "label": "普攻"
+        },
+        {
+          "action": "charge",
+          "key": "charge",
+          "label": "重击"
+        },
+        {
+          "action": "skill",
+          "key": "skill",
+          "label": "战技"
+        },
+        {
+          "action": "burst",
+          "key": "burst",
+          "label": "爆发"
+        },
+        {
+          "action": "dash",
+          "key": "dash",
+          "label": "冲刺"
+        },
+        {
+          "action": "jump",
+          "key": "jump",
+          "label": "跳跃"
+        },
+        {
+          "action": "walk",
+          "key": "walk",
+          "label": "行走"
+        },
+        {
+          "action": "skill[hold=1]",
+          "description": "长按形态，引擎读取该参数决定分支行为",
+          "key": "skill_hold_1",
+          "label": "战技·长按",
+          "verifiedBehaviorChanged": true
+        },
+        {
+          "action": "skill[hold_c4=4]",
+          "description": "与长按配合的 4 命分支参数",
+          "key": "skill_hold_c4_4",
+          "label": "战技·长按·4命",
+          "verifiedBehaviorChanged": true
+        }
+      ]
+    },
+    {
+      "character": "xiangling",
+      "supported": true,
+      "actions": [
+        {
+          "action": "attack",
+          "key": "attack",
+          "label": "普攻"
+        },
+        {
+          "action": "charge",
+          "key": "charge",
+          "label": "重击"
+        },
+        {
+          "action": "skill",
+          "key": "skill",
+          "label": "战技"
+        },
+        {
+          "action": "burst",
+          "key": "burst",
+          "label": "爆发"
+        },
+        {
+          "action": "dash",
+          "key": "dash",
+          "label": "冲刺"
+        },
+        {
+          "action": "jump",
+          "key": "jump",
+          "label": "跳跃"
+        },
+        {
+          "action": "walk",
+          "key": "walk",
+          "label": "行走"
+        },
+        {
+          "action": "skill[a4_delay=1]",
+          "key": "skill_a4_delay_1",
+          "label": "战技·被动延迟",
+          "verifiedBehaviorChanged": true
+        }
+      ]
+    },
+    {
+      "character": "xingqiu",
+      "supported": true,
+      "actions": [
+        {
+          "action": "attack",
+          "key": "attack",
+          "label": "普攻"
+        },
+        {
+          "action": "charge",
+          "key": "charge",
+          "label": "重击"
+        },
+        {
+          "action": "skill",
+          "key": "skill",
+          "label": "战技"
+        },
+        {
+          "action": "burst",
+          "key": "burst",
+          "label": "爆发"
+        },
+        {
+          "action": "dash",
+          "key": "dash",
+          "label": "冲刺"
+        },
+        {
+          "action": "jump",
+          "key": "jump",
+          "label": "跳跃"
+        },
+        {
+          "action": "walk",
+          "key": "walk",
+          "label": "行走"
+        }
+      ]
+    }
+  ]
+}

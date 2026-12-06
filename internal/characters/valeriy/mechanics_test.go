@@ -174,3 +174,29 @@ func TestShieldOverflowCap(t *testing.T) {
 		t.Fatalf("shield HP %v want %v", s.CurrentHP(), want)
 	}
 }
+
+func TestLatestOrderAdditiveScaling(t *testing.T) {
+	c, ch, _ := setupTiming(t, 0)
+	c.Player.SetActive(1)
+	ch.orders = 15
+	ch.ordersUntil = 1000
+	ch.spent = 0
+	for _, tc := range []struct {
+		tag   attacks.AttackTag
+		star  bool
+		index int
+	}{
+		{attacks.AttackTagNormal, false, 6}, {attacks.AttackTagDirectStellarConduct, true, 7},
+	} {
+		c.StarReactions.SuperconductActive = tc.star
+		a := &info.AttackEvent{Info: info.AttackInfo{ActorIndex: 1, Element: attributes.Electro, AttackTag: tc.tag}}
+		c.Events.Emit(event.OnEnemyHit, c.Combat.PrimaryTarget(), a)
+		want := normalParams[ch.TalentLvlAttack()][tc.index] * ch.TotalAtk()
+		if math.Abs(a.Info.FlatDmg-want) > 1e-9 {
+			t.Fatalf("order scaling %v want %v", a.Info.FlatDmg, want)
+		}
+	}
+	if normalParams[9][6] != .43776 || normalParams[9][7] != 1.31328 {
+		t.Fatal("Nanoka level 10 order values not refreshed")
+	}
+}

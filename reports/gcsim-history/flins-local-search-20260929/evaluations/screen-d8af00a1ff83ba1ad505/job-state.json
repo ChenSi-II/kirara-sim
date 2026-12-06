@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "jobId": "5ef90618d064",
+  "status": "running",
+  "statusUrl": "/v1/sim/jobs/5ef90618d064",
+  "pollAfterMs": 1000
+}

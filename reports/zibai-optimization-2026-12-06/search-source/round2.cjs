@@ -1,0 +1,22 @@
+const {base,local}=require('./experiment.cjs');const clone=x=>JSON.parse(JSON.stringify(x));
+(async()=>{
+ let b=base();b.i.weapon='dragonsbane';b.i.rolls={em:12,er:20};
+ await local('R20-qe-kitain',(()=>{let a=clone(b);a.i.weapon='kitaincrossspear';return a})(),{illugaQE:true});
+ await local('R21-dragon-qalways',b,{illugaQ:'always'});
+ await local('R22-fav-qalways',(()=>{let a=clone(b);a.i.weapon='favoniuslance';a.i.rolls={em:12,cr:10,er:10};return a})(),{illugaQ:'always'});
+ await local('R23-cinnabar',(()=>{let a=clone(b);a.z.weapon='cinnabarspindle';return a})(),{});
+ await local('R24-wolffang',(()=>{let a=clone(b);a.z.weapon='wolffang';a.z.rolls={cr:5,cd:19,'def%':8};return a})(),{});
+ await local('R25-harp',(()=>{let a=clone(b);a.l.weapon='skywardharp';a.l.refine=1;a.l.rolls={cr:13,cd:11,'def%':8};return a})(),{});
+ await local('R26-slingshot',(()=>{let a=clone(b);a.l.weapon='theviridescenthunt';a.l.rolls={cr:11,cd:13,'def%':8};return a})(),{});
+ await local('R27-fav-bow',(()=>{let a=clone(b);a.l.weapon='favoniuswarbow';a.i.rolls={em:12,er:14,cr:6};return a})(),{});
+ await local('R28-c-ER',(()=>{let a=clone(b);a.c.mains=['er','hp','cd'];a.c.rolls={cr:10,cd:14,'hp%':8};return a})(),{});
+ await local('R29-c-ER16',(()=>{let a=clone(b);a.c.rolls={cr:10,cd:6,er:16};return a})(),{});
+ await local('R30-c-prototype',(()=>{let a=clone(b);a.c.weapon='prototypeamber';a.c.mains=['er','hp','cr'];a.c.rolls={cr:10,cd:14,'hp%':8};return a})(),{});
+ await local('R31-c-favonius',(()=>{let a=clone(b);a.c.weapon='favoniuscodex';a.c.mains=['hp','hp','cr'];a.c.rolls={cr:10,cd:14,'hp%':8};return a})(),{});
+ await local('R33-burst-z',b,{zibaiQ:true});
+ await local('R34-aqae',b,{axis:'aqae'});
+ await local('R35-l-five',b,{taps:5});
+ await local('R36-l-burst',b,{linneaQ:true});
+ await local('R37-order-lic',b,{order:['l','i','c']});
+ await local('R38-order-cli-qe',b,{illugaQE:true});
+})().catch(e=>{console.error(e);process.exitCode=1});

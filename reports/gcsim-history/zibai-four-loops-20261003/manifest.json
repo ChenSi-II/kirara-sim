@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "server": "https://caomao.wiki",
+  "iterations": 1000,
+  "maxJobs": 3,
+  "maxSeconds": 300,
+  "requiredEngine": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+  "catalogVersion": "cat1-41aa50b216164865",
+  "team": [
+    "columbina",
+    "zibai",
+    "illuga",
+    "linnea"
+  ],
+  "createdAt": "2026-10-03T10:01:07.223Z",
+  "historicalResultSha256": "7ff111b5f61773fe51412fbf71f5025ce84a7a691ff0fc791c0997d5d72dd47e",
+  "historicalMedianDps": 104507.72462198115,
+  "semantics": "Same B rotation/build. HP mode stops when finite program ends. HP drops disabled to match observed zero drops in original duration mode. 90 s HP control checks equivalence. Final E has landed at queue boundary; no extra summon-damage tail or cooldown wait. Four-loop safety cutoff 180 s is a failure, not success.",
+  "cases": [
+    {
+      "id": "original-90s",
+      "label": "原模式 90 秒",
+      "seconds": 90,
+      "configSha256": "a746b282bdd1d8a3b055f5e3a3506ef3fb4c70ccf24622eb1f757166f6c14582"
+    },
+    {
+      "id": "stopmode-90s",
+      "label": "结束模式校验：90 秒",
+      "seconds": 90,
+      "configSha256": "5dea86d7100a85de672a2320c12b0120281630ea3247c88606ec251c344ce750"
+    },
+    {
+      "id": "four-loops",
+      "label": "完整 4 轮后结束",
+      "loops": 4,
+      "configSha256": "e71176124be3177b59ecbc9ee75d5a0ace372f3a45688e6598709eb4067cf143"
+    }
+  ]
+}

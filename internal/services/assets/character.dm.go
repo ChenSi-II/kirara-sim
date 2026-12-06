@@ -3,6 +3,7 @@
 package assets
 
 var avatarMap = map[string]string{
+	"anastasya":         "UI_AvatarIcon_Anastasya",
 	"aetheranemo":       "UI_AvatarIcon_PlayerBoy",
 	"aethercryo":        "UI_AvatarIcon_PlayerBoy",
 	"aetherdendro":      "UI_AvatarIcon_PlayerBoy",

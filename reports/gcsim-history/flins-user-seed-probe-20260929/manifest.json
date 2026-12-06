@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "server": "https://caomao.wiki",
+  "createdAt": "2026-09-28T21:50:51.474Z",
+  "simulatorVersion": "40809965549d7c4bd898faefd0b417f40b184daf",
+  "catalogVersion": "cat1-ea69a7feecbabd4b",
+  "iterations": 1000,
+  "maxJobs": 10,
+  "maxSeconds": 600,
+  "notes": [
+    "User provided the two/three EQ structures and the final Sucrose revisit.",
+    "3/5 normal attacks are experimental placeholders, not a user-confirmed optimal count.",
+    "Each script has the same one-frame loop wait.",
+    "C1 changes Flins constellation only; identical five strategies in both builds.",
+    "Limited policy comparison; not a search for a global optimum or evidence of unseen-team generalization."
+  ],
+  "cases": [
+    {
+      "id": "c0-a-forced",
+      "build": "c0",
+      "variant": "a-forced",
+      "label": "用户两段 EQ 轴，普攻 3 次，E/Q 必放",
+      "attacksPerGap": 3,
+      "flinsBurstAttemptsPerLoop": 2,
+      "configSha256": "40eefec2d00dcab98aa2d94ef452a6c187b7a34e4e6f44638a53fccc39de8f9e",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=0 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  ineffa skill, burst;\n  columbina skill, burst;\n  sucrose skill;\n  flins skill, skill, burst, attack, attack, attack, skill, burst;\n  sucrose skill;\n  wait(1);\n}\n"
+    },
+    {
+      "id": "c0-b-q-ready",
+      "build": "c0",
+      "variant": "b-q-ready",
+      "label": "同 A，仅 Q 就绪才放",
+      "attacksPerGap": 3,
+      "flinsBurstAttemptsPerLoop": 2,
+      "configSha256": "636272341f6f68f73f52fe27490af5b4223d0933f4e2addc2b94d5785dd569b4",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=0 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  ineffa skill;\n  if .ineffa.burst.ready {\n    ineffa burst;\n  }\n  columbina skill;\n  if .columbina.burst.ready {\n    columbina burst;\n  }\n  sucrose skill;\n  flins skill, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  sucrose skill;\n  wait(1);\n}\n"
+    },
+    {
+      "id": "c0-c-eq-ready",
+      "build": "c0",
+      "variant": "c-eq-ready",
+      "label": "同 A，E/Q 都就绪才放",
+      "attacksPerGap": 3,
+      "flinsBurstAttemptsPerLoop": 2,
+      "configSha256": "2b0f119fb8afb5a448aa1898722333dafef065856807bfdd8e751bcb4692e641",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=0 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  if .ineffa.skill.ready {\n    ineffa skill;\n  }\n  if .ineffa.burst.ready {\n    ineffa burst;\n  }\n  if .columbina.skill.ready {\n    columbina skill;\n  }\n  if .columbina.burst.ready {\n    columbina burst;\n  }\n  if .sucrose.skill.ready {\n    sucrose skill;\n  }\n  if .flins.skill.ready {\n    flins skill;\n  }\n  if .flins.skill.ready {\n    flins skill;\n  }\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack;\n  if .flins.skill.ready {\n    flins skill;\n  }\n  if .flins.burst.ready {\n    flins burst;\n  }\n  if .sucrose.skill.ready {\n    sucrose skill;\n  }\n  wait(1);\n}\n"
+    },
+    {
+      "id": "c0-d-third-eq",
+      "build": "c0",
+      "variant": "d-third-eq",
+      "label": "同 B，增加一段普攻 3 次 + EQ",
+      "attacksPerGap": 3,
+      "flinsBurstAttemptsPerLoop": 3,
+      "configSha256": "953f4be0d041623448cae1621f21a09b1b103b9a40b7a55159f6ef35dbc139b4",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=0 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  ineffa skill;\n  if .ineffa.burst.ready {\n    ineffa burst;\n  }\n  columbina skill;\n  if .columbina.burst.ready {\n    columbina burst;\n  }\n  sucrose skill;\n  flins skill, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  sucrose skill;\n  wait(1);\n}\n"
+    },
+    {
+      "id": "c0-e-five-attacks",
+      "build": "c0",
+      "variant": "e-five-attacks",
+      "label": "同 B，两段 EQ 间改为普攻 5 次",
+      "attacksPerGap": 5,
+      "flinsBurstAttemptsPerLoop": 2,
+      "configSha256": "945a1520a78d7c83d06766d326e3a0a666cfebde527af5b3658b6e6ea07b3ac0",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=0 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  ineffa skill;\n  if .ineffa.burst.ready {\n    ineffa burst;\n  }\n  columbina skill;\n  if .columbina.burst.ready {\n    columbina burst;\n  }\n  sucrose skill;\n  flins skill, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack, attack, attack, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  sucrose skill;\n  wait(1);\n}\n"
+    },
+    {
+      "id": "flins-c1-a-forced",
+      "build": "flins-c1",
+      "variant": "a-forced",
+      "label": "用户两段 EQ 轴，普攻 3 次，E/Q 必放",
+      "attacksPerGap": 3,
+      "flinsBurstAttemptsPerLoop": 2,
+      "configSha256": "78eda122c100303909117fecfe8e6ce28b1535da19c3e3821b75b05e60cfb5e3",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=1 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  ineffa skill, burst;\n  columbina skill, burst;\n  sucrose skill;\n  flins skill, skill, burst, attack, attack, attack, skill, burst;\n  sucrose skill;\n  wait(1);\n}\n"
+    },
+    {
+      "id": "flins-c1-b-q-ready",
+      "build": "flins-c1",
+      "variant": "b-q-ready",
+      "label": "同 A，仅 Q 就绪才放",
+      "attacksPerGap": 3,
+      "flinsBurstAttemptsPerLoop": 2,
+      "configSha256": "885ffd641179c1017a786d6a6bcae298f3c4fe4e9ea64abcfbee462bc31f961b",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=1 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  ineffa skill;\n  if .ineffa.burst.ready {\n    ineffa burst;\n  }\n  columbina skill;\n  if .columbina.burst.ready {\n    columbina burst;\n  }\n  sucrose skill;\n  flins skill, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  sucrose skill;\n  wait(1);\n}\n"
+    },
+    {
+      "id": "flins-c1-c-eq-ready",
+      "build": "flins-c1",
+      "variant": "c-eq-ready",
+      "label": "同 A，E/Q 都就绪才放",
+      "attacksPerGap": 3,
+      "flinsBurstAttemptsPerLoop": 2,
+      "configSha256": "5f940f677b537a98e6dd4b4658f5c5c06e31dc9cb85222af6b54e16e11cac0d1",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=1 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  if .ineffa.skill.ready {\n    ineffa skill;\n  }\n  if .ineffa.burst.ready {\n    ineffa burst;\n  }\n  if .columbina.skill.ready {\n    columbina skill;\n  }\n  if .columbina.burst.ready {\n    columbina burst;\n  }\n  if .sucrose.skill.ready {\n    sucrose skill;\n  }\n  if .flins.skill.ready {\n    flins skill;\n  }\n  if .flins.skill.ready {\n    flins skill;\n  }\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack;\n  if .flins.skill.ready {\n    flins skill;\n  }\n  if .flins.burst.ready {\n    flins burst;\n  }\n  if .sucrose.skill.ready {\n    sucrose skill;\n  }\n  wait(1);\n}\n"
+    },
+    {
+      "id": "flins-c1-d-third-eq",
+      "build": "flins-c1",
+      "variant": "d-third-eq",
+      "label": "同 B，增加一段普攻 3 次 + EQ",
+      "attacksPerGap": 3,
+      "flinsBurstAttemptsPerLoop": 3,
+      "configSha256": "ba42c0a32b94d72f2728c971437835da9346c4022c3c218d75bbe3b838324c54",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=1 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  ineffa skill;\n  if .ineffa.burst.ready {\n    ineffa burst;\n  }\n  columbina skill;\n  if .columbina.burst.ready {\n    columbina burst;\n  }\n  sucrose skill;\n  flins skill, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  sucrose skill;\n  wait(1);\n}\n"
+    },
+    {
+      "id": "flins-c1-e-five-attacks",
+      "build": "flins-c1",
+      "variant": "e-five-attacks",
+      "label": "同 B，两段 EQ 间改为普攻 5 次",
+      "attacksPerGap": 5,
+      "flinsBurstAttemptsPerLoop": 2,
+      "configSha256": "9e552308e0613148297d58e53c1f790f353b5d28ed36d9f059022e078f6b66b7",
+      "config": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\nflins char lvl=90/90 cons=1 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;\n\nineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nsucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nactive ineffa;\n\nwhile 1 {\n  ineffa skill;\n  if .ineffa.burst.ready {\n    ineffa burst;\n  }\n  columbina skill;\n  if .columbina.burst.ready {\n    columbina burst;\n  }\n  sucrose skill;\n  flins skill, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  flins attack, attack, attack, attack, attack, skill;\n  if .flins.burst.ready {\n    flins burst;\n  }\n  sucrose skill;\n  wait(1);\n}\n"
+    }
+  ]
+}

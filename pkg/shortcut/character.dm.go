@@ -207,4 +207,8 @@ var CharNameToKey = map[string]keys.Char{
 	"vodyanitsa":        keys.Vodyanitsa,
 	"瓦列里":               keys.Valeriy,
 	"米提亚":               keys.Mitya,
+	"anastasya":         keys.Anastasya,
+	"anna":              keys.Anastasya,
+	"安娜":                keys.Anastasya,
+	"安娜丝塔夏":             keys.Anastasya,
 }

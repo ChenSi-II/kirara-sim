@@ -10,6 +10,8 @@ import (
 )
 
 type char struct {
+	switchUntil, switchReady int
+
 	*tmpl.Character
 	beacons                  []int
 	critStacks               []int
@@ -111,12 +113,12 @@ func (c *char) onConsumed(n int) {
 	if c.Base.Cons >= 4 && c.reactorUntil > 0 && c.Core.F <= c.reactorUntil {
 		for c.consumed >= 5 {
 			c.consumed -= 5
-			c.starHit("Core Fission C4", 4, true, 0, true)
+			c.starHit("Core Fission C4", 3, true, 0, true)
 		}
 	}
 	if c.Base.Cons >= 6 && c.overloaded && c.reactorActive() {
 		for i := 0; i < n; i++ {
-			if c.Core.Rand.Float64() < .30 {
+			if c.Core.Rand.Float64() < .34 {
 				c.addBeacon()
 			}
 		}
@@ -136,7 +138,7 @@ func (c *char) finishCore() {
 		n := c.beaconCount()
 		c.beacons = nil
 		if n > 0 {
-			c.starHit("Steady Core Detonation", skillParams[c.TalentLvlSkill()][4]*float64(n), false, 0, true)
+			c.starHit("Steady Core Detonation", skillParams[c.TalentLvlSkill()][4]*float64(n), true, 0, true)
 			c.onConsumed(n)
 		}
 	}

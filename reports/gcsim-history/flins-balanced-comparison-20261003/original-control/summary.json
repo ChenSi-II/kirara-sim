@@ -1,0 +1,234 @@
+{
+  "jobId": "39984b2dc897",
+  "configSha256": "baf3fcfaa198060c9f457e2ddc098139edd5cc481039de2e7bcb4e22e741468e",
+  "simulatorVersion": "c3395ff74c0def84ac0e0d05a5f0cefd373ce7e5",
+  "meanDps": 100945.43198440994,
+  "statistics": {
+    "min": 91108.19141184221,
+    "max": 111602.20024783481,
+    "mean": 100945.43198440994,
+    "sd": 3515.574580698419,
+    "q1": 98628.36163998298,
+    "q2": 101057.69656056794,
+    "q3": 103545.15681808678,
+    "histogram": [
+      11,
+      6,
+      22,
+      49,
+      65,
+      77,
+      106,
+      134,
+      131,
+      106,
+      129,
+      86,
+      34,
+      23,
+      15,
+      5,
+      1
+    ]
+  },
+  "iterations": 1000,
+  "durationSeconds": 90,
+  "totalDamage": 9085088.878596907,
+  "totalDamageDividedByDuration": 100945.43198441008,
+  "dpsCrossCheckPassed": true,
+  "warnings": {
+    "swap_cd": true,
+    "skill_cd": true
+  },
+  "qualityStatus": "not_assessed",
+  "characters": [
+    {
+      "character": "flins",
+      "meanDps": 32837.13071983053,
+      "meanActionCounts": {
+        "attack": 15,
+        "burst": 8.01599999999999,
+        "skill": 15,
+        "swap": 5
+      },
+      "failedActions": {
+        "insufficient_energy": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "insufficient_stamina": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "swap_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "skill_cd": {
+          "min": 20.45,
+          "max": 26.549999999999997,
+          "mean": 23.63846666666665,
+          "sd": 0.7081522243884001
+        },
+        "dash_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "burst_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "character": "ineffa",
+      "meanDps": 39868.05657029502,
+      "meanActionCounts": {
+        "burst": 2.9970000000000003,
+        "skill": 6,
+        "swap": 6
+      },
+      "failedActions": {
+        "insufficient_energy": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "insufficient_stamina": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "swap_cd": {
+          "min": 0,
+          "max": 1.9333333333333333,
+          "mean": 0.943466666666667,
+          "sd": 0.3837332842687455
+        },
+        "skill_cd": {
+          "min": 0,
+          "max": 4.916666666666666,
+          "mean": 2.199000000000003,
+          "sd": 1.2146375361993162
+        },
+        "dash_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "burst_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "character": "columbina",
+      "meanDps": 27467.14230210792,
+      "meanActionCounts": {
+        "burst": 2.035000000000003,
+        "skill": 6,
+        "swap": 5.9650000000000025
+      },
+      "failedActions": {
+        "insufficient_energy": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "insufficient_stamina": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "swap_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "skill_cd": {
+          "min": 14.266666666666666,
+          "max": 20.183333333333334,
+          "mean": 15.653550000000012,
+          "sd": 0.971397710009145
+        },
+        "dash_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "burst_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "character": "sucrose",
+      "meanDps": 773.1023921765216,
+      "meanActionCounts": {
+        "skill": 6.097000000000003,
+        "swap": 6.097000000000003
+      },
+      "failedActions": {
+        "insufficient_energy": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "insufficient_stamina": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "swap_cd": {
+          "min": 0.26666666666666666,
+          "max": 0.4666666666666666,
+          "mean": 0.4064666666666671,
+          "sd": 0.04742700108105777
+        },
+        "skill_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "dash_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        },
+        "burst_cd": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "sd": 0
+        }
+      }
+    }
+  ]
+}

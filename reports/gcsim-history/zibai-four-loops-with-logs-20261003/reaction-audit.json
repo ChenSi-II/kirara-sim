@@ -1,0 +1,170 @@
+{
+  "rotation": "columbina E, Q if ready -> linnea E -> illuga EQ -> zibai E + 4*(4A E) -> wait(1)",
+  "reaction_hits": 88,
+  "reaction_damage": 2025775.08959447,
+  "harmony_batches": 26,
+  "batch_hit_frames": [
+    [
+      348,
+      360,
+      372
+    ],
+    [
+      558,
+      570,
+      582
+    ],
+    [
+      698,
+      710,
+      722
+    ],
+    [
+      912,
+      924,
+      936
+    ],
+    [
+      1050,
+      1062,
+      1074
+    ],
+    [
+      1236,
+      1248,
+      1260
+    ],
+    [
+      1526,
+      1538,
+      1550
+    ],
+    [
+      1702,
+      1714,
+      1726
+    ],
+    [
+      1814,
+      1826,
+      1838
+    ],
+    [
+      2054,
+      2066,
+      2078
+    ],
+    [
+      2182,
+      2194,
+      2206
+    ],
+    [
+      2422,
+      2434,
+      2446
+    ],
+    [
+      2550,
+      2562,
+      2574
+    ],
+    [
+      2818,
+      2830,
+      2842
+    ],
+    [
+      3058,
+      3070,
+      3082
+    ],
+    [
+      3216,
+      3228,
+      3240
+    ],
+    [
+      3426,
+      3438,
+      3450
+    ],
+    [
+      3610,
+      3622,
+      3634
+    ],
+    [
+      3778,
+      3790,
+      3802
+    ],
+    [
+      4018,
+      4030,
+      4042
+    ],
+    [
+      4212,
+      4224,
+      4236
+    ],
+    [
+      4422,
+      4434,
+      4446
+    ],
+    [
+      4550,
+      4562,
+      4574
+    ],
+    [
+      4776,
+      4788,
+      4800
+    ],
+    [
+      4914,
+      4926,
+      4938
+    ],
+    [
+      5100,
+      5112,
+      5124
+    ]
+  ],
+  "per_loop": [
+    {
+      "cycle": 1,
+      "base_hits": 18,
+      "extra_hits": 1,
+      "total_hits": 19
+    },
+    {
+      "cycle": 2,
+      "base_hits": 19,
+      "extra_hits": 0,
+      "total_hits": 19
+    },
+    {
+      "cycle": 3,
+      "base_hits": 20,
+      "extra_hits": 0,
+      "total_hits": 20
+    },
+    {
+      "cycle": 4,
+      "base_hits": 21,
+      "extra_hits": 9,
+      "total_hits": 30
+    }
+  ],
+  "direct_lunar_crystallize_hits": {
+    "Heavy Overdrive Hammer": 15,
+    "Lunar Phase Fourth-Hit Additional DMG": 16,
+    "Spirit Steed's Stride 2": 16,
+    "Gravity Interference (Lunar-Crystallize)": 13
+  }
+}

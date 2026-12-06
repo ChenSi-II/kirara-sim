@@ -1,0 +1,663 @@
+{
+  "run": {
+    "schemaVersion": 1,
+    "preferences": {
+      "usageMode": "damage",
+      "buildPreset": "0+0",
+      "artifactScore": 180
+    },
+    "environment": {
+      "duration": 90,
+      "iterations": 1000,
+      "swapDelay": 12,
+      "targetLevel": 100,
+      "targetResist": 0.1,
+      "particleThreshold": 250000,
+      "particleDropCount": 1
+    },
+    "characters": [
+      {
+        "avatarId": "10000125",
+        "name": "哥伦比娅",
+        "gcsimName": "columbina",
+        "level": 90,
+        "constellation": 0,
+        "talents": [
+          9,
+          9,
+          9
+        ],
+        "weapon": {
+          "itemId": 14424,
+          "level": 90,
+          "ascension": 6,
+          "refinement": 5,
+          "name": "遗祀玉珑",
+          "gcsimName": "sacrificialjade"
+        },
+        "sets": [
+          {
+            "id": "15043",
+            "name": "晨星与月的晓歌",
+            "gcsimName": "aubadeofmorningstarandmoon",
+            "count": 4
+          }
+        ],
+        "artifactData": {
+          "activeSetIds": [
+            "2150430",
+            "2150431"
+          ],
+          "mainStats": {
+            "flower": {
+              "type": "FIGHT_PROP_HP",
+              "value": 4780
+            },
+            "plume": {
+              "type": "FIGHT_PROP_ATTACK",
+              "value": 311
+            },
+            "sands": {
+              "type": "FIGHT_PROP_HP_PERCENT",
+              "value": 0.466
+            },
+            "goblet": {
+              "type": "FIGHT_PROP_HP_PERCENT",
+              "value": 0.466
+            },
+            "circlet": {
+              "type": "FIGHT_PROP_CRITICAL",
+              "value": 0.311
+            }
+          },
+          "totalSubStats": {
+            "FIGHT_PROP_DEFENSE": 0,
+            "FIGHT_PROP_CRITICAL": 29.7585,
+            "FIGHT_PROP_ATTACK": 0,
+            "FIGHT_PROP_CRITICAL_HURT": 59.4405,
+            "FIGHT_PROP_ELEMENT_MASTERY": 59.4405,
+            "FIGHT_PROP_HP_PERCENT": 29.732999999999997,
+            "FIGHT_PROP_DEFENSE_PERCENT": 0,
+            "FIGHT_PROP_ATTACK_PERCENT": 0,
+            "FIGHT_PROP_CHARGE_EFFICIENCY": 16.524,
+            "FIGHT_PROP_HP": 0
+          }
+        },
+        "artifactStats": {
+          "atk": 311,
+          "cd": 0.594405,
+          "cr": 0.6085849999999999,
+          "em": 59.4405,
+          "er": 0.16524,
+          "hp": 4780,
+          "hp%": 1.22933
+        },
+        "config": "columbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;"
+      },
+      {
+        "avatarId": "10000126",
+        "name": "兹白",
+        "gcsimName": "zibai",
+        "level": 90,
+        "constellation": 0,
+        "talents": [
+          9,
+          9,
+          9
+        ],
+        "weapon": {
+          "itemId": 11431,
+          "level": 90,
+          "ascension": 6,
+          "refinement": 5,
+          "name": "息燧之笛",
+          "gcsimName": "fluteofezpitzal"
+        },
+        "sets": [
+          {
+            "id": "15041",
+            "name": "穹境示现之夜",
+            "gcsimName": "nightoftheskysunveiling",
+            "count": 4
+          }
+        ],
+        "artifactData": {
+          "activeSetIds": [
+            "2150410",
+            "2150411"
+          ],
+          "mainStats": {
+            "flower": {
+              "type": "FIGHT_PROP_HP",
+              "value": 4780
+            },
+            "plume": {
+              "type": "FIGHT_PROP_ATTACK",
+              "value": 311
+            },
+            "sands": {
+              "type": "FIGHT_PROP_DEFENSE_PERCENT",
+              "value": 0.583
+            },
+            "goblet": {
+              "type": "FIGHT_PROP_DEFENSE_PERCENT",
+              "value": 0.583
+            },
+            "circlet": {
+              "type": "FIGHT_PROP_CRITICAL_HURT",
+              "value": 0.622
+            }
+          },
+          "totalSubStats": {
+            "FIGHT_PROP_DEFENSE": 0,
+            "FIGHT_PROP_CRITICAL": 29.7585,
+            "FIGHT_PROP_ATTACK": 0,
+            "FIGHT_PROP_CRITICAL_HURT": 59.4405,
+            "FIGHT_PROP_ELEMENT_MASTERY": 79.254,
+            "FIGHT_PROP_HP_PERCENT": 0,
+            "FIGHT_PROP_DEFENSE_PERCENT": 37.179,
+            "FIGHT_PROP_ATTACK_PERCENT": 0,
+            "FIGHT_PROP_CHARGE_EFFICIENCY": 0,
+            "FIGHT_PROP_HP": 0
+          }
+        },
+        "artifactStats": {
+          "atk": 311,
+          "cd": 1.216405,
+          "cr": 0.297585,
+          "def%": 1.53779,
+          "em": 79.254,
+          "hp": 4780
+        },
+        "config": "zibai char lvl=90/90 cons=0 talent=9,9,9;\nzibai add weapon=\"fluteofezpitzal\" refine=5 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats atk=311 cd=1.216405 cr=0.297585 def%=1.53779 em=79.254 hp=4780;"
+      },
+      {
+        "avatarId": "10000127",
+        "name": "叶洛亚",
+        "gcsimName": "illuga",
+        "level": 90,
+        "constellation": 0,
+        "talents": [
+          9,
+          9,
+          9
+        ],
+        "weapon": {
+          "itemId": 13401,
+          "level": 90,
+          "ascension": 6,
+          "refinement": 5,
+          "name": "匣里灭辰",
+          "gcsimName": "dragonsbane"
+        },
+        "sets": [
+          {
+            "id": "15042",
+            "name": "纺月的夜歌",
+            "gcsimName": "silkenmoonsserenade",
+            "count": 4
+          }
+        ],
+        "artifactData": {
+          "activeSetIds": [
+            "2150420",
+            "2150421"
+          ],
+          "mainStats": {
+            "flower": {
+              "type": "FIGHT_PROP_HP",
+              "value": 4780
+            },
+            "plume": {
+              "type": "FIGHT_PROP_ATTACK",
+              "value": 311
+            },
+            "sands": {
+              "type": "FIGHT_PROP_ELEMENT_MASTERY",
+              "value": 186.5
+            },
+            "goblet": {
+              "type": "FIGHT_PROP_ELEMENT_MASTERY",
+              "value": 186.5
+            },
+            "circlet": {
+              "type": "FIGHT_PROP_ELEMENT_MASTERY",
+              "value": 186.5
+            }
+          },
+          "totalSubStats": {
+            "FIGHT_PROP_DEFENSE": 0,
+            "FIGHT_PROP_CRITICAL": 0,
+            "FIGHT_PROP_ATTACK": 0,
+            "FIGHT_PROP_CRITICAL_HURT": 0,
+            "FIGHT_PROP_ELEMENT_MASTERY": 198.135,
+            "FIGHT_PROP_HP_PERCENT": 0,
+            "FIGHT_PROP_DEFENSE_PERCENT": 0,
+            "FIGHT_PROP_ATTACK_PERCENT": 0,
+            "FIGHT_PROP_CHARGE_EFFICIENCY": 55.08,
+            "FIGHT_PROP_HP": 0
+          }
+        },
+        "artifactStats": {
+          "atk": 311,
+          "em": 757.635,
+          "er": 0.5508,
+          "hp": 4780
+        },
+        "config": "illuga char lvl=90/90 cons=0 talent=9,9,9;\nilluga add weapon=\"dragonsbane\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats atk=311 em=757.635 er=0.5508 hp=4780;"
+      },
+      {
+        "avatarId": "10000130",
+        "name": "莉奈娅",
+        "gcsimName": "linnea",
+        "level": 90,
+        "constellation": 0,
+        "talents": [
+          9,
+          9,
+          9
+        ],
+        "weapon": {
+          "itemId": 15403,
+          "level": 90,
+          "ascension": 6,
+          "refinement": 5,
+          "name": "祭礼弓",
+          "gcsimName": "sacrificialbow"
+        },
+        "sets": [
+          {
+            "id": "15043",
+            "name": "晨星与月的晓歌",
+            "gcsimName": "aubadeofmorningstarandmoon",
+            "count": 4
+          }
+        ],
+        "artifactData": {
+          "activeSetIds": [
+            "2150430",
+            "2150431"
+          ],
+          "mainStats": {
+            "flower": {
+              "type": "FIGHT_PROP_HP",
+              "value": 4780
+            },
+            "plume": {
+              "type": "FIGHT_PROP_ATTACK",
+              "value": 311
+            },
+            "sands": {
+              "type": "FIGHT_PROP_DEFENSE_PERCENT",
+              "value": 0.583
+            },
+            "goblet": {
+              "type": "FIGHT_PROP_DEFENSE_PERCENT",
+              "value": 0.583
+            },
+            "circlet": {
+              "type": "FIGHT_PROP_CRITICAL",
+              "value": 0.311
+            }
+          },
+          "totalSubStats": {
+            "FIGHT_PROP_DEFENSE": 0,
+            "FIGHT_PROP_CRITICAL": 29.7585,
+            "FIGHT_PROP_ATTACK": 0,
+            "FIGHT_PROP_CRITICAL_HURT": 59.4405,
+            "FIGHT_PROP_ELEMENT_MASTERY": 79.254,
+            "FIGHT_PROP_HP_PERCENT": 0,
+            "FIGHT_PROP_DEFENSE_PERCENT": 37.179,
+            "FIGHT_PROP_ATTACK_PERCENT": 0,
+            "FIGHT_PROP_CHARGE_EFFICIENCY": 0,
+            "FIGHT_PROP_HP": 0
+          }
+        },
+        "artifactStats": {
+          "atk": 311,
+          "cd": 0.594405,
+          "cr": 0.6085849999999999,
+          "def%": 1.53779,
+          "em": 79.254,
+          "hp": 4780
+        },
+        "config": "linnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"sacrificialbow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats atk=311 cd=0.594405 cr=0.608585 def%=1.53779 em=79.254 hp=4780;"
+      }
+    ],
+    "baseConfigSha256": "d8fb3016c7800705659144a6c3047069ecfb5041c31d976b57f3c52a1e75ce3a",
+    "generatedAt": "2026-09-28T22:17:38.184Z",
+    "sourceHashes": {
+      "src/utils/buildPreferences.js": "2ad2412740df4e8021167cd2eb9f163c17e6d88d096252f4378d7be1cdaeaacf",
+      "src/utils/customAvatarStore.js": "45d0ef8e0438dcaca700cd26b45186b8e1ed2d49a967e6a06d9b88ce3f46c425",
+      "src/utils/defaultBuild.js": "4cbea86222c65f5955e7a770c5ffccc4e84814093e7be92b5f4c66d3ae801f93",
+      "src/utils/defaultBuildAvatarMeta.js": "6fa9d8fa0be9b037a3df1ef65a4bb7635332edbe357560a5eb41c12fd83b920d",
+      "src/utils/defaultBuildContent.js": "ece1065ba8ef6dd746bf103a557b5f5ac737f9067bce57975d62a64909e22bac",
+      "src/utils/defaultBuildHelper.js": "47160c4b0ba75b1938079816bd45effaaa31e788db01760170d72c144e7f9a5c",
+      "src/utils/gcsimRotation.js": "508a80b5be041b3cee00d6bec313f55ba447cb873c829e117a1ac46de53f2c2d",
+      "src/utils/index.js": "9b1f7c4db3bcb62eaaaa10d74254928cf1fa470843364fd8a31e70d7afb9f993",
+      "src/utils/pointDict.js": "387ccdd506a99342dbccde9f1611d2b73f995ab334613dcded689f70ed380161",
+      "scripts/gcsim-default-build.cjs": "d72a1a10b56e1892f61324fc292c65082fa7522d58132722dcb47d49ae64235d",
+      "scripts/lib/default-build-runtime.cjs": "157a9150e0fb3dad7af59e7f1c447ebfe2ef11a8e494177e756846f990ce25f0",
+      "scripts/lib/gcsim-default-build.cjs": "4877b03ed59f4800edd8c03d567e85c0eaeabafa85ed45ec4a1968b3c7356f5b",
+      "scripts/lib/gcsim-remote.cjs": "9bff2ba485cd4d7ee5d91de6222cb6f502ee28e14a68c442bb86f9786854d907"
+    },
+    "rulesSha256": "7e6857e6545c2bf4df1e1736577cdc4da3af5d2d752a5fe99b34f198e0fa4ddc",
+    "manualConfigSha256": null,
+    "notes": [
+      "仅导出圣遗物主副词条；引擎自行计算角色、武器、套装属性。",
+      "养成档位按原规则作用于所有队员，包括四星角色；不自动补命座或额外充能。",
+      "默认配装是确定性起点，不保证本队循环充能足够；生成文件不表示引擎已支持该角色或装备。"
+    ],
+    "baseConfig": "options iteration=1000 duration=90 swap_delay=12;\n\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\n\ncolumbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;\n\nzibai char lvl=90/90 cons=0 talent=9,9,9;\nzibai add weapon=\"fluteofezpitzal\" refine=5 lvl=90/90;\nzibai add set=\"nightoftheskysunveiling\" count=4;\nzibai add stats atk=311 cd=1.216405 cr=0.297585 def%=1.53779 em=79.254 hp=4780;\n\nilluga char lvl=90/90 cons=0 talent=9,9,9;\nilluga add weapon=\"dragonsbane\" refine=5 lvl=90/90;\nilluga add set=\"silkenmoonsserenade\" count=4;\nilluga add stats atk=311 em=757.635 er=0.5508 hp=4780;\n\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"sacrificialbow\" refine=5 lvl=90/90;\nlinnea add set=\"aubadeofmorningstarandmoon\" count=4;\nlinnea add stats atk=311 cd=0.594405 cr=0.608585 def%=1.53779 em=79.254 hp=4780;\n"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "catalogVersion": "cat1-ea69a7feecbabd4b",
+    "simulatorVersion": "40809965549d7c4bd898faefd0b417f40b184daf",
+    "characters": [
+      {
+        "character": "columbina",
+        "supported": true,
+        "actions": [
+          {
+            "key": "attack",
+            "label": "普攻",
+            "action": "attack",
+            "description": ""
+          },
+          {
+            "key": "charge",
+            "label": "重击",
+            "action": "charge",
+            "description": ""
+          },
+          {
+            "key": "skill",
+            "label": "战技",
+            "action": "skill",
+            "description": ""
+          },
+          {
+            "key": "burst",
+            "label": "爆发",
+            "action": "burst",
+            "description": ""
+          },
+          {
+            "key": "dash",
+            "label": "冲刺",
+            "action": "dash",
+            "description": ""
+          },
+          {
+            "key": "jump",
+            "label": "跳跃",
+            "action": "jump",
+            "description": ""
+          },
+          {
+            "key": "walk",
+            "label": "行走",
+            "action": "walk",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "character": "zibai",
+        "supported": true,
+        "actions": [
+          {
+            "key": "attack",
+            "label": "普攻",
+            "action": "attack",
+            "description": ""
+          },
+          {
+            "key": "charge",
+            "label": "重击",
+            "action": "charge",
+            "description": ""
+          },
+          {
+            "key": "skill",
+            "label": "战技",
+            "action": "skill",
+            "description": ""
+          },
+          {
+            "key": "burst",
+            "label": "爆发",
+            "action": "burst",
+            "description": ""
+          },
+          {
+            "key": "high_plunge",
+            "label": "高空下落攻击",
+            "action": "high_plunge",
+            "description": ""
+          },
+          {
+            "key": "low_plunge",
+            "label": "低空下落攻击",
+            "action": "low_plunge",
+            "description": ""
+          },
+          {
+            "key": "dash",
+            "label": "冲刺",
+            "action": "dash",
+            "description": ""
+          },
+          {
+            "key": "jump",
+            "label": "跳跃",
+            "action": "jump",
+            "description": ""
+          },
+          {
+            "key": "walk",
+            "label": "行走",
+            "action": "walk",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "character": "illuga",
+        "supported": true,
+        "actions": [
+          {
+            "key": "attack",
+            "label": "普攻",
+            "action": "attack",
+            "description": ""
+          },
+          {
+            "key": "charge",
+            "label": "重击",
+            "action": "charge",
+            "description": ""
+          },
+          {
+            "key": "skill",
+            "label": "战技",
+            "action": "skill",
+            "description": ""
+          },
+          {
+            "key": "burst",
+            "label": "爆发",
+            "action": "burst",
+            "description": ""
+          },
+          {
+            "key": "high_plunge",
+            "label": "高空下落攻击",
+            "action": "high_plunge",
+            "description": ""
+          },
+          {
+            "key": "low_plunge",
+            "label": "低空下落攻击",
+            "action": "low_plunge",
+            "description": ""
+          },
+          {
+            "key": "dash",
+            "label": "冲刺",
+            "action": "dash",
+            "description": ""
+          },
+          {
+            "key": "jump",
+            "label": "跳跃",
+            "action": "jump",
+            "description": ""
+          },
+          {
+            "key": "walk",
+            "label": "行走",
+            "action": "walk",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "character": "linnea",
+        "supported": true,
+        "actions": [
+          {
+            "key": "attack",
+            "label": "普攻",
+            "action": "attack",
+            "description": ""
+          },
+          {
+            "key": "charge",
+            "label": "重击",
+            "action": "charge",
+            "description": ""
+          },
+          {
+            "key": "skill",
+            "label": "战技",
+            "action": "skill",
+            "description": ""
+          },
+          {
+            "key": "burst",
+            "label": "爆发",
+            "action": "burst",
+            "description": ""
+          },
+          {
+            "key": "high_plunge",
+            "label": "高空下落攻击",
+            "action": "high_plunge",
+            "description": ""
+          },
+          {
+            "key": "low_plunge",
+            "label": "低空下落攻击",
+            "action": "low_plunge",
+            "description": ""
+          },
+          {
+            "key": "dash",
+            "label": "冲刺",
+            "action": "dash",
+            "description": ""
+          },
+          {
+            "key": "jump",
+            "label": "跳跃",
+            "action": "jump",
+            "description": ""
+          },
+          {
+            "key": "walk",
+            "label": "行走",
+            "action": "walk",
+            "description": ""
+          }
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "schemaVersion": 1,
+    "name": "哥伦比娅／兹白／叶洛亚／莉奈娅：用户参考轴",
+    "team": [
+      "columbina",
+      "zibai",
+      "illuga",
+      "linnea"
+    ],
+    "fixedLast": "zibai",
+    "actionPolicy": {
+      "skill": "always",
+      "burst": "always"
+    },
+    "baseline": {
+      "order": [
+        "columbina",
+        "linnea",
+        "illuga",
+        "zibai"
+      ],
+      "choices": {
+        "columbina": 0,
+        "zibai": 0,
+        "illuga": 0,
+        "linnea": 0
+      }
+    },
+    "seeds": [],
+    "blocks": {
+      "columbina": [
+        {
+          "actions": [
+            "skill",
+            "burst"
+          ]
+        }
+      ],
+      "linnea": [
+        {
+          "actions": [
+            "skill"
+          ]
+        }
+      ],
+      "illuga": [
+        {
+          "actions": [
+            "skill",
+            "burst"
+          ]
+        }
+      ],
+      "zibai": [
+        {
+          "actions": [
+            "skill",
+            "attack:4",
+            "skill",
+            "attack:4",
+            "skill",
+            "attack:4",
+            "skill",
+            "attack:4",
+            "skill"
+          ]
+        }
+      ]
+    },
+    "quality": {
+      "maxEnergyWaitRatio": 1,
+      "minSkillCasts": {},
+      "minBurstCasts": {}
+    }
+  }
+}

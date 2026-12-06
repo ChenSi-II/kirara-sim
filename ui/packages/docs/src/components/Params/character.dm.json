@@ -2409,5 +2409,32 @@
       "param": "community_frames",
       "desc": "Use the recorded community timings and kit (1 to enable)."
     }
+  ],
+  "anastasya": [
+    {
+      "ability": "-",
+      "param": "seal_reduction",
+      "desc": "Unmeasured frames removed per qualifying event; default 60."
+    },
+    {
+      "ability": "-",
+      "param": "seal_icd",
+      "desc": "Unmeasured reduction interval in frames; default 6."
+    },
+    {
+      "ability": "-",
+      "param": "release_window",
+      "desc": "Unmeasured release window in frames; default 600."
+    },
+    {
+      "ability": "-",
+      "param": "polestar_bonus",
+      "desc": "Unknown additional Cryo/Electro DMG bonus from A4 in percent; default 0."
+    },
+    {
+      "ability": "skill",
+      "param": "hold",
+      "desc": "1 for Glory, 0 for Mercy or the next available release stage."
+    }
   ]
 }

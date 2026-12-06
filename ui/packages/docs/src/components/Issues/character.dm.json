@@ -37,5 +37,9 @@
   ],
   "xianyun": [
     "Not all characters can plunge after a Adeptal Assistance boosted jump"
+  ],
+  "anastasya": [
+    "Animations, hitmarks, ICD, hitboxes, seal shortening and release windows are unmeasured assumptions; see internal/characters/anastasya/README.md.",
+    "Particles are unconfirmed and not modeled. A4 additional Polestar buff magnitude is unspecified; polestar_bonus defaults to 0."
   ]
 }

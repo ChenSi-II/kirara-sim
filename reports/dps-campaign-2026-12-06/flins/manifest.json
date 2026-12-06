@@ -1,0 +1,361 @@
+{
+  "profile": {
+    "team": [
+      {
+        "name": "flins",
+        "cons": [
+          0
+        ],
+        "weapons": [
+          "deathmatch",
+          "balladofthefjords",
+          "primordialjadewingedspear",
+          "skywardspine"
+        ],
+        "sets": [
+          "nightoftheskysunveiling"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 6,
+              "cd": 12,
+              "er": 8,
+              "atk%": 6
+            }
+          },
+          {
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 3,
+              "cd": 21,
+              "er": 8
+            }
+          },
+          {
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 20,
+              "em": 8
+            }
+          },
+          {
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 16,
+              "em": 8,
+              "er": 4
+            }
+          },
+          {
+            "mains": [
+              "atk%",
+              "electro%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 20,
+              "er": 8
+            }
+          }
+        ]
+      },
+      {
+        "name": "ineffa",
+        "cons": [
+          0
+        ],
+        "weapons": [
+          "sacrificersstaff",
+          "deathmatch",
+          "balladofthefjords",
+          "favoniuslance",
+          "primordialjadewingedspear"
+        ],
+        "sets": [
+          "aubadeofmorningstarandmoon",
+          "silkenmoonsserenade"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 10,
+              "cd": 8,
+              "er": 8,
+              "atk%": 6
+            }
+          },
+          {
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 14,
+              "cd": 10,
+              "atk%": 8
+            }
+          },
+          {
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 10,
+              "cd": 14,
+              "em": 8
+            }
+          },
+          {
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 14,
+              "cd": 10,
+              "er": 8
+            }
+          }
+        ]
+      },
+      {
+        "name": "columbina",
+        "cons": [
+          0
+        ],
+        "weapons": [
+          "sacrificialjade",
+          "prototypeamber",
+          "favoniuscodex"
+        ],
+        "sets": [
+          "aubadeofmorningstarandmoon",
+          "silkenmoonsserenade"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 7,
+              "cd": 11,
+              "er": 8,
+              "hp%": 6
+            }
+          },
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 20,
+              "em": 8
+            }
+          },
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 14,
+              "cd": 10,
+              "em": 8
+            }
+          },
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 20,
+              "er": 8
+            }
+          },
+          {
+            "mains": [
+              "hp%",
+              "hp%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 8,
+              "cd": 16,
+              "em": 8
+            }
+          }
+        ]
+      },
+      {
+        "name": "sucrose",
+        "cons": [
+          6
+        ],
+        "weapons": [
+          "sacrificialfragments",
+          "wanderingevenstar",
+          "hakushinring",
+          "favoniuscodex"
+        ],
+        "sets": [
+          "viridescentvenerer",
+          "silkenmoonsserenade"
+        ],
+        "artifacts": [
+          {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "er": 20
+            }
+          },
+          {
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "cr": 10,
+              "er": 10
+            }
+          }
+        ]
+      }
+    ],
+    "caps": [
+      3
+    ],
+    "active": "ineffa",
+    "drops": 0,
+    "blocks": {
+      "supports": [
+        "ineffa skill;",
+        "if .ineffa.burst.ready { ineffa burst; }",
+        "columbina skill;",
+        "if .columbina.burst.ready { columbina burst; }"
+      ],
+      "start-a": [
+        "ineffa skill;",
+        "columbina skill;",
+        "if .columbina.burst.ready { columbina burst; }"
+      ],
+      "start-b": [
+        "ineffa skill;",
+        "if .ineffa.burst.ready { ineffa burst; }",
+        "columbina skill;"
+      ],
+      "swirl": [
+        "if .sucrose.skill.ready { sucrose skill; }"
+      ],
+      "sucrose-q": [
+        "if .sucrose.burst.ready { sucrose burst; }"
+      ],
+      "field": [
+        "flins skill, skill;",
+        "if .flins.burst.ready { flins burst; }",
+        "flins attack:3;",
+        "while .flins.skill.ready == 0 { flins attack; }",
+        "flins skill;",
+        "if .flins.burst.ready { flins burst; }"
+      ]
+    },
+    "rotations": {
+      "alternating": [
+        "start-a",
+        "swirl",
+        "field",
+        "swirl",
+        "start-b",
+        "swirl",
+        "field",
+        "swirl"
+      ],
+      "ready": [
+        "supports",
+        "swirl",
+        "field",
+        "swirl"
+      ],
+      "one-swirl": [
+        "supports",
+        "swirl",
+        "field"
+      ],
+      "swirl-burst": [
+        "supports",
+        "swirl",
+        "sucrose-q",
+        "field",
+        "swirl"
+      ]
+    }
+  },
+  "profileSha256": "2d197634d68d2b372c7589cad937ae93d69275bf466f892c35b1001841d91ec6",
+  "preset": "experiment",
+  "settings": [
+    60,
+    2,
+    3,
+    3,
+    400,
+    1000,
+    500
+  ],
+  "binarySha256": "4c159f07bdabfb16b1adcf6129df59e9118d7d1438c26731b0ed8d1cab52a1b4",
+  "inputs": {
+    "tools/dps/campaign/run.py": "a141ae2dfab1c50a6646084aee7d327ab12b10d2fa8280736769c23fa6de3d1f",
+    "tools/dps/campaign/model.py": "dca6d2fc792d693cea50eb2593d56925adec20b82a7dcdfe240667d064fd7ecc",
+    "tools/dps/scripts/gcsim-local.cjs": "35ac5929f0fe4329f49df60b36365abbbd7a4c8d477e027cf3d69fc38f03079a",
+    "tools/dps/scripts/lib/gcsim-remote.cjs": "9bff2ba485cd4d7ee5d91de6222cb6f502ee28e14a68c442bb86f9786854d907",
+    "tools/dps/scripts/lib/gcsim-default-build.cjs": "341f0364bca3258c27bb829859a72af032fe494e3f50638918372a9fc7b4e651",
+    "ui/packages/ui/src/data/character.dm.json": "7d05f4811c6035c22c85d4aec05c7ca0a76ee166d89116ebbd388fffe88caab8",
+    "ui/packages/ui/src/data/weapon.dm.json": "49a9e0aba250fd43f3b0bce2c3982464d37ceaaa9630d38f8f50d06c73e66aa5",
+    "ui/packages/ui/src/data/artifact.dm.json": "458bfbb01543655030cecf59f8761bf6da842830f9e5b72a134cc4bc9d5b57c4"
+  }
+}

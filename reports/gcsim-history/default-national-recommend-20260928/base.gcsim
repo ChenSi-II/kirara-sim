@@ -1,0 +1,23 @@
+options iteration=100 duration=90 swap_delay=12;
+
+target lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;
+
+kazuha char lvl=90/90 cons=0 talent=9,9,9;
+kazuha add weapon="xiphosmoonlight" refine=5 lvl=90/90;
+kazuha add set="viridescentvenerer" count=4;
+kazuha add stats atk=311 em=718.008 hp=4780;
+
+bennett char lvl=90/90 cons=0 talent=9,9,9;
+bennett add weapon="thealleyflash" refine=5 lvl=90/90;
+bennett add set="noblesseoblige" count=4;
+bennett add stats atk=311 cr=0.608585 er=1.01372 hp=4780 hp%=0.76333;
+
+xiangling char lvl=90/90 cons=0 talent=9,9,9;
+xiangling add weapon="wavebreakersfin" refine=5 lvl=90/90;
+xiangling add set="emblemofseveredfate" count=4;
+xiangling add stats atk=311 atk%=0.148665 cd=0.39627 cr=0.608585 em=59.4405 er=1.01372 hp=4780 pyro%=0.466;
+
+xingqiu char lvl=90/90 cons=0 talent=9,9,9;
+xingqiu add weapon="sacrificialsword" refine=5 lvl=90/90;
+xingqiu add set="emblemofseveredfate" count=4;
+xingqiu add stats atk=311 atk%=0.19822 cd=0.39627 cr=0.608585 er=1.01372 hp=4780 hydro%=0.466;

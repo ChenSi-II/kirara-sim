@@ -38,13 +38,13 @@ func (c *char) initEffects() {
 				m[attributes.EM] += 30 * float64(c.beaconCount())
 			}
 			if c.Base.Cons >= 1 && c.Core.Player.Active() == ally.Index() {
-				m[attributes.CD] += .5
+				m[attributes.CD] += .4
 			}
 			if c.Base.Cons >= 2 {
 				if !c.overloaded {
-					m[attributes.EM] += 100
+					m[attributes.EM] += 123
 				} else if c.Core.Player.Active() == ally.Index() {
-					m[attributes.EM] += 200
+					m[attributes.EM] += 234
 				}
 			}
 			return m

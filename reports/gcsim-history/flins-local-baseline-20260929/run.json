@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "preferences": {
+    "usageMode": "damage",
+    "buildPreset": "0+0",
+    "artifactScore": 180
+  },
+  "environment": {
+    "duration": 90,
+    "iterations": 20,
+    "swapDelay": 12,
+    "targetLevel": 100,
+    "targetResist": 0.1,
+    "particleThreshold": 250000,
+    "particleDropCount": 1
+  },
+  "characters": [
+    {
+      "avatarId": "10000120",
+      "name": "菲林斯",
+      "gcsimName": "flins",
+      "level": 90,
+      "constellation": 0,
+      "talents": [
+        9,
+        9,
+        9
+      ],
+      "weapon": {
+        "itemId": 13405,
+        "level": 90,
+        "ascension": 6,
+        "refinement": 5,
+        "name": "决斗之枪",
+        "gcsimName": "deathmatch"
+      },
+      "sets": [
+        {
+          "id": "15041",
+          "name": "穹境示现之夜",
+          "gcsimName": "nightoftheskysunveiling",
+          "count": 4
+        }
+      ],
+      "artifactData": {
+        "activeSetIds": [
+          "2150410",
+          "2150411"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_ATTACK_PERCENT",
+            "value": 0.466
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_ATTACK_PERCENT",
+            "value": 0.466
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_CRITICAL_HURT",
+            "value": 0.622
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 29.7585,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 59.4405,
+          "FIGHT_PROP_ELEMENT_MASTERY": 59.4405,
+          "FIGHT_PROP_HP_PERCENT": 0,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 29.732999999999997,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 16.524,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "artifactStats": {
+        "atk": 311,
+        "atk%": 1.22933,
+        "cd": 1.216405,
+        "cr": 0.297585,
+        "em": 59.4405,
+        "er": 0.16524,
+        "hp": 4780
+      },
+      "config": "flins char lvl=90/90 cons=0 talent=9,9,9;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311 atk%=1.22933 cd=1.216405 cr=0.297585 em=59.4405 er=0.16524 hp=4780;"
+    },
+    {
+      "avatarId": "10000116",
+      "name": "伊涅芙",
+      "gcsimName": "ineffa",
+      "level": 90,
+      "constellation": 0,
+      "talents": [
+        9,
+        9,
+        9
+      ],
+      "weapon": {
+        "itemId": 13434,
+        "level": 90,
+        "ascension": 6,
+        "refinement": 5,
+        "name": "圣祭者的辉杖",
+        "gcsimName": "sacrificersstaff"
+      },
+      "sets": [
+        {
+          "id": "15043",
+          "name": "晨星与月的晓歌",
+          "gcsimName": "aubadeofmorningstarandmoon",
+          "count": 4
+        }
+      ],
+      "artifactData": {
+        "activeSetIds": [
+          "2150430",
+          "2150431"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_ATTACK_PERCENT",
+            "value": 0.466
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_ATTACK_PERCENT",
+            "value": 0.466
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_CRITICAL",
+            "value": 0.311
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 29.7585,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 59.4405,
+          "FIGHT_PROP_ELEMENT_MASTERY": 79.254,
+          "FIGHT_PROP_HP_PERCENT": 0,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 29.732999999999997,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 0,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "artifactStats": {
+        "atk": 311,
+        "atk%": 1.22933,
+        "cd": 0.594405,
+        "cr": 0.6085849999999999,
+        "em": 79.254,
+        "hp": 4780
+      },
+      "config": "ineffa char lvl=90/90 cons=0 talent=9,9,9;\nineffa add weapon=\"sacrificersstaff\" refine=5 lvl=90/90;\nineffa add set=\"aubadeofmorningstarandmoon\" count=4;\nineffa add stats atk=311 atk%=1.22933 cd=0.594405 cr=0.608585 em=79.254 hp=4780;"
+    },
+    {
+      "avatarId": "10000125",
+      "name": "哥伦比娅",
+      "gcsimName": "columbina",
+      "level": 90,
+      "constellation": 0,
+      "talents": [
+        9,
+        9,
+        9
+      ],
+      "weapon": {
+        "itemId": 14424,
+        "level": 90,
+        "ascension": 6,
+        "refinement": 5,
+        "name": "遗祀玉珑",
+        "gcsimName": "sacrificialjade"
+      },
+      "sets": [
+        {
+          "id": "15043",
+          "name": "晨星与月的晓歌",
+          "gcsimName": "aubadeofmorningstarandmoon",
+          "count": 4
+        }
+      ],
+      "artifactData": {
+        "activeSetIds": [
+          "2150430",
+          "2150431"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_HP_PERCENT",
+            "value": 0.466
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_HP_PERCENT",
+            "value": 0.466
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_CRITICAL",
+            "value": 0.311
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 29.7585,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 59.4405,
+          "FIGHT_PROP_ELEMENT_MASTERY": 59.4405,
+          "FIGHT_PROP_HP_PERCENT": 29.732999999999997,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 0,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 16.524,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "artifactStats": {
+        "atk": 311,
+        "cd": 0.594405,
+        "cr": 0.6085849999999999,
+        "em": 59.4405,
+        "er": 0.16524,
+        "hp": 4780,
+        "hp%": 1.22933
+      },
+      "config": "columbina char lvl=90/90 cons=0 talent=9,9,9;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311 cd=0.594405 cr=0.608585 em=59.4405 er=0.16524 hp=4780 hp%=1.22933;"
+    },
+    {
+      "avatarId": "10000043",
+      "name": "砂糖",
+      "gcsimName": "sucrose",
+      "level": 90,
+      "constellation": 0,
+      "talents": [
+        9,
+        9,
+        9
+      ],
+      "weapon": {
+        "itemId": 14403,
+        "level": 90,
+        "ascension": 6,
+        "refinement": 5,
+        "name": "祭礼残章",
+        "gcsimName": "sacrificialfragments"
+      },
+      "sets": [
+        {
+          "id": "15002",
+          "name": "翠绿之影",
+          "gcsimName": "viridescentvenerer",
+          "count": 4
+        }
+      ],
+      "artifactData": {
+        "activeSetIds": [
+          "2150020",
+          "2150021"
+        ],
+        "mainStats": {
+          "flower": {
+            "type": "FIGHT_PROP_HP",
+            "value": 4780
+          },
+          "plume": {
+            "type": "FIGHT_PROP_ATTACK",
+            "value": 311
+          },
+          "sands": {
+            "type": "FIGHT_PROP_ELEMENT_MASTERY",
+            "value": 186.5
+          },
+          "goblet": {
+            "type": "FIGHT_PROP_ELEMENT_MASTERY",
+            "value": 186.5
+          },
+          "circlet": {
+            "type": "FIGHT_PROP_ELEMENT_MASTERY",
+            "value": 186.5
+          }
+        },
+        "totalSubStats": {
+          "FIGHT_PROP_DEFENSE": 0,
+          "FIGHT_PROP_CRITICAL": 0,
+          "FIGHT_PROP_ATTACK": 0,
+          "FIGHT_PROP_CRITICAL_HURT": 0,
+          "FIGHT_PROP_ELEMENT_MASTERY": 198.135,
+          "FIGHT_PROP_HP_PERCENT": 0,
+          "FIGHT_PROP_DEFENSE_PERCENT": 0,
+          "FIGHT_PROP_ATTACK_PERCENT": 0,
+          "FIGHT_PROP_CHARGE_EFFICIENCY": 55.08,
+          "FIGHT_PROP_HP": 0
+        }
+      },
+      "artifactStats": {
+        "atk": 311,
+        "em": 757.635,
+        "er": 0.5508,
+        "hp": 4780
+      },
+      "config": "sucrose char lvl=90/90 cons=0 talent=9,9,9;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311 em=757.635 er=0.5508 hp=4780;"
+    }
+  ],
+  "baseConfigSha256": "dfc0ad26362cf5b17bb1fcdd88c78e53b47b28940a4c2019b188cf713f129ac9",
+  "generatedAt": "2026-09-28T20:37:34.893Z",
+  "sourceHashes": {
+    "src/utils/buildPreferences.js": "2ad2412740df4e8021167cd2eb9f163c17e6d88d096252f4378d7be1cdaeaacf",
+    "src/utils/customAvatarStore.js": "45d0ef8e0438dcaca700cd26b45186b8e1ed2d49a967e6a06d9b88ce3f46c425",
+    "src/utils/defaultBuild.js": "4cbea86222c65f5955e7a770c5ffccc4e84814093e7be92b5f4c66d3ae801f93",
+    "src/utils/defaultBuildAvatarMeta.js": "6fa9d8fa0be9b037a3df1ef65a4bb7635332edbe357560a5eb41c12fd83b920d",
+    "src/utils/defaultBuildContent.js": "ece1065ba8ef6dd746bf103a557b5f5ac737f9067bce57975d62a64909e22bac",
+    "src/utils/defaultBuildHelper.js": "47160c4b0ba75b1938079816bd45effaaa31e788db01760170d72c144e7f9a5c",
+    "src/utils/gcsimRotation.js": "508a80b5be041b3cee00d6bec313f55ba447cb873c829e117a1ac46de53f2c2d",
+    "src/utils/index.js": "9b1f7c4db3bcb62eaaaa10d74254928cf1fa470843364fd8a31e70d7afb9f993",
+    "src/utils/pointDict.js": "387ccdd506a99342dbccde9f1611d2b73f995ab334613dcded689f70ed380161",
+    "scripts/gcsim-default-build.cjs": "d72a1a10b56e1892f61324fc292c65082fa7522d58132722dcb47d49ae64235d",
+    "scripts/lib/default-build-runtime.cjs": "157a9150e0fb3dad7af59e7f1c447ebfe2ef11a8e494177e756846f990ce25f0",
+    "scripts/lib/gcsim-default-build.cjs": "4877b03ed59f4800edd8c03d567e85c0eaeabafa85ed45ec4a1968b3c7356f5b",
+    "scripts/lib/gcsim-remote.cjs": "b6e084996e37fd693a8bc1500dec3a6e37432722d255aaabeaf073d907cdea95"
+  },
+  "rulesSha256": "9b4a8e5493b5fded94323ffe1f8b463e9de9dffcb3b201b4e6e393dac12ba2ca",
+  "manualConfigSha256": "28dfc90b77e6e1bcfc2318089ef09fd9f212b5c756eb7a24b1c126cfa6f30e0f",
+  "notes": [
+    "仅导出圣遗物主副词条；引擎自行计算角色、武器、套装属性。",
+    "养成档位按原规则作用于所有队员，包括四星角色；不自动补命座或额外充能。",
+    "默认配装是确定性起点，不保证本队循环充能足够；生成文件不表示引擎已支持该角色或装备。"
+  ]
+}

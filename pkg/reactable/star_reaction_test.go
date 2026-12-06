@@ -303,3 +303,46 @@ func TestSuperconductOnlyDoesNotConvertCryoSwirl(t *testing.T) {
 		t.Fatalf("Mitya-only team swirl: star=%d ordinary=%d", star, swirl)
 	}
 }
+
+func TestAnastasyaVortexStartsAtSecondTier(t *testing.T) {
+	c, _ := testCoreWithTrgs(1)
+	if err := c.Init(); err != nil {
+		t.Fatal(err)
+	}
+	c.StarReactions.Enabled = true
+	c.StarReactions.EnhancedVortex = true
+	c.QueueAttackEvent(makeAOEAttack(attributes.Cryo, 25), 0)
+	advanceCoreFrame(c)
+	c.QueueAttackEvent(makeAOEAttack(attributes.Anemo, 25), 0)
+	advanceCoreFrame(c)
+	if c.StarReactions.DiffusionStacks != 3 {
+		t.Fatalf("vortex initial stacks %d want second tier 3", c.StarReactions.DiffusionStacks)
+	}
+	c.StarReactions.DiffusionStacks = 0
+	c.QueueAttackEvent(makeAOEAttack(attributes.Cryo, 25), 0)
+	advanceCoreFrame(c)
+	c.QueueAttackEvent(makeAOEAttack(attributes.Anemo, 25), 0)
+	advanceCoreFrame(c)
+	if c.StarReactions.DiffusionStacks != 1 {
+		t.Fatal("initial tier upgrade bypassed one-second interval")
+	}
+}
+func TestAnastasyaImmediateSettlementKeepsOnePeriodicLoop(t *testing.T) {
+	c, trg := testCoreWithTrgs(1)
+	if err := c.Init(); err != nil {
+		t.Fatal(err)
+	}
+	c.StarReactions.Enabled = true
+	c.StarReactions.PrismImmediateSettlement = true
+	trg[0].activateStarSuperconductDomain()
+	c.StarReactions.SuperconductStacks = 12
+	trg[0].settleStarSuperconductNow()
+	if c.StarReactions.SuperconductCoefficient != 2 {
+		t.Fatal("immediate settlement failed")
+	}
+	c.StarReactions.SuperconductStacks = 8
+	advanceCoreFrameMultiple(c, 240)
+	if !floatApproxEqual(c.StarReactions.SuperconductCoefficient, 1.8) {
+		t.Fatalf("duplicate periodic settlement consumed stacks twice: %v", c.StarReactions.SuperconductCoefficient)
+	}
+}

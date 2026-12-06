@@ -87,6 +87,7 @@ const (
 	OnEnemyAdded  // t
 	OnTick
 	OnSimEndedSuccessfully // nil
+	OnMoondriftHit         // target, *AttackInfo; once per projectile, before its individual contributions
 	EndEventTypes          // elim
 )
 

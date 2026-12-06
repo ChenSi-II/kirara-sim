@@ -1,0 +1,282 @@
+{
+  "gold": 3,
+  "members": [
+    {
+      "name": "flins",
+      "cons": 0,
+      "weapon": "deathmatch",
+      "refine": 5,
+      "set": "nightoftheskysunveiling",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 8,
+        "cd": 12,
+        "er": 6,
+        "atk%": 6
+      },
+      "pieces": [
+        {
+          "slot": "flower",
+          "main": "hp",
+          "substats": {
+            "cr": 6,
+            "cd": 1,
+            "er": 1,
+            "atk%": 1
+          }
+        },
+        {
+          "slot": "plume",
+          "main": "atk",
+          "substats": {
+            "cr": 2,
+            "cd": 5,
+            "er": 1,
+            "atk%": 1
+          }
+        },
+        {
+          "slot": "sands",
+          "main": "atk%",
+          "substats": {
+            "cd": 6,
+            "er": 1,
+            "hp": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "goblet",
+          "main": "atk%",
+          "substats": {
+            "er": 3,
+            "hp": 4,
+            "atk": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "circlet",
+          "main": "cd",
+          "substats": {
+            "atk%": 4,
+            "hp": 3,
+            "atk": 1,
+            "def": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "ineffa",
+      "cons": 0,
+      "weapon": "sacrificersstaff",
+      "refine": 5,
+      "set": "aubadeofmorningstarandmoon",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 10,
+        "atk%": 8
+      },
+      "pieces": [
+        {
+          "slot": "flower",
+          "main": "hp",
+          "substats": {
+            "cr": 6,
+            "cd": 1,
+            "atk%": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "plume",
+          "main": "atk",
+          "substats": {
+            "cr": 6,
+            "cd": 1,
+            "atk%": 1,
+            "hp": 1
+          }
+        },
+        {
+          "slot": "sands",
+          "main": "atk%",
+          "substats": {
+            "cr": 2,
+            "cd": 5,
+            "hp": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "goblet",
+          "main": "atk%",
+          "substats": {
+            "cd": 3,
+            "hp": 4,
+            "atk": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "circlet",
+          "main": "cd",
+          "substats": {
+            "atk%": 6,
+            "hp": 1,
+            "atk": 1,
+            "def": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "columbina",
+      "cons": 0,
+      "weapon": "sacrificialjade",
+      "refine": 5,
+      "set": "silkenmoonsserenade",
+      "mains": [
+        "hp%",
+        "hp%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 4,
+        "cd": 20,
+        "er": 8
+      },
+      "pieces": [
+        {
+          "slot": "flower",
+          "main": "hp",
+          "substats": {
+            "cr": 4,
+            "cd": 3,
+            "er": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "plume",
+          "main": "atk",
+          "substats": {
+            "cd": 6,
+            "er": 1,
+            "hp": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "sands",
+          "main": "hp%",
+          "substats": {
+            "cd": 6,
+            "er": 1,
+            "hp": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "goblet",
+          "main": "hp%",
+          "substats": {
+            "cd": 5,
+            "er": 2,
+            "hp": 1,
+            "atk": 1
+          }
+        },
+        {
+          "slot": "circlet",
+          "main": "cd",
+          "substats": {
+            "er": 3,
+            "hp": 4,
+            "atk": 1,
+            "def": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "sucrose",
+      "cons": 6,
+      "weapon": "sacrificialfragments",
+      "refine": 5,
+      "set": "viridescentvenerer",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "em": 12,
+        "er": 20
+      },
+      "pieces": [
+        {
+          "slot": "flower",
+          "main": "hp",
+          "substats": {
+            "em": 6,
+            "er": 1,
+            "atk": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "plume",
+          "main": "atk",
+          "substats": {
+            "em": 6,
+            "er": 1,
+            "hp": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "sands",
+          "main": "em",
+          "substats": {
+            "er": 6,
+            "hp": 1,
+            "atk": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "goblet",
+          "main": "em",
+          "substats": {
+            "er": 6,
+            "hp": 1,
+            "atk": 1,
+            "def": 1
+          }
+        },
+        {
+          "slot": "circlet",
+          "main": "em",
+          "substats": {
+            "er": 6,
+            "hp": 1,
+            "atk": 1,
+            "def": 1
+          }
+        }
+      ]
+    }
+  ],
+  "rotation": "alternating"
+}

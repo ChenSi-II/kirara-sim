@@ -1,0 +1,42 @@
+{
+  "five-90": {
+    "mean": 225858.04694690838,
+    "sd": 3421.9808304498224,
+    "iterations": 3000,
+    "seconds": 90,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    }
+  },
+  "five-180": {
+    "mean": 228732.9960094591,
+    "sd": 2504.4415539224137,
+    "iterations": 3000,
+    "seconds": 180,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    }
+  },
+  "four-90": {
+    "mean": 211526.93469293168,
+    "sd": 3435.980400661217,
+    "iterations": 3000,
+    "seconds": 90,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    }
+  },
+  "four-180": {
+    "mean": 212128.09789491823,
+    "sd": 2391.0642270346593,
+    "iterations": 3000,
+    "seconds": 180,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    }
+  }
+}

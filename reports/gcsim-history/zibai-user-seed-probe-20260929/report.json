@@ -1,0 +1,1768 @@
+{
+  "manifestSha256": "40d5d32b2bf8f783dbc24380ac40d76e53d9d62ecc4de43907b53f2575544ffa",
+  "primaryMetric": "statistics.dps.q2",
+  "rows": [
+    {
+      "id": "c0-a-reference",
+      "build": "c0",
+      "variant": "a-reference",
+      "label": "原轴：哥伦比娅与叶洛亚 Q 必放，4×4AE",
+      "status": "done",
+      "jobId": "4bbd2950d461",
+      "medianDps": 30475.872734229364,
+      "p25": 24193.611077021207,
+      "p75": 32151.805531950176,
+      "meanDps": 28487.400809938183,
+      "meanStderr": 134.32603613405425,
+      "warnings": {
+        "insufficient_energy": true,
+        "skill_cd": true
+      },
+      "energyWaitSeconds": 53.19553333333329,
+      "cooldownWaitSeconds": 2.179399999999999,
+      "characters": [
+        {
+          "character": "columbina",
+          "meanDps": 7703.470439701861,
+          "actions": {
+            "burst": 1.551999999999999,
+            "skill": 2.551999999999999,
+            "swap": 1.551999999999999
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 41.75,
+              "max": 67.28333333333333,
+              "mean": 53.19553333333329,
+              "sd": 12.69793376952914
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "zibai",
+          "meanDps": 12245.33071959593,
+          "actions": {
+            "attack": 24.831999999999983,
+            "skill": 7.760000000000003,
+            "swap": 1.551999999999999
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 3.966666666666667,
+              "mean": 2.179399999999999,
+              "sd": 1.9657958507077977
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "illuga",
+          "meanDps": 1596.4758950075507,
+          "actions": {
+            "burst": 1.551999999999999,
+            "skill": 1.551999999999999,
+            "swap": 1.551999999999999
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "linnea",
+          "meanDps": 6942.123755632852,
+          "actions": {
+            "skill": 1.551999999999999,
+            "swap": 1.551999999999999
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0.2,
+              "max": 0.4,
+              "mean": 0.3103999999999999,
+              "sd": 0.09950749590730215
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "startedAt": "2026-09-28T22:26:52.513Z",
+        "requests": [
+          {
+            "method": "POST",
+            "elapsedMs": 29,
+            "status": "queued"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 26,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 37,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 30,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 38,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 37,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 38,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 31,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 29,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 37,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 38,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 64,
+            "status": "done"
+          }
+        ],
+        "elapsedMs": 10471
+      }
+    },
+    {
+      "id": "c0-b-columbina-ready",
+      "build": "c0",
+      "variant": "b-columbina-ready",
+      "label": "只允许跳过未就绪的哥伦比娅 Q",
+      "status": "done",
+      "jobId": "6aa98c10e7ed",
+      "medianDps": 82214.85104662657,
+      "p25": 80972.6414063468,
+      "p75": 83427.17147077036,
+      "meanDps": 82205.32674087014,
+      "meanStderr": 57.16241656848725,
+      "warnings": {
+        "insufficient_energy": true,
+        "swap_cd": true
+      },
+      "energyWaitSeconds": 1.9878666666666684,
+      "cooldownWaitSeconds": 0.40920000000000073,
+      "characters": [
+        {
+          "character": "columbina",
+          "meanDps": 22228.323526097647,
+          "actions": {
+            "burst": 2.000999999999997,
+            "skill": 4.900000000000006,
+            "swap": 4.454000000000001
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 1.1333333333333333,
+              "max": 1.7,
+              "mean": 1.3900333333333328,
+              "sd": 0.28221993449215826
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "zibai",
+          "meanDps": 36595.27382189036,
+          "actions": {
+            "attack": 64,
+            "skill": 20,
+            "swap": 3.8999999999999995
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 3.1999999999999997,
+              "mean": 0.40920000000000073,
+              "sd": 0.9355589936666903
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "illuga",
+          "meanDps": 4434.866418784155,
+          "actions": {
+            "burst": 4.452999999999991,
+            "skill": 4.454000000000001,
+            "swap": 4
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 3.8,
+              "mean": 1.9878666666666684,
+              "sd": 1.7071804313033305
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "linnea",
+          "meanDps": 18946.86297409776,
+          "actions": {
+            "skill": 4.454000000000001,
+            "swap": 4.454000000000001
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0.8,
+              "max": 1,
+              "mean": 0.8907999999999999,
+              "sd": 0.09962572602137101
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "startedAt": "2026-09-28T22:27:02.986Z",
+        "requests": [
+          {
+            "method": "POST",
+            "elapsedMs": 26,
+            "status": "queued"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 29,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 36,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 34,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 50,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 32,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 37,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 31,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 34,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 42,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 31,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 58,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 85,
+            "status": "done"
+          }
+        ],
+        "elapsedMs": 11561
+      }
+    },
+    {
+      "id": "c0-c-illuga-ready",
+      "build": "c0",
+      "variant": "c-illuga-ready",
+      "label": "只允许跳过未就绪的叶洛亚 Q",
+      "status": "done",
+      "jobId": "b600a0b61275",
+      "medianDps": 30314.40189386015,
+      "p25": 24091.78356948878,
+      "p75": 32226.50841535681,
+      "meanDps": 28442.643367375826,
+      "meanStderr": 137.13019419082968,
+      "warnings": {
+        "insufficient_energy": true,
+        "skill_cd": true
+      },
+      "energyWaitSeconds": 53.35496666666671,
+      "cooldownWaitSeconds": 2.1470999999999973,
+      "characters": [
+        {
+          "character": "columbina",
+          "meanDps": 7711.066755811582,
+          "actions": {
+            "burst": 1.5460000000000007,
+            "skill": 2.545999999999997,
+            "swap": 1.5460000000000007
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 41.75,
+              "max": 67.28333333333333,
+              "mean": 53.35496666666671,
+              "sd": 12.707730918249972
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "zibai",
+          "meanDps": 12213.667767533767,
+          "actions": {
+            "attack": 24.73600000000001,
+            "skill": 7.73,
+            "swap": 1.5460000000000007
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 3.966666666666667,
+              "mean": 2.1470999999999973,
+              "sd": 1.964830480087823
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "illuga",
+          "meanDps": 1603.3836395430783,
+          "actions": {
+            "burst": 1.5460000000000007,
+            "skill": 1.5460000000000007,
+            "swap": 1.5460000000000007
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "linnea",
+          "meanDps": 6914.525204487397,
+          "actions": {
+            "skill": 1.5460000000000007,
+            "swap": 1.5460000000000007
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0.2,
+              "max": 0.4,
+              "mean": 0.30920000000000003,
+              "sd": 0.09962572602137106
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "startedAt": "2026-09-28T22:27:14.551Z",
+        "requests": [
+          {
+            "method": "POST",
+            "elapsedMs": 36,
+            "status": "queued"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 30,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 32,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 35,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 36,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 32,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 36,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 36,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 34,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 71,
+            "status": "done"
+          }
+        ],
+        "elapsedMs": 8405
+      }
+    },
+    {
+      "id": "c0-d-both-ready",
+      "build": "c0",
+      "variant": "d-both-ready",
+      "label": "两位辅助 Q 均就绪才放，4×4AE",
+      "status": "done",
+      "jobId": "02e81e119e5a",
+      "medianDps": 79617.31041936396,
+      "p25": 78212.95386364039,
+      "p75": 81222.80847587295,
+      "meanDps": 79847.80123148207,
+      "meanStderr": 72.8998642159974,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "energyWaitSeconds": 0,
+      "cooldownWaitSeconds": 2.8711999999999978,
+      "characters": [
+        {
+          "character": "columbina",
+          "meanDps": 22276.115057908493,
+          "actions": {
+            "burst": 2.0020000000000033,
+            "skill": 5,
+            "swap": 5
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 1.1333333333333333,
+              "max": 1.7,
+              "mean": 1.6988666666666659,
+              "sd": 0.025329416833691845
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "zibai",
+          "meanDps": 34483.56674330914,
+          "actions": {
+            "attack": 64,
+            "skill": 20.119000000000035,
+            "swap": 4
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 4.5,
+              "mean": 2.8711999999999978,
+              "sd": 1.9013852386683319
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "illuga",
+          "meanDps": 3638.117817350806,
+          "actions": {
+            "burst": 3.4549999999999996,
+            "skill": 4.544,
+            "swap": 4.119
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0.2,
+              "mean": 0.16620000000000026,
+              "sd": 0.07498788690970819
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "linnea",
+          "meanDps": 19450.001612913547,
+          "actions": {
+            "skill": 5,
+            "swap": 4.544
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0.8,
+              "max": 1,
+              "mean": 0.9088000000000005,
+              "sd": 0.0996618908735555
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "startedAt": "2026-09-28T22:27:22.959Z",
+        "requests": [
+          {
+            "method": "POST",
+            "elapsedMs": 30,
+            "status": "queued"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 30,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 32,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 33,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 37,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 33,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 30,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 39,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 32,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 35,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 64,
+            "status": "done"
+          }
+        ],
+        "elapsedMs": 9425
+      }
+    },
+    {
+      "id": "c0-e-three-attacks",
+      "build": "c0",
+      "variant": "e-three-attacks",
+      "label": "同 D，改为 4×3AE",
+      "status": "done",
+      "jobId": "ec63cad6ce37",
+      "medianDps": 79210.5594146279,
+      "p25": 78043.68435420186,
+      "p75": 80338.53058504716,
+      "meanDps": 79190.67018860305,
+      "meanStderr": 53.032038563652364,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "energyWaitSeconds": 0,
+      "cooldownWaitSeconds": 7.154866666666674,
+      "characters": [
+        {
+          "character": "columbina",
+          "meanDps": 22439.33415722062,
+          "actions": {
+            "burst": 2,
+            "skill": 5,
+            "swap": 5
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 1.7,
+              "max": 1.7,
+              "mean": 1.7,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "zibai",
+          "meanDps": 34668.10602580482,
+          "actions": {
+            "attack": 54.792000000000016,
+            "skill": 23,
+            "swap": 4
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 5.066666666666667,
+              "max": 7.466666666666667,
+              "mean": 7.154866666666674,
+              "sd": 0.2883545609093807
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "illuga",
+          "meanDps": 3264.627775643873,
+          "actions": {
+            "burst": 3.045,
+            "skill": 5,
+            "swap": 5
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0.4,
+              "mean": 0.39100000000000046,
+              "sd": 0.0433691235890337
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "linnea",
+          "meanDps": 18818.602229933505,
+          "actions": {
+            "skill": 5,
+            "swap": 5
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 1,
+              "max": 1,
+              "mean": 1,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "startedAt": "2026-09-28T22:27:32.386Z",
+        "requests": [
+          {
+            "method": "POST",
+            "elapsedMs": 33,
+            "status": "queued"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 30,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 113,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 37,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 252,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 57,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 33,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 42,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 36,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 72,
+            "status": "done"
+          }
+        ],
+        "elapsedMs": 8732
+      }
+    },
+    {
+      "id": "c0-f-five-attacks",
+      "build": "c0",
+      "variant": "f-five-attacks",
+      "label": "同 D，改为 4×5AE",
+      "status": "done",
+      "jobId": "6ef9c114418e",
+      "medianDps": 73390.61318993104,
+      "p25": 72337.65685261198,
+      "p75": 74530.49814869481,
+      "meanDps": 73406.28374463857,
+      "meanStderr": 50.673463694744115,
+      "warnings": {
+        "swap_cd": true,
+        "skill_cd": true
+      },
+      "energyWaitSeconds": 0,
+      "cooldownWaitSeconds": 2.3727999999999962,
+      "characters": [
+        {
+          "character": "columbina",
+          "meanDps": 19899.212441139807,
+          "actions": {
+            "burst": 2,
+            "skill": 4,
+            "swap": 4
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 1.1333333333333333,
+              "max": 1.1333333333333333,
+              "mean": 1.1333333333333333,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "zibai",
+          "meanDps": 34805.18265685686,
+          "actions": {
+            "attack": 70.63600000000015,
+            "skill": 18,
+            "swap": 3
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 2.3,
+              "max": 2.5,
+              "mean": 2.3727999999999962,
+              "sd": 0.09627787611611215
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "illuga",
+          "meanDps": 2800.750255298484,
+          "actions": {
+            "burst": 4,
+            "skill": 4,
+            "swap": 4
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        },
+        {
+          "character": "linnea",
+          "meanDps": 15901.138391343255,
+          "actions": {
+            "skill": 4,
+            "swap": 4
+          },
+          "waits": {
+            "insufficient_energy": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "insufficient_stamina": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "swap_cd": {
+              "min": 0.8,
+              "max": 0.8,
+              "mean": 0.8,
+              "sd": 0
+            },
+            "skill_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "dash_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            },
+            "burst_cd": {
+              "min": 0,
+              "max": 0,
+              "mean": 0,
+              "sd": 0
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "startedAt": "2026-09-28T22:27:41.121Z",
+        "requests": [
+          {
+            "method": "POST",
+            "elapsedMs": 25,
+            "status": "queued"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 35,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 36,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 32,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 42,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 32,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 29,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 33,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 39,
+            "status": "running"
+          },
+          {
+            "method": "GET",
+            "elapsedMs": 72,
+            "status": "done"
+          }
+        ],
+        "elapsedMs": 8404
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "build": "c0",
+      "question": "仅哥伦比娅 Q 可跳过的影响",
+      "from": "c0-a-reference",
+      "to": "c0-b-columbina-ready",
+      "metric": "medianDps",
+      "difference": 51738.97831239721,
+      "percentChange": 169.7702925970219,
+      "medianConfidenceInterval": null,
+      "significance": "not_assessed",
+      "meanComparison": {
+        "difference": 53717.92593093195,
+        "twoCombinedMeanSE": 291.9659285015052
+      }
+    },
+    {
+      "build": "c0",
+      "question": "仅叶洛亚 Q 可跳过的影响",
+      "from": "c0-a-reference",
+      "to": "c0-c-illuga-ready",
+      "metric": "medianDps",
+      "difference": -161.47084036921297,
+      "percentChange": -0.5298317189382896,
+      "medianConfidenceInterval": null,
+      "significance": "not_assessed",
+      "meanComparison": {
+        "difference": -44.75744256235703,
+        "twoCombinedMeanSE": 383.91756480943616
+      }
+    },
+    {
+      "build": "c0",
+      "question": "两位辅助 Q 都可跳过的影响",
+      "from": "c0-a-reference",
+      "to": "c0-d-both-ready",
+      "metric": "medianDps",
+      "difference": 49141.437685134595,
+      "percentChange": 161.24702355099666,
+      "medianConfidenceInterval": null,
+      "significance": "not_assessed",
+      "meanComparison": {
+        "difference": 51360.40042154388,
+        "twoCombinedMeanSE": 305.66566170375177
+      }
+    },
+    {
+      "build": "c0",
+      "question": "哥伦比娅 Q 可跳过时，叶洛亚 Q 的处理",
+      "from": "c0-b-columbina-ready",
+      "to": "c0-d-both-ready",
+      "metric": "medianDps",
+      "difference": -2597.5406272626133,
+      "percentChange": -3.159454276441452,
+      "medianConfidenceInterval": null,
+      "significance": "not_assessed",
+      "meanComparison": {
+        "difference": -2357.5255093880696,
+        "twoCombinedMeanSE": 185.27743597815814
+      }
+    },
+    {
+      "build": "c0",
+      "question": "叶洛亚 Q 可跳过时，哥伦比娅 Q 的处理",
+      "from": "c0-c-illuga-ready",
+      "to": "c0-d-both-ready",
+      "metric": "medianDps",
+      "difference": 49302.90852550381,
+      "percentChange": 162.6385659797219,
+      "medianConfidenceInterval": null,
+      "significance": "not_assessed",
+      "meanComparison": {
+        "difference": 51405.15786410624,
+        "twoCombinedMeanSE": 310.60637702098467
+      }
+    },
+    {
+      "build": "c0",
+      "question": "每组普攻从 4 次减为 3 次",
+      "from": "c0-d-both-ready",
+      "to": "c0-e-three-attacks",
+      "metric": "medianDps",
+      "difference": -406.7510047360556,
+      "percentChange": -0.5108826241348747,
+      "medianConfidenceInterval": null,
+      "significance": "not_assessed",
+      "meanComparison": {
+        "difference": -657.1310428790166,
+        "twoCombinedMeanSE": 180.29739118387232
+      }
+    },
+    {
+      "build": "c0",
+      "question": "每组普攻从 4 次增为 5 次",
+      "from": "c0-d-both-ready",
+      "to": "c0-f-five-attacks",
+      "metric": "medianDps",
+      "difference": -6226.697229432917,
+      "percentChange": -7.8207831897804265,
+      "medianConfidenceInterval": null,
+      "significance": "not_assessed",
+      "meanComparison": {
+        "difference": -6441.517486843499,
+        "twoCombinedMeanSE": 177.56339854298136
+      }
+    }
+  ],
+  "rankings": {
+    "c0": [
+      {
+        "id": "c0-b-columbina-ready",
+        "medianDps": 82214.85104662657,
+        "p25": 80972.6414063468,
+        "p75": 83427.17147077036
+      },
+      {
+        "id": "c0-d-both-ready",
+        "medianDps": 79617.31041936396,
+        "p25": 78212.95386364039,
+        "p75": 81222.80847587295
+      },
+      {
+        "id": "c0-e-three-attacks",
+        "medianDps": 79210.5594146279,
+        "p25": 78043.68435420186,
+        "p75": 80338.53058504716
+      },
+      {
+        "id": "c0-f-five-attacks",
+        "medianDps": 73390.61318993104,
+        "p25": 72337.65685261198,
+        "p75": 74530.49814869481
+      },
+      {
+        "id": "c0-a-reference",
+        "medianDps": 30475.872734229364,
+        "p25": 24193.611077021207,
+        "p75": 32151.805531950176
+      },
+      {
+        "id": "c0-c-illuga-ready",
+        "medianDps": 30314.40189386015,
+        "p25": 24091.78356948878,
+        "p75": 32226.50841535681
+      }
+    ]
+  },
+  "caveat": "Exploratory median comparisons. Quartiles describe simulation spread, not confidence intervals. Mean SE is not median SE. No per-iteration DPS samples were returned; median significance is not assessed. Independently repeat promising results."
+}
