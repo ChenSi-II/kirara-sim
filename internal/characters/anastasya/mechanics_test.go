@@ -210,6 +210,39 @@ func TestMercySealingDamageReductionAndTriumph(t *testing.T) {
 		t.Fatal("Mercy release failed")
 	}
 }
+
+func TestDelayedMercySwapStartsFullSealWithoutExtendingBurst(t *testing.T) {
+	c, ch, _ := setup(t, 0)
+	reduction := ch.sealReduction
+	ch.sealReduction = 0 // Isolate the two natural timers from the crown's stellar hits.
+	ch.Skill(nil)
+	ch.Burst(nil)
+	expiry := ch.burstUntil
+	tick(t, c, 180)
+	if err := c.Player.Exec(action.ActionSwap, keys.Albedo, nil); err != nil {
+		t.Fatal(err)
+	}
+	// Count from the actual character switch (including any configured swap delay).
+	for c.Player.Active() == ch.Index() && c.F < 240 {
+		tick(t, c, 1)
+	}
+	start := c.F
+	if c.Player.Active() == ch.Index() || ch.sealedUntil[ch.Index()] != start+20*60 {
+		t.Fatalf("Mercy swap at %d: seal expiry = %d", start, ch.sealedUntil[ch.Index()])
+	}
+	tick(t, c, expiry-c.F)
+	if ch.paused || ch.CheckSwap(keys.Anastasya) != player.ErrActionNotReady {
+		t.Fatal("crown timer should resume at burst expiry while the later seal is still active")
+	}
+	damage := &info.AttackEvent{Info: info.AttackInfo{AttackTag: attacks.AttackTagDirectStellarConduct}}
+	ch.sealReduction = reduction
+	until := ch.sealedUntil[ch.Index()]
+	c.Events.Emit(event.OnEnemyDamage, nil, damage, 1.0)
+	if ch.sealedUntil[ch.Index()] != until-ch.sealReduction {
+		t.Fatal("stellar damage should still shorten the active seal after burst expiry")
+	}
+}
+
 func TestHonorSharingAndConstellations(t *testing.T) {
 	for _, cons := range []int{0, 1, 4} {
 		c, ch, _ := setup(t, cons)

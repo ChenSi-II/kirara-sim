@@ -1,6 +1,7 @@
 package recorded
 
 import (
+	"github.com/genshinsim/gcsim/internal/characters/alyosha/timing"
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -13,13 +14,20 @@ import (
 
 const hunterMarkKey = "alyosha-hunter-mark"
 
+var tapFrames = func() []int {
+	// Image 4: tap E ends at 0.633s. EQ minus Q gives the earlier Q cancel.
+	f := frames.InitAbilSlice(38)
+	f[action.ActionBurst] = 30
+	return f
+}()
+
 func (c *char) Skill(p map[string]int) (action.Info, error) {
-	hold := p["hold"] != 0
-	// Image 4: tap E hits at 0.433s and ends at 0.633s.
-	// Hold E remains provisional; see PLACEHOLDER_FRAMES.md.
-	index, hitmark, animation := 0, 26, 38
-	if hold {
-		index, hitmark, animation = 1, 42, 66
+	f := tapFrames
+	index, hitmark, queue, cdDelay := 0, 26, f[action.ActionBurst], 0
+	if p["hold"] != 0 {
+		index, hitmark, cdDelay = 1, timing.HoldHit, timing.HoldCDDelay
+		f = timing.HoldFrames
+		queue = f[action.ActionSwap]
 	}
 	lvl := c.TalentLvlSkill()
 	ai := info.AttackInfo{
@@ -29,15 +37,8 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Mult: skill[index][lvl],
 	}
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), hitmark, hitmark, c.skillHit)
-	c.SetCD(action.ActionSkill, int(skillParam[2][lvl]*60))
-	f := frames.InitAbilSlice(animation)
-	queue := hitmark + 8 // hold input queue remains provisional
-	if !hold {
-		queue = 30
-		// Image 4 EQ totals 1.450s; subtract the 0.950s Q animation.
-		f[action.ActionBurst] = 30
-	}
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: animation, CanQueueAfter: queue, State: action.SkillState}, nil
+	c.SetCDWithDelay(action.ActionSkill, int(skillParam[2][lvl]*60), cdDelay)
+	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: f[action.InvalidAction], CanQueueAfter: queue, State: action.SkillState}, nil
 }
 
 func (c *char) skillHit(a info.AttackCB) {

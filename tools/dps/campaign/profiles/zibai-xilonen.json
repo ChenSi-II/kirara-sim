@@ -1,0 +1,25 @@
+{
+  "baseSpec": "zibai-456.json",
+  "caps": [4, 5, 6],
+  "replaceMembers": {
+    "illuga": {
+      "name": "xilonen",
+      "cons": [0, 1, 2, 3, 4, 5, 6],
+      "weapons": ["favoniussword", "fluteofezpitzal", "peakpatrolsong"],
+      "sets": ["scrolloftheheroofcindercity", "huskofopulentdreams", "noblesseoblige"],
+      "artifacts": [
+        {"mains":["def%","def%","cr"], "rolls":{"cr":8,"cd":8,"def%":12,"er":4}},
+        {"mains":["er","def%","def%"], "rolls":{"cr":8,"cd":4,"def%":12,"er":8}},
+        {"mains":["def%","geo%","cd"], "rolls":{"cr":16,"cd":8,"def%":8}}
+      ]
+    }
+  },
+  "slots": {
+    "I": {
+      "E-N2": ["xilonen skill, attack:2;"],
+      "Q-E-N2": ["if .xilonen.burst.ready { xilonen burst; }", "xilonen skill, attack:2;"],
+      "E": ["xilonen skill;"],
+      "E-N4": ["xilonen skill, attack:4;"]
+    }
+  }
+}

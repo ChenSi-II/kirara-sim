@@ -2,7 +2,6 @@
 """Run a bounded local DPS campaign. Repeating a command resumes its checkpoint."""
 import argparse
 import contextlib
-import fcntl
 import gzip
 import hashlib
 import json
@@ -30,13 +29,23 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def lock_output(file):
+    if os.name == "nt":
+        import msvcrt
+        file.seek(0)
+        msvcrt.locking(file.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
 def serialize(data):
     return json.dumps(data, ensure_ascii=False, sort_keys=True, allow_nan=False)
 
 
 def write(path, data):
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n",encoding="utf-8")
     tmp.replace(path)
 
 
@@ -66,7 +75,7 @@ class Campaign:
         with tempfile.TemporaryDirectory(prefix="attempt-", dir=self.args.out) as directory:
             path = Path(directory)
             config_file, output = path / "team.gcsim", path / "engine"
-            config_file.write_text(config)
+            config_file.write_bytes(config.encode())
             cmd = ["node", str(LOCAL), "--binary", str(self.args.binary), "--config", str(config_file),
                    "--out", str(output), "--timeout", str(self.args.timeout)]
             # Let a live iteration batch finish on SIGINT/SIGTERM; the parent checkpoints it.
@@ -214,7 +223,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out / ".campaign.lock").open("a") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_output(lock)
         except BlockingIOError:
             raise ValueError("Another campaign process owns this directory")
         manifest_file = args.out / "manifest.json"

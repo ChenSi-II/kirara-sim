@@ -2,6 +2,7 @@ import argparse
 import gzip
 import json
 import sqlite3
+from contextlib import closing
 import subprocess
 import sys
 import tempfile
@@ -87,7 +88,7 @@ class CampaignTests(unittest.TestCase):
 
     def test_interrupted_batches_never_mix_or_double_count(self):
         # Stub only the external CLI. Use the real per-phase cache, transactions and limits.
-        with tempfile.TemporaryDirectory() as tmp, sqlite3.connect(":memory:") as db:
+        with tempfile.TemporaryDirectory() as tmp, closing(sqlite3.connect(":memory:")) as db:
             db.execute("CREATE TABLE jobs (id TEXT PRIMARY KEY, summary TEXT, config TEXT, raw BLOB)")
             args = argparse.Namespace(preset="experiment", binary=Path(sys.executable), out=Path(tmp),
                                       max_new_jobs=1, hours=1, timeout=1)

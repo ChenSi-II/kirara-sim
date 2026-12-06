@@ -1,6 +1,7 @@
 package odette
 
 import (
+	"github.com/genshinsim/gcsim/internal/characters/odette/timing"
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -8,21 +9,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
-
-var chargeFrames []int
-
-const chargeHitmark = 30
-
-func init() {
-	chargeFrames = frames.InitAbilSlice(83)
-	chargeFrames[action.ActionAttack] = 83
-	chargeFrames[action.ActionSkill] = 57
-	chargeFrames[action.ActionBurst] = 58
-	chargeFrames[action.ActionDash] = chargeHitmark
-	chargeFrames[action.ActionJump] = chargeHitmark
-	chargeFrames[action.ActionWalk] = 82
-	chargeFrames[action.ActionSwap] = chargeHitmark
-}
 
 func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	ai := info.AttackInfo{
@@ -46,14 +32,14 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 			3.3,
 			4.8,
 		),
-		chargeHitmark,
-		chargeHitmark,
+		timing.ChargeHit,
+		timing.ChargeHit,
 	)
 
 	return action.Info{
-		Frames:          frames.NewAbilFunc(chargeFrames),
-		AnimationLength: chargeFrames[action.InvalidAction],
-		CanQueueAfter:   chargeHitmark,
+		Frames:          frames.NewAbilFunc(timing.ChargeFrames),
+		AnimationLength: timing.ChargeFrames[action.InvalidAction],
+		CanQueueAfter:   timing.ChargeHit,
 		State:           action.ChargeAttackState,
 	}, nil
 }

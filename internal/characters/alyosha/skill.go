@@ -1,6 +1,7 @@
 package alyosha
 
 import (
+	"github.com/genshinsim/gcsim/internal/characters/alyosha/timing"
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -13,17 +14,15 @@ import (
 )
 
 var (
-	skillFrames     []int
-	skillHoldFrames []int
+	skillFrames []int
 )
 
 const (
-	skillHitmark     = 18
-	skillHoldHitmark = 113
-	particleICDKey   = "alyosha-particle-icd"
-	skillMarkKey     = "alyosha-hunters-mark"
-	skillBuffKey     = "alyosha-hunters-precision"
-	skillBuffDur     = 902
+	skillHitmark   = 18
+	particleICDKey = "alyosha-particle-icd"
+	skillMarkKey   = "alyosha-hunters-mark"
+	skillBuffKey   = "alyosha-hunters-precision"
+	skillBuffDur   = 902
 )
 
 func init() {
@@ -33,13 +32,6 @@ func init() {
 	skillFrames[action.ActionDash] = 30
 	skillFrames[action.ActionWalk] = 30
 	skillFrames[action.ActionSwap] = 29
-
-	skillHoldFrames = frames.InitAbilSlice(142)
-	skillHoldFrames[action.ActionAttack] = 138
-	skillHoldFrames[action.ActionBurst] = 138
-	skillHoldFrames[action.ActionDash] = 138
-	skillHoldFrames[action.ActionJump] = 138
-	skillHoldFrames[action.ActionSwap] = 137
 }
 
 // Follows his hunter's instincts. Tap or hold to produce different effects as well as apply the
@@ -104,18 +96,18 @@ func (c *char) skillHold() (action.Info, error) {
 	c.Core.QueueAttack(
 		ai,
 		ap,
-		skillHoldHitmark,
-		skillHoldHitmark,
+		timing.HoldHit,
+		timing.HoldHit,
 		c.baseParticleCB,
 		c.triggerSkillMarkCB(true),
 	)
 
-	c.SetCDWithDelay(action.ActionSkill, 15*60, 111)
+	c.SetCDWithDelay(action.ActionSkill, 15*60, timing.HoldCDDelay)
 
 	return action.Info{
-		Frames:          func(next action.Action) int { return skillHoldFrames[next] },
-		AnimationLength: skillHoldFrames[action.InvalidAction],
-		CanQueueAfter:   skillHoldFrames[action.ActionSwap], // earliest cancel
+		Frames:          func(next action.Action) int { return timing.HoldFrames[next] },
+		AnimationLength: timing.HoldFrames[action.InvalidAction],
+		CanQueueAfter:   timing.HoldFrames[action.ActionSwap], // earliest cancel
 		State:           action.SkillState,
 	}, nil
 }

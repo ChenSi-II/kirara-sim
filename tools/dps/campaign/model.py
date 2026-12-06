@@ -21,7 +21,7 @@ STANDARD_CHARACTERS = set("diluc jean keqing mona qiqi tighnari dehya yumemizuki
 
 
 def load(path):
-    return json.loads(Path(path).read_text())
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def require(test, message):
@@ -157,7 +157,7 @@ class Space:
     def cost(self, candidate):
         return sum(prices[i] for prices, i in zip(self.prices, candidate))
 
-    def investments(self):
+    def investments(self, rotations=None):
         # Include all listed constellations and paid weapons; free gear is tuned in the beam.
         choices = []
         for pos, axis in enumerate(self.axes):
@@ -167,7 +167,7 @@ class Space:
                 choices.append([i for i, cost in enumerate(self.prices[pos]) if i == 0 or cost > 0
                                 or i == min(range(len(axis)), key=self.prices[pos].__getitem__)])
             elif pos == 16:
-                choices.append(range(len(axis)))
+                choices.append(range(len(axis)) if rotations is None else rotations)
             else:
                 choices.append((0,))
 

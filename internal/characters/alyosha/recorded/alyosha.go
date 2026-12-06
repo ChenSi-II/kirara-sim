@@ -1,6 +1,7 @@
 package recorded
 
 import (
+	"github.com/genshinsim/gcsim/internal/characters/alyosha/timing"
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -21,6 +22,13 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 	c.BurstCon = 5
 	w.Character = c
 	return nil
+}
+
+func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
+	if k == info.AnimationXingqiuN0StartDelay {
+		return timing.XingqiuN0StartDelay
+	}
+	return c.Character.AnimationStartDelay(k)
 }
 
 func (c *char) Init() error {

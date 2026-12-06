@@ -69,21 +69,31 @@ func (c *char) summonDouble(dur int, fromBurst bool) {
 	c.doubleTimeline++
 	c.doubleFromBurst = fromBurst
 	src := c.doubleSrc
+	timeline := c.doubleTimeline
 	// Image 5 standalone E and Q columns. Plume and Wing are alternating
 	// attacks with roughly a four-second cycle for each, not 90-frame ticks.
 	// The diagram's paired stellar hits occur at the same timestamp.
 	plume := []int{164, 395, 631, 864, 1097}
 	wing := []int{269, 507, 741, 974, 1206}
 	startup := 89 // E double disappears at 21.483s after a 20s lifetime.
+	spawnDelay := 0
 	if fromBurst {
 		plume = []int{257, 490, 723, 958, 1191}
 		wing = []int{363, 598, 831, 1068}
 		startup = 72 // Q double disappears at 21.200s.
+		if !c.StatusIsActive(doubleKey) {
+			spawnDelay = 48 // Image 5: standalone Q brings out the double at 0.800s.
+		}
 	}
 	// Immediate EE replaces this schedule in coda(). Delayed E2 and QE
 	// remain distinct recordings, not interchangeable with immediate EE.
-	c.AddStatus(doubleKey, dur+startup, true)
-	c.grantSplendor(src)
+	c.QueueCharTask(func() {
+		if c.doubleTimeline != timeline {
+			return
+		}
+		c.AddStatus(doubleKey, dur+startup-spawnDelay, true)
+		c.grantSplendor(src)
+	}, spawnDelay)
 	c.scheduleDoubleHits(c.Core.F, plume, wing)
 }
 

@@ -36,9 +36,9 @@ def main():
     parser.add_argument("--verify", type=int, default=3000)
     args = parser.parse_args()
     require(min(args.plans,args.select,args.verify) > 0, "Expected positive batch sizes")
-    space = PolicySpace(args.spec)
-    space.include_weapon_catalog()
     manifest = load(args.search/"manifest.json")
+    space = PolicySpace(args.spec, manifest.get("caps"))
+    space.include_weapon_catalog()
     require(digest(args.binary.read_bytes()) == manifest["binarySha256"] and
             digest(args.spec.read_bytes()) == manifest["specSha256"], "Inputs differ from the search")
     features = load(args.search/"features.json")

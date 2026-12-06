@@ -16,11 +16,11 @@ def main():
         parser.add_argument("--"+arg,type=Path,required=True)
     args=parser.parse_args()
     args.binary=args.binary.resolve()
-    sp=PolicySpace(args.spec)
+    manifest=load(args.search/"manifest.json")
+    sp=PolicySpace(args.spec, manifest.get("caps"))
     sp.include_weapon_catalog()
     features=load(args.search/"features.json")
     overview=load(args.search/"report.json")
-    manifest=load(args.search/"manifest.json")
     require(digest(args.binary.read_bytes())==manifest["binarySha256"] and digest(args.spec.read_bytes())==manifest["specSha256"],
             "Search inputs differ")
     args.out.mkdir(parents=True,exist_ok=False)
@@ -77,7 +77,7 @@ def main():
     caps=sp.caps
     initial=set()
     for paid in sp.allocations:
-        if not sp.axes[0][paid[0]]:
+        if not sp.axes[0][paid[0]] or sp.cost(paid) not in gear_by_cap:
             continue
         cap=sp.cost(paid)
         for template in [sp.base,gear_by_cap[cap]]:

@@ -2,6 +2,7 @@ package alyosha
 
 import (
 	"github.com/genshinsim/gcsim/internal/characters/alyosha/recorded"
+	"github.com/genshinsim/gcsim/internal/characters/alyosha/timing"
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -43,7 +44,7 @@ func (c *char) Init() error {
 
 func (c *char) AnimationStartDelay(k info.AnimationDelayKey) int {
 	if k == info.AnimationXingqiuN0StartDelay {
-		return 14
+		return timing.XingqiuN0StartDelay
 	}
 	return c.Character.AnimationStartDelay(k)
 }

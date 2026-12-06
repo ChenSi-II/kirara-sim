@@ -3,6 +3,7 @@ package recorded
 import (
 	"fmt"
 
+	"github.com/genshinsim/gcsim/internal/characters/odette/timing"
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -11,9 +12,10 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
-// TODO: replace conservative hitmarks/cancels when verified frame data is available.
 func (c *char) Attack(map[string]int) (action.Info, error) {
 	stage := c.NormalCounter
+	hits := timing.NormalHits[stage]
+	defer c.AdvanceNormalIndex()
 	for hit, mult := range attack[stage] {
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(), Abil: fmt.Sprintf("Normal %d-%d", stage+1, hit+1),
@@ -21,9 +23,12 @@ func (c *char) Attack(map[string]int) (action.Info, error) {
 			ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault,
 			Element: attributes.Physical, Durability: 25, Mult: mult[c.TalentLvlAttack()],
 		}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 1.5), 18+hit*6, 18+hit*6)
+		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 1.5), hits[hit], hits[hit])
 	}
-	c.AdvanceNormalIndex()
-	f := frames.InitNormalCancelSlice(18+(len(attack[stage])-1)*6, 42)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 42, CanQueueAfter: 18, State: action.NormalAttackState}, nil
+	return action.Info{
+		Frames:          frames.NewAttackFunc(c.Character, timing.NormalFrames),
+		AnimationLength: timing.NormalFrames[stage][action.InvalidAction],
+		CanQueueAfter:   hits[len(hits)-1],
+		State:           action.NormalAttackState,
+	}, nil
 }

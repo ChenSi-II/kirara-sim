@@ -62,7 +62,8 @@ func (c *char) Init() error {
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
 		from, to := args[0].(int), args[1].(int)
 		if from == c.Index() && !c.burstGlory && c.Core.F < c.burstUntil && c.sealedUntil[c.Index()] <= c.Core.F && c.releaseUntil[c.Index()] <= c.Core.F {
-			c.seal(c.Index(), c.burstUntil-c.Core.F)
+			// Hyperlink 11490002: Sealing starts at the full corresponding Burst duration.
+			c.seal(c.Index(), int(burstParams[c.TalentLvlBurst()][15]*60))
 		}
 		if to == c.Index() && c.releaseUntil[c.Index()] > c.Core.F {
 			c.releaseUntil[c.Index()] = 0
@@ -83,6 +84,10 @@ func (c *char) tick() {
 		if c.sealedUntil[i] > 0 && now >= c.sealedUntil[i] {
 			c.unseal(i)
 		}
+	}
+	// A late Mercy swap can leave Sealing active after the Burst's crown pause expires.
+	if c.paused && !c.burstGlory && now >= c.burstUntil {
+		c.resume()
 	}
 	if !c.paused {
 		if c.blessingRemaining > 0 {

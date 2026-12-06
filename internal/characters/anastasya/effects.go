@@ -116,7 +116,7 @@ func (c *char) initEffects() {
 	// Mercy Sealing is shortened by actual stellar damage, not by a queued/missed attack.
 	c.Core.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		a := args[1].(*info.AttackEvent)
-		if !c.burstGlory && c.paused && a.Info.AttackTag.IsStellar() {
+		if !c.burstGlory && c.sealedUntil[c.Index()] > c.Core.F && a.Info.AttackTag.IsStellar() {
 			c.shortenSeals()
 		}
 	}, "anastasya-seal-damage")

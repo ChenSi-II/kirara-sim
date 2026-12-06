@@ -1,7 +1,6 @@
 """Search investment, gear and composable GCSL policies for two combat lengths."""
 import argparse
 import contextlib
-import fcntl
 import gzip
 import itertools
 import json
@@ -16,26 +15,81 @@ import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
+from functools import cached_property
 from pathlib import Path
 
+import investments
+import gold_range
+import team_inputs
 from model import DATA, STANDARD_WEAPONS, Space, load, require
-from run import Campaign, Paused, digest, identity, write
+from run import Campaign, Paused, digest, identity, lock_output, write
 
 SCENARIOS = ((90, 1), (180, 0))
 CONS_CHECK = re.compile(r"^([ ]*)if \.(\w+)\.cons > (\d+) \{ ([^{}]+) \}\n", re.M)
 
 
+class InvalidRotation(ValueError):
+    """The engine rejected this action sequence in battle."""
+
+
 class PolicySpace(Space):
-    def __init__(self, path):
-        spec = load(path)
-        profile = load(path.parent / spec["profile"])
-        profile["caps"] = spec["caps"]
+    def __init__(self, path, caps=None, ranged=False, team=None):
+        if path is not None:
+            spec = load(path)
+        if path is None:
+            spec,profile = team_inputs.for_team(team)
+        elif "baseSpec" in spec:
+            variant = spec
+            path = path.parent / variant["baseSpec"]
+            spec = load(path)
+            profile = load(path.parent / spec["profile"])
+            replacements = variant["replaceMembers"]
+            require(replacements.keys() <= {c["name"] for c in profile["team"]}, "Unknown replaced member")
+            profile["team"] = [replacements.get(ch["name"],ch) for ch in profile["team"]]
+            profile["active"] = variant.get("active",profile["active"])
+            spec["slots"].update(variant["slots"])
+            spec.pop("references",None)
+            spec.update({k:v for k,v in variant.items() if k in ("caps","anchors","layout","owned")})
+        else:
+            profile = load(path.parent / spec["profile"])
+        if team and [ch["name"] for ch in profile["team"]] != list(team):
+            by_name = {ch["name"]:ch for ch in profile["team"]}
+            profile["team"] = [by_name[name] for name in team]
+            spec.pop("references",None)
+        self.input_profile = json.loads(json.dumps(profile))
+        requested = spec["caps"] if caps is None else caps
+        profile["caps"] = [48] if ranged else requested
+        self.owned = spec.get("owned", {})
+        require(self.owned.keys() <= {ch["name"] for ch in profile["team"]}, "Unknown owned character")
         for char in profile["team"]:
             for axis, values in spec["add"].get(char["name"], {}).items():
                 char[axis].extend(values)
+            floor = self.owned.get(char["name"], {})
+            require(floor.keys() <= {"cons","weapon","refine"} and
+                    ("refine" not in floor or "weapon" in floor), "Invalid owned purchase")
+            if "cons" in floor:
+                require(type(floor["cons"]) is int and 0 <= floor["cons"] <= 6, "Invalid owned constellation")
+                char["cons"] = [v for v in char["cons"] if v >= floor["cons"]]
+                require(char["cons"], "No allowed constellation above owned floor")
+            if "weapon" in floor:
+                key, refine = floor["weapon"], floor.get("refine",1)
+                require(type(refine) is int and 1 <= refine <= 5, "Invalid owned refinement")
+                choices = [w.split("@") for w in char["weapons"]]
+                char["weapons"] = [f"{key}@{r}" for r in sorted({refine} | {
+                    int(parts[1]) for parts in choices if len(parts)==2 and parts[0]==key and int(parts[1])>=refine})]
         # Preserve the original first member of every axis and materialize policies on demand.
         profile.update(rotations={"base": ["base"]}, blocks={"base": []})
         super().__init__(profile)
+        if ranged:
+            self.caps = sorted(set(requested))
+            for p in (0,4,8,12):
+                if min(self.prices[p]) == 0:
+                    continue
+                floor = self.owned.get(self.team[p//4]["name"],{}).get("cons",0)
+                for cons in range(floor,7):
+                    if cons not in self.axes[p]:
+                        self.axes[p].append(cons)
+                        self.prices[p].append(1+cons)
         self.spec = spec
         self.slots = list(spec["slots"])
         self.options = [list(spec["slots"][slot]) for slot in self.slots]
@@ -45,15 +99,21 @@ class PolicySpace(Space):
         self.prices[-1].clear()
         self.profile["rotations"] = {}
         self.register(tuple(0 for _ in self.slots))
-        self.allocations = tuple(self.investments())
+        self._profile_investments = self.investments(rotations=(0,))
         self.anchors = [self.register(tuple(self.options[i].index(choices[slot]) if slot in choices else 0
                                             for i, slot in enumerate(self.slots))) for choices in spec["anchors"]]
         self.references = {}
         self.reference_files = {}
         if spec.get("references"):
-            for cap in self.caps:
-                folder = path.parent / spec["references"] / f"cap-{cap}"
+            directory = path.parent / spec["references"]
+            require(directory.is_dir(), f"Missing reference directory {directory}")
+            for cap in sorted(c for c in set(spec["caps"]) if c <= max(self.caps)):
+                folder = directory / f"cap-{cap}"
+                if not folder.exists():
+                    continue
                 saved = load(folder / "build.json")
+                if not self.allows_owned(saved["members"]):
+                    continue
                 c = list(self.base)
                 for i, member in enumerate(saved["members"]):
                     require(member["name"] == self.team[i]["name"], "Reference team differs")
@@ -67,6 +127,21 @@ class PolicySpace(Space):
                         f"Generated reference does not match {folder}")
                 self.references[cap] = c
                 self.reference_files[str(cap)] = digest(original.encode())
+
+    @cached_property
+    def allocations(self):
+        """Exhaustive profile investments for standalone analyses that explicitly request them."""
+        return tuple(self._profile_investments)
+
+    def allows_owned(self, members):
+        for m in members:
+            floor = self.owned.get(m["name"], {})
+            if m.get("cons",6) < floor.get("cons",0):
+                return False
+            if "weapon" in floor and "weapon" in m:
+                if m["weapon"] != floor["weapon"] or m["refine"] < floor.get("refine",1):
+                    return False
+        return True
 
     def register(self, policy):
         if policy in self.policy_ids:
@@ -114,18 +189,24 @@ class PolicySpace(Space):
                 if alt != c and self.cost(alt) <= max(self.caps):
                     yield alt
 
-    def include_weapon_catalog(self):
+    def include_weapon_catalog(self, only=None):
         weapons = load(DATA / "weapon.dm.json")["data"]
         chars = load(DATA / "character.dm.json")["data"]
-        max_copies = min(5, max(self.caps) - min(self.cost(c) for c in self.allocations))
+        min_cost = sum(min(prices) for prices in self.prices)
         for i, char in enumerate(self.team):
             pos = 4*i + 1
+            floor = self.owned.get(char["name"], {})
+            max_copies = min(5, max(self.caps) - min_cost + min(self.prices[pos]))
             for key, weapon in sorted(weapons.items()):
+                if (only and key != only[0]) or ("weapon" in floor and key != floor["weapon"]):
+                    continue
                 if weapon["weapon_class"] != chars[char["name"]]["weapon_class"] or weapon["rarity"] < 4:
                     continue
                 paid = weapon["rarity"] == 5 and key not in STANDARD_WEAPONS
                 refinements = range(1,max_copies+1) if paid else [1 if weapon["rarity"] == 5 else 5]
                 for refine in refinements:
+                    if (only and refine != only[1]) or refine < floor.get("refine",1):
+                        continue
                     if (key,refine) not in self.axes[pos]:
                         self.axes[pos].append((key,refine))
                         self.prices[pos].append(refine if paid else 0)
@@ -134,13 +215,17 @@ class PolicySpace(Space):
 def simulate(binary, directory, config, seconds, n, timeout):
     with tempfile.TemporaryDirectory(dir=directory) as temp:
         path = Path(temp)
-        (path/"input").write_text(config)
+        (path/"input").write_bytes(config.encode())
         proc = subprocess.run([str(binary), "-c", str(path/"input"), "-out", str(path/"result")],
                               capture_output=True, text=True, timeout=timeout, start_new_session=True)
         if proc.returncode:
             failed = directory/("failed-" + digest(config.encode())[:12] + ".gcsim")
             failed.write_text(config)
-            raise ValueError(f"{failed}: {(proc.stderr or proc.stdout)[-2000:]}")
+            reason = (proc.stderr or proc.stdout)[-2000:].strip()
+            if reason.endswith(("need to use attack right before charge",
+                                "player must use low_plunge or high_plunge while airborne")):
+                raise InvalidRotation(reason)
+            raise ValueError(f"{failed}: {reason}")
         raw = load(path/"result")
     stats = raw["statistics"]
     dps = stats["dps"]
@@ -153,6 +238,8 @@ def simulate(binary, directory, config, seconds, n, timeout):
 
 
 class Search:
+    scenarios = SCENARIOS
+
     def __init__(self, space, args, db, pool, warm=None):
         self.space, self.args, self.db, self.pool = space, args, db, pool
         self.warm = warm
@@ -161,16 +248,17 @@ class Search:
         self.stop = False
         self.cache = {key: json.loads(s) for key,s in db.execute("SELECT id,summary FROM jobs")}
         self.scores = {}
-        self.seen_configs = set()
+        self.seen_configs = {}
         self.stages = []
         self.predictions = []
+        self.refinement_checks = []
 
     def measure(self, candidates, stage, n):
         candidates = sorted(set(candidates))
         refs, pending = {}, {}
         for c in candidates:
             keys = []
-            for secs, drops in SCENARIOS:
+            for secs, drops in self.scenarios:
                 cfg = self.space.render(c, n, secs, drops)
                 key = f"{stage}-" + digest(cfg.encode())
                 keys.append(key)
@@ -197,28 +285,74 @@ class Search:
             batch = list(itertools.islice(queue, count))
             if not batch:
                 break
-            futures = [self.pool.submit(simulate, self.args.binary, self.args.out, cfg, secs, n, self.args.timeout)
+            timeout = self.args.timeout
+            if getattr(self.args,"gold_range",None):
+                timeout = min(timeout,max(.001,self.args.hours*3600 - (time.monotonic()-self.start)))
+            futures = [self.pool.submit(simulate, self.args.binary, self.args.out, cfg, secs, n, timeout)
                        for _, (cfg, secs) in batch]
             for (key, (cfg, _)), future in zip(batch, futures):
-                row = future.result()
+                try:
+                    row = future.result()
+                except InvalidRotation as error:
+                    if not getattr(self.args,"gold_range",None):
+                        raise
+                    row = dict(invalidAction=str(error), iterations=n, seconds=pending[key][1])
+                except subprocess.TimeoutExpired:
+                    if time.monotonic()-self.start >= self.args.hours*3600:
+                        raise Paused
+                    raise
                 with self.db:
                     self.db.execute("INSERT INTO jobs VALUES (?,?,?,NULL)", (key,json.dumps(row),cfg))
                 self.cache[key] = row
                 self.new_jobs += 1
             if self.new_jobs % 500 < len(batch):
                 print(f"{stage}: {self.new_jobs} new batches", flush=True)
-        return {c: tuple(self.cache[k]["mean"] for k in keys) for c,keys in refs.items()}
+        return {c: tuple(self.cache[k]["mean"] for k in keys) for c,keys in refs.items()
+                if all("invalidAction" not in self.cache[k] for k in keys)}
 
     def screen(self, candidates, label):
         new = []
         for c in sorted(set(candidates) - self.scores.keys()):
             fingerprint = digest(self.space.render(c, 1, 90, 1).encode())
             if fingerprint not in self.seen_configs:
-                self.seen_configs.add(fingerprint)
+                self.seen_configs[fingerprint] = c
                 new.append(c)
         self.scores.update(self.measure(new, "screen", self.args.screen))
         self.stages.append(dict(stage=label, added=len(new), total=len(self.scores)))
         print(f"{label}: {len(self.scores)} builds", flush=True)
+
+    def screen_refinements(self, candidates, label, exact_gold=None):
+        direct, estimates = investments.refinement_anchors(self.space, self.scores, candidates)
+        self.screen(direct, label)
+        if not estimates:
+            return
+        def measured(c):
+            if c not in self.scores:
+                key = digest(self.space.render(c,1,90,1).encode())
+                c = self.seen_configs[key]
+            return self.scores.get(c)
+        forecasts = {}
+        for c,(low,high,fraction) in estimates.items():
+            left,right = measured(low),measured(high)
+            if left is not None and right is not None:
+                forecasts[c] = tuple(a+(b-a)*fraction for a,b in zip(left,right))
+            else:
+                self.screen([c],label+" missing refinement endpoint")
+        pool = self.scores | forecasts
+        if exact_gold is not None:
+            pool = {c:v for c,v in pool.items() if self.space.cost(c)==exact_gold}
+        checks = set()
+        if exact_gold is not None and getattr(self.args,"gold_range",None):
+            checks.update(c for c in investments.leaders(self.space,pool,self.args.near) if c in forecasts)
+        for cap in [exact_gold] if exact_gold is not None else self.space.caps:
+            for metric in (None,0,1):
+                ranked = self.rank(pool,cap,metric)
+                if ranked and ranked[0] in forecasts:
+                    checks.add(ranked[0])
+        self.screen(checks, label + " refinement challengers")
+        self.refinement_checks.append(dict(stage=label, estimated=len(forecasts), checked=len(checks),
+                                           results=[dict(candidate=c,predicted=forecasts[c],measured=measured(c))
+                                                    for c in sorted(checks) if measured(c) is not None]))
 
     def rank(self, scores, cap, metric=None):
         def key(c):
@@ -235,8 +369,7 @@ class Search:
             count = 0
             for c in ranked:
                 # Retain several different paid builds, even when multiple moves score similarly.
-                investment = tuple(c[i] if i%4 == 0 or self.space.prices[i][c[i]] else -1
-                                   for i in (0,1,4,5,8,9,12,13))
+                investment = investments.investment(self.space, c)
                 if diversify and investment in seen:
                     continue
                 seen.add(investment)
@@ -280,7 +413,7 @@ class Search:
                 selected.update(self.rank(proposals,cap,metric)[:12])
         self.screen(selected,"two changes proposed by local additive model")
         self.predictions = [dict(candidate=c, predicted=proposals[c], measured=self.scores[c])
-                            for c in sorted(selected)]
+                            for c in sorted(selected) if c in self.scores]
 
     def dataset(self):
         sp = self.space
@@ -290,10 +423,29 @@ class Search:
         write(self.args.out/"features.json", dict(team=[ch["name"] for ch in sp.team], gear=sp.axes[:-1],
               slotNames=sp.slots, choices=sp.options, rotationIndices=sp.policies))
 
-    def run(self):
+    def screen_investments(self, seeds):
         sp = self.space
-        self.screen([c[:-1]+(r,) for c in sp.allocations for r in sp.anchors] + list(sp.references.values()),
-                    "investments and opening policies")
+        cheapest = tuple(min(range(len(prices)), key=prices.__getitem__) for prices in sp.prices)
+        initial = [cheapest, sp.base, *seeds, *sp.references.values()]
+        self.screen(initial, "baselines and imported investment seeds")
+        parents = []
+        for gold in range(sp.cost(cheapest), max(sp.caps)+1):
+            candidates = investments.tier_proposals(sp, self.scores, parents, gold,
+                                                    self.args.investment_limit, self.args.seed)
+            self.screen_refinements(candidates, f"investment proposals at {gold} gold", exact_gold=gold)
+            measured = {c:v for c,v in self.scores.items() if sp.cost(c)==gold}
+            parents = investments.leaders(sp, measured, self.args.width) + parents
+
+    def named_plan(self, c, means):
+        sp = self.space
+        return dict(candidate=c, gold=sp.cost(c), rotation=sp.axes[-1][c[-1]], means=means,
+                    policy=dict(zip(sp.slots,(opts[i] for opts,i in zip(sp.options,sp.policies[c[-1]])))),
+                    members=[{k:m[k] for k in ("name","cons","weapon","refine","set","mains","rolls")}
+                             for m in sp.build(c)["members"]])
+
+    def run(self, seeds=()):
+        sp = self.space
+        self.screen_investments(seeds)
         rng = random.Random(self.args.seed)
         for step in range(self.args.rounds):
             parents = self.parents(self.args.width, diversify=step==0)
@@ -306,7 +458,7 @@ class Search:
                 for _ in range(12):
                     idx = sp.register(tuple(rng.randrange(len(axis)) for axis in sp.options))
                     proposals.append(c[:-1]+(idx,))
-            self.screen(proposals, f"gear and rotations {step+1}")
+            self.screen_refinements(proposals, f"gear and rotations {step+1}")
         # Sweep each weapon class on strong 3/4/5/6-cost centers; cheaper centers
         # allow conversion of a spare copy into a signature or a refinement.
         sp.include_weapon_catalog()
@@ -320,12 +472,12 @@ class Search:
                     alt = c[:pos]+(i,)+c[pos+1:]
                     if sp.cost(alt) <= max(sp.caps):
                         swaps.append(alt)
-        self.screen(swaps,"catalog weapon swaps")
+        self.screen_refinements(swaps,"catalog weapon swaps")
         adjustments = []
         for c in self.parents(2,diversify=True):
             adjustments.extend(sp.policy_neighbors(c))
             adjustments.extend(sp.gear_neighbors(c))
-        self.screen(adjustments,"adjust gear and policy after weapon swaps")
+        self.screen_refinements(adjustments,"adjust gear and policy after weapon swaps")
         for step in (4,2,1):
             proposals = []
             for c in self.parents(1):
@@ -344,12 +496,15 @@ class Search:
         verifier.start = self.start
         verifier.new_jobs = self.new_jobs
         self.verifier = verifier
-        report = dict(stages=self.stages, selectionCount=len(finalists), caps={}, selection=[],
-                      additiveModel=self.predictions)
-        for c in sorted(selected):
-            report["selection"].append(dict(candidate=c,gold=sp.cost(c),rotation=sp.axes[-1][c[-1]],means=selected[c],
-                                            members=[{k:m[k] for k in ("name","cons","weapon","refine","set","mains","rolls")}
-                                                     for m in sp.build(c)["members"]]))
+        report = dict(stages=self.stages, selectionCount=len(finalists), caps={},
+                      selection=[self.named_plan(c,selected[c]) for c in sorted(selected)],
+                      additiveModel=self.predictions, investmentSeeds=[], refinementPruning=self.refinement_checks)
+        by_gold = {}
+        for c,means in (self.scores | selected).items():
+            by_gold.setdefault(sp.cost(c), {})[c] = means
+        for _,group in sorted(by_gold.items()):
+            report["investmentSeeds"].extend(self.named_plan(c,group[c])
+                                            for c in investments.leaders(sp,group,self.args.width))
         for cap in sp.caps:
             verifier.new_jobs = self.new_jobs
             verifier.stop = self.stop
@@ -378,28 +533,62 @@ class Search:
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--spec", type=Path, required=True)
+    roster = parser.add_mutually_exclusive_group(required=True)
+    roster.add_argument("--spec", type=Path)
+    roster.add_argument("--team",help="four comma-separated gcsim character keys")
     parser.add_argument("--binary", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--reuse-screen", type=Path, help="reuse identical screened inputs from a local search")
+    parser.add_argument("--seed-plans", action="append", type=Path, default=[],
+                        help="prior plans or a policy report.json (repeat for additional sources)")
+    parser.add_argument("--caps", help="override target budget ceilings, e.g. 6,8,12")
+    parser.add_argument("--gold-range", help="inclusive target range, e.g. 0,48")
     for name, default in (("workers",3),("screen",32),("select",600),("verify",3000),("width",3),
-                          ("rounds",3),("finalists",4),("seed",20261206),("timeout",300),("max-new-jobs",sys.maxsize)):
+                          ("rounds",3),("finalists",4),("near",5),("investment-limit",None),("seed",20261206),
+                          ("timeout",300),("max-new-jobs",sys.maxsize)):
         parser.add_argument("--"+name,type=int,default=default)
-    parser.add_argument("--hours",type=float,default=math.inf)
+    parser.add_argument("--hours",type=float,default=24.0)
     args=parser.parse_args()
-    require(all(getattr(args,s)>0 for s in ("workers","screen","select","verify","width","rounds","finalists","timeout"))
+    if args.investment_limit is None:
+        args.investment_limit = 512 if args.gold_range or args.team else 96
+    require(all(getattr(args,s)>0 for s in ("workers","screen","select","verify","width","rounds","finalists","near","investment_limit","timeout"))
             and args.hours>0 and args.max_new_jobs>=0, "Invalid budget")
     args.binary=args.binary.resolve()
     require(os.access(args.binary,os.X_OK), "Provide an executable simulator")
     args.preset="experiment"  # Reuse the standard independent verification/export path.
-    space=PolicySpace(args.spec)
-    manifest=identity(args,load(args.spec.parent/space.spec["profile"]))
-    manifest.update(spec=space.spec, specSha256=digest(args.spec.read_bytes()), references=space.reference_files,
-                    searchSha256=digest(Path(__file__).read_bytes()), scenarios=SCENARIOS,
-                    search={k:getattr(args,k) for k in ("screen","select","verify","width","rounds","finalists","seed")})
+    names = tuple(s.strip().lower() for s in args.team.split(",")) if args.team else None
+    if names:
+        require(not args.caps,"Use --gold-range with --team")
+        args.gold_range = args.gold_range or "0,48"
+        for roster,filename in team_inputs.CURATED.items():
+            if len(names)==4 and set(names)==set(roster):
+                args.spec = team_inputs.PROFILES/filename
+                break
+    require(not (args.caps and args.gold_range), "Use only one of --caps and --gold-range")
+    if args.gold_range:
+        caps = gold_range.parse_range(args.gold_range)
+    else:
+        caps = [int(x) for x in args.caps.split(",")] if args.caps else None
+    space=PolicySpace(args.spec, caps, ranged=bool(args.gold_range),team=names)
+    if args.gold_range:
+        space.include_weapon_catalog()
+    seeds, seed_hashes = [], []
+    for source in args.seed_plans:
+        data = source.read_bytes()
+        seed_hashes.append(digest(data))
+        seeds.extend(investments.load_seeds(space,json.loads(data),args.width,include_target=bool(args.gold_range)))
+    seeds = list(dict.fromkeys(seeds))
+    manifest=identity(args,space.input_profile)
+    manifest.update(spec=space.spec, specSha256=digest(args.spec.read_bytes()) if args.spec else None,
+                    references=space.reference_files,
+                    searchSha256=digest(Path(__file__).read_bytes()), scenarios=SCENARIOS, caps=space.caps,
+                    investmentsSha256=digest(Path(investments.__file__).read_bytes()),
+                    seedPlansSha256=seed_hashes,
+                    rangeSha256=digest(Path(gold_range.__file__).read_bytes()), goldRange=args.gold_range,
+                    search={k:getattr(args,k) for k in ("screen","select","verify","width","rounds","finalists","near","investment_limit","seed")})
     args.out.mkdir(parents=True,exist_ok=True)
     with (args.out/".lock").open("a") as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        lock_output(lock)
         mf=args.out/"manifest.json"
         if mf.exists():
             require(load(mf)==json.loads(json.dumps(manifest)), "Changed inputs: choose a fresh directory")
@@ -424,7 +613,10 @@ def main():
             for sig in (signal.SIGTERM,signal.SIGINT):
                 signal.signal(sig,stop)
             try:
-                task.run()
+                if args.gold_range:
+                    gold_range.run(task,seeds)
+                else:
+                    task.run(seeds)
             except Paused:
                 print("Paused between batches. Repeat the command with the same output directory to resume.")
 

@@ -108,6 +108,14 @@ func TestImageBurstHitsAfterSwapAndDoubleSchedule(t *testing.T) {
 	if q.Frames(action.ActionSwap) != 109 {
 		t.Fatal("Q must allow swapping at 109f")
 	}
+	tickTo(c, 47)
+	if ch.StatusIsActive(doubleKey) || ch.splendor[ch.Index()] != 0 {
+		t.Fatal("standalone Q activated the double or its stacks before frame 48")
+	}
+	tickTo(c, 48)
+	if !ch.StatusIsActive(doubleKey) || ch.splendor[ch.Index()] != 4 || ch.StatusExpiry(doubleKey) != 1272 {
+		t.Fatal("standalone Q should activate the double at frame 48 and expire at frame 1272")
+	}
 	tickTo(c, 109)
 	c.Player.SetActive(1)
 	tickTo(c, 1280)
