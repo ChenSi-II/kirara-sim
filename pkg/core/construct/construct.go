@@ -13,6 +13,7 @@ const (
 	GeoConstructAlbedoSkill
 	GeoConstructIttoSkill
 	GeoConstructLunarCrystallize
+	GeoConstructKachinaSkill
 	EndGeoConstructType
 )
 
@@ -25,9 +26,11 @@ var ConstructString = [...]string{
 	"AlbedoSkill",
 	"IttoSkill",
 	"LunarCrystallize",
+	"KachinaSkill",
 }
 
 var ConstructNameToKey = map[string]GeoConstructType{
+	"kachina":           GeoConstructKachinaSkill,
 	"ningguang":         GeoConstructNingSkill,
 	"zhongli":           GeoConstructZhongliSkill,
 	"traveler_skill":    GeoConstructTravellerSkill,

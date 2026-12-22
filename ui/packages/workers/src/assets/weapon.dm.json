@@ -257,5 +257,10 @@
   "xinzhi": "UI_EquipIcon_Sword_SpikedStake",
   "xiphosmoonlight": "UI_EquipIcon_Sword_Pleroma_Awaken",
   "xuanliusongge": "UI_EquipIcon_Catalyst_Bludnye",
-  "yingang": "UI_EquipIcon_Sword_Fajian"
+  "yingang": "UI_EquipIcon_Sword_Fajian",
+  "blazinglionfang": "UI_EquipIcon_Claymore_NatlanEventVennessa_Awaken",
+  "torrentsofspring": "UI_EquipIcon_Claymore_Anchor_Awaken",
+  "silverdawn": "UI_EquipIcon_Bow_Ullr_Awaken",
+  "carpio": "UI_EquipIcon_Pole_Carpio_Awaken",
+  "jiegui": "UI_EquipIcon_Pole_Jiegui_Awaken"
 }

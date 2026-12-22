@@ -7,6 +7,12 @@ import (
 )
 
 var CharNameToKey = map[string]keys.Char{
+	"qingping":                keys.Qingping,
+	"青枰":                      keys.Qingping,
+	"pingmo":                  keys.Pingmo,
+	"萍末":                      keys.Pingmo,
+	"danica":                  keys.Danica,
+	"达妮卡":                     keys.Danica,
 	"aetheranemo":             keys.AetherAnemo,
 	"aethercryo":              keys.AetherCryo,
 	"aetherdendro":            keys.AetherDendro,

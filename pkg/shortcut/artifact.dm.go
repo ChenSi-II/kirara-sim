@@ -7,6 +7,10 @@ import (
 )
 
 var SetNameToKey = map[string]keys.Set{
+	"empyreansojourn":                    keys.EmpyreanSojourn,
+	"遥天奉翠华引":                             keys.EmpyreanSojourn,
+	"epochaladvent":                      keys.EpochalAdvent,
+	"肇史之遗":                               keys.EpochalAdvent,
 	"adaycarvedfromrisingwinds":          keys.ADayCarvedFromRisingWinds,
 	"risingwinds":                        keys.ADayCarvedFromRisingWinds,
 	"archaicpetra":                       keys.ArchaicPetra,

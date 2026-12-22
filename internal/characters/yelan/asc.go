@@ -40,6 +40,7 @@ func (c *char) a4() {
 	if c.Base.Ascension < 4 {
 		return
 	}
+	c.barbStacks = 0
 	started := c.Core.F
 	for _, char := range c.Core.Player.Chars() {
 		this := char
@@ -47,13 +48,17 @@ func (c *char) a4() {
 			Base: modifier.NewBase("yelan-a4", 15*60),
 			Amount: func(_ *info.AttackEvent, _ info.Target) []float64 {
 				// char must be active
-				if c.Core.Player.Active() != this.Index() {
+				if !c.MinorRite && c.Core.Player.Active() != this.Index() {
 					return nil
 				}
 				// floor time elapsed
 				dmg := float64((c.Core.F-started)/60)*0.035 + 0.01
 				if dmg > 0.5 {
 					dmg = 0.5
+				}
+				dmg += .04 * float64(c.barbStacks)
+				if c.Core.Player.Active() != this.Index() {
+					dmg *= .60
 				}
 				c.a4buff[attributes.DmgP] = dmg
 				return c.a4buff

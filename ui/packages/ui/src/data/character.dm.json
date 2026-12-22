@@ -2313,6 +2313,52 @@
         "burst": 11495,
         "burst_energy_cost": 50
       }
+    },
+    "danica": {
+      "id": 10000147,
+      "key": "danica",
+      "rarity": "QUALITY_ORANGE",
+      "element": "Electric",
+      "weapon_class": "WEAPON_CLAYMORE",
+      "icon_name": "UI_AvatarIcon_Danica",
+      "skill_details": {
+        "attack": 11471,
+        "skill": 11472,
+        "burst": 11475,
+        "burst_energy_cost": 60
+      }
+    },
+    "pingmo": {
+      "id": 10000142,
+      "key": "pingmo",
+      "region": "ASSOC_TYPE_LIYUE",
+      "body": "BODY_GIRL",
+      "rarity": "QUALITY_ORANGE",
+      "element": "Water",
+      "weapon_class": "WEAPON_POLE",
+      "icon_name": "UI_AvatarIcon_Pingmo",
+      "skill_details": {
+        "attack": 11421,
+        "skill": 11422,
+        "burst": 11425,
+        "burst_energy_cost": 55
+      }
+    },
+    "qingping": {
+      "id": 10000144,
+      "key": "qingping",
+      "region": "ASSOC_TYPE_LIYUE",
+      "body": "BODY_GIRL",
+      "rarity": "QUALITY_PURPLE",
+      "element": "Ice",
+      "weapon_class": "WEAPON_CATALYST",
+      "icon_name": "UI_AvatarIcon_Qingping",
+      "skill_details": {
+        "attack": 11441,
+        "skill": 11442,
+        "burst": 11445,
+        "burst_energy_cost": 60
+      }
     }
   }
 }

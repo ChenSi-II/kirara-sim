@@ -60,6 +60,7 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 	damage := base * (1 + dmgBonus)
 
 	// make sure 0 <= cr <= 1
+	atk.CritBeforeClamp = atk.Snapshot.Stats[attributes.CR]
 	if atk.Snapshot.Stats[attributes.CR] < 0 {
 		atk.Snapshot.Stats[attributes.CR] = 0
 	}
@@ -249,6 +250,7 @@ func (e *Enemy) calcDirectReaction(atk *info.AttackEvent, evt glog.Event, grpMul
 	damage *= 1 + elevation
 
 	// make sure 0 <= cr <= 1
+	atk.CritBeforeClamp = atk.Snapshot.Stats[attributes.CR]
 	if atk.Snapshot.Stats[attributes.CR] < 0 {
 		atk.Snapshot.Stats[attributes.CR] = 0
 	}

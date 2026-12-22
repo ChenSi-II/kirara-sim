@@ -13,6 +13,15 @@ import (
 
 // TODO: replace conservative hitmarks/cancels when verified frame data is available.
 func (c *char) Attack(map[string]int) (action.Info, error) {
+	if c.mounted && c.ns.HasBlessing() {
+		src := c.twirlySrc
+		c.QueueCharTask(func() {
+			if c.twirlySrc == src && c.mounted {
+				c.slam(0)
+			}
+		}, 18)
+		return action.Info{Frames: frames.NewAbilFunc(frames.InitNormalCancelSlice(18, 42)), AnimationLength: 42, CanQueueAfter: 18, State: action.NormalAttackState}, nil
+	}
 	stage := c.NormalCounter
 	for hit, mult := range attack[stage] {
 		ai := info.AttackInfo{

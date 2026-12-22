@@ -13,15 +13,13 @@ import (
 
 type char struct {
 	*tmpl.Character
-	a1buff  []float64
-	a4buff  []float64
-	ppbuff  []float64
-	c4buff  []float64
-	c6buff  []float64
-	applyA1 bool
-
-	burstHealCount  int
-	burstHealAmount info.HealInfo
+	a1buff           []float64
+	a4buff           []float64
+	ppbuff           []float64
+	c4buff           []float64
+	c6buff           []float64
+	applyA1          bool
+	shadows, charges int
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
@@ -48,7 +46,10 @@ func (c *char) Init() error {
 
 	c.a4()
 
-	if c.Base.Cons > 4 {
+	if c.IsQixuan() {
+		c.initQixuan()
+	}
+	if c.Base.Cons >= 4 {
 		c.c4()
 	}
 
@@ -83,10 +84,19 @@ func (c *char) Snapshot(ai *info.AttackInfo) info.Snapshot {
 	if c.StatModIsActive(paramitaBuff) {
 		switch ai.AttackTag {
 		case attacks.AttackTagNormal:
+			if c.MinorRite {
+				ai.Mult *= 1.75
+			}
 		case attacks.AttackTagExtra:
+			if c.MinorRite {
+				ai.Mult *= 1.10
+			}
 		case attacks.AttackTagPlunge:
 		default:
 			return ds
+		}
+		if c.MinorRite && c.Base.Cons >= 1 && ai.AttackTag != attacks.AttackTagPlunge {
+			ds.Stats[attributes.DmgP] += .33
 		}
 		ai.Element = attributes.Pyro
 	}

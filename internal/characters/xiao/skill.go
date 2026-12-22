@@ -41,6 +41,10 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Mult:       skill[c.TalentLvlSkill()],
 	}
 
+	c.gainFeather()
+	if c.IsQixuan() && c.Base.Ascension >= 4 {
+		ai.Mult *= 1.5
+	}
 	// Cannot create energy during burst uptime
 	var particleCB info.AttackCBFunc
 	if !c.StatusIsActive(burstBuffKey) {

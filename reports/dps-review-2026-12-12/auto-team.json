@@ -1,0 +1,1039 @@
+{
+  "binarySHA256": "ffd5c6d5f4011c41db16494be336bf272d79378e8bad89d823baab235a8d68e8",
+  "settings": {
+    "search": {
+      "screen": 32,
+      "select": 600,
+      "verify": 1000,
+      "width": 3,
+      "rounds": 3,
+      "finalists": 4,
+      "near": 5,
+      "investment_limit": 96,
+      "seed": 20261206
+    },
+    "hours": 0.2,
+    "workers": 2,
+    "scenarios": [
+      [
+        90,
+        1
+      ],
+      [
+        180,
+        0
+      ]
+    ],
+    "recheck": {
+      "batchesPerScenario": 2,
+      "batchSize": 1000
+    }
+  },
+  "searches": {
+    "flins": {
+      "team": [
+        "flins",
+        "ineffa",
+        "columbina",
+        "sucrose"
+      ],
+      "gold": 3,
+      "rotation": "alternating/spearstorm/EQ/EQ/E",
+      "oldSearch": "flins-3",
+      "screenCandidates": 487,
+      "uniqueLoopTexts": 69,
+      "first32UniqueLoopTexts": 32,
+      "firstLoopPrefixCount": 1,
+      "sameGearOpeningCount": 39,
+      "invalidBatches": 0,
+      "verify": [
+        {
+          "mean": 155025.5333815462,
+          "sd": 4212.735760216964,
+          "iterations": 1000,
+          "seconds": 90,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        },
+        {
+          "mean": 150641.77698622266,
+          "sd": 2791.3670841868566,
+          "iterations": 1000,
+          "seconds": 180,
+          "warnings": {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        }
+      ],
+      "iterations": 35568,
+      "jeanVVTrials": null
+    },
+    "neuvillette": {
+      "team": [
+        "neuvillette",
+        "furina",
+        "fischl",
+        "jean"
+      ],
+      "gold": 2,
+      "rotation": "neuvillette-E-furina-fischl-jean-neuvillette/EQ-charge/EQ/refresh-oz/EQ",
+      "oldSearch": "neuv-2",
+      "screenCandidates": 622,
+      "uniqueLoopTexts": 104,
+      "first32UniqueLoopTexts": 32,
+      "firstLoopPrefixCount": 1,
+      "sameGearOpeningCount": 49,
+      "invalidBatches": 0,
+      "verify": [
+        {
+          "mean": 72051.36582542812,
+          "sd": 1756.6833036015973,
+          "iterations": 1000,
+          "seconds": 90,
+          "warnings": {
+            "swap_cd": true
+          }
+        },
+        {
+          "mean": 72323.38578192623,
+          "sd": 1644.4128872579176,
+          "iterations": 1000,
+          "seconds": 180,
+          "warnings": {
+            "swap_cd": true
+          }
+        }
+      ],
+      "iterations": 44208,
+      "jeanVVTrials": 178
+    }
+  },
+  "reruns": {
+    "flins-winner": {
+      "config90": "options iteration=1000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"deathmatch\" refine=5 lvl=90/90;\nineffa add set=\"silkenmoonsserenade\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 em=158.508000 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive flins;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  wait(1);\n}\n",
+      "scenarios": {
+        "90": [
+          {
+            "n": 1000,
+            "mean": 155075.0011193921,
+            "sd": 4038.035540583415,
+            "driverActions": {
+              "attack": 45.03400000000002,
+              "burst": 9.94899999999999,
+              "skill": 15,
+              "swap": 6
+            },
+            "keyHits": {
+              "Thunderous Symphony": 19.89799999999998
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 155271.6259565687,
+            "sd": 4092.8029883535205,
+            "driverActions": {
+              "attack": 45.03600000000003,
+              "burst": 9.944999999999995,
+              "skill": 15,
+              "swap": 6
+            },
+            "keyHits": {
+              "Thunderous Symphony": 19.88999999999999
+            }
+          }
+        ],
+        "180": [
+          {
+            "n": 1000,
+            "mean": 150533.64632422535,
+            "sd": 2850.600685852195,
+            "driverActions": {
+              "attack": 95.85300000000001,
+              "burst": 19.49500000000003,
+              "skill": 32,
+              "swap": 11
+            },
+            "keyHits": {
+              "Thunderous Symphony": 38.99000000000006
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 150720.56399075084,
+            "sd": 2944.555837913789,
+            "driverActions": {
+              "attack": 95.87999999999995,
+              "burst": 19.47400000000001,
+              "skill": 32,
+              "swap": 11
+            },
+            "keyHits": {
+              "Thunderous Symphony": 38.94199999999991
+            }
+          }
+        ]
+      },
+      "balancedMean": 152900.20934773426,
+      "balancedSE": 55.81951981680752
+    },
+    "flins-new-gear-default-loop": {
+      "config90": "options iteration=1000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"deathmatch\" refine=5 lvl=90/90;\nineffa add set=\"silkenmoonsserenade\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 em=158.508000 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive flins;\nwhile 1 {\n  if .flins.skill.ready { flins skill; }\n  if .flins.burst.ready { flins burst; }\n  if .columbina.skill.ready { columbina skill; }\n  if .columbina.burst.ready { columbina burst; }\n  if .ineffa.skill.ready { ineffa skill; }\n  if .ineffa.burst.ready { ineffa burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  if .sucrose.burst.ready { sucrose burst; }\n  wait(1);\n}\n",
+      "scenarios": {
+        "90": [
+          {
+            "n": 1000,
+            "mean": 124430.79719012715,
+            "sd": 4214.0590384743045,
+            "driverActions": {
+              "burst": 5.621000000000006,
+              "skill": 10.927,
+              "swap": 5.940999999999999
+            },
+            "keyHits": {
+              "Thunderous Symphony": 9.095999999999998
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 124259.43646728285,
+            "sd": 4245.047538322319,
+            "driverActions": {
+              "burst": 5.617999999999999,
+              "skill": 10.934999999999992,
+              "swap": 5.941999999999994
+            },
+            "keyHits": {
+              "Thunderous Symphony": 9.078999999999994
+            }
+          }
+        ],
+        "180": [
+          {
+            "n": 1000,
+            "mean": 124349.98941895447,
+            "sd": 3244.990862490052,
+            "driverActions": {
+              "burst": 10.317999999999987,
+              "skill": 20.49499999999999,
+              "swap": 11.255999999999982
+            },
+            "keyHits": {
+              "Thunderous Symphony": 17.598
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 124299.05906661457,
+            "sd": 3316.1772676410624,
+            "driverActions": {
+              "burst": 10.302999999999995,
+              "skill": 20.458000000000006,
+              "swap": 11.254999999999988
+            },
+            "keyHits": {
+              "Thunderous Symphony": 17.52800000000003
+            }
+          }
+        ]
+      },
+      "balancedMean": 124334.82053574476,
+      "balancedSE": 59.84653266398702
+    },
+    "flins-new-gear-spec-winner-loop": {
+      "config90": "options iteration=1000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\nflins char lvl=90/90 cons=0 talent=10,10,10;\nflins add weapon=\"deathmatch\" refine=5 lvl=90/90;\nflins add set=\"nightoftheskysunveiling\" count=4;\nflins add stats atk=311.000000 atk%=1.229540 cd=1.415200 cr=0.264400 er=0.330480 hp=4780.000000;\nineffa char lvl=90/90 cons=0 talent=10,10,10;\nineffa add weapon=\"deathmatch\" refine=5 lvl=90/90;\nineffa add set=\"silkenmoonsserenade\" count=4;\nineffa add stats atk=311.000000 atk%=1.328720 cd=1.283000 cr=0.462700 hp=4780.000000;\ncolumbina char lvl=90/90 cons=0 talent=10,10,10;\ncolumbina add weapon=\"sacrificialjade\" refine=5 lvl=90/90;\ncolumbina add set=\"aubadeofmorningstarandmoon\" count=4;\ncolumbina add stats atk=311.000000 cd=1.944000 cr=0.132200 em=158.508000 hp=4780.000000 hp%=0.932000;\nsucrose char lvl=90/90 cons=6 talent=10,10,10;\nsucrose add weapon=\"sacrificialfragments\" refine=5 lvl=90/90;\nsucrose add set=\"viridescentvenerer\" count=4;\nsucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;\nactive flins;\nwhile 1 {\n  ineffa skill;\n  columbina skill;\n  if .columbina.burst.ready { columbina burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  ineffa skill;\n  if .ineffa.burst.ready { ineffa burst; }\n  columbina skill;\n  if .sucrose.skill.ready { sucrose skill; }\n  flins skill, skill;\n  if .flins.burst.ready { flins burst; }\n  flins attack:3;\n  while .flins.skill.ready == 0 { flins attack; }\n  flins skill;\n  if .flins.burst.ready { flins burst; }\n  if .sucrose.skill.ready { sucrose skill; }\n  wait(1);\n}\n",
+      "scenarios": {
+        "90": [
+          {
+            "n": 1000,
+            "mean": 155105.0748530125,
+            "sd": 4229.367568906099,
+            "driverActions": {
+              "attack": 45.02199999999999,
+              "burst": 9.958999999999984,
+              "skill": 15,
+              "swap": 6
+            },
+            "keyHits": {
+              "Thunderous Symphony": 19.917999999999967
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 155232.4728094812,
+            "sd": 4144.626671597351,
+            "driverActions": {
+              "attack": 45.01800000000001,
+              "burst": 9.969999999999992,
+              "skill": 15,
+              "swap": 6
+            },
+            "keyHits": {
+              "Thunderous Symphony": 19.939999999999984
+            }
+          }
+        ],
+        "180": [
+          {
+            "n": 1000,
+            "mean": 150719.5412108872,
+            "sd": 2671.840758947339,
+            "driverActions": {
+              "attack": 95.91800000000006,
+              "burst": 19.512000000000018,
+              "skill": 32,
+              "swap": 11
+            },
+            "keyHits": {
+              "Thunderous Symphony": 39.022000000000006
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 150719.60677310193,
+            "sd": 2748.8564152007707,
+            "driverActions": {
+              "attack": 95.85000000000001,
+              "burst": 19.49400000000001,
+              "skill": 32,
+              "swap": 11
+            },
+            "keyHits": {
+              "Thunderous Symphony": 38.985999999999976
+            }
+          }
+        ]
+      },
+      "balancedMean": 152944.17391162072,
+      "balancedSE": 55.76761207927588
+    },
+    "neuvillette-winner": {
+      "config90": "options iteration=1000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\nneuvillette char lvl=90/90 cons=0 talent=10,10,10;\nneuvillette add weapon=\"ashgravendrinkinghorn\" refine=5 lvl=90/90;\nneuvillette add set=\"marechausseehunter\" count=4;\nneuvillette add stats atk=311.000000 cd=1.057600 cr=0.575400 hp=4780.000000 hp%=0.862720 hydro%=0.466000;\nfurina char lvl=90/90 cons=0 talent=10,10,10;\nfurina add weapon=\"festeringdesire\" refine=5 lvl=90/90;\nfurina add set=\"emblemofseveredfate\" count=4;\nfurina add stats atk=311.000000 cd=1.057600 cr=0.575400 hp=4780.000000 hp%=0.862720 hydro%=0.466000;\nfischl char lvl=90/90 cons=6 talent=10,10,10;\nfischl add weapon=\"jadevista\" refine=5 lvl=90/90;\nfischl add set=\"gildeddreams\" count=4;\nfischl add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 electro%=0.466000 hp=4780.000000;\njean char lvl=90/90 cons=0 talent=10,10,10;\njean add weapon=\"favoniussword\" refine=5 lvl=90/90;\njean add set=\"viridescentvenerer\" count=4;\njean add stats anemo%=0.466000 atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000;\nactive neuvillette;\nwhile 1 {\n  if .neuvillette.skill.ready { neuvillette skill; }\n  if .furina.skill.ready { furina skill; }\n  if .furina.burst.ready { furina burst; }\n  if .fischl.skill.ready { fischl skill; }\n  if .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\n  if .jean.skill.ready { jean skill; }\n  if .jean.burst.ready { jean burst; }\n  if .neuvillette.skill.ready { neuvillette skill; }\n  if .neuvillette.burst.ready { neuvillette burst; }\n  if .neuvillette.droplets >= 3 { neuvillette charge; }\n  wait(1);\n}\n",
+      "scenarios": {
+        "90": [
+          {
+            "n": 1000,
+            "mean": 72035.20263381052,
+            "sd": 1945.8389133734831,
+            "driverActions": {
+              "burst": 3.039000000000002,
+              "charge": 11.471999999999992,
+              "skill": 6.6589999999999945,
+              "swap": 10.461000000000004
+            },
+            "keyHits": {
+              "Charged Attack: Equitable Judgment": 89.599
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 72016.39631620007,
+            "sd": 1826.6537286444166,
+            "driverActions": {
+              "burst": 3.039000000000001,
+              "charge": 11.491000000000003,
+              "skill": 6.648,
+              "swap": 10.424999999999995
+            },
+            "keyHits": {
+              "Charged Attack: Equitable Judgment": 89.63499999999978
+            }
+          }
+        ],
+        "180": [
+          {
+            "n": 1000,
+            "mean": 72261.60566415757,
+            "sd": 1693.7169124538502,
+            "driverActions": {
+              "burst": 6.277999999999995,
+              "charge": 23.612,
+              "skill": 12.796999999999997,
+              "swap": 21.083000000000013
+            },
+            "keyHits": {
+              "Charged Attack: Equitable Judgment": 187.17199999999983
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 72349.3128432195,
+            "sd": 1667.6828211603422,
+            "driverActions": {
+              "burst": 6.259999999999999,
+              "charge": 23.598000000000024,
+              "skill": 12.801000000000016,
+              "swap": 21.120000000000015
+            },
+            "keyHits": {
+              "Charged Attack: Equitable Judgment": 187.162
+            }
+          }
+        ]
+      },
+      "balancedMean": 72165.62936434691,
+      "balancedSE": 28.254198684326735
+    },
+    "neuvillette-new-gear-default-loop": {
+      "config90": "options iteration=1000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\nneuvillette char lvl=90/90 cons=0 talent=10,10,10;\nneuvillette add weapon=\"ashgravendrinkinghorn\" refine=5 lvl=90/90;\nneuvillette add set=\"marechausseehunter\" count=4;\nneuvillette add stats atk=311.000000 cd=1.057600 cr=0.575400 hp=4780.000000 hp%=0.862720 hydro%=0.466000;\nfurina char lvl=90/90 cons=0 talent=10,10,10;\nfurina add weapon=\"festeringdesire\" refine=5 lvl=90/90;\nfurina add set=\"emblemofseveredfate\" count=4;\nfurina add stats atk=311.000000 cd=1.057600 cr=0.575400 hp=4780.000000 hp%=0.862720 hydro%=0.466000;\nfischl char lvl=90/90 cons=6 talent=10,10,10;\nfischl add weapon=\"jadevista\" refine=5 lvl=90/90;\nfischl add set=\"gildeddreams\" count=4;\nfischl add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 electro%=0.466000 hp=4780.000000;\njean char lvl=90/90 cons=0 talent=10,10,10;\njean add weapon=\"favoniussword\" refine=5 lvl=90/90;\njean add set=\"viridescentvenerer\" count=4;\njean add stats anemo%=0.466000 atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000;\nactive neuvillette;\nwhile 1 {\n  if .neuvillette.skill.ready { neuvillette skill; }\n  if .neuvillette.burst.ready { neuvillette burst; }\n  if .furina.skill.ready { furina skill; }\n  if .furina.burst.ready { furina burst; }\n  if .fischl.burst.ready { fischl burst; }\n  if .fischl.skill.ready { fischl skill; }\n  if .jean.skill.ready { jean skill; }\n  if .jean.burst.ready { jean burst; }\n  jean attack:4;\n  wait(1);\n}\n",
+      "scenarios": {
+        "90": [
+          {
+            "n": 1000,
+            "mean": 42337.200345402925,
+            "sd": 1235.7057844441172,
+            "driverActions": {
+              "burst": 3,
+              "skill": 6.964000000000001,
+              "swap": 8.289999999999994
+            },
+            "keyHits": {}
+          },
+          {
+            "n": 1000,
+            "mean": 42275.88725163493,
+            "sd": 1268.9537126182336,
+            "driverActions": {
+              "burst": 3,
+              "skill": 6.966000000000005,
+              "swap": 8.289000000000003
+            },
+            "keyHits": {}
+          }
+        ],
+        "180": [
+          {
+            "n": 1000,
+            "mean": 42865.28795356043,
+            "sd": 1030.349723625579,
+            "driverActions": {
+              "burst": 5.079,
+              "skill": 12.869000000000014,
+              "swap": 15.810000000000006
+            },
+            "keyHits": {}
+          },
+          {
+            "n": 1000,
+            "mean": 42870.18680099969,
+            "sd": 950.1599376893423,
+            "driverActions": {
+              "burst": 5.065999999999999,
+              "skill": 12.872000000000009,
+              "swap": 15.814000000000002
+            },
+            "keyHits": {}
+          }
+        ]
+      },
+      "balancedMean": 42587.14058789949,
+      "balancedSE": 17.856435763194337
+    },
+    "neuvillette-new-gear-spec-winner-loop": {
+      "config90": "options iteration=1000 duration=90 swap_delay=12 hitlag=true;\ntarget lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;\nneuvillette char lvl=90/90 cons=0 talent=10,10,10;\nneuvillette add weapon=\"ashgravendrinkinghorn\" refine=5 lvl=90/90;\nneuvillette add set=\"marechausseehunter\" count=4;\nneuvillette add stats atk=311.000000 cd=1.057600 cr=0.575400 hp=4780.000000 hp%=0.862720 hydro%=0.466000;\nfurina char lvl=90/90 cons=0 talent=10,10,10;\nfurina add weapon=\"festeringdesire\" refine=5 lvl=90/90;\nfurina add set=\"emblemofseveredfate\" count=4;\nfurina add stats atk=311.000000 cd=1.057600 cr=0.575400 hp=4780.000000 hp%=0.862720 hydro%=0.466000;\nfischl char lvl=90/90 cons=6 talent=10,10,10;\nfischl add weapon=\"jadevista\" refine=5 lvl=90/90;\nfischl add set=\"gildeddreams\" count=4;\nfischl add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 electro%=0.466000 hp=4780.000000;\njean char lvl=90/90 cons=0 talent=10,10,10;\njean add weapon=\"favoniussword\" refine=5 lvl=90/90;\njean add set=\"viridescentvenerer\" count=4;\njean add stats anemo%=0.466000 atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000;\nactive neuvillette;\nwhile 1 {\n  if .fischl.skill.ready { fischl skill; }\n  if .fischl.burst.ready { fischl burst; }\n  if .furina.skill.ready { furina skill; }\n  if .furina.burst.ready { furina burst; }\n  if .jean.skill.ready { jean skill; }\n  if .jean.burst.ready { jean burst; }\n  if .neuvillette.skill.ready { neuvillette skill; }\n  if .neuvillette.burst.ready { neuvillette burst; }\n  if .neuvillette.droplets >= 3 { neuvillette charge; }\n  wait(1);\n}\n",
+      "scenarios": {
+        "90": [
+          {
+            "n": 1000,
+            "mean": 70642.13272647202,
+            "sd": 3181.5188017769415,
+            "driverActions": {
+              "burst": 3.457999999999998,
+              "charge": 12.195000000000029,
+              "skill": 6.063000000000007,
+              "swap": 9.698999999999993
+            },
+            "keyHits": {
+              "Charged Attack: Equitable Judgment": 96.12200000000009
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 70495.25752179287,
+            "sd": 3211.382748400805,
+            "driverActions": {
+              "burst": 3.429999999999999,
+              "charge": 12.180999999999997,
+              "skill": 6.068000000000001,
+              "swap": 9.733999999999988
+            },
+            "keyHits": {
+              "Charged Attack: Equitable Judgment": 96.08000000000015
+            }
+          }
+        ],
+        "180": [
+          {
+            "n": 1000,
+            "mean": 70534.88811793984,
+            "sd": 2019.6440445345663,
+            "driverActions": {
+              "burst": 6.435000000000003,
+              "charge": 24.102000000000007,
+              "skill": 12.205000000000002,
+              "swap": 20.499999999999996
+            },
+            "keyHits": {
+              "Charged Attack: Equitable Judgment": 191.18100000000024
+            }
+          },
+          {
+            "n": 1000,
+            "mean": 70379.26068596217,
+            "sd": 2019.0730170274626,
+            "driverActions": {
+              "burst": 6.425,
+              "charge": 24.066000000000006,
+              "skill": 12.171999999999997,
+              "swap": 20.61699999999995
+            },
+            "keyHits": {
+              "Charged Attack: Equitable Judgment": 191.10200000000006
+            }
+          }
+        ]
+      },
+      "balancedMean": 70512.88476304173,
+      "balancedSE": 42.27193140659267
+    }
+  },
+  "fixedTeamTests": {
+    "hutao": {
+      "team": [
+        "hutao",
+        "xingqiu",
+        "yelan",
+        "zhongli"
+      ],
+      "n": 300,
+      "base": "N2C-jump",
+      "baseline": "field",
+      "options": {
+        "EQ": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 11007.8490047998,
+              "sd": 947.966801165528
+            },
+            {
+              "seconds": 180,
+              "dps": 10996.412789338952,
+              "sd": 733.7923987057954
+            }
+          ],
+          "mean": 11002.130897069375
+        },
+        "QE": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 10496.232308084454,
+              "sd": 922.4712278294656
+            },
+            {
+              "seconds": 180,
+              "dps": 10762.83969564588,
+              "sd": 676.3405419675231
+            }
+          ],
+          "mean": 10629.536001865166
+        },
+        "E": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 9393.198677206125,
+              "sd": 743.4379720363545
+            },
+            {
+              "seconds": 180,
+              "dps": 9563.145272597643,
+              "sd": 491.72610066969975
+            }
+          ],
+          "mean": 9478.171974901885
+        },
+        "field": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 24992.048684256242,
+              "sd": 940.2131255459497
+            },
+            {
+              "seconds": 180,
+              "dps": 25097.14175370905,
+              "sd": 791.5636979472646
+            }
+          ],
+          "mean": 25044.595218982646
+        },
+        "extended": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 21064.693332145238,
+              "sd": 661.5220562659522
+            },
+            {
+              "seconds": 180,
+              "dps": 22462.69145002985,
+              "sd": 524.5225884560414
+            }
+          ],
+          "mean": 21763.692391087545
+        },
+        "N2C-jump": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 33462.233664190026,
+              "sd": 995.7187483224352
+            },
+            {
+              "seconds": 180,
+              "dps": 33758.71881846092,
+              "sd": 844.9142076802648
+            }
+          ],
+          "mean": 33610.47624132547
+        }
+      }
+    },
+    "kinich": {
+      "team": [
+        "kinich",
+        "emilie",
+        "xiangling",
+        "bennett"
+      ],
+      "n": 300,
+      "base": "cannon",
+      "baseline": "QE",
+      "options": {
+        "EQ": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 28178.36447922504,
+              "sd": 1072.6733830953424
+            },
+            {
+              "seconds": 180,
+              "dps": 29173.72664177173,
+              "sd": 836.5767623572881
+            }
+          ],
+          "mean": 28676.045560498387
+        },
+        "QE": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 28653.445369953442,
+              "sd": 1261.638063590264
+            },
+            {
+              "seconds": 180,
+              "dps": 29537.726472729686,
+              "sd": 825.9167890559644
+            }
+          ],
+          "mean": 29095.585921341564
+        },
+        "E": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 26239.97781672429,
+              "sd": 1287.414452154092
+            },
+            {
+              "seconds": 180,
+              "dps": 27550.80392148918,
+              "sd": 1101.825953492077
+            }
+          ],
+          "mean": 26895.390869106734
+        },
+        "field": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 28521.562091980162,
+              "sd": 1283.835800927645
+            },
+            {
+              "seconds": 180,
+              "dps": 28487.259740156926,
+              "sd": 889.791816881342
+            }
+          ],
+          "mean": 28504.410916068544
+        },
+        "extended": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 28065.750554873353,
+              "sd": 918.6400867747725
+            },
+            {
+              "seconds": 180,
+              "dps": 28073.613927839193,
+              "sd": 616.2142499814272
+            }
+          ],
+          "mean": 28069.682241356273
+        },
+        "cannon": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 36942.48024684715,
+              "sd": 1345.286972601415
+            },
+            {
+              "seconds": 180,
+              "dps": 38044.36175677773,
+              "sd": 1031.314488808871
+            }
+          ],
+          "mean": 37493.42100181244
+        }
+      }
+    },
+    "mualani": {
+      "team": [
+        "mualani",
+        "xiangling",
+        "nahida",
+        "zhongli"
+      ],
+      "n": 300,
+      "base": "surf",
+      "baseline": "EQ",
+      "options": {
+        "EQ": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 17070.56386926284,
+              "sd": 953.7407825483593
+            },
+            {
+              "seconds": 180,
+              "dps": 16834.119223148507,
+              "sd": 879.1652107179577
+            }
+          ],
+          "mean": 16952.341546205673
+        },
+        "QE": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 16734.91126172403,
+              "sd": 1105.659196068041
+            },
+            {
+              "seconds": 180,
+              "dps": 16751.919361711454,
+              "sd": 832.8142202046854
+            }
+          ],
+          "mean": 16743.41531171774
+        },
+        "E": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 13253.34038560402,
+              "sd": 663.9237961000754
+            },
+            {
+              "seconds": 180,
+              "dps": 13076.281142654256,
+              "sd": 517.3618250186983
+            }
+          ],
+          "mean": 13164.810764129139
+        },
+        "field": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 14256.611769576804,
+              "sd": 761.4600446988251
+            },
+            {
+              "seconds": 180,
+              "dps": 14451.11507951675,
+              "sd": 616.774602125129
+            }
+          ],
+          "mean": 14353.863424546777
+        },
+        "extended": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 13860.863039300928,
+              "sd": 597.4735621938285
+            },
+            {
+              "seconds": 180,
+              "dps": 14003.497736763398,
+              "sd": 450.22899016949907
+            }
+          ],
+          "mean": 13932.180388032164
+        },
+        "surf": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 19620.541340378608,
+              "sd": 1018.7516687919554
+            },
+            {
+              "seconds": 180,
+              "dps": 19797.724595664535,
+              "sd": 836.5841594744342
+            }
+          ],
+          "mean": 19709.13296802157
+        }
+      }
+    },
+    "xiao": {
+      "team": [
+        "xiao",
+        "faruzan",
+        "furina",
+        "xianyun"
+      ],
+      "n": 300,
+      "base": "plunges",
+      "baseline": "extended",
+      "options": {
+        "EQ": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 18479.545015894684,
+              "sd": 746.960311772704
+            },
+            {
+              "seconds": 180,
+              "dps": 18738.639300103405,
+              "sd": 513.7567613757302
+            }
+          ],
+          "mean": 18609.092157999046
+        },
+        "QE": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 18397.936831759496,
+              "sd": 684.7139207427155
+            },
+            {
+              "seconds": 180,
+              "dps": 18374.393461736476,
+              "sd": 502.53443257433287
+            }
+          ],
+          "mean": 18386.165146747986
+        },
+        "E": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 18735.560508764418,
+              "sd": 662.7803477552881
+            },
+            {
+              "seconds": 180,
+              "dps": 18973.23025983646,
+              "sd": 520.6780700116067
+            }
+          ],
+          "mean": 18854.39538430044
+        },
+        "field": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 21053.096299680477,
+              "sd": 598.9323681657221
+            },
+            {
+              "seconds": 180,
+              "dps": 21248.583051297213,
+              "sd": 508.29523735846675
+            }
+          ],
+          "mean": 21150.839675488845
+        },
+        "extended": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 21626.466258998465,
+              "sd": 690.6452413493661
+            },
+            {
+              "seconds": 180,
+              "dps": 21571.9938531252,
+              "sd": 426.95951174065635
+            }
+          ],
+          "mean": 21599.23005606183
+        },
+        "plunges": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 42946.40777272092,
+              "sd": 1291.3954493976735
+            },
+            {
+              "seconds": 180,
+              "dps": 44430.500184490615,
+              "sd": 860.7320629460692
+            }
+          ],
+          "mean": 43688.45397860577
+        }
+      }
+    },
+    "wanderer": {
+      "team": [
+        "wanderer",
+        "faruzan",
+        "bennett",
+        "zhongli"
+      ],
+      "n": 300,
+      "base": "infused",
+      "baseline": "extended",
+      "options": {
+        "EQ": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 23594.72644607531,
+              "sd": 1267.5431403095122
+            },
+            {
+              "seconds": 180,
+              "dps": 23936.767021834126,
+              "sd": 1087.514744675055
+            }
+          ],
+          "mean": 23765.74673395472
+        },
+        "QE": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 23390.777410393508,
+              "sd": 1380.3118525625644
+            },
+            {
+              "seconds": 180,
+              "dps": 23524.007627785788,
+              "sd": 1050.517485591103
+            }
+          ],
+          "mean": 23457.392519089648
+        },
+        "E": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 17496.267693644277,
+              "sd": 866.7924232683204
+            },
+            {
+              "seconds": 180,
+              "dps": 17941.215603638542,
+              "sd": 761.3460335761511
+            }
+          ],
+          "mean": 17718.741648641408
+        },
+        "field": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 27325.963954418854,
+              "sd": 1144.404551634621
+            },
+            {
+              "seconds": 180,
+              "dps": 27950.67520669205,
+              "sd": 1075.9811876079693
+            }
+          ],
+          "mean": 27638.31958055545
+        },
+        "extended": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 28285.262278872102,
+              "sd": 1111.0775064475781
+            },
+            {
+              "seconds": 180,
+              "dps": 28544.914672469557,
+              "sd": 836.9105579167453
+            }
+          ],
+          "mean": 28415.08847567083
+        },
+        "infused": {
+          "scenarios": [
+            {
+              "seconds": 90,
+              "dps": 28402.31300708284,
+              "sd": 1876.7073121277326
+            },
+            {
+              "seconds": 180,
+              "dps": 28209.981153366476,
+              "sd": 1525.7008390907815
+            }
+          ],
+          "mean": 28306.14708022466
+        }
+      }
+    }
+  },
+  "catalogSmoke": {
+    "catalogEntries": 138,
+    "withExtraActions": 133,
+    "withDriverChoices": 48,
+    "options90": 930,
+    "extraC6Options120": 71,
+    "n": 2,
+    "zeroPersonalDps": 12
+  },
+  "inputs": {
+    "tools/dps/campaign/action_blocks.py": "cb6150dd7b21cf604540d3679061e49d657fdac97135b994db20ee2fb358d3b7",
+    "tools/dps/campaign/team_inputs.py": "64dae989c4f76b2774aa26dd56db5d9b9939c8ee15eb43d4d0b20f3a3af71934",
+    "tools/dps/campaign/gold_range.py": "66ecc6ec6a90a4fc3d8e06642fb571c1966088bee7cf93437ed882275e308cb4",
+    "tools/dps/campaign/policy_search.py": "52c4eb10dd5be392395ba1a6c2d11508f3e9027eea45fa48b31d361a1ac6c32a",
+    "tools/dps/campaign/profiles/flins.json": "d76ae38c3998e44d3a2dececf57bb9a0669489d3e285a574e63226f641e6f2f7",
+    "tools/dps/campaign/profiles/zibai.json": "f88c65116c11c19f3c278963ce6152b1216a6262543bdb6c9f9b5cace03b353a",
+    "ui/packages/docs/src/components/Actions/character.dm.json": "018be3eb69092b63bc7e737a0af11d6eaf71f696db33ff488ff0dc61b861e36a",
+    "ui/packages/docs/src/components/Params/character.dm.json": "227f28f4d9d0b45d1133e91e2c2decbfc47e8e3ed71ed02be0e92e47408307cb",
+    "ui/packages/docs/src/components/Fields/character.dm.json": "ab8fe9ca5e5c9acb864ddd0be805b87bc383b029cf0a1305a03f1b9ed8dc76f3"
+  }
+}

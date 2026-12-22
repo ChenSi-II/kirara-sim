@@ -19,8 +19,12 @@ func (c *char) c6() {
 	// check for C6 proc on hurt
 	c.Core.Events.Subscribe(event.OnPlayerHPDrain, func(args ...any) {
 		di := args[0].(*info.DrainInfo)
-		if di.Amount <= 0 {
+		if di.ActorIndex != c.Index() || di.Amount <= 0 {
 			return
+		}
+		if c.MinorRite && c.CurrentHP() <= 0 && c.StatusDuration("hutao-c6-heal-icd") == 0 {
+			c.AddStatus("hutao-c6-heal-icd", 3600, false)
+			c.Core.Player.Heal(info.HealInfo{Caller: c.Index(), Target: c.Index(), Message: "Hu Tao C6", Src: .40 * c.MaxHP()})
 		}
 		c.checkc6(false)
 	}, "hutao-c6")
@@ -30,15 +34,19 @@ func (c *char) c6() {
 
 func (c *char) checkc6(check1HP bool) {
 	// check for C6 proc every 2s regardless of hurt and c6 icd
-	c.QueueCharTask(func() {
-		c.checkc6(true)
-	}, 120)
+	if check1HP {
+		c.QueueCharTask(func() { c.checkc6(true) }, 120)
+	}
 	// check if c6 is on icd
-	if c.StatusIsActive(c6ICDKey) {
+	if c.StatusDuration(c6ICDKey) > 0 {
 		return
 	}
 	// check if hp less than 25%
-	if c.CurrentHPRatio() > 0.25 {
+	limit, icd := .25, 3600
+	if c.MinorRite {
+		limit, icd = .50, 1800
+	}
+	if c.CurrentHPRatio() > limit {
 		return
 	}
 	// check if hp is less than 2 for the 2s check
@@ -59,7 +67,18 @@ func (c *char) checkc6(check1HP bool) {
 		},
 	})
 
-	c.AddStatus(c6ICDKey, 3600, false)
+	c.AddResistMod(info.ResistMod{Base: modifier.NewBaseWithHitlag("hutao-c6-res", 600), Value: 2})
+	if c.MinorRite {
+		var bonus attributes.Stats
+		c.AddAttackMod(character.AttackMod{
+			Base: modifier.NewBaseWithHitlag("hutao-c6-overflow", 600),
+			Amount: func(a *info.AttackEvent, _ info.Target) []float64 {
+				bonus[attributes.CD] = min(1.50, 1.50*max(0, a.Snapshot.Stats[attributes.CR]-1))
+				return bonus[:]
+			},
+		})
+	}
+	c.AddStatus(c6ICDKey, icd, false)
 }
 
 // Upon defeating an enemy affected by a Blood Blossom that Hu Tao applied

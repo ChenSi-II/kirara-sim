@@ -25,6 +25,7 @@ func (c *char) ChargeAttack(map[string]int) (action.Info, error) {
 	if phantasm {
 		return c.phantasmPerformance()
 	}
+	c.absorbSeeds()
 	for hit, mult := range charge {
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(), Abil: "Charged Attack", AttackTag: attacks.AttackTagExtra,

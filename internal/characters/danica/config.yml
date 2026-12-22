@@ -1,0 +1,26 @@
+use: pipeline
+kind: character
+name: danica
+override:
+  id: 10000147
+shortcuts:
+  - 达妮卡
+docs:
+  issues:
+    - Burst hits 1, 3 and 5 apply Electro using Lunaris 7.2.54 preview data. Shared ICDs, action timing, hitboxes, secondary ascension stat and particle generation are unverified.
+abilities:
+  - name: attack
+  - name: charge
+    params:
+      hits: Number of ordinary charged slashes before the finishing strike, 1 to 10.
+  - name: low_plunge
+    params:
+      collision: 1 to include plunge collision damage. Defaults to zero.
+  - name: high_plunge
+    params:
+      collision: 1 to include plunge collision damage. Defaults to zero.
+  - name: skill
+    params:
+      particles: Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero.
+      particle_delay: Frames from hit to collection. Defaults to the character particle delay.
+  - name: burst

@@ -2,6 +2,7 @@ package reactable
 
 import (
 	"github.com/genshinsim/gcsim/internal/template/dendrocore"
+	"github.com/genshinsim/gcsim/internal/template/seedofdeceit"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
@@ -89,8 +90,13 @@ func (r *Reactable) tryQuickenBloom(a *info.AttackEvent) {
 }
 
 func (r *Reactable) addBloomGadget(a *info.AttackEvent) {
+	convert := r.core.Status.Duration(seedofdeceit.WindowKey) > 0
 	r.core.Tasks.Add(func() {
 		t := dendrocore.New(r.core, r.self.Shape(), a)
+		if convert || r.core.Status.Duration(seedofdeceit.WindowKey) > 0 {
+			r.core.Combat.AddGadget(seedofdeceit.New(r.core, t.Pos()))
+			return
+		}
 		r.core.Combat.AddGadget(t)
 		r.core.Events.Emit(event.OnDendroCore, t, a)
 		r.core.Log.NewEvent(

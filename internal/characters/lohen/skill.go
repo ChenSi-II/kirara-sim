@@ -53,7 +53,8 @@ func (c *char) Skill(map[string]int) (action.Info, error) {
 
 func (c *char) etchedIntoBoneAndSoul() (action.Info, error) {
 	lvl := c.skillLevel()
-	bonus := skillParam[17][lvl] * float64(c.will)
+	will := c.will
+	bonus := skillParam[17][lvl] * float64(will)
 	for i := 0; i < 4; i++ {
 		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: fmt.Sprintf("Etched Into Bone and Soul %d", i+1), AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypePierce, Element: attributes.Cryo, Durability: 25, Mult: skillParam[16][lvl], BaseDmgBonus: bonus}
 		if c.Base.Cons >= 6 {
@@ -63,7 +64,11 @@ func (c *char) etchedIntoBoneAndSoul() (action.Info, error) {
 		if i > 0 {
 			cb = nil
 		}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), etchedHitmarks[i], etchedHitmarks[i], cb)
+		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), etchedHitmarks[i], etchedHitmarks[i], cb, func(hit info.AttackCB) {
+			if hit.Target.Type() == info.TargettableEnemy {
+				c.hexereiBuff(will)
+			}
+		})
 	}
 	c.joy = 0
 	c.etchedUses++

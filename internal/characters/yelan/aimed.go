@@ -59,7 +59,7 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 	weakspot := p["weakspot"]
 
 	if c.breakthrough && hold == attacks.AimParamLv1 {
-		c.breakthrough = false
+		c.consumeBarb()
 		c.Core.Log.NewEvent("breakthrough state deleted", glog.LogCharacterEvent, c.Index())
 
 		ai := info.AttackInfo{

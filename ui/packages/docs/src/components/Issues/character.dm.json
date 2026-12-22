@@ -26,20 +26,29 @@
   ],
   "mitya": [
     "Animation, hitmarks and periodic attack intervals are unmeasured placeholders; see PLACEHOLDER_FRAMES.md.",
-    "Skill particle generation is not modeled because its count and delay are unconfirmed."
+    "Skill particle count and delay can be supplied on the skill action."
   ],
   "mualani": [
     "Doing Mualani E-> Shark Bite -> Swap will trigger 2 or 3 yelan/xq waves. In game it only does 1. Do Mualani E -> Shark Bite -> Walk -> Swap to workaround this issue."
   ],
   "valeriy": [
     "Animation, hitmarks and barrage intervals are unmeasured placeholders; see PLACEHOLDER_FRAMES.md.",
-    "Skill particle generation is not modeled because its count and delay are unconfirmed."
+    "Skill particle count and delay can be supplied on the skill action."
   ],
   "xianyun": [
     "Not all characters can plunge after a Adeptal Assistance boosted jump"
   ],
   "anastasya": [
-    "Animations, hitmarks, ICD, hitboxes, seal shortening and release windows are unmeasured assumptions; see internal/characters/anastasya/README.md.",
-    "Particles are unconfirmed and not modeled. A4 additional Polestar buff magnitude is unspecified; polestar_bonus defaults to 0."
+    "Crown and Glory Normal Attack ICDs use Lunaris 7.2.54 preview data. Other ICDs, animations, hitmarks, hitboxes, seal shortening and release windows are unverified.",
+    "Skill particle count and delay can be supplied on the skill action. A4 additional Polestar buff magnitude is unspecified; polestar_bonus defaults to 0."
+  ],
+  "danica": [
+    "Burst hits 1, 3 and 5 apply Electro using Lunaris 7.2.54 preview data. Shared ICDs, action timing, hitboxes, particle generation and promotion stats are unverified."
+  ],
+  "pingmo": [
+    "7.3.50 preview. Action frames are estimates based on similar characters. Hitboxes, elemental application and particle generation still need measurements."
+  ],
+  "qingping": [
+    "7.3.50 preview. Action frames are estimates based on similar characters. Hitboxes, elemental application and particle generation still need measurements."
   ]
 }

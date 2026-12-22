@@ -1,0 +1,42 @@
+options iteration=600 duration=180 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;
+hutao char lvl=90/90 cons=0 talent=10,10,10;
+hutao add weapon="favoniuslance" refine=5 lvl=90/90;
+hutao add set="emblemofseveredfate" count=4;
+hutao add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000 pyro%=0.466000;
+xingqiu char lvl=90/90 cons=6 talent=10,10,10;
+xingqiu add weapon="favoniussword" refine=5 lvl=90/90;
+xingqiu add set="emblemofseveredfate" count=4;
+xingqiu add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000 hydro%=0.466000;
+yelan char lvl=90/90 cons=0 talent=10,10,10;
+yelan add weapon="favoniuswarbow" refine=5 lvl=90/90;
+yelan add set="emblemofseveredfate" count=4;
+yelan add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000 hydro%=0.466000;
+zhongli char lvl=90/90 cons=0 talent=10,10,10;
+zhongli add weapon="favoniuslance" refine=5 lvl=90/90;
+zhongli add set="emblemofseveredfate" count=4;
+zhongli add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 geo%=0.466000 hp=4780.000000;
+active hutao;
+while 1 {
+  if .yelan.skill.ready { yelan skill; }
+  if .yelan.burst.ready { yelan burst; }
+  if .yelan.onfield && (.xingqiu.status.xingqiuburst > 0 || .yelan.status.yelanburst > 0) { yelan attack; }
+  if .zhongli.skill.ready { zhongli skill[hold=1]; }
+  if .zhongli.burst.ready { zhongli burst; }
+  if .zhongli.onfield && (.xingqiu.status.xingqiuburst > 0 || .yelan.status.yelanburst > 0) { zhongli attack; }
+  if .xingqiu.skill.ready { xingqiu skill; }
+  if .xingqiu.burst.ready { xingqiu burst; }
+  if .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0 || .yelan.status.yelanburst > 0) { xingqiu attack; }
+  if .hutao.skill.ready {
+  hutao skill;
+  if .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }
+  if .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }
+  if .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }
+  if .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }
+  if .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }
+  if .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }
+  if .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }
+  }
+  if .hutao.burst.ready { hutao burst; }
+  wait(1);
+}

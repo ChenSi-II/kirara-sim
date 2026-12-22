@@ -24,12 +24,16 @@ func (c *char) c1() info.AttackCBFunc {
 	done := false
 
 	return func(a info.AttackCB) {
-		e := a.Target.(*enemy.Enemy)
-		if e.Type() != info.TargettableEnemy {
+		e, ok := a.Target.(*enemy.Enemy)
+		if !ok {
 			return
 		}
+		duration := 300
+		if c.IsQixuan() {
+			duration = 360
+		}
 		e.AddResistMod(info.ResistMod{
-			Base:  modifier.NewBaseWithHitlag(c1Key, 300),
+			Base:  modifier.NewBaseWithHitlag(c1Key, duration),
 			Ele:   attributes.Cryo,
 			Value: -0.15,
 		})
@@ -57,6 +61,9 @@ func (c *char) c4() {
 					return nil
 				}
 				m[attributes.DmgP] = float64(x.GetTag(c4Key)) * 0.05
+				if c.IsQixuan() {
+					m[attributes.DmgP] = min(.50, .05+.15*float64(max(0, x.GetTag(c4Key)-1)))
+				}
 				return m
 			},
 		})

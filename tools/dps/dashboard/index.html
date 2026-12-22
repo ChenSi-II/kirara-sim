@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#104c49">
+  <meta name="description" content="Kirara Sim 队伍 DPS 看板。查看不同投入下的实测曲线、队伍配置、反应、循环和计算进度。">
+  <title>Kirara Sim · 队伍 DPS 看板</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/kirara-mark.svg">
+  <link rel="preload" href="/imgs/kirara-harbor.webp" as="image">
+  <link rel="preload" href="/imgs/kirara-faces.webp" as="image">
+  <link rel="stylesheet" href="/assets/kirara.css?v=44">
+  <link rel="stylesheet" href="/assets/kirara-scout.css?v=55">
+  <link rel="stylesheet" href="/assets/kirara-practical.css?v=56">
+  <link rel="stylesheet" href="/assets/kirara-value.css?v=65">
+  <script src="/assets/kirara-kits.js?v=45" defer></script>
+  <script src="/assets/kirara-transfer.js?v=61" defer></script>
+  <script src="/assets/kirara-gap.js?v=47" defer></script>
+  <script src="/assets/kirara-scale.js?v=51" defer></script>
+  <script src="/assets/kirara-online.js?v=54" defer></script>
+  <script src="/assets/kirara-cap.js?v=55" defer></script>
+  <script src="/assets/kirara-matched.js?v=55" defer></script>
+  <script src="/assets/kirara-original.js?v=55" defer></script>
+  <script src="/assets/kirara-probe.js?v=55" defer></script>
+  <script src="/assets/kirara-restarts.js?v=55" defer></script>
+  <script src="/assets/kirara-screen.js?v=55" defer></script>
+  <script src="/assets/kirara-value.js?v=66" defer></script>
+  <script src="/assets/kirara-gold.js?v=66" defer></script>
+  <script src="/assets/kirara-inventory.js?v=63" defer></script>
+  <script src="/assets/kirara-paths.js?v=60" defer></script>
+  <script src="/assets/kirara-gold-transfer.js?v=63" defer></script>
+  <script src="/assets/kirara-motion.js?v=63" defer></script>
+  <script src="/assets/kirara-nominations.js?v=63" defer></script>
+  <script src="/assets/kirara-direct.js?v=64" defer></script>
+  <script src="/assets/kirara-swap.js?v=65" defer></script>
+  <script src="/assets/kirara-floor.js?v=65" defer></script>
+  <script src="/assets/kirara-depth.js?v=55" defer></script>
+  <script src="/assets/kirara-replication.js?v=49" defer></script>
+  <script src="/assets/kirara-roster.js?v=55" defer></script>
+  <script src="/assets/kirara-unseen-view.js?v=55" defer></script>
+  <script src="/assets/kirara-practical-bench.js?v=57" defer></script>
+  <script src="/assets/kirara-practical-ladder.js?v=57" defer></script>
+  <script src="/assets/kirara-practical-outside.js?v=65" defer></script>
+  <script src="/assets/kirara-practical.js?v=55" defer></script>
+  <script src="/assets/kirara-scout.js?v=62" defer></script>
+  <script src="/assets/kirara-profile.js?v=44" defer></script>
+  <script src="/assets/kirara-study.js?v=44" defer></script>
+  <script src="/assets/kirara-frontier.js?v=44" defer></script>
+  <script src="/assets/kirara-effects.js?v=44" defer></script>
+  <script src="/assets/kirara-roles.js?v=44" defer></script>
+  <script src="/assets/kirara-rolls.js?v=44" defer></script>
+  <script src="/assets/kirara-buffs.js?v=44" defer></script>
+  <script src="/assets/kirara-tempo.js?v=44" defer></script>
+  <script src="/assets/kirara-local.js?v=44" defer></script>
+  <script src="/assets/kirara-four.js?v=44" defer></script>
+  <script src="/assets/kirara.js?v=44" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至看板</a>
+  <header class="sitehead">
+    <div class="frame headrow">
+      <a class="brand" href="#view=board" aria-label="Kirara Sim 首页" data-view="board">
+        <img src="/assets/kirara-mark.svg" width="38" height="38" alt="">
+        <b>Kirara<span>Sim</span></b>
+      </a>
+      <nav id="mainnav" aria-label="看板导航">
+        <button type="button" data-view="board" aria-current="page"><i data-icon="activity"></i>实时看板</button>
+        <button type="button" data-view="changes"><i data-icon="rise"></i>更新速览</button>
+        <button type="button" data-view="rank"><i data-icon="rank"></i>逐金排行</button>
+        <button type="button" data-view="runs"><i data-icon="clock"></i>运行记录</button>
+      </nav>
+      <div class="headright">
+        <button class="textbtn" type="button" data-act="rules"><i data-icon="book"></i>计算规则</button>
+        <span class="divider"></span>
+        <button type="button" aria-label="立即刷新数据" title="立即刷新数据" class="iconbtn refresh" data-act="refresh"><i data-icon="refresh"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="frame" id="main">
+    <section class="hero" aria-label="模拟进度">
+      <div class="intro">
+        <div class="release"><span class="star">✦</span> <span id="ver">7.3.50</span><span>启玄 · 120 秒</span><button id="edition" data-act="rules">计算规则</button></div>
+        <h1>队伍 DPS 看板</h1>
+        <div class="metrics" id="metrics">正在读取模拟结果…</div>
+      </div>
+      <button id="heartbeat" data-view="runs" aria-label="查看计算进度和运行记录" class="heartbeat">
+        <span class="livehead"><span class="status"><i class="light"></i>读取心跳</span><span class="age"></span></span>
+        <span class="livework">正在连接计算节点…</span>
+        <span class="liveline"></span>
+      </button>
+    </section>
+    <section id="scout" data-slates="live" data-nominations="63" data-transfer="live" data-unseen="61" data-practical="bench ladder outside" data-inventory="60" data-value="live" data-ladder="55" aria-label="烟绯自动组队与逐金收益" hidden></section>
+    <section id="workbar" class="panel" aria-label="服务器进度" hidden></section>
+    <section id="digest" aria-label="最近的计算和提升" hidden></section>
+    <div id="warning" role="status" hidden></div>
+    <div id="content">
+      <div class="loading" role="status">正在读取队伍数据…</div>
+    </div>
+    <noscript>看板需要启用 JavaScript 才能从服务器读取计算结果。</noscript>
+  </main>
+  <footer class="frame foot">
+    <span>Kirara Sim <b>·</b> 非官方战斗模拟 <b>·</b> 预览机制仍可能调整</span>
+    <span><button data-act="rules">计算说明</button><a href="/genshin/sim">模拟服务</a><a href="/genshin/data">图鉴数据</a><button data-act="links">更多服务</button></span>
+  </footer>
+  <dialog id="modal" aria-labelledby="dialogtitle">
+    <div class="dtop"><h2 id="dialogtitle"></h2><button type="button" aria-label="关闭" class="iconbtn" data-act="close"><i data-icon="x"></i></button></div>
+    <div id="dialogbody"></div>
+  </dialog>
+  <div class="toast" id="message" role="status" hidden></div>
+</body>
+</html>

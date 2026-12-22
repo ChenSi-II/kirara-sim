@@ -261,6 +261,7 @@ func (h *Handler) ApplyHitlag(char int, factor, dur float64) {
 // InitializeTeam will set up resonance event hooks and calculate
 // all character base stats
 func (h *Handler) InitializeTeam() error {
+	h.initQixuan()
 	var err error
 	for _, c := range h.chars {
 		err = c.UpdateBaseStats()

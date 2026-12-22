@@ -48,6 +48,9 @@ docs:
       video_credit: kolibri._.
 
 abilities:
+  - name: default
+    params:
+      qixuan: Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1.
   - name: attack
     hitbox:
       - name: N1

@@ -5,6 +5,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/player"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
@@ -22,9 +23,8 @@ const (
 )
 
 var (
-	c4Ratio   = []float64{0, 0.5, 0.8, 1.5}
-	c6Buff    = []float64{0, 0.15, 0.35, 0.7}
-	c2BuffMod []float64
+	c4Ratio = []float64{0, 0.5, 0.8, 1.5}
+	c6Buff  = []float64{0, 0.15, 0.35, 0.7}
 )
 
 func (c *char) c1() {
@@ -39,8 +39,8 @@ func (c *char) c2() {
 		return
 	}
 
-	c2BuffMod = make([]float64, attributes.EndStatType)
-	c2BuffMod[attributes.ATKP] = 0.20
+	c.c2BuffMod = make([]float64, attributes.EndStatType)
+	c.c2BuffMod[attributes.ATKP] = 0.20
 
 	c.a4Max = 18000
 	c.a4Ratio = 4
@@ -51,11 +51,18 @@ func (c *char) c2buff() {
 		return
 	}
 
+	if c.MinorRite {
+		for _, m := range c.Core.Player.Chars() {
+			if m.Index() != c.Index() && m.IsQixuan() {
+				m.AddStatBonus("xianyun-c2-team", attributes.ATKP, .5, c2Dur)
+			}
+		}
+	}
 	c.AddStatMod(character.StatMod{
 		Base:         modifier.NewBaseWithHitlag(c2Key, c2Dur),
 		AffectedStat: attributes.ATKP,
 		Amount: func() []float64 {
-			return c2BuffMod
+			return c.c2BuffMod
 		},
 	})
 }
@@ -65,11 +72,27 @@ func (c *char) c4cb() func(a info.AttackCB) {
 		return nil
 	}
 
+	leaps := c.skillCounter
+	done := false
 	return func(a info.AttackCB) {
 		if a.Target.Type() != info.TargettableEnemy {
 			return
 		}
 
+		if c.MinorRite && c.Base.Cons >= 6 {
+			a.Target.(info.Enemy).AddDefMod(info.DefMod{Base: modifier.NewBase("xianyun-c6-def", 960), Value: -.30})
+		}
+		if done {
+			return
+		}
+		done = true
+		if c.IsQixuan() && c.StatusDuration(burstKey) > 0 && c.restored < 2 && c.adeptalAssistStacks < 8 {
+			c.restored++
+			c.adeptalAssistStacks++
+			for _, m := range c.Core.Player.Chars() {
+				m.AddStatus(player.XianyunAirborneBuff, c.StatusDuration(burstKey), false)
+			}
+		}
 		if c.StatusIsActive(c4Icd) {
 			return
 		}
@@ -78,7 +101,7 @@ func (c *char) c4cb() func(a info.AttackCB) {
 			Caller:  c.Index(),
 			Target:  -1,
 			Message: "Mystery Millet Gourmet (C4)",
-			Src:     c4Ratio[c.skillCounter] * c.TotalAtk(),
+			Src:     c4Ratio[leaps] * c.TotalAtk(),
 			Bonus:   c.Stat(attributes.Heal),
 		})
 

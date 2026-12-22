@@ -21,6 +21,9 @@ talents:
   - burst: 'burst(1-Hit DMG|{param1:F1P} ATK+{param2:F1P} Elemental Mastery)'
 
 abilities:
+  - name: default
+    params:
+      seed_radius: Seed pickup distance in metres (provisional default 15).
   - name: attack
   - name: charge
   - name: low_plunge

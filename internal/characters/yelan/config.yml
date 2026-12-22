@@ -65,6 +65,7 @@ docs:
 abilities:
   - name: default
     params:
+      qixuan: Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1.
       breakthrough: 0 for no Breakthrough state at start of sim, 1 (default) for Breakthrough state at start of sim. Set via '+params=[breakthrough=...]' in Yelan's 'char' line.
 
   - name: attack
@@ -150,7 +151,7 @@ abilities:
 
   - name: skill
     params:
-      marked: Number of enemies to mark with the Lifeline. Default 1.
+      marked: Number of living enemies to mark with Lifeline. Default 1. Each mark adds 34% to one Breakthrough roll, capped at 100%. A hit triggers at most one coordinated attack per cast.
     hitbox:
       - name: E-Skill
         note: Spawns on all enemies marked by E

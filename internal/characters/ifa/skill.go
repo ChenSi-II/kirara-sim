@@ -217,7 +217,8 @@ func (c *char) particleCB(a info.AttackCB) {
 
 	particles := 4.0
 
-	if c.Core.Rand.Float64() < 0.3 {
+	// The community energy table lists equal chances for four and five particles.
+	if c.Core.Rand.Float64() < 0.5 {
 		particles = 5.0
 	}
 

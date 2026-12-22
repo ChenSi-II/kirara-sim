@@ -2,6 +2,8 @@ package valeriy
 
 import (
 	"fmt"
+	"math"
+
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -11,7 +13,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/player"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
-	"math"
 )
 
 // UNMEASURED placeholder animation, hitmarks and barrage cadence. No image
@@ -29,21 +30,21 @@ const barrageInterval = 60
 func actionInfo(length int, state action.AnimationState) action.Info {
 	return action.Info{Frames: frames.NewAbilFunc(frames.InitAbilSlice(length)), AnimationLength: length, CanQueueAfter: length, State: state}
 }
-func (c *char) hit(name string, mult float64, ele attributes.Element, tag attacks.AttackTag, icd attacks.ICDTag, delay int, enhanced bool) {
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: name, AttackTag: tag, ICDTag: icd, ICDGroup: attacks.ICDGroupDefault, Element: ele, Durability: 25, Mult: mult}
-	var cb []info.AttackCBFunc
-	if enhanced && c.Base.Cons >= 6 {
-		cb = append(cb, c.c6Hit)
-	}
+func (c *char) hit(ai info.AttackInfo, delay int, cb ...info.AttackCBFunc) {
+	ai.ActorIndex = c.Index()
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), delay, delay, cb...)
 }
+
 func (c *char) Attack(map[string]int) (action.Info, error) {
 	i := c.NormalCounter
-	c.hit(fmt.Sprintf("Normal %d", i+1), normalParams[c.TalentLvlAttack()][i], attributes.Physical, attacks.AttackTagNormal, attacks.ICDTagNormalAttack, normalHit, false)
+	c.hit(info.AttackInfo{
+		Abil: fmt.Sprintf("Normal %d", i+1), Mult: normalParams[c.TalentLvlAttack()][i],
+		AttackTag: attacks.AttackTagNormal, ICDTag: attacks.ICDTagNormalAttack, Element: attributes.Physical, Durability: 25,
+	}, normalHit)
 	c.AdvanceNormalIndex()
 	return actionInfo(normalFrames, action.NormalAttackState), nil
 }
-func (c *char) Skill(map[string]int) (action.Info, error) {
+func (c *char) Skill(p map[string]int) (action.Info, error) {
 	c.SetCD(action.ActionSkill, int(skillParams[c.TalentLvlSkill()][4]*60))
 	n := 40.0
 	if c.firstSkill && c.Base.Cons >= 1 {
@@ -52,7 +53,10 @@ func (c *char) Skill(map[string]int) (action.Info, error) {
 	c.firstSkill = false
 	c.gainPotential(n * c.gainFactor())
 	c.createShield()
-	c.hit("Bastion Advance", skillParams[c.TalentLvlSkill()][0], attributes.Electro, attacks.AttackTagElementalArt, attacks.ICDTagElementalArt, skillHit, false)
+	c.hit(info.AttackInfo{
+		Abil: "Bastion Advance", Mult: skillParams[c.TalentLvlSkill()][0], AttackTag: attacks.AttackTagElementalArt,
+		ICDTag: attacks.ICDTagElementalArt, Element: attributes.Electro, Durability: 25,
+	}, skillHit, c.SkillParticleCB(p))
 	if c.Base.Cons >= 2 {
 		for _, ch := range c.Core.Player.Chars() {
 			m := make([]float64, attributes.EndStatType)
@@ -65,11 +69,17 @@ func (c *char) Skill(map[string]int) (action.Info, error) {
 func (c *char) ChargeAttack(map[string]int) (action.Info, error) {
 	p := normalParams[c.TalentLvlAttack()]
 	if c.potential < 40 {
-		c.hit("Charged Attack", p[3], attributes.Physical, attacks.AttackTagExtra, attacks.ICDTagExtraAttack, chargeHit, false)
+		c.hit(info.AttackInfo{
+			Abil: "Charged Attack", Mult: p[3], AttackTag: attacks.AttackTagExtra,
+			ICDTag: attacks.ICDTagExtraAttack, Element: attributes.Physical, Durability: 25,
+		}, chargeHit)
 	} else {
 		spent := c.potential
 		c.potential = 0
-		c.hit("Point-Blank Mortar", p[4], attributes.Electro, attacks.AttackTagExtra, attacks.ICDTagExtraAttack, chargeHit, true)
+		c.hit(info.AttackInfo{
+			Abil: "Point-Blank Mortar", Mult: p[4], AttackTag: attacks.AttackTagExtra,
+			ICDTag: attacks.ICDTagExtraAttack, Element: attributes.Electro, Durability: 25,
+		}, chargeHit, c.c6Hit)
 		// Orders are granted after the triggering special charged attack.
 		c.QueueCharTask(func() {
 			c.spent = spent
@@ -91,11 +101,19 @@ func (c *char) Burst(map[string]int) (action.Info, error) {
 	src := c.burstSrc
 	c.burstGained = 0
 	c.burstUntil = c.Core.F + int(p[2]*60)
-	c.hit("Thunder Barrage", p[0], attributes.Electro, attacks.AttackTagElementalBurst, attacks.ICDTagElementalBurst, burstHit, false)
+	c.hit(info.AttackInfo{
+		Abil: "Thunder Barrage", Mult: p[0], AttackTag: attacks.AttackTagElementalBurst,
+		ICDTag: attacks.ICDTagElementalBurst, Element: attributes.Electro, Durability: 25,
+	}, burstHit)
+	shrapnel := info.AttackInfo{
+		Abil: "Thunder Shrapnel", Mult: p[1], AttackTag: attacks.AttackTagElementalBurst,
+		ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupValeriyBurst,
+		Element: attributes.Electro, Durability: 25,
+	}
 	for d := barrageInterval; d < int(p[2]*60); d += barrageInterval {
 		c.QueueCharTask(func() {
 			if src == c.burstSrc && c.Core.F < c.burstUntil {
-				c.hit("Thunder Shrapnel", p[1], attributes.Electro, attacks.AttackTagElementalBurst, attacks.ICDTagElementalBurst, 0, true)
+				c.hit(shrapnel, 0, c.c6Hit)
 			}
 		}, d)
 	}
@@ -107,12 +125,12 @@ func (c *char) plunge(p map[string]int, high bool) (action.Info, error) {
 	c.Core.Player.SetAirborne(player.Grounded)
 	v := normalParams[c.TalentLvlAttack()]
 	if p["collision"] != 0 {
-		c.hit("Plunge Collision", v[10], attributes.Physical, attacks.AttackTagPlunge, attacks.ICDTagNone, 30, false)
+		c.hit(info.AttackInfo{Abil: "Plunge Collision", Mult: v[10], AttackTag: attacks.AttackTagPlunge, Element: attributes.Physical}, 30)
 	}
 	idx := 11
 	if high {
 		idx = 12
 	}
-	c.hit("Plunge", v[idx], attributes.Physical, attacks.AttackTagPlunge, attacks.ICDTagNone, 40, false)
+	c.hit(info.AttackInfo{Abil: "Plunge", Mult: v[idx], AttackTag: attacks.AttackTagPlunge, Element: attributes.Physical, Durability: 25}, 40)
 	return actionInfo(65, action.PlungeAttackState), nil
 }

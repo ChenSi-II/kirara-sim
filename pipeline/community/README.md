@@ -39,6 +39,12 @@ ordering would produce plausible-looking but incorrect simulations.
 
 ## Refresh and verify
 
+For elemental application, compare Lunaris `attacks[]` with Nanoka `attack[]`
+by attack name, damage parameter and element. Keep the original gauge, ICD rule
+and source label together. To calculate applications per second, replay the
+hit timings against a single target. See the [field guide and versioned examples
+in Chinese](LUNARIS.zh-CN.md).
+
 Use the project-specific Conda environment:
 
 ```sh

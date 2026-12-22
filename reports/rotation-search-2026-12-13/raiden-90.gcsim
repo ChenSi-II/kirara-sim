@@ -1,0 +1,34 @@
+options iteration=600 duration=90 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;
+raidenshogun char lvl=90/90 cons=0 talent=10,10,10;
+raidenshogun add weapon="frostbreath" refine=5 lvl=90/90;
+raidenshogun add set="emblemofseveredfate" count=4;
+raidenshogun add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 electro%=0.466000 hp=4780.000000;
+xingqiu char lvl=90/90 cons=6 talent=10,10,10;
+xingqiu add weapon="skywardblade" refine=1 lvl=90/90;
+xingqiu add set="emblemofseveredfate" count=4;
+xingqiu add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000 hydro%=0.466000;
+bennett char lvl=90/90 cons=6 talent=10,10,10;
+bennett add weapon="thealleyflash" refine=5 lvl=90/90;
+bennett add set="noblesseoblige" count=4;
+bennett add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000 pyro%=0.466000;
+xiangling char lvl=90/90 cons=6 talent=10,10,10;
+xiangling add weapon="balladofthefjords" refine=5 lvl=90/90;
+xiangling add set="emblemofseveredfate" count=4;
+xiangling add stats atk=311.000000 cd=1.150800 cr=0.528800 er=0.958640 hp=4780.000000 pyro%=0.466000;
+active raidenshogun;
+while 1 {
+  if .xingqiu.skill.ready { xingqiu skill; }
+  if .xingqiu.burst.ready { xingqiu burst; }
+  if .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0) { xingqiu attack; }
+  if .bennett.skill.ready { bennett skill; }
+  if .bennett.burst.ready { bennett burst; }
+  if .bennett.onfield && (.xingqiu.status.xingqiuburst > 0) { bennett attack; }
+  if .xiangling.skill.ready { xiangling skill; }
+  if .xiangling.burst.ready { xiangling burst; }
+  if .xiangling.onfield && (.xingqiu.status.xingqiuburst > 0) { xiangling attack; }
+  if .raidenshogun.skill.ready { raidenshogun skill; }
+  if .raidenshogun.burst.ready { raidenshogun burst; }
+  while .raidenshogun.status.raidenburst > 0 { raidenshogun attack; }
+  wait(1);
+}

@@ -88,6 +88,7 @@ const (
 	OnTick
 	OnSimEndedSuccessfully // nil
 	OnMoondriftHit         // target, *AttackInfo; once per projectile, before its individual contributions
+	OnMajorRite            // Qixuan activation or refresh (triggering event.Event)
 	EndEventTypes          // elim
 )
 

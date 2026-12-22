@@ -7,6 +7,16 @@ import (
 )
 
 var WeaponNameToKey = map[string]keys.Weapon{
+	"jiegui":                          keys.Jiegui,
+	"长柄13519":                         keys.Jiegui,
+	"carpio":                          keys.Carpio,
+	"长柄13518":                         keys.Carpio,
+	"silverdawn":                      keys.Silverdawn,
+	"银昼":                              keys.Silverdawn,
+	"torrentsofspring":                keys.TorrentsOfSpring,
+	"春潮":                              keys.TorrentsOfSpring,
+	"blazinglionfang":                 keys.BlazingLionfang,
+	"炎烈狮牙":                            keys.BlazingLionfang,
 	"absolution":                      keys.Absolution,
 	"akuoumaru":                       keys.Akuoumaru,
 	"alleyhunter":                     keys.AlleyHunter,
@@ -458,12 +468,12 @@ var WeaponNameToKey = map[string]keys.Weapon{
 	"wgs":                             keys.WolfsGravestone,
 	"xiphosmoonlight":                 keys.XiphosMoonlight,
 	"xiphos":                          keys.XiphosMoonlight,
-	"chernaya":                        keys.Chernaya,
+	"chernaya":                        keys.StarsealedEdict,
 	"diebian":                         keys.Diebian,
 	"flowingballad":                   keys.XuanliuSongge,
 	"frostboundheart":                 keys.NingxueChenxin,
 	"metamorphosis":                   keys.Diebian,
-	"mixingdianyu":                    keys.Chernaya,
+	"mixingdianyu":                    keys.StarsealedEdict,
 	"newbranch":                       keys.Xinzhi,
 	"ningxuechenxin":                  keys.NingxueChenxin,
 	"roufengyouxian":                  keys.RoufengYouxian,
@@ -477,5 +487,5 @@ var WeaponNameToKey = map[string]keys.Weapon{
 	"xinzhi":                          keys.Xinzhi,
 	"xuanliusongge":                   keys.XuanliuSongge,
 	"yingang":                         keys.Yingang,
-	"秘星典谕":                            keys.Chernaya,
+	"秘星典谕":                            keys.StarsealedEdict,
 }

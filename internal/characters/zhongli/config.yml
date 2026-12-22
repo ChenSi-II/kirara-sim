@@ -46,6 +46,9 @@ docs:
       video_credit: Kolibri#7675
 
 abilities:
+  - name: default
+    params:
+      qixuan: Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1.
   - name: attack
     hitbox:
       - name: N1
@@ -101,6 +104,7 @@ abilities:
   - name: skill
     params:
       hold: 0 for Tap (default), 1 for Hold.
+      destroy_after: Frames from creation to simulated enemy destruction of this Stele. Default 0 disables destruction.
       hold_nostele: If 1, no Stone Stele will be created (i.e. shield only) and Hold will be performed. Default 0.
     hitbox:
       - name: E-Stele

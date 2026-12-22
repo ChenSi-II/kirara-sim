@@ -1,0 +1,7 @@
+use: pipeline
+kind: artifact
+name: epochaladvent
+override:
+  id: 15049
+shortcuts:
+  - 肇史之遗

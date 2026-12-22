@@ -21,58 +21,59 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
-	low := c.CurrentHPRatio() <= 0.5
-	mult := burst[c.TalentLvlBurst()]
-	regen := regen[c.TalentLvlBurst()]
-	burstAbilName := "Spirit Soother"
-	if low {
-		burstAbilName = "Spirit Soother (Low HP)"
-		mult = burstLow[c.TalentLvlBurst()]
-		regen = regenLow[c.TalentLvlBurst()]
-	}
-	c.burstHealCount = 0
-	c.burstHealAmount = info.HealInfo{
-		Caller:  c.Index(),
-		Target:  c.Index(),
-		Message: burstAbilName,
-		Src:     c.MaxHP() * regen,
-		Bonus:   c.Stat(attributes.Heal),
-	}
-
-	// [2:28 PM] Aluminum | Harbinger of Jank: I think the idea is that PP won't fall off before dmg hits, but other buffs aren't snapshot
-	// [2:29 PM] Isu: yes, what Aluminum said. PP can't expire during the burst animation, but any other buff can
-	// if burstHitmark > c.Core.Status.Duration("paramita") && c.Core.Status.Duration("paramita") > 0 {
-	// 	c.Core.Status.Add("paramita", burstHitmark) //extend this to barely cover the burst
-	// 	c.Core.Log.NewEvent("Paramita status extension for burst", glog.LogCharacterEvent, c.Index()).
-	// 		Write("new_duration", c.Core.Status.Duration("paramita"))
-	// }
-
-	var bbcb info.AttackCBFunc
-
-	if c.Base.Cons >= 2 {
-		bbcb = c.applyBB
-	}
-
-	// TODO: currently snapshotting at cast but apparently damage is based on stats on contact, not at cast??
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
-		Abil:       burstAbilName,
+		Abil:       "Spirit Soother",
 		AttackTag:  attacks.AttackTagElementalBurst,
 		ICDTag:     attacks.ICDTagNone,
 		ICDGroup:   attacks.ICDGroupDefault,
 		StrikeType: attacks.StrikeTypeDefault,
 		Element:    attributes.Pyro,
 		Durability: 50,
-		Mult:       mult,
+		Mult:       burst[c.TalentLvlBurst()],
 	}
-	c.Core.QueueAttack(
-		ai,
-		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 6),
-		0,
-		burstHitmark,
-		bbcb,
-		c.burstHealCB,
-	)
+	// Preserve Paramita's cast snapshot when its timer ends during the animation.
+	snap := c.Snapshot(&ai)
+	area := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 6)
+	low := c.CurrentHPRatio() <= .5
+	c.Core.Tasks.Add(func() {
+		if c.IsQixuan() {
+			low = c.CurrentHPRatio() <= .5
+		}
+		ratio := regen[c.TalentLvlBurst()]
+		if low {
+			ai.Abil = "Spirit Soother (Low HP)"
+			ai.Mult = burstLow[c.TalentLvlBurst()]
+			ratio = regenLow[c.TalentLvlBurst()]
+		}
+		if c.IsQixuan() && c.Base.Cons >= 4 {
+			ai.FlatDmg += 4.50 * snap.Stats.TotalATK()
+		}
+		heal := info.HealInfo{
+			Caller: c.Index(), Target: c.Index(), Message: ai.Abil,
+			Src: c.MaxHP() * ratio, Bonus: c.Stat(attributes.Heal),
+		}
+		hits := 0
+		c.Core.QueueAttackWithSnap(ai, snap, area, 0, func(hit info.AttackCB) {
+			if hit.Target.Type() != info.TargettableEnemy {
+				return
+			}
+			if c.Base.Cons >= 2 {
+				c.applyBB(hit)
+			}
+			hits++
+		})
+		// Damage callbacks run at the end of this frame. Count every target
+		// before healing so a doubled single-target heal is still one event.
+		c.Core.Tasks.Add(func() {
+			if c.MinorRite && hits == 1 {
+				heal.Src *= 2
+			}
+			for range min(5, hits) {
+				c.Core.Player.Heal(heal)
+			}
+		}, 0)
+	}, burstHitmark)
 
 	c.ConsumeEnergy(68)
 	c.SetCDWithDelay(action.ActionBurst, 900, 62)
@@ -83,12 +84,4 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		CanQueueAfter:   burstFrames[action.ActionSwap], // earliest cancel
 		State:           action.BurstState,
 	}, nil
-}
-
-func (c *char) burstHealCB(atk info.AttackCB) {
-	if c.burstHealCount == 5 {
-		return
-	}
-	c.burstHealCount++
-	c.Core.Player.Heal(c.burstHealAmount)
 }

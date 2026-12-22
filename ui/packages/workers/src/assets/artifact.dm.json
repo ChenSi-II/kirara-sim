@@ -273,5 +273,15 @@
   "wandererstroupe_flower": "UI_RelicIcon_15003_4",
   "wandererstroupe_goblet": "UI_RelicIcon_15003_1",
   "wandererstroupe_plume": "UI_RelicIcon_15003_2",
-  "wandererstroupe_sands": "UI_RelicIcon_15003_5"
+  "wandererstroupe_sands": "UI_RelicIcon_15003_5",
+  "epochaladvent_flower": "UI_RelicIcon_15049_4",
+  "epochaladvent_plume": "UI_RelicIcon_15049_2",
+  "epochaladvent_sands": "UI_RelicIcon_15049_5",
+  "epochaladvent_goblet": "UI_RelicIcon_15049_1",
+  "epochaladvent_circlet": "UI_RelicIcon_15049_3",
+  "empyreansojourn_flower": "UI_RelicIcon_15050_4",
+  "empyreansojourn_plume": "UI_RelicIcon_15050_2",
+  "empyreansojourn_sands": "UI_RelicIcon_15050_5",
+  "empyreansojourn_goblet": "UI_RelicIcon_15050_1",
+  "empyreansojourn_circlet": "UI_RelicIcon_15050_3"
 }

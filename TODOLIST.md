@@ -145,6 +145,7 @@
 - [ ] 重击/瞄准/下落/特殊跳跃与 `NextQueueItemIsValid`。
 - [ ] E/Q 的 snapshot frame、damage frame、动画结束、`CanQueueAfter`、CD 生效帧和耗能帧。
 - [ ] `AttackTag`、`ICDTag`、`ICDGroup`、元素、durability、strike type、poise、hitlag。
+- [ ] 按[附着量与附着频率核对方法](pipeline/community/LUNARIS.zh-CN.md)逐段比对 Lunaris 的 `gauge`、`icd_rule`、`icd_source` 和 Nanoka 的 `gauge`、`icd`。记录版本和缺项，再用同一目标的命中时间验证实际附着次数。
 - [ ] 粒子数量、概率、触发条件、粒子 ICD 和飞行延迟。
 - [ ] buff 是动态还是快照、前台还是后台、是否跟随角色 hitlag、刷新/叠层/覆盖规则。
 - [ ] task 应使用全局 `Core.Tasks.Add` 还是受角色 hitlag 影响的 `QueueCharTask`。

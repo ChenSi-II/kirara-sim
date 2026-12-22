@@ -15,8 +15,9 @@ import (
 var burstFrames []int
 
 const (
-	burstHitmark = 24
-	burstBuffKey = "yanfei-q"
+	burstHitmark   = 24
+	burstBuffKey   = "yanfei-q"
+	burstDamageKey = "yanfei-q-dmg"
 )
 
 func init() {
@@ -35,7 +36,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	c.AddStatus(burstBuffKey, 15*60+1, true)
 
 	c.AddAttackMod(character.AttackMod{
-		Base: modifier.NewBaseWithHitlag(burstBuffKey, 15*60),
+		Base: modifier.NewBaseWithHitlag(burstDamageKey, 15*60),
 		Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
 			if atk.Info.AttackTag == attacks.AttackTagExtra {
 				return c.burstBuff
@@ -46,13 +47,11 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 	done := false
 	addSeal := func(_ info.AttackCB) {
-		if done {
+		if done || c.Core.Player.Active() != c.Index() || !c.StatusIsActive(burstBuffKey) {
 			return
 		}
 		// Create max seals on hit
-		if c.sealCount < c.maxTags {
-			c.sealCount = c.maxTags
-		}
+		c.setSeals(c.maxTags)
 		c.AddStatus(sealBuffKey, 600, true)
 		c.Core.Log.NewEvent("yanfei gained max seals", glog.LogCharacterEvent, c.Index()).
 			Write("current_seals", c.sealCount)
@@ -100,12 +99,10 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 // Recurring task to add seals every second while burst is up
 func (c *char) burstAddSealHook() func() {
 	return func() {
-		if !c.StatusIsActive(burstBuffKey) {
+		if c.StatusDuration(burstBuffKey) == 0 || c.Core.Player.Active() != c.Index() {
 			return
 		}
-		if c.sealCount < c.maxTags {
-			c.sealCount++
-		}
+		c.gainSeal()
 		c.AddStatus(sealBuffKey, 600, true)
 
 		c.Core.Log.NewEvent("yanfei gained seal from burst", glog.LogCharacterEvent, c.Index()).

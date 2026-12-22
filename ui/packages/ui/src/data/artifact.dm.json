@@ -274,6 +274,14 @@
       "id": 15003,
       "text_map_id": 147298547,
       "key": "wandererstroupe"
+    },
+    "epochaladvent": {
+      "id": 15049,
+      "key": "epochaladvent"
+    },
+    "empyreansojourn": {
+      "id": 15050,
+      "key": "empyreansojourn"
     }
   }
 }

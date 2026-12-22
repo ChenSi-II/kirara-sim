@@ -1,0 +1,32 @@
+options iteration=1000 duration=90 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=1;
+neuvillette char lvl=90/90 cons=0 talent=10,10,10;
+neuvillette add weapon="ashgravendrinkinghorn" refine=5 lvl=90/90;
+neuvillette add set="marechausseehunter" count=4;
+neuvillette add stats atk=311.000000 cd=1.057600 cr=0.575400 hp=4780.000000 hp%=0.862720 hydro%=0.466000;
+furina char lvl=90/90 cons=0 talent=10,10,10;
+furina add weapon="festeringdesire" refine=5 lvl=90/90;
+furina add set="emblemofseveredfate" count=4;
+furina add stats atk=311.000000 cd=1.057600 cr=0.575400 hp=4780.000000 hp%=0.862720 hydro%=0.466000;
+fischl char lvl=90/90 cons=6 talent=10,10,10;
+fischl add weapon="jadevista" refine=5 lvl=90/90;
+fischl add set="gildeddreams" count=4;
+fischl add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 electro%=0.466000 hp=4780.000000;
+jean char lvl=90/90 cons=0 talent=10,10,10;
+jean add weapon="favoniussword" refine=5 lvl=90/90;
+jean add set="viridescentvenerer" count=4;
+jean add stats anemo%=0.466000 atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000;
+active neuvillette;
+while 1 {
+  if .neuvillette.skill.ready { neuvillette skill; }
+  if .furina.skill.ready { furina skill; }
+  if .furina.burst.ready { furina burst; }
+  if .fischl.skill.ready { fischl skill; }
+  if .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }
+  if .jean.skill.ready { jean skill; }
+  if .jean.burst.ready { jean burst; }
+  if .neuvillette.skill.ready { neuvillette skill; }
+  if .neuvillette.burst.ready { neuvillette burst; }
+  if .neuvillette.droplets >= 3 { neuvillette charge; }
+  wait(1);
+}

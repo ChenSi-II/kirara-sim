@@ -11,12 +11,17 @@ import (
 type char struct {
 	*tmpl.Character
 	phantasmUses   int
-	seeds, veils   int
+	veils          int
+	seedRadius     float64
 	a2DewRemainder float64
 }
 
-func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
+func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
 	c := &char{Character: tmpl.NewWithWrapper(s, w)}
+	c.seedRadius = 15 // Provisional pickup radius in metres.
+	if r, ok := p.Params["seed_radius"]; ok {
+		c.seedRadius = float64(max(0, r))
+	}
 	c.EnergyMax = 60
 	c.NormalHitNum = 4
 	c.SkillCon = 3

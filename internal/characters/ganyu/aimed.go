@@ -92,6 +92,9 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 			ai.Mult = ffa[c.TalentLvlAttack()]
 
 			snap := c.Snapshot(&ai)
+			if skip > 0 && c.MinorRite {
+				snap.Stats[attributes.CD] += .60
+			}
 			// A1:
 			// After firing a Frostflake Arrow, the CRIT Rate of subsequent Frostflake Arrows
 			// and their resulting bloom effects is increased by 20% for 5s.
@@ -106,6 +109,7 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 			}
 
 			c1cb := c.c1()
+			extra := c.extraBloom(ai, snap, c1cb)
 			c.Core.QueueAttackWithSnap(
 				ai,
 				snap,
@@ -117,11 +121,14 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 					1,
 				),
 				travel,
-				c1cb,
+				c1cb, extra,
 			)
 
 			ai.Abil = "Frostflake Arrow Bloom"
 			ai.Mult = ffb[c.TalentLvlAttack()]
+			if c.takeLotus() {
+				ai.Mult *= 3
+			}
 			ai.HitWeakPoint = false
 			c.Core.QueueAttackWithSnap(
 				ai,

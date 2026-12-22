@@ -20,12 +20,13 @@ const (
 
 type char struct {
 	*tmpl.Character
-	a4buff       []float64
-	breakthrough bool // tracks breakthrough state
-	c2icd        int
-	c6count      int
-	c4count      int // keep track of number of enemies tagged
-	burstWatcher *minazuki.Watcher
+	a4buff                                  []float64
+	breakthroughAt, barbStacks, burstTravel int
+	breakthrough                            bool // tracks breakthrough state
+	c2icd                                   int
+	c6count                                 int
+	c4count                                 int // keep track of number of enemies tagged
+	burstWatcher                            *minazuki.Watcher
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
@@ -57,6 +58,10 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 func (c *char) Init() error {
 	c.a4buff = make([]float64, attributes.EndStatType)
 	c.a1()
+	c.burstTravel = 20
+	if c.IsQixuan() {
+		c.initQixuan()
+	}
 
 	w, err := minazuki.New(
 		minazuki.WithMandatory(keys.Yelan, "yelan burst", burstKey, burstICDKey, 60, c.burstWaveWrapper, c.Core),

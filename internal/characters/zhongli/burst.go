@@ -21,6 +21,9 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
+	if c.IsQixuan() && c.Base.Cons >= 4 {
+		c.AddStatBonus("zhongli-c4-hp", attributes.HPP, .50, 900)
+	}
 	// deal damage when created
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
@@ -47,7 +50,11 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	)
 
 	if c.Base.Cons >= 2 {
-		c.addJadeShield()
+		if c.IsQixuan() {
+			c.Core.Tasks.Add(c.addJadeShield, burstHitmark)
+		} else {
+			c.addJadeShield()
+		}
 	}
 
 	c.SetCD(action.ActionBurst, 720)

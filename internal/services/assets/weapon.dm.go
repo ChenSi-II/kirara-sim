@@ -3,6 +3,11 @@
 package assets
 
 var weaponMap = map[string]string{
+	"jiegui":                          "UI_EquipIcon_Pole_Jiegui_Awaken",
+	"carpio":                          "UI_EquipIcon_Pole_Carpio_Awaken",
+	"silverdawn":                      "UI_EquipIcon_Bow_Ullr_Awaken",
+	"torrentsofspring":                "UI_EquipIcon_Claymore_Anchor_Awaken",
+	"blazinglionfang":                 "UI_EquipIcon_Claymore_NatlanEventVennessa_Awaken",
 	"absolution":                      "UI_EquipIcon_Sword_Estoc_Awaken",
 	"akuoumaru":                       "UI_EquipIcon_Claymore_Maria_Awaken",
 	"alleyhunter":                     "UI_EquipIcon_Bow_Outlaw_Awaken",

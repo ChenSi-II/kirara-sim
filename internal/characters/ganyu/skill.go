@@ -29,12 +29,34 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Mult:       lotus[c.TalentLvlSkill()],
 	}
 
+	if c.MinorRite && c.Base.Cons >= 2 {
+		c.AddStatBonus("ganyu-c2", attributes.ATKP, .50, 600)
+	}
 	snap := c.Snapshot(&ai)
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4)
 	// flower damage immediately
 	c.Core.QueueAttackWithSnap(ai, snap, ap, 13, c.makeParticleCB())
 	// flower explosion is after 6 seconds
-	c.Core.QueueAttackWithSnap(ai, snap, ap, 373, c.makeParticleCB())
+	flower := &iceLotus{expires: c.Core.F + 373, pos: ap.Shape.Pos()}
+	if c.MinorRite {
+		if c.cryoCount == 1 {
+			c.lotuses = append(c.lotuses, flower)
+		} else {
+			limit := 2
+			if c.Base.Cons >= 2 {
+				limit = 3
+			}
+			c.frostStacks = min(limit, c.frostStacks+1)
+		}
+	}
+	c.Core.Tasks.Add(func() {
+		if !flower.consumed {
+			c.Core.QueueAttackWithSnap(ai, snap, ap, 0, c.makeParticleCB())
+		}
+		if len(c.lotuses) > 0 && c.lotuses[0] == flower {
+			c.lotuses = c.lotuses[1:]
+		}
+	}, 373)
 
 	if c.Base.Cons == 6 {
 		c.Core.Status.Add(c6Key, 1800)

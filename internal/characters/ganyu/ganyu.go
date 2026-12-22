@@ -16,7 +16,11 @@ func init() {
 
 type char struct {
 	*tmpl.Character
-	a1Expiry int
+	a1Expiry               int
+	cryoCount, frostStacks int
+	lotuses                []*iceLotus
+	field                  info.AttackPattern
+	fieldUntil             int
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
@@ -40,8 +44,8 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 }
 
 func (c *char) Init() error {
-	if c.Base.Cons >= 1 {
-		c.c1()
+	if c.IsQixuan() {
+		c.initQixuan()
 	}
 	if c.Base.Cons >= 4 {
 		c.c4()

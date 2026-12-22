@@ -21,6 +21,10 @@ talents:
   - skill: 'skill(1-Hit DMG|{param1:F1P})'
   - burst: 'burst(Skill DMG|{param1:F1P}×6)'
 
+docs:
+  issues:
+    - The Hexerei effect assumes the witch homework is complete. Set hexerei=0 in character params to disable it.
+
 abilities:
   - name: attack
   - name: charge

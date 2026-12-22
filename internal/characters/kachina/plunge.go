@@ -24,7 +24,7 @@ func (c *char) plunge(p map[string]int, high bool) (action.Info, error) {
 	if high {
 		mult, radius, abil = highPlunge[c.TalentLvlAttack()], 5.0, "High Plunge"
 	}
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: abil, AttackTag: attacks.AttackTagPlunge, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypePierce, Element: attributes.Physical, Mult: mult}
+	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: abil, AttackTag: attacks.AttackTagPlunge, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypePierce, Element: attributes.Physical, Durability: 25, Mult: mult}
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, radius), 40, 40)
 	f := frames.InitAbilSlice(65)
 	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 65, CanQueueAfter: 40, State: action.PlungeAttackState}, nil

@@ -41,6 +41,18 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 	return c.Character.ActionReady(a, p)
 }
 
+// Keep the same script condition as the default kit. C1 makes Stride
+// available at entry, but only a second skill input should spend Radiance.
+func (c *char) Condition(fields []string) (any, error) {
+	if len(fields) == 1 && fields[0] == "radiance" {
+		if !c.StatusIsActive(lunarPhaseKey) {
+			return 0, nil
+		}
+		return c.phase, nil
+	}
+	return c.Character.Condition(fields)
+}
+
 func (c *char) Init() error {
 	c.initAscensions()
 	c.initConstellations()

@@ -385,7 +385,10 @@
   ],
   "starsealededict": [
     "edict",
-    "starsealed"
+    "starsealed",
+    "chernaya",
+    "mixingdianyu",
+    "秘星典谕"
   ],
   "summitshaper": [
     "summit"
@@ -499,5 +502,20 @@
   ],
   "xiphosmoonlight": [
     "xiphos"
+  ],
+  "blazinglionfang": [
+    "炎烈狮牙"
+  ],
+  "torrentsofspring": [
+    "春潮"
+  ],
+  "silverdawn": [
+    "银昼"
+  ],
+  "carpio": [
+    "长柄13518"
+  ],
+  "jiegui": [
+    "长柄13519"
   ]
 }

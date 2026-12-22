@@ -27,6 +27,15 @@ func init() {
 	chargeFrames[action.ActionSwap] = 59             // CA -> Swap
 }
 
+// Both the Charged Attack and Blazing Eye deal Charged Attack DMG.
+// Only the manually cast attack consumes seals and can trigger Blazing Eye.
+func (c *char) Snapshot(ai *info.AttackInfo) info.Snapshot {
+	if c.MinorRite && ai.AttackTag == attacks.AttackTagExtra {
+		ai.Mult *= 2.4
+	}
+	return c.Character.Snapshot(ai)
+}
+
 // Charge attack function - handles seal use
 func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	// check for seal stacks
@@ -50,6 +59,8 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		Mult:       charge[c.sealCount][c.TalentLvlAttack()],
 	}
 
+	seals, bonus := c.sealCount, c.chargedBonus
+	c.chargedBonus = false
 	// add windup if we're in idle or swap only
 	windup := 16
 	if c.Core.Player.CurrentState() == action.Idle || c.Core.Player.CurrentState() == action.SwapState {
@@ -57,13 +68,19 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	}
 	radius := chargeRadius[c.sealCount]
 	// TODO: Not sure of snapshot timing
-	c.Core.QueueAttack(
-		ai,
-		combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, radius),
-		chargeHitmark-windup,
-		chargeHitmark-windup,
-		c.makeA4CB(),
-	)
+	c.Core.Tasks.Add(func() {
+		snapshot := c.Snapshot(&ai)
+		if bonus {
+			snapshot.Stats[attributes.PyroP] += .2
+		}
+		if c.IsQixuan() && c.Base.Cons >= 6 {
+			snapshot.Stats[attributes.CR] += .05 * float64(seals)
+		}
+		c.Core.QueueAttackWithSnap(
+			ai, snapshot,
+			combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, radius),
+			0, c.makeA4CB())
+	}, chargeHitmark-windup)
 
 	c.Core.Log.NewEvent("yanfei charge attack consumed seals", glog.LogCharacterEvent, c.Index()).
 		Write("current_seals", c.sealCount)

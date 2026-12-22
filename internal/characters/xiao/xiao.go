@@ -14,14 +14,14 @@ import (
 // Xiao specific character implementation
 type char struct {
 	*tmpl.Character
-	qStarted int
-	a4stacks int
-	a4buff   []float64
-	c6Count  int
+	qStarted                                   int
+	feathers, bonusHits, hitReady, energyReady int
+	a4stacks                                   int
+	a4buff                                     []float64
+	c6Count                                    int
 }
 
 // Initializes character
-// TODO: C4 is not implemented - don't really care about def
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
 	c := char{}
 	c.Character = tmpl.NewWithWrapper(s, w)
@@ -46,6 +46,9 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 func (c *char) Init() error {
 	c.a4buff = make([]float64, attributes.EndStatType)
 	c.onExitField()
+	if c.IsQixuan() {
+		c.initQixuan()
+	}
 	if c.Base.Cons >= 2 {
 		c.c2()
 	}

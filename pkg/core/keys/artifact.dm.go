@@ -98,6 +98,8 @@ const (
 	ViridescentVenerer                            // viridescentvenerer
 	VourukashasGlow                               // vourukashasglow
 	WanderersTroupe                               // wandererstroupe
+	EpochalAdvent                                 // epochaladvent
+	EmpyreanSojourn                               // empyreansojourn
 	InvalidSet                                    // invalidset
 )
 
@@ -158,6 +160,8 @@ var _SetNames = [...]string{
 	"viridescentvenerer",
 	"vourukashasglow",
 	"wandererstroupe",
+	"epochaladvent",
+	"empyreansojourn",
 	"invalidset",
 }
 
@@ -218,5 +222,7 @@ var _SetValues = [...]Set{
 	ViridescentVenerer,
 	VourukashasGlow,
 	WanderersTroupe,
+	EpochalAdvent,
+	EmpyreanSojourn,
 	InvalidSet,
 }

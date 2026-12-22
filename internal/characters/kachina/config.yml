@@ -21,6 +21,9 @@ talents:
   - burst: 'burst(Skill DMG|{param1:F1P} DEF)'
 
 abilities:
+  - name: default
+    params:
+      slam_cost: Nightsoul cost per slam. Default 10 inferred from the prior six-slam timeline.
   - name: attack
   - name: charge
   - name: low_plunge
@@ -31,5 +34,6 @@ abilities:
       collision: 0 to omit plunge collision damage (default), 1 to include it.
   - name: skill
     params:
-      mount: 0 for off-field Turbo Twirly (default), 1 for mounted attacks.
+      mount: 1 to mount on the initial cast. Subsequent skill inputs toggle riding.
+      hold: 1 to summon and ride. Mounted normal attacks manually slam.
   - name: burst

@@ -3,6 +3,9 @@
 package assets
 
 var avatarMap = map[string]string{
+	"qingping":          "UI_AvatarIcon_Qingping",
+	"pingmo":            "UI_AvatarIcon_Pingmo",
+	"danica":            "UI_AvatarIcon_Danica",
 	"anastasya":         "UI_AvatarIcon_Anastasya",
 	"aetheranemo":       "UI_AvatarIcon_PlayerBoy",
 	"aethercryo":        "UI_AvatarIcon_PlayerBoy",

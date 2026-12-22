@@ -37,6 +37,16 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		Element:    attributes.Physical,
 		Durability: 25,
 	}
+	if c.MinorRite {
+		c.Core.Tasks.Add(func() {
+			for _, e := range c.Core.Combat.EnemiesWithinArea(combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 8), nil) {
+				if e.StatusExpiry(markKey) > c.Core.F {
+					e.DeleteStatus(markKey)
+					c.starSlash(e)
+				}
+			}
+		}, chargeHitmarks[0])
+	}
 	c2CB := c.makeC2CB()
 	for i, mult := range charge {
 		ai.Mult = mult[c.TalentLvlAttack()]

@@ -34,6 +34,10 @@ func (c *char) Init() error {
 	c.a4buff = make([]float64, attributes.EndStatType)
 	c.a4buff[attributes.CR] = 0.15
 	c.a4buff[attributes.ER] = 0.15
+	if c.IsQixuan() {
+		c.a4buff[attributes.EM] = 80
+		c.initQixuan()
+	}
 
 	if c.Base.Cons >= 4 {
 		c.c4buff = make([]float64, attributes.EndStatType)
@@ -43,6 +47,9 @@ func (c *char) Init() error {
 	if c.Base.Cons >= 6 {
 		c.c6buff = make([]float64, attributes.EndStatType)
 		c.c6buff[attributes.ElectroP] = 0.06
+		if c.IsQixuan() {
+			c.c6buff[attributes.CD] = .06
+		}
 	}
 	return nil
 }
@@ -57,6 +64,9 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 
 func (c *char) ActionStam(a action.Action, p map[string]int) float64 {
 	if a == action.ActionCharge {
+		if c.IsQixuan() {
+			return 20
+		}
 		return 25
 	}
 	return c.Character.ActionStam(a, p)

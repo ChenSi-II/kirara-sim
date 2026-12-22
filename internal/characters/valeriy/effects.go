@@ -76,6 +76,9 @@ func (c *char) initEffects() {
 	}
 }
 func (c *char) c6Hit(a info.AttackCB) {
+	if c.Base.Cons < 6 {
+		return
+	}
 	if e, ok := a.Target.(*enemy.Enemy); ok {
 		e.AddStatus("valeriy-c6-mark", 420, true)
 	}

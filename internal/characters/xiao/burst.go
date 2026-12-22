@@ -30,6 +30,8 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	// TODO: No indication of that in library though
 	c.AddStatus(burstBuffKey, 900+burstStart, true)
 	c.qStarted = c.Core.F
+	c.bonusHits = 0
+	c.gainFeather()
 	c.a1()
 
 	// HP Drain - removes HP every 1 second tick after burst is activated

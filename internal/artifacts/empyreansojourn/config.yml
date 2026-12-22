@@ -1,0 +1,7 @@
+use: pipeline
+kind: artifact
+name: empyreansojourn
+override:
+  id: 15050
+shortcuts:
+  - 遥天奉翠华引

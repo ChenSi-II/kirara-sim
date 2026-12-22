@@ -1,0 +1,191 @@
+/* Three-tier experiments, compact enough for a phone. */
+#main:has(#gvPulse) #heartbeat{display:none}
+#gvPulse{min-width:0;font-variant-numeric:tabular-nums}
+#gvPulse .livehead small{margin-left:auto;color:#bce2d9;font-size:12px}
+#gvPulse .livefoot.hasJobs{justify-content:space-between;height:auto;min-width:0}
+#gvPulse .livefoot>span:last-child{flex:none}
+#gvPulse .livefoot>span:first-child{white-space:normal}
+@media(max-width:610px){
+ #gvPulse .livehead small{display:none}
+ #gvPulse .livework{flex-wrap:wrap}
+ #gvPulse .livefoot{font-size:11px}
+}
+#scout:has(#goldLine[aria-expanded=true]){display:flex;flex-direction:column;scroll-margin-top:78px}
+#scout #goldLine[aria-expanded=true]{order:-2;background:#0c514c;color:#fff;padding-block:16px 11px}
+#scout #goldLine[aria-expanded=true] small{color:#cdece2}
+#goldLine[aria-expanded=true] .gvMark{color:#ffdf9b}
+#goldLine[aria-expanded=true] .gvMark b{background:#28675e}
+#goldLine[aria-expanded=true] progress{accent-color:#f5c576}
+.gvOpen:before{content:"查看 ›"}
+[aria-expanded=true]>.gvOpen:before{content:"收起 ⌃"}
+#scout:has(#goldLine[aria-expanded=true]) #scBody{order:-1;border-bottom:1px solid #d7e8e4}
+.gvJump{background:#fffaeb;color:#845115;border-color:#f7e5bc}
+#gvRoot{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#gvRoot details>summary{cursor:pointer}
+#gvRoot button{min-height:42px;cursor:pointer}
+#gvRoot button:disabled{cursor:default;background:#f7f9f9;color:#96aaa6}
+#gvRoot button:focus-visible,#gvRoot select:focus-visible,#gvRoot input:focus-visible{outline:3px solid #e1aa4a;outline-offset:2px}
+#gvRoot button[aria-pressed=true] small,#gvRoot button:not(:disabled):hover small{color:inherit}
+#gvRoot .gvNeg{color:#ad472c}
+#gvRoot .gvPos{color:#08685c}
+#gvRoot button[aria-pressed=true] .gvNeg,#gvRoot button[aria-pressed=true] .gvPos,#gvRoot button:hover .gvNeg,#gvRoot button:hover .gvPos{color:inherit}
+#gvBrowser,#gvFloor,#gvSwap,#gvFloor .gvTitle,#gvSwap .gvTitle{scroll-margin-top:82px}
+#gvRoot #gvFloorOrigin,#gvRoot #gvSwapOrigin{display:block;font-size:16px;width:100%;min-width:0;min-height:44px;margin:6px 0 10px}
+#gvFloor label,#gvSwap label{font-size:13px;font-weight:700;color:var(--deep)}
+#gvRoot #gvSwap .gvSwapPick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+#gvRoot #gvSwap [data-swap-view]{display:block;text-align:center;font-size:13px;padding:10px 7px;width:100%}
+#gvRoot #gvSwap [data-swap-view] small{line-height:1.5;font-size:12px}
+#gvRoot #gvSwap [data-swap-view] strong{white-space:nowrap;font-size:19px;line-height:1.25;display:block;padding:4px 0}
+#gvRoot #gvSwap [data-swap-view] span{display:block}
+#gvSwap .gvRecommend small{line-height:1.6}
+#gvFloor .gvTitle,#gvSwap .gvTitle{margin-top:18px}
+#gvRoot .gvFloorWinners,#gvRoot .gvFeeGrid{display:grid;gap:6px;margin:12px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#gvRoot .gvFloorWinners button,#gvRoot .gvFeeGrid button{display:block;text-align:center;padding:11px 2px;font-size:13px}
+#gvRoot .gvFloorWinners button strong{display:block;font-size:20px;margin:5px 0}
+#gvRoot .gvFloorWinners button span{display:block;font-size:13px}
+#gvRoot .gvFeeGrid{grid-template-columns:repeat(var(--fees),minmax(0,1fr))}
+#gvRoot .gvFeeGrid button strong{display:block;white-space:nowrap;margin:4px 0;font-size:clamp(12px,3.3vw,18px)}
+#gvRoot .gvFeeGrid button span{display:block;font-size:12px}
+#gvRoot #gvFloor .gvChoices{display:flex;flex-wrap:wrap}
+#gvRoot #gvFloor .gvChoices button{flex:1;padding:6px 3px;min-width:60px;font-size:13px}
+@media(max-width:460px){#gvRoot .gvFeeGrid{gap:3px}#gvRoot .gvFeeGrid button{padding:8px 1px;font-size:12px}#gvRoot .gvFeeGrid button span{font-size:11px}}
+@media(max-width:360px){#gvRoot .gvFeeGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#gvFloor .gvTitle a,#gvSwap .gvTitle a{color:var(--deep);text-decoration:underline;font-size:14px}
+#gvFloorGear .gvGear,#gvSwapGear .gvGear{margin-top:10px}
+@media(min-width:880px){#gvRoot #gvSwap .gvSwapPick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#gvLeaders:not(:empty){margin:8px 0 12px}
+#gvLeaders>.gvTitle{margin:0;font-size:14px;gap:2px}
+#gvRoot #gvLeaders [data-gv-rank]{border:none;background:none;font-size:13px;padding:2px;color:var(--deep)}
+#gvLeaders>small{margin-top:6px;line-height:1.45}
+#gvRoot .gvLeaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#gvRoot .gvLeaders button{padding:9px 3px 11px;border-radius:13px;border:1px solid #dbeae6;background:#f1f8f6;color:#135d54;display:flex;align-items:center;flex-direction:column;min-width:0}
+#gvRoot .gvLeaders button:nth-child(2){background:linear-gradient(146deg,#12695f,#093e3c);color:#fff;border-color:#105751}
+#gvRoot .gvLeaders button:nth-child(2) small{color:#ffdb8f}
+#gvRoot .gvLeaders button:hover{box-shadow:inset 0 0 0 2px #e7b054}
+#gvRoot .gvLeaders strong{font-size:clamp(15px,4.8vw,23px);line-height:1.5;margin:1px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#gvRoot .gvLeaders small{margin:0;font-size:12px;line-height:1.25;font-weight:700}
+#gvRoot .gvLeaders span{display:block;font-size:13px;font-weight:500;line-height:1.45;text-wrap:balance}
+@media(max-width:370px){#gvRoot .gvLeaders{gap:4px}#gvRoot .gvLeaders span{font-size:12px}}
+#gvRoot .gvInvTools{display:grid;align-items:center;gap:6px;grid-template-columns:minmax(0,1fr) minmax(105px,32%);margin:10px 0}
+#gvRoot .gvInvTools>*{font-size:16px;min-width:0;min-height:44px;width:100%;padding-inline:7px}
+#gvRoot #gvInvFilter{font-size:14px}
+#gvInvCount{font-size:15px}
+#gvInvList>div,#gvRoot #gvInvList>button{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:10px;text-align:left;width:100%;font-size:14px;padding:11px 2px;border:0;border-top:1px solid #daeae6;border-radius:0;background:#fff;color:#315a56}
+#gvRoot #gvInvList>button{color:#0b6658}
+#gvRoot #gvInvList>button:hover{background:#edf8f5;color:#105748}
+#gvInvList>*>span:last-child{text-align:right}
+#gvRoot #gvInvMore{display:block;width:100%;margin-top:10px}
+#gvInvList small{margin-top:3px}
+@media(min-width:960px){#gvInvList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+#gvRoot .gvCohorts{margin:12px 0 8px}
+#gvRoot .gvCohorts button{display:block;min-height:62px;font-size:15px;padding:6px 3px}
+#gvRoot .gvCohorts small{display:block;line-height:1.4;margin-top:3px;font-size:12px;text-wrap:balance;white-space:normal}
+#gvRoot .gvCohorts button[aria-pressed=true] small{color:#d3f3eb}
+#gvRoot .gvTrail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;max-width:720px;text-align:center;margin:18px 0}
+.gvTrail li{padding:8px 0;color:#59736e;background:#f3f7f6;font-size:12px;border-right:2px solid white}
+.gvTrail li:first-child{color:#fff;background:#116359;border-radius:9px 0 0 9px}
+.gvTrail li:last-child{border-radius:0 9px 9px 0}
+.gvActive{padding:12px 16px;margin:14px 0;border-radius:12px;background:#edf7f3;color:var(--deep)}
+.gvActive>div,.gvTitle,.gvRecommend>div,#gvRoot .gvSince button,.gvControls{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gvActive>div{font-size:13px}
+.gvActive>div+div{margin-top:8px}
+.gvActive>div:first-child b:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#16926c;margin:0 7px 1px 0}
+#gvRoot .gvSince button{width:100%;border-radius:0;border:0;border-top:1px solid #d9eae5;text-align:left;padding:9px 5px}
+#gvRoot .gvSince strong{font-size:13px}
+#gvRoot .gvSince .gvTiers{display:grid;gap:5px;padding:0}
+#gvRoot .gvSince .gvTiers button{display:block;text-align:center;padding:6px 1px;border:1px solid #d9eae5;border-radius:7px}
+#gvRoot .gvSince>button[data-gv-key]{display:grid;grid-template-columns:minmax(0,1fr) auto;background:transparent;color:#194b48;font-size:14px}
+#gvRoot .gvSince>button[data-gv-key]:hover{background:#dff1eb;color:#183f3e}
+#gvRoot .gvSince>button>span+span{text-align:right}
+#gvRoot .gvSince button[data-gv-longer]{justify-content:center}
+#gvRoot .gvSince small{margin-top:3px;line-height:1.5}
+#gvRoot .gvSince>[data-gv-key] small{font-size:11px}
+@media(max-width:359px){
+  #gvRoot .gvSince{padding-inline:7px}
+  #gvRoot .gvSince>button[data-gv-key]{padding-inline:2px;gap:4px;font-size:13px}
+  #gvRoot .gvSince strong{font-size:12px}
+}
+.gvTitle{font-size:17px;margin:16px 0 8px}
+#gvCount{font-size:12px;color:#587373}
+#gvRoot .gvJoin{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin-top:10px}
+#gvRoot .gvJoin button{font-size:13px;padding:8px 12px}
+#gvRoot .gvJoin small{flex:1;min-width:100px;line-height:1.5;font-size:12px}
+.gvSlices,.gvAlts,.gvChart,.gvTiers,.gvChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gvSlices,.gvAlts,.gvChart,.gvChoices,.gvControls,#gvFind{margin:12px 0}
+#gvRoot .gvSlices button,#gvRoot .gvTiers button,#gvRoot .gvChoices button,#gvRoot .gvAlts button{font-size:14px;padding:8px 5px}
+#gvRoot button[aria-pressed=true]{background:#105d55;border-color:#105d55}
+.gvControls{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,35%)}
+#gvRoot .gvControls select,#gvRoot #gvFind,#gvRoot #gvPurchaseSelect{width:100%;min-width:0;min-height:44px;font-size:14px;text-overflow:ellipsis}
+#gvRoot #gvRows button{display:grid;width:100%;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;padding:14px 4px;border:0;border-top:1px solid #dceae6;border-radius:0;font-size:15px;color:#163e40}
+#gvRoot #gvRows button:hover{background:#f0faf6}
+#gvRows .gvNum{font-size:12px;color:#5f7572;text-align:center}
+#gvRows button>span:last-child{text-align:right}
+#gvRows strong{font-size:19px;color:#0d665b}
+#gvRows small{margin-top:3px}
+#gvRoot #gvMore{display:block;width:100%;margin-top:10px}
+#gvRoot .gvSlices button,#gvRoot .gvAlts button,#gvRoot .gvChart button{display:block;white-space:nowrap}
+#gvRoot .gvSlices small,#gvRoot .gvAlts small{margin-top:2px}
+#gvRoot .gvChart button{text-align:left;font-weight:550;color:#79521f;background:#fffdf9;border-color:#e8e8d9;min-height:92px}
+#gvRoot .gvChart button[aria-pressed=true],#gvRoot .gvChart button:hover{background:#155e55;border-color:#155e55;color:#fff}
+.gvChart b{display:block;font-size:22px;letter-spacing:-.6px;padding-block:3px}
+.gvChart i{display:block;height:4px;background:linear-gradient(to right,#e2b164 var(--score),#dfd7bc40 var(--score));border-radius:2px;margin:5px 0}
+#gvRoot .gvChart small{font-size:12px}
+#gvRoot button[aria-pressed=false]:not(:disabled):hover{background:#e7f5ef;color:#154c47;border-color:#7abbac}
+#gvRoot #gvSlates details>small+small{margin-top:10px}
+#gvRoot .gvChoices.gvModes{grid-template-columns:repeat(auto-fit,minmax(28%,1fr))}
+#gvRoot .gvModes button{font-size:13px;padding:7px 2px}
+#gvRoot .gvPathIntro button,#gvRoot .gvPathMatrix button,#gvRoot .gvPathIntro>div,#gvRoot .gvPathMatrix>div{
+ display:grid;align-items:center;grid-template-columns:1.3fr 1fr 1fr;text-align:right;width:100%;border:0;border-bottom:1px solid #dfece9;gap:5px;border-radius:0;padding:11px 4px;font-size:14px}
+#gvRoot .gvPathIntro button b,#gvRoot .gvPathMatrix button b{text-align:left}
+@media(max-width:395px){#gvRoot .gvModes button{font-size:12px}#gvRoot .gvPathIntro button,#gvRoot .gvPathMatrix button,#gvRoot .gvPathIntro>div,#gvRoot .gvPathMatrix>div{font-size:12px}}
+.gvGear{margin-top:12px}
+.gvGear>b{display:block;color:#845316;background:#fff9eb;border-radius:10px;padding:12px;font-size:14px}
+#gvRoot .gvChoices,#gvRoot .gvSlices.gvTwo{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gvRoot .gvChoices.gvThree{grid-template-columns:repeat(3,minmax(0,1fr))}
+#gvRoot .gvChoices.gvThree button{font-size:14px;padding:8px 2px}
+#gvRoot .gvChoices.gvThree small{font-size:11px}
+#gvRoot .gvMotionDiff small{font-size:11px}
+@media(max-width:370px){#gvRoot .gvChoices.gvThree button{font-size:13px}}
+.gvRecommend{padding:14px 16px;background:#eef8f3;border-radius:12px;margin:14px 0}
+.gvRecommend>div{margin:6px 0;font-size:16px}
+.gvRecommend>div>strong{font-size:19px;color:var(--deep)}
+.gvMatch,.gvCompare,.gvRounds{padding:5px 0 8px}
+.gvMatch>div,.gvRounds>div,#gvRoot .gvCompare>button{display:grid;align-items:center;gap:6px;grid-template-columns:1.3fr 1fr 1fr;text-align:right;width:100%;border:0;border-bottom:1px solid #deede8;border-radius:0;padding:10px 6px;font-size:14px}
+.gvRounds>div{grid-template-columns:.6fr repeat(3,1fr)}
+.gvRounds>div>*:first-child,.gvMatch>div>*:first-child,.gvCompare>button>:first-child{text-align:left}
+#gvRoot .gvPurchase label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+#gvRoot .gvScript{display:block;width:100%;min-height:140px;box-sizing:border-box;white-space:pre;resize:vertical;overflow:auto;border:1px solid #cee4dc;border-radius:10px;color:#2c5351;background:#f9fcfb;line-height:1.5;padding:10px;margin:12px 0}
+@media(min-width:960px){
+  #gvRows{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  #gvRoot .gvChart button{padding-inline:20px}
+  #gvRoot .gvChart b{font-size:26px}
+  .gvControls{grid-template-columns:minmax(220px,45%) minmax(140px,35%)}
+}
+@media(max-width:600px){
+  #scout:has(#goldLine[aria-expanded=true]) #scBody{padding:14px}
+  #gvRoot input,#gvRoot select{font-size:16px}
+  #gvRoot #gvFind,#gvRoot #gvPurchaseSelect{font-size:16px}
+  .gvTitle b{font-size:16px}
+  #gvRoot #gvRows button{font-size:14px;gap:7px;grid-template-columns:18px minmax(0,1fr) auto}
+  #gvRows strong{font-size:17px}
+  #gvRoot .gvChart button{padding:8px}
+  #gvRoot .gvChart b{font-size:19px}
+  #gvRoot .gvTiers{gap:4px}
+  #gvRoot .gvTiers button{padding:6px 1px}
+  #gvRoot .gvControls select{padding-inline:6px;font-size:13px}
+  #gvRoot .gvTrail li{font-size:11px}
+  #gvRoot .gvCompare>button,.gvRounds>div,.gvMatch>div{font-size:13px;padding-inline:4px}
+}
+@media(max-width:355px){
+  #scout:has(#goldLine[aria-expanded=true]) #scBody{padding-inline:10px}
+  .gvControls{grid-template-columns:minmax(0,1fr) 118px;gap:5px}
+  #gvRoot .gvChart b{font-size:16px}
+  #gvRoot .gvChart button{padding:7px}
+  #gvRoot .gvAlts button,#gvRoot .gvSlices button,#gvRoot .gvChoices button,#gvRoot .gvTiers button{font-size:13px}
+  #gvRoot .gvSlices small{font-size:11px}
+  #gvRoot .gvCompare>button,.gvRounds>div,.gvMatch>div{font-size:12px;padding-inline:2px}
+  #gvRoot .gvRecommend{padding:10px}
+  #gvRoot #gvRows button{grid-template-columns:16px minmax(0,1fr) auto;gap:4px}
+  #gvRoot #gvRows strong{font-size:15px}
+}

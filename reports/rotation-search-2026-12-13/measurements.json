@@ -1,0 +1,2442 @@
+{
+  "binarySha256": "642d6a28958883b9471f68e79c4a8b77048dcab4ada7698c923ead874c14cab0",
+  "screen": 16,
+  "select": 120,
+  "verify": 600,
+  "runs": [
+    {
+      "team": [
+        "neuvillette",
+        "furina",
+        "fischl",
+        "jean"
+      ],
+      "seed": 20261206,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 42969.07297466828
+          }
+        ],
+        "rotation": "furina-fischl-jean-neuvillette/E-charge-Q/EQ/refresh-oz/EQ",
+        "means": [
+          42342.65808238669,
+          43415.85622283927
+        ],
+        "sd": [
+          610.8768497633241,
+          350.32177036423934
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 42879.257152612976,
+        "configSha256": "711afec4686b95a618411f78d8b9f7b9185e6215781f976b80f96d959775ac75"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 42969.07297466828
+          }
+        ],
+        "rotation": "furina-fischl-jean-neuvillette/E-charge-Q/EQ/refresh-oz/EQ",
+        "means": [
+          42342.65808238669,
+          43415.85622283927
+        ],
+        "sd": [
+          610.8768497633241,
+          350.32177036423934
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 42879.257152612976,
+        "configSha256": "711afec4686b95a618411f78d8b9f7b9185e6215781f976b80f96d959775ac75"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 42969.07297466828
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 45443.410531887785
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 45443.410531887785
+          }
+        ],
+        "rotation": "neuvillette-E-furina-fischl-jean-neuvillette/E-charge-Q/EQ/refresh-oz/EQ",
+        "means": [
+          46190.90151627136,
+          44839.04036984619
+        ],
+        "sd": [
+          474.68760753679965,
+          487.0852020783967
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 45514.970943058775,
+        "configSha256": "49e109f4e703a611ea51dfe78d587f9c83397d86805c5add6a04908c05c6b8ba"
+      }
+    },
+    {
+      "team": [
+        "neuvillette",
+        "furina",
+        "fischl",
+        "jean"
+      ],
+      "seed": 20261207,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 42802.60333422197
+          }
+        ],
+        "rotation": "furina-fischl-jean-neuvillette/E-charge-Q/EQ/refresh-oz/EQ",
+        "means": [
+          42325.75140891345,
+          43454.95834450656
+        ],
+        "sd": [
+          594.2936274741949,
+          388.9521938731744
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 42890.35487671,
+        "configSha256": "711afec4686b95a618411f78d8b9f7b9185e6215781f976b80f96d959775ac75"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 42802.60333422197
+          }
+        ],
+        "rotation": "furina-fischl-jean-neuvillette/E-charge-Q/EQ/refresh-oz/EQ",
+        "means": [
+          42325.75140891345,
+          43454.95834450656
+        ],
+        "sd": [
+          594.2936274741949,
+          388.9521938731744
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 42890.35487671,
+        "configSha256": "711afec4686b95a618411f78d8b9f7b9185e6215781f976b80f96d959775ac75"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 42802.60333422197
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 45400.11232939453
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 45400.11232939453
+          }
+        ],
+        "rotation": "neuvillette-E-furina-fischl-jean-neuvillette/E-charge-Q/EQ/refresh-oz/EQ",
+        "means": [
+          46186.933251260685,
+          44791.846781059336
+        ],
+        "sd": [
+          452.63548061920073,
+          460.42425554679727
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 45489.39001616001,
+        "configSha256": "49e109f4e703a611ea51dfe78d587f9c83397d86805c5add6a04908c05c6b8ba"
+      }
+    },
+    {
+      "team": [
+        "neuvillette",
+        "furina",
+        "fischl",
+        "jean"
+      ],
+      "seed": 20261208,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 42834.99773208531
+          }
+        ],
+        "rotation": "furina-fischl-jean-neuvillette/E-charge-Q/EQ/refresh-oz/EQ",
+        "means": [
+          42286.36767186058,
+          43445.85221457073
+        ],
+        "sd": [
+          570.1024331500925,
+          362.8477758963513
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 42866.109943215655,
+        "configSha256": "711afec4686b95a618411f78d8b9f7b9185e6215781f976b80f96d959775ac75"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 42834.99773208531
+          }
+        ],
+        "rotation": "furina-fischl-jean-neuvillette/E-charge-Q/EQ/refresh-oz/EQ",
+        "means": [
+          42286.36767186058,
+          43445.85221457073
+        ],
+        "sd": [
+          570.1024331500925,
+          362.8477758963513
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 42866.109943215655,
+        "configSha256": "711afec4686b95a618411f78d8b9f7b9185e6215781f976b80f96d959775ac75"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 42834.99773208531
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 45736.11256163096
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 45736.11256163096
+          }
+        ],
+        "rotation": "neuvillette-E-furina-fischl-jean-neuvillette/E-charge-Q/EQ/refresh-oz/EQ",
+        "means": [
+          46212.619485061216,
+          44815.71262343703
+        ],
+        "sd": [
+          469.3695820683101,
+          487.8043941239366
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 45514.16605424912,
+        "configSha256": "49e109f4e703a611ea51dfe78d587f9c83397d86805c5add6a04908c05c6b8ba"
+      }
+    },
+    {
+      "team": [
+        "flins",
+        "ineffa",
+        "columbina",
+        "sucrose"
+      ],
+      "seed": 20261206,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 139937.01682081982
+          }
+        ],
+        "rotation": "swirl-burst/spearstorm/EQ/EQ/E",
+        "means": [
+          139195.16731865425,
+          139981.63046860477
+        ],
+        "sd": [
+          3788.2972749990654,
+          3041.785107348597
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 139588.3988936295,
+        "configSha256": "0455d353985cb7727dffa574a15696591a1ee55badbf3a7fb00518822e8cdf72"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 139937.01682081982
+          }
+        ],
+        "rotation": "swirl-burst/spearstorm/EQ/EQ/E",
+        "means": [
+          139195.16731865425,
+          139981.63046860477
+        ],
+        "sd": [
+          3788.2972749990654,
+          3041.785107348597
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 139588.3988936295,
+        "configSha256": "0455d353985cb7727dffa574a15696591a1ee55badbf3a7fb00518822e8cdf72"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 139937.01682081982
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 139937.01682081982
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 139937.01682081982
+          }
+        ],
+        "rotation": "swirl-burst/spearstorm/EQ/EQ/E",
+        "means": [
+          139195.16731865425,
+          139981.63046860477
+        ],
+        "sd": [
+          3788.2972749990654,
+          3041.785107348597
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 139588.3988936295,
+        "configSha256": "0455d353985cb7727dffa574a15696591a1ee55badbf3a7fb00518822e8cdf72"
+      }
+    },
+    {
+      "team": [
+        "flins",
+        "ineffa",
+        "columbina",
+        "sucrose"
+      ],
+      "seed": 20261207,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 139363.06288867723
+          }
+        ],
+        "rotation": "swirl-burst/spearstorm/EQ/EQ/E",
+        "means": [
+          139133.0662568144,
+          139816.1048699908
+        ],
+        "sd": [
+          3811.0417801553335,
+          2965.832234280378
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 139474.58556340262,
+        "configSha256": "0455d353985cb7727dffa574a15696591a1ee55badbf3a7fb00518822e8cdf72"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 139363.06288867723
+          }
+        ],
+        "rotation": "swirl-burst/spearstorm/EQ/EQ/E",
+        "means": [
+          139133.0662568144,
+          139816.1048699908
+        ],
+        "sd": [
+          3811.0417801553335,
+          2965.832234280378
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 139474.58556340262,
+        "configSha256": "0455d353985cb7727dffa574a15696591a1ee55badbf3a7fb00518822e8cdf72"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 139363.06288867723
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 139363.06288867723
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 139363.06288867723
+          }
+        ],
+        "rotation": "swirl-burst/spearstorm/EQ/EQ/E",
+        "means": [
+          139133.0662568144,
+          139816.1048699908
+        ],
+        "sd": [
+          3811.0417801553335,
+          2965.832234280378
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 139474.58556340262,
+        "configSha256": "0455d353985cb7727dffa574a15696591a1ee55badbf3a7fb00518822e8cdf72"
+      }
+    },
+    {
+      "team": [
+        "flins",
+        "ineffa",
+        "columbina",
+        "sucrose"
+      ],
+      "seed": 20261208,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 138742.1651568191
+          }
+        ],
+        "rotation": "swirl-burst/spearstorm/EQ/EQ/E",
+        "means": [
+          139170.46599377575,
+          139565.82668648937
+        ],
+        "sd": [
+          3707.4367083506495,
+          3083.3870336984373
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 139368.14634013257,
+        "configSha256": "0455d353985cb7727dffa574a15696591a1ee55badbf3a7fb00518822e8cdf72"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 138742.1651568191
+          }
+        ],
+        "rotation": "swirl-burst/spearstorm/EQ/EQ/E",
+        "means": [
+          139170.46599377575,
+          139565.82668648937
+        ],
+        "sd": [
+          3707.4367083506495,
+          3083.3870336984373
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 139368.14634013257,
+        "configSha256": "0455d353985cb7727dffa574a15696591a1ee55badbf3a7fb00518822e8cdf72"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 138742.1651568191
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 138742.1651568191
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 138742.1651568191
+          }
+        ],
+        "rotation": "swirl-burst/spearstorm/EQ/EQ/E",
+        "means": [
+          139170.46599377575,
+          139565.82668648937
+        ],
+        "sd": [
+          3707.4367083506495,
+          3083.3870336984373
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 139368.14634013257,
+        "configSha256": "0455d353985cb7727dffa574a15696591a1ee55badbf3a7fb00518822e8cdf72"
+      }
+    },
+    {
+      "team": [
+        "hutao",
+        "xingqiu",
+        "yelan",
+        "zhongli"
+      ],
+      "seed": 20261206,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 53326.95978540361
+          }
+        ],
+        "rotation": "xingqiu-yelan-zhongli-hutao/N2C-jump/QE/EQ/hold-Q",
+        "means": [
+          53168.61692977091,
+          53376.807520365386
+        ],
+        "sd": [
+          1442.4979468462316,
+          1238.5845544514584
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 53272.71222506815,
+        "configSha256": "b2ebdd862ca929c4570d9e2fced33b5b89828d45b08174eb3564d5204cb0bb8d"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 55618.22763424821
+          }
+        ],
+        "rotation": "xingqiu-yelan-zhongli-hutao/N2C-jump/EQ-wave/EQ-wave/hold-Q-wave",
+        "means": [
+          55073.50680156976,
+          56159.54951130929
+        ],
+        "sd": [
+          1333.567179852346,
+          983.1726008335079
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 55616.528156439526,
+        "configSha256": "c633b06276e42e0539fba99050b5f723d2b3e2b379f10277eaa3dc3f63dd740b"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 55618.22763424821
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 56899.30270300993
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 56899.30270300993
+          }
+        ],
+        "rotation": "yelan-zhongli-xingqiu-hutao/N2C-jump/EQ-wave/EQ-wave/hold-Q-wave",
+        "means": [
+          56243.70264218663,
+          56024.7157626884
+        ],
+        "sd": [
+          1662.5713969175488,
+          1180.275200435986
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 56134.209202437516,
+        "configSha256": "adf52b2a0cfd719dc910ebcbe88be0d31da99ea5cbb6970824bd8de0507a728e"
+      }
+    },
+    {
+      "team": [
+        "hutao",
+        "xingqiu",
+        "yelan",
+        "zhongli"
+      ],
+      "seed": 20261207,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 53356.40244878718
+          }
+        ],
+        "rotation": "xingqiu-yelan-zhongli-hutao/N2C-jump/QE/EQ/hold-Q",
+        "means": [
+          53178.21287584032,
+          53573.01708303179
+        ],
+        "sd": [
+          1515.7752242479253,
+          1229.7159948148746
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 53375.61497943605,
+        "configSha256": "b2ebdd862ca929c4570d9e2fced33b5b89828d45b08174eb3564d5204cb0bb8d"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 55419.79094302152
+          }
+        ],
+        "rotation": "xingqiu-yelan-zhongli-hutao/N2C-jump/EQ-wave/EQ-wave/hold-Q-wave",
+        "means": [
+          55067.87325082957,
+          56097.50691825727
+        ],
+        "sd": [
+          1346.9285959879567,
+          1008.7423265747694
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 55582.69008454342,
+        "configSha256": "c633b06276e42e0539fba99050b5f723d2b3e2b379f10277eaa3dc3f63dd740b"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 55419.79094302152
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 56256.58249492929
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 59001.95942972678
+          }
+        ],
+        "rotation": "xingqiu-yelan-zhongli-hutao/N2C-jump/EQ-wave/EQ-wave/hold",
+        "means": [
+          60139.92701261977,
+          58042.81262693086
+        ],
+        "sd": [
+          1968.6914528443579,
+          1051.614187659145
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 59091.36981977532,
+        "configSha256": "ee4d824b3b685cc0dc5fe7f0a8738dca5e3be0cba5204c85344c607d8d915c32"
+      }
+    },
+    {
+      "team": [
+        "hutao",
+        "xingqiu",
+        "yelan",
+        "zhongli"
+      ],
+      "seed": 20261208,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 53484.76117580013
+          }
+        ],
+        "rotation": "xingqiu-yelan-zhongli-hutao/N2C-jump/QE/EQ/hold-Q",
+        "means": [
+          53228.87436510169,
+          53464.54288178413
+        ],
+        "sd": [
+          1453.855204639824,
+          1217.9110244395192
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 53346.708623442915,
+        "configSha256": "b2ebdd862ca929c4570d9e2fced33b5b89828d45b08174eb3564d5204cb0bb8d"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 55477.633565890545
+          }
+        ],
+        "rotation": "xingqiu-yelan-zhongli-hutao/N2C-jump/EQ-wave/EQ-wave/hold-Q-wave",
+        "means": [
+          55059.61585588676,
+          56149.30999630415
+        ],
+        "sd": [
+          1297.3299610527702,
+          991.5539044446987
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 55604.46292609545,
+        "configSha256": "c633b06276e42e0539fba99050b5f723d2b3e2b379f10277eaa3dc3f63dd740b"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 55477.633565890545
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 56134.80381832567
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 56944.586773538176
+          }
+        ],
+        "rotation": "xingqiu-yelan-zhongli-hutao/N2C-dash/EQ/EQ-wave/hold-Q-wave",
+        "means": [
+          56832.81711931813,
+          56926.799899174526
+        ],
+        "sd": [
+          1617.7679177493274,
+          1097.7915900223297
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 56879.80850924633,
+        "configSha256": "6509a0cfa1523ce63413b31783e247555236583eacdc84b7c69a4e0ee0e9d8d8"
+      }
+    },
+    {
+      "team": [
+        "raidenshogun",
+        "xingqiu",
+        "bennett",
+        "xiangling"
+      ],
+      "seed": 20261206,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 42001.007041677134
+          }
+        ],
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-combo/EQ/EQ/field",
+        "means": [
+          41943.51138931539,
+          41718.11386669104
+        ],
+        "sd": [
+          1128.5003071471804,
+          1014.2733909561532
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 41830.812628003216,
+        "configSha256": "9aa09374d582c8f669a09e2fa9cd8d4860d95bb4d6105846bf1087b216091e1e"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 46632.288407675995
+          }
+        ],
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-combo/EQ-wave/EQ-wave/EQ-wave",
+        "means": [
+          46388.58154272786,
+          46904.18405051097
+        ],
+        "sd": [
+          1338.807980509372,
+          1095.0661082698566
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 46646.382796619415,
+        "configSha256": "2506dce253b7a4ab29fb3b6eece2542d013d3190896d5babcad774db879aa9e9"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 46632.288407675995
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 49931.921343395705
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 49931.921343395705
+          }
+        ],
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "means": [
+          49676.85149090592,
+          50416.6241702458
+        ],
+        "sd": [
+          1788.904764310356,
+          1430.3550910020592
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 50046.73783057586,
+        "configSha256": "1c3fb533815306f427ea86b8d94bc7c40d9bcfd0d9526cb75e2cf3837bc8920f"
+      }
+    },
+    {
+      "team": [
+        "raidenshogun",
+        "xingqiu",
+        "bennett",
+        "xiangling"
+      ],
+      "seed": 20261207,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 42050.518480577164
+          }
+        ],
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-combo/EQ/field/EQ",
+        "means": [
+          42097.59801142756,
+          42151.24129702862
+        ],
+        "sd": [
+          1044.5073203196264,
+          741.7204681225307
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 42124.419654228084,
+        "configSha256": "5d5898fbd50b82373ce27f4271b17831d0ad397340e06cbc5b48bd585cb4e6b6"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 46859.55155795088
+          }
+        ],
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-combo/EQ-wave/EQ-wave/EQ-wave",
+        "means": [
+          46413.751211140465,
+          46828.81189686735
+        ],
+        "sd": [
+          1291.8487720734374,
+          1143.614703719237
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 46621.28155400391,
+        "configSha256": "2506dce253b7a4ab29fb3b6eece2542d013d3190896d5babcad774db879aa9e9"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 46859.55155795088
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 49820.55340579708
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 50091.260097661565
+          }
+        ],
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "means": [
+          49661.35904944927,
+          50515.9739768709
+        ],
+        "sd": [
+          1787.0545750473882,
+          1461.0651174079073
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 50088.66651316008,
+        "configSha256": "1c3fb533815306f427ea86b8d94bc7c40d9bcfd0d9526cb75e2cf3837bc8920f"
+      }
+    },
+    {
+      "team": [
+        "raidenshogun",
+        "xingqiu",
+        "bennett",
+        "xiangling"
+      ],
+      "seed": 20261208,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 42142.63588433119
+          }
+        ],
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-combo/EQ/field/EQ",
+        "means": [
+          41972.961566717255,
+          42140.762932898186
+        ],
+        "sd": [
+          1093.2891003043005,
+          781.4310146962277
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 42056.86224980772,
+        "configSha256": "5d5898fbd50b82373ce27f4271b17831d0ad397340e06cbc5b48bd585cb4e6b6"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 46622.379096359386
+          }
+        ],
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-combo/EQ-wave/EQ-wave/EQ-wave",
+        "means": [
+          46432.141576343965,
+          46850.14090610717
+        ],
+        "sd": [
+          1402.5592155477932,
+          1052.1847570683822
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 46641.14124122557,
+        "configSha256": "2506dce253b7a4ab29fb3b6eece2542d013d3190896d5babcad774db879aa9e9"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 46622.379096359386
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 49881.0233913954
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 49881.0233913954
+          }
+        ],
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "means": [
+          49667.429961438815,
+          50531.13811199067
+        ],
+        "sd": [
+          1813.292243089248,
+          1267.9628320808188
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 50099.284036714744,
+        "configSha256": "1c3fb533815306f427ea86b8d94bc7c40d9bcfd0d9526cb75e2cf3837bc8920f"
+      }
+    },
+    {
+      "team": [
+        "xiangling",
+        "xingqiu",
+        "bennett",
+        "sucrose"
+      ],
+      "seed": 20261206,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 33743.44539992351
+          }
+        ],
+        "rotation": "xiangling-xingqiu-bennett-sucrose/EQ/EQ/EQ/swirl-N1",
+        "means": [
+          33474.94737995933,
+          33731.93301436218
+        ],
+        "sd": [
+          2026.756011168489,
+          1683.764301682372
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 33603.44019716076,
+        "configSha256": "f4a2c34097304719f239e0f025ed4d94b7f0e39b13b906619bc3c9b27ab29cf7"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 41303.75538359005
+          }
+        ],
+        "rotation": "xiangling-xingqiu-bennett-sucrose/EQ-wave/EQ-wave/EQ-wave/E-wave",
+        "means": [
+          40482.59482502318,
+          41831.994086223785
+        ],
+        "sd": [
+          1431.1701527316786,
+          1302.8763289242045
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 41157.29445562349,
+        "configSha256": "6a911e4db8e5ad5c8b5153e4a28bcc17aacbacf8ffa5daf33aa0f66785810879"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 41303.75538359005
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 44036.9763222793
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 44036.9763222793
+          }
+        ],
+        "rotation": "xingqiu-bennett-sucrose-xiangling/EQ-wave/EQ-wave/EQ-wave/E-wave",
+        "means": [
+          43990.317071517915,
+          43518.56129344829
+        ],
+        "sd": [
+          1822.478874999311,
+          1174.575633663646
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 43754.439182483104,
+        "configSha256": "d639cc5f2df0cc52dab8c15640e388e087d0c189888058866a8e5c2716e3659c"
+      }
+    },
+    {
+      "team": [
+        "xiangling",
+        "xingqiu",
+        "bennett",
+        "sucrose"
+      ],
+      "seed": 20261207,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 33626.17189369828
+          }
+        ],
+        "rotation": "xiangling-xingqiu-bennett-sucrose/EQ/EQ/EQ/swirl-N1",
+        "means": [
+          33325.53958796933,
+          33814.97710878429
+        ],
+        "sd": [
+          2029.2532766376908,
+          1663.6221166325327
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 33570.25834837681,
+        "configSha256": "f4a2c34097304719f239e0f025ed4d94b7f0e39b13b906619bc3c9b27ab29cf7"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 40884.227236061684
+          }
+        ],
+        "rotation": "xiangling-xingqiu-bennett-sucrose/EQ-wave/EQ-wave/EQ-wave/E-wave",
+        "means": [
+          40410.419269426755,
+          41845.41195963437
+        ],
+        "sd": [
+          1455.9731820517807,
+          1312.6956213350893
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 41127.91561453056,
+        "configSha256": "6a911e4db8e5ad5c8b5153e4a28bcc17aacbacf8ffa5daf33aa0f66785810879"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 40884.227236061684
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 43045.49173724964
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 43045.49173724964
+          }
+        ],
+        "rotation": "bennett-xingqiu-xiangling-sucrose/EQ-wave/EQ-wave/EQ-wave/E-wave",
+        "means": [
+          42646.73221248142,
+          42814.45669753739
+        ],
+        "sd": [
+          1466.4341169744043,
+          1239.4577692178018
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 42730.59445500941,
+        "configSha256": "27f05e4adbb4584f22288ea038d2fde14292d7ac39859719c2c97ceb8b0660d3"
+      }
+    },
+    {
+      "team": [
+        "xiangling",
+        "xingqiu",
+        "bennett",
+        "sucrose"
+      ],
+      "seed": 20261208,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 33236.3910379358
+          }
+        ],
+        "rotation": "xiangling-xingqiu-bennett-sucrose/EQ/EQ/EQ/swirl-N1",
+        "means": [
+          33170.62199539196,
+          33841.40237718319
+        ],
+        "sd": [
+          2004.402631595727,
+          1670.4839184285604
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 33506.012186287575,
+        "configSha256": "f4a2c34097304719f239e0f025ed4d94b7f0e39b13b906619bc3c9b27ab29cf7"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 41070.4216581576
+          }
+        ],
+        "rotation": "xiangling-xingqiu-bennett-sucrose/EQ-wave/EQ-wave/EQ-wave/E-wave",
+        "means": [
+          40523.2232437617,
+          41845.12693767516
+        ],
+        "sd": [
+          1446.2802941925881,
+          1219.6017388008204
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 41184.17509071843,
+        "configSha256": "6a911e4db8e5ad5c8b5153e4a28bcc17aacbacf8ffa5daf33aa0f66785810879"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 41070.4216581576
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 41431.82613741889
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 43259.44574859563
+          }
+        ],
+        "rotation": "xingqiu-sucrose-xiangling-bennett/EQ-wave/EQ-wave/EQ-wave/E-wave",
+        "means": [
+          42683.009261261504,
+          42753.397179969055
+        ],
+        "sd": [
+          1431.0602289594387,
+          1201.6597050251517
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 42718.20322061528,
+        "configSha256": "7f040c3a17bf0d13a991ceb152aff7b8182cb008a8f5ed26d159f576eb1401e8"
+      }
+    },
+    {
+      "team": [
+        "arlecchino",
+        "bennett",
+        "kaedeharakazuha",
+        "yelan"
+      ],
+      "seed": 20261206,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 33340.06805924245
+          }
+        ],
+        "rotation": "arlecchino-E-bennett-kaedeharakazuha-yelan-arlecchino/harvest/EQ/E-plunge/EQ",
+        "means": [
+          33849.66862879322,
+          33137.594178409236
+        ],
+        "sd": [
+          947.6987366819618,
+          696.7849883495369
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 33493.631403601226,
+        "configSha256": "ba94b819b96466d6a7f4fdfe198cf44b2dfc585d845f329af1c1dc7ffaf1c611"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 33340.06805924245
+          }
+        ],
+        "rotation": "arlecchino-E-bennett-kaedeharakazuha-yelan-arlecchino/harvest/EQ/E-plunge/EQ",
+        "means": [
+          33849.66862879322,
+          33137.594178409236
+        ],
+        "sd": [
+          947.6987366819618,
+          696.7849883495369
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 33493.631403601226,
+        "configSha256": "ba94b819b96466d6a7f4fdfe198cf44b2dfc585d845f329af1c1dc7ffaf1c611"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 33340.06805924245
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 35624.543178823726
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 35624.543178823726
+          }
+        ],
+        "rotation": "arlecchino-E-bennett-kaedeharakazuha-yelan-arlecchino/harvest-N3/EQ/E-plunge/EQ-wave",
+        "means": [
+          35480.97468935062,
+          35969.21323521159
+        ],
+        "sd": [
+          1133.3902508039432,
+          774.5699080715953
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 35725.093962281106,
+        "configSha256": "f7f2673a03a5035bfbd66d368894cd92ecc071f1c9e2c640b384fd34ce354c68"
+      }
+    },
+    {
+      "team": [
+        "arlecchino",
+        "bennett",
+        "kaedeharakazuha",
+        "yelan"
+      ],
+      "seed": 20261207,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 33376.04019759599
+          }
+        ],
+        "rotation": "arlecchino-E-bennett-kaedeharakazuha-yelan-arlecchino/harvest/EQ/E-plunge/EQ",
+        "means": [
+          33855.67639347592,
+          33160.53027119204
+        ],
+        "sd": [
+          993.4659808701283,
+          736.9770060911682
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 33508.10333233398,
+        "configSha256": "ba94b819b96466d6a7f4fdfe198cf44b2dfc585d845f329af1c1dc7ffaf1c611"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 33376.04019759599
+          }
+        ],
+        "rotation": "arlecchino-E-bennett-kaedeharakazuha-yelan-arlecchino/harvest/EQ/E-plunge/EQ",
+        "means": [
+          33855.67639347592,
+          33160.53027119204
+        ],
+        "sd": [
+          993.4659808701283,
+          736.9770060911682
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 33508.10333233398,
+        "configSha256": "ba94b819b96466d6a7f4fdfe198cf44b2dfc585d845f329af1c1dc7ffaf1c611"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 33376.04019759599
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 34364.47194599619
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 34364.47194599619
+          }
+        ],
+        "rotation": "arlecchino-E-yelan-kaedeharakazuha-bennett-arlecchino/harvest-N5/EQ/E-plunge/EQ",
+        "means": [
+          35568.01148692553,
+          33201.83207022052
+        ],
+        "sd": [
+          2869.3467786722263,
+          2747.2450959667076
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 34384.92177857302,
+        "configSha256": "db8ec5a56c93ecc524cc636644c9024ae3d2bc492ee57aa1cf2cd083965d7424"
+      }
+    },
+    {
+      "team": [
+        "arlecchino",
+        "bennett",
+        "kaedeharakazuha",
+        "yelan"
+      ],
+      "seed": 20261208,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 33585.120880396265
+          }
+        ],
+        "rotation": "arlecchino-E-bennett-kaedeharakazuha-yelan-arlecchino/harvest/EQ/E-plunge/EQ",
+        "means": [
+          33788.30899190678,
+          33181.71744270179
+        ],
+        "sd": [
+          925.1635414391404,
+          693.1791985642479
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 33485.01321730428,
+        "configSha256": "ba94b819b96466d6a7f4fdfe198cf44b2dfc585d845f329af1c1dc7ffaf1c611"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 33585.120880396265
+          }
+        ],
+        "rotation": "arlecchino-E-bennett-kaedeharakazuha-yelan-arlecchino/harvest/EQ/E-plunge/EQ",
+        "means": [
+          33788.30899190678,
+          33181.71744270179
+        ],
+        "sd": [
+          925.1635414391404,
+          693.1791985642479
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "mean": 33485.01321730428,
+        "configSha256": "ba94b819b96466d6a7f4fdfe198cf44b2dfc585d845f329af1c1dc7ffaf1c611"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 33585.120880396265
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 35702.89391324759
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 35702.89391324759
+          }
+        ],
+        "rotation": "arlecchino-E-bennett-kaedeharakazuha-yelan-arlecchino/harvest-N5/hold-Q/E-plunge/EQ",
+        "means": [
+          35563.23188221198,
+          35247.06928413548
+        ],
+        "sd": [
+          3389.318336203598,
+          3054.9617739626633
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 35405.15058317373,
+        "configSha256": "e71e3862d35b96a5cc0cbba322c1634118da3324691fc6b6c0928a43fd79226d"
+      }
+    },
+    {
+      "team": [
+        "xiao",
+        "faruzan",
+        "furina",
+        "xianyun"
+      ],
+      "seed": 20261206,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 64255.64555977337
+          }
+        ],
+        "rotation": "furina-xianyun-faruzan-xiao/plunges/EQ/EQ/E-plunge",
+        "means": [
+          62240.658867998514,
+          65881.19653893597
+        ],
+        "sd": [
+          1895.7700942162116,
+          1343.9570078504405
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 64060.92770346724,
+        "configSha256": "5ed035986b9054ceefb9c604814ba36d9d216a62fc4cf55ca8d43cde04ce6688"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 64255.64555977337
+          }
+        ],
+        "rotation": "furina-xianyun-faruzan-xiao/plunges/EQ/EQ/E-plunge",
+        "means": [
+          62240.658867998514,
+          65881.19653893597
+        ],
+        "sd": [
+          1895.7700942162116,
+          1343.9570078504405
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 64060.92770346724,
+        "configSha256": "5ed035986b9054ceefb9c604814ba36d9d216a62fc4cf55ca8d43cde04ce6688"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 64255.64555977337
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 64255.64555977337
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 64255.64555977337
+          }
+        ],
+        "rotation": "furina-xianyun-faruzan-xiao/plunges/EQ/EQ/E-plunge",
+        "means": [
+          62240.658867998514,
+          65881.19653893597
+        ],
+        "sd": [
+          1895.7700942162116,
+          1343.9570078504405
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 64060.92770346724,
+        "configSha256": "5ed035986b9054ceefb9c604814ba36d9d216a62fc4cf55ca8d43cde04ce6688"
+      }
+    },
+    {
+      "team": [
+        "xiao",
+        "faruzan",
+        "furina",
+        "xianyun"
+      ],
+      "seed": 20261207,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 63887.70284962779
+          }
+        ],
+        "rotation": "faruzan-furina-xianyun-xiao/plunges/EQ/EQ/E-plunge",
+        "means": [
+          62192.80468604013,
+          65691.5768873162
+        ],
+        "sd": [
+          1842.3968259125627,
+          1380.44168448095
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 63942.19078667817,
+        "configSha256": "95af6c195c79035d601525ec57983809ee811b5a892dc428c2e8f35da0c8a2d4"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 63887.70284962779
+          }
+        ],
+        "rotation": "faruzan-furina-xianyun-xiao/plunges/EQ/EQ/E-plunge",
+        "means": [
+          62192.80468604013,
+          65691.5768873162
+        ],
+        "sd": [
+          1842.3968259125627,
+          1380.44168448095
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 63942.19078667817,
+        "configSha256": "95af6c195c79035d601525ec57983809ee811b5a892dc428c2e8f35da0c8a2d4"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 63887.70284962779
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 63887.70284962779
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 63887.70284962779
+          }
+        ],
+        "rotation": "faruzan-furina-xianyun-xiao/plunges/EQ/EQ/E-plunge",
+        "means": [
+          62192.80468604013,
+          65691.5768873162
+        ],
+        "sd": [
+          1842.3968259125627,
+          1380.44168448095
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 63942.19078667817,
+        "configSha256": "95af6c195c79035d601525ec57983809ee811b5a892dc428c2e8f35da0c8a2d4"
+      }
+    },
+    {
+      "team": [
+        "xiao",
+        "faruzan",
+        "furina",
+        "xianyun"
+      ],
+      "seed": 20261208,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 64445.372655361294
+          }
+        ],
+        "rotation": "faruzan-furina-xianyun-xiao/plunges/EQ/EQ/E-plunge",
+        "means": [
+          62227.25925061286,
+          65648.75205991174
+        ],
+        "sd": [
+          1891.931074695933,
+          1450.514080495206
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 63938.0056552623,
+        "configSha256": "95af6c195c79035d601525ec57983809ee811b5a892dc428c2e8f35da0c8a2d4"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 64445.372655361294
+          }
+        ],
+        "rotation": "faruzan-furina-xianyun-xiao/plunges/EQ/EQ/E-plunge",
+        "means": [
+          62227.25925061286,
+          65648.75205991174
+        ],
+        "sd": [
+          1891.931074695933,
+          1450.514080495206
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 63938.0056552623,
+        "configSha256": "95af6c195c79035d601525ec57983809ee811b5a892dc428c2e8f35da0c8a2d4"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 64445.372655361294
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 64445.372655361294
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 64445.372655361294
+          }
+        ],
+        "rotation": "faruzan-furina-xianyun-xiao/plunges/EQ/EQ/E-plunge",
+        "means": [
+          62227.25925061286,
+          65648.75205991174
+        ],
+        "sd": [
+          1891.931074695933,
+          1450.514080495206
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "mean": 63938.0056552623,
+        "configSha256": "95af6c195c79035d601525ec57983809ee811b5a892dc428c2e8f35da0c8a2d4"
+      }
+    },
+    {
+      "team": [
+        "zibai",
+        "linnea",
+        "columbina",
+        "illuga"
+      ],
+      "seed": 20261206,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 205998.49497395247
+          }
+        ],
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4",
+        "means": [
+          204244.22638043785,
+          206330.74215982368
+        ],
+        "sd": [
+          3046.450742688271,
+          2258.7358558881515
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 205287.48427013075,
+        "configSha256": "947fa3a4ddec2638872cca21470f46c4119c9e6d660a1ec28692f7202e222bbd"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 205998.49497395247
+          }
+        ],
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4",
+        "means": [
+          204244.22638043785,
+          206330.74215982368
+        ],
+        "sd": [
+          3046.450742688271,
+          2258.7358558881515
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 205287.48427013075,
+        "configSha256": "947fa3a4ddec2638872cca21470f46c4119c9e6d660a1ec28692f7202e222bbd"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 205365.62485697804
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 205365.62485697804
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 205365.62485697804
+          }
+        ],
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4",
+        "means": [
+          204244.22638043785,
+          206330.74215982368
+        ],
+        "sd": [
+          3046.450742688271,
+          2258.7358558881515
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 205287.48427013075,
+        "configSha256": "947fa3a4ddec2638872cca21470f46c4119c9e6d660a1ec28692f7202e222bbd"
+      }
+    },
+    {
+      "team": [
+        "zibai",
+        "linnea",
+        "columbina",
+        "illuga"
+      ],
+      "seed": 20261207,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 206308.09564977384
+          }
+        ],
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4",
+        "means": [
+          204364.68837605004,
+          206406.58808032746
+        ],
+        "sd": [
+          3041.092269508093,
+          2202.1855349555626
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 205385.63822818873,
+        "configSha256": "947fa3a4ddec2638872cca21470f46c4119c9e6d660a1ec28692f7202e222bbd"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 206308.09564977384
+          }
+        ],
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4",
+        "means": [
+          204364.68837605004,
+          206406.58808032746
+        ],
+        "sd": [
+          3041.092269508093,
+          2202.1855349555626
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 205385.63822818873,
+        "configSha256": "947fa3a4ddec2638872cca21470f46c4119c9e6d660a1ec28692f7202e222bbd"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 203429.4995854108
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 204296.0424370945
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 204625.5787994938
+          }
+        ],
+        "rotation": "CIL/QE/tap/ready/EQ/4x4",
+        "means": [
+          202548.39305357906,
+          205631.98488852876
+        ],
+        "sd": [
+          3015.652477946795,
+          2124.948717934763
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 204090.18897105393,
+        "configSha256": "18787f37bda136e0fea3b42d3fb94ee2d132a6368eae9f888b78988ef533afab"
+      }
+    },
+    {
+      "team": [
+        "zibai",
+        "linnea",
+        "columbina",
+        "illuga"
+      ],
+      "seed": 20261208,
+      "original": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 205790.01142695025
+          }
+        ],
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4",
+        "means": [
+          204609.19198862335,
+          206328.022699564
+        ],
+        "sd": [
+          3046.4411748268794,
+          2254.402176215694
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 205468.60734409367,
+        "configSha256": "947fa3a4ddec2638872cca21470f46c4119c9e6d660a1ec28692f7202e222bbd"
+      },
+      "expanded": {
+        "history": [
+          {
+            "trials": 24,
+            "validTotal": 25,
+            "best": 205790.01142695025
+          }
+        ],
+        "rotation": "CLI/QE/tap/EQ/EQ/4x4",
+        "means": [
+          204609.19198862335,
+          206328.022699564
+        ],
+        "sd": [
+          3046.4411748268794,
+          2254.402176215694
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 205468.60734409367,
+        "configSha256": "947fa3a4ddec2638872cca21470f46c4119c9e6d660a1ec28692f7202e222bbd"
+      },
+      "adaptive": {
+        "history": [
+          {
+            "trials": 8,
+            "validTotal": 9,
+            "best": 205790.01142695025
+          },
+          {
+            "trials": 8,
+            "validTotal": 17,
+            "best": 206822.56026309752
+          },
+          {
+            "trials": 8,
+            "validTotal": 25,
+            "best": 206822.56026309752
+          }
+        ],
+        "rotation": "CLI/QE/tap/EQ/C1-EQ/4x4-recheck",
+        "means": [
+          205185.17719706573,
+          207198.7105361808
+        ],
+        "sd": [
+          3345.904631536671,
+          2567.983022794248
+        ],
+        "warnings": [
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          },
+          {
+            "swap_cd": true,
+            "skill_cd": true
+          }
+        ],
+        "mean": 206191.94386662327,
+        "configSha256": "cedddb4afd41479935e8e217d931ece939924f52497418806f16123e809dcbac"
+      }
+    }
+  ]
+}

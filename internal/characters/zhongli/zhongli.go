@@ -3,15 +3,17 @@ package zhongli
 import (
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 )
 
 type char struct {
 	*tmpl.Character
-	steleSnapshot info.AttackEvent
-	maxStele      int
-	steleCount    int
+	maxStele                   int
+	steleCount                 int
+	shadows                    []*stoneStele
+	resonanceReady, spearReady int
 }
 
 // TODO: need to clean up zhongli code still
@@ -36,6 +38,12 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 
 func (c *char) Init() error {
 	c.a1()
+	if c.Base.Cons >= 1 && c.IsQixuan() {
+		c.SetNumCharges(action.ActionSkill, 2)
+	}
+	if c.MinorRite {
+		c.initQixuan()
+	}
 	return nil
 }
 

@@ -88,6 +88,10 @@ node tools/dps/scripts/gcsim-local.cjs --binary /path/to/gcsim \
 
 ## 可续跑的本地配队优化
 
+已知四名队员时，可直接用 [`policy_search.py --team`](campaign/README.md#指定队伍比较每一金) 生成本地轮转。程序会根据角色尝试重击、瞄准、下落、战技再施放等动作，在大批量换武器前分批比较手法，再组合实测领先的开场与连招。[八队固定配装实测](../../reports/rotation-search-2026-12-13/README.md) 分开比较了扩充动作库和改进候选生成的收益。
+
+依赖稳定蒸发、融化或扩散的队伍可以[指定角色、伤害来源和目标元素](campaign/README.md#检查反应与元素底)，逐击复核附着机会，检查反向触发并试不同的切人顺序和等待帧数。[六队胜者复核与甘雨换人对照](../../reports/reaction-review-2026-12-14/README.md) 同时报告了反应稳定性与 DPS。
+
 [长时任务与配置说明](campaign/README.md) 提供限定金计费、五件圣遗物校验、武器与轮转搜索、词条微调和独立复测。随附菲林斯三金、兹白三至六金两个可执行配置，以及[本地实验结果](../../reports/dps-campaign-2026-12-06/README.md)。
 
 [兹白四至六金的双场景搜索](campaign/README.md#同时搜索循环命座与两种战斗时长) 将可组合循环、目录武器扫描及局部模型提案交给本地模拟器筛选。[本轮结果与训练样本](../../reports/zibai-456-search-2026-12-06/README.md)

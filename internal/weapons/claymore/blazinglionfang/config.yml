@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: blazinglionfang
+override:
+  id: 12438
+shortcuts:
+  - 炎烈狮牙

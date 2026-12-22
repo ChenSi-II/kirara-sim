@@ -12,7 +12,6 @@ import (
 
 var (
 	burstFrames []int
-	burstTravel = 20
 )
 
 // initial hit
@@ -45,9 +44,10 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		IsDeployable:     true,
 	}
 
+	c.burstTravel = 20
 	travel, ok := p["travel"]
 	if ok {
-		burstTravel = travel
+		c.burstTravel = max(0, travel)
 	}
 
 	// apply hydro every 3rd hit
@@ -91,6 +91,10 @@ func (c *char) burstWaveWrapper() {
 
 func (c *char) summonExquisiteThrow() {
 	hp := c.MaxHP()
+	if c.MinorRite && c.breakthrough {
+		c.consumeBarb()
+		c.Core.QueueAttack(info.AttackInfo{ActorIndex: c.Index(), Abil: diceBarb, AttackTag: attacks.AttackTagElementalBurst, Element: attributes.Hydro, Durability: 25, FlatDmg: .08 * hp}, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), 0, c.burstTravel)
+	}
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Exquisite Throw",
@@ -114,7 +118,7 @@ func (c *char) summonExquisiteThrow() {
 				nil,
 				0.5,
 			),
-			burstTravel+i*6,
+			c.burstTravel+i*6,
 		)
 	}
 	if c.Base.Cons >= 2 && c.c2icd <= c.Core.F {

@@ -10,11 +10,6 @@ import (
 
 func (c *char) initAscensions() {
 	c.Core.Flags.Custom[reactable.LunarBloomEnableKey] = 1
-	c.Core.Events.Subscribe(event.OnDendroCore, func(...any) {
-		if c.StatusIsActive(seedWindowKey) {
-			c.seeds++
-		}
-	}, "nefer-seeds-of-deceit")
 	c.Core.Events.Subscribe(event.OnLunarBloom, func(...any) {
 		if c.StatusIsActive(shadowDanceKey) {
 			c.AddStatus("nefer-a2-dew-window", 5*60, true)

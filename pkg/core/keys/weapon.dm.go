@@ -302,6 +302,11 @@ const (
 	XuanliuSongge                                 // xuanliusongge
 	RoufengYouxian                                // roufengyouxian
 	Chernaya                                      // chernaya
+	BlazingLionfang                               // blazinglionfang
+	TorrentsOfSpring                              // torrentsofspring
+	Silverdawn                                    // silverdawn
+	Carpio                                        // carpio
+	Jiegui                                        // jiegui
 	InvalidWeapon                                 // invalidweapon
 )
 
@@ -566,6 +571,11 @@ var _WeaponNames = [...]string{
 	"xuanliusongge",
 	"roufengyouxian",
 	"chernaya",
+	"blazinglionfang",
+	"torrentsofspring",
+	"silverdawn",
+	"carpio",
+	"jiegui",
 	"invalidweapon",
 }
 
@@ -830,5 +840,10 @@ var _WeaponValues = [...]Weapon{
 	XuanliuSongge,
 	RoufengYouxian,
 	Chernaya,
+	BlazingLionfang,
+	TorrentsOfSpring,
+	Silverdawn,
+	Carpio,
+	Jiegui,
 	InvalidWeapon,
 }

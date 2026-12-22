@@ -21,6 +21,7 @@ func (c *char) Burst(map[string]int) (action.Info, error) {
 			will = 100
 		}
 	}
+	c.hexereiBuff(will)
 	for i := 0; i < 6; i++ {
 		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: fmt.Sprintf("Manifest Judgment %d", i+1), AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypePierce, Element: attributes.Cryo, Durability: 25, Mult: burstParam[0][lvl], BaseDmgBonus: burstParam[1][lvl] * float64(will)}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), burstHitmarks[i], burstHitmarks[i])

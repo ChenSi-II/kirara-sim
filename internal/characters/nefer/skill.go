@@ -2,6 +2,7 @@ package nefer
 
 import (
 	"fmt"
+	"github.com/genshinsim/gcsim/internal/template/seedofdeceit"
 
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
@@ -16,7 +17,6 @@ import (
 
 const (
 	shadowDanceKey = "nefer-shadow-dance"
-	seedWindowKey  = "nefer-seed-of-deceit-window"
 )
 
 func (c *char) Skill(map[string]int) (action.Info, error) {
@@ -25,8 +25,15 @@ func (c *char) Skill(map[string]int) (action.Info, error) {
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), 26, 26, c.skillParticle)
 	c.phantasmUses = 0
 	c.AddStatus(shadowDanceKey, int(skillParam[3][lvl]*60), true)
-	if c.Base.Ascension >= 1 {
-		c.AddStatus(seedWindowKey, 15*60, true)
+	if c.Base.Ascension >= 1 && c.Core.Player.GetMoonsignLevel() >= 2 {
+		c.Core.Status.Add(seedofdeceit.WindowKey, 15*60)
+		for _, g := range c.Core.Combat.Gadgets() {
+			if g != nil && g.GadgetTyp() == info.GadgetTypDendroCore {
+				s := seedofdeceit.New(c.Core, g.Pos())
+				s.SetKey(g.Key())
+				c.Core.Combat.ReplaceGadget(g.Key(), s)
+			}
+		}
 	}
 	if c.Base.Cons >= 2 {
 		c.addVeils(2)
@@ -73,11 +80,16 @@ func (c *char) phantasmPerformance() (action.Info, error) {
 }
 
 func (c *char) absorbSeeds() {
-	if c.seeds == 0 {
-		return
+	count := 0
+	for _, g := range c.Core.Combat.Gadgets() {
+		if g != nil && g.GadgetTyp() == info.GadgetTypSeedOfDeceit && g.Pos().Distance(c.Core.Combat.Player().Pos()) <= c.seedRadius {
+			g.Kill()
+			count++
+		}
 	}
-	c.addVeils(c.seeds)
-	c.seeds = 0
+	if count > 0 {
+		c.addVeils(count)
+	}
 }
 
 func (c *char) addVeils(n int) {

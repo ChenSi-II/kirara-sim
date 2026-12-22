@@ -13,6 +13,8 @@ type AttackEvent struct {
 	SourceFrame int            // source frame
 	Callbacks   []AttackCBFunc `json:"-"`
 	Reacted     bool           // true if a reaction already took place - for purpose of attach/refill
+	// Preserve the per-hit rate for diagnostics. Damage and callbacks still use the clamped snapshot.
+	CritBeforeClamp float64 `json:"-"`
 }
 
 type AttackCB struct {

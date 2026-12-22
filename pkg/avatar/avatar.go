@@ -124,8 +124,8 @@ func (p *Player) calc(atk *info.AttackEvent) (float64, bool) {
 	}
 
 	char := p.Core.Player.ActiveChar()
-	// TODO: Players don't have resistances right now
-	res := 0.0
+	res := char.Resistance(atk.Info.Element)
+	reduction := char.DamageReduction(char.Index())
 
 	def := char.TotalDef(false)
 	defIgn := min(atk.Info.IgnoreDefPercent, 1.0)
@@ -142,7 +142,7 @@ func (p *Player) calc(atk *info.AttackEvent) (float64, bool) {
 	} else if res >= 0.75 {
 		resmod = 1 / (4*res + 1)
 	}
-	damage *= resmod
+	damage *= resmod * max(0, 1-reduction)
 
 	precritdmg := damage
 
@@ -207,6 +207,7 @@ func (p *Player) calc(atk *info.AttackEvent) (float64, bool) {
 			Write("def_mod", defmod).
 			Write("res", res).
 			Write("res_mod", resmod).
+			Write("damage_reduction", reduction).
 			Write("cr", atk.Snapshot.Stats[attributes.CR]).
 			Write("cd", atk.Snapshot.Stats[attributes.CD]).
 			Write("pre_crit_dmg", precritdmg).

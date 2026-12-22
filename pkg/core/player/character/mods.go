@@ -104,6 +104,24 @@ func (c *CharWrapper) AddCooldownMod(mod CooldownMod) {
 	modifier.LogAdd("cd", c.Index(), &mod, c.log, overwrote, oldEvt)
 }
 
+// AddResistMod applies before shield absorption. NoElement covers all elements and physical damage.
+func (c *CharWrapper) AddResistMod(mod info.ResistMod) {
+	mod.SetExpiry(*c.f)
+	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)
+	modifier.LogAdd("resist", c.Index(), &mod, c.log, overwrote, oldEvt)
+}
+
+func (c *CharWrapper) Resistance(ele attributes.Element) float64 {
+	var total float64
+	for _, v := range c.mods {
+		m, ok := v.(*info.ResistMod)
+		if ok && (m.Expiry() == -1 || m.Expiry() > *c.f) && (m.Ele == attributes.NoElement || m.Ele == ele) {
+			total += m.Value
+		}
+	}
+	return total
+}
+
 func (c *CharWrapper) AddDamageReductionMod(mod DamageReductionMod) {
 	mod.SetExpiry(*c.f)
 	overwrote, oldEvt := modifier.Add(&c.mods, &mod, *c.f)

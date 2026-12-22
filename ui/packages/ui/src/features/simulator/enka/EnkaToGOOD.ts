@@ -21,7 +21,7 @@ const charIDToKeyLookup = Object.values(CharDataGen.data).reduce(
 	(acc, val) => {
 		//this concat here is to handle traveler which has the same id but diff sub_id
 		var id_str = val.id.toString();
-		if (val.id === 10000007 || val.id === 10000005) {
+		if ((val.id === 10000007 || val.id === 10000005) && "sub_id" in val) {
 			id_str += "-" + val.sub_id.toString();
 		}
 		acc[id_str] = val.key;
@@ -50,7 +50,10 @@ const weaponIDToKeyLookup = Object.values(WeaponDataGen.data).reduce(
 
 const artifactMapByTextMapId: { [key in string]: string } = {};
 for (const [k, v] of Object.entries(ArtifactDataGen.data)) {
-	artifactMapByTextMapId[v.text_map_id] = k;
+	// Preview artifacts may have only a set ID until Enka publishes the text map.
+	if ("text_map_id" in v) {
+		artifactMapByTextMapId[v.text_map_id] = k;
+	}
 }
 
 const stats_base = [

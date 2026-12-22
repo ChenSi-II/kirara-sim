@@ -7,7 +7,10 @@ import random
 import time
 
 import investments
+import reaction_search
+import reactions
 from model import load, require
+from rotation_search import distinct_trials, interleave, proposals, rotation_trials
 from run import Paused, digest, write
 
 
@@ -32,6 +35,47 @@ def comparison_plans(space, scores, count, pure):
     return first
 
 
+def rotation_batches(space, group, width, limit, rng):
+    """Re-rank after each batch. The caller adds completed pairs to group between yields."""
+    attempted = set()
+    batch_size = max(8, 3 * min(width, len(group)))
+    while len(attempted) < limit:
+        count = min(batch_size, limit - len(attempted))
+        trials = rotation_trials(space, group, width, count, rng, excluded=attempted - group.keys())
+        if not trials:
+            break
+        attempted.update(trials)
+        yield trials
+
+
+def measure_comparisons(task, group, candidates, record=None):
+    """Keep completed scenario pairs available even when a comparison is interrupted."""
+    sp = task.space
+    candidates = list(dict.fromkeys(candidates))
+    pending = [c for c in candidates if c not in task.scores]
+    invalid = set()
+    try:
+        results = task.measure(pending, "screen", task.args.screen)
+        task.scores.update(results)
+        invalid.update(set(pending) - results.keys())
+    except Paused:
+        # measure() commits individual scenarios. Count a trial only after both finish.
+        for c in pending:
+            rows = [task.cache.get("screen-" + digest(sp.render(c, task.args.screen, secs, drops).encode()))
+                    for secs, drops in task.scenarios]
+            if all(rows):
+                if any("invalidAction" in row for row in rows):
+                    invalid.add(c)
+                else:
+                    task.scores[c] = tuple(row["mean"] for row in rows)
+        raise
+    finally:
+        valid = {c: task.scores[c] for c in candidates if c in task.scores}
+        group.update(valid)
+        if record:
+            record(valid, invalid)
+
+
 def screen_weapons(task, group, limit, rng, records):
     """Compare same-cost weapons on common builds and measure shortlisted combinations."""
     sp = task.space
@@ -44,30 +88,6 @@ def screen_weapons(task, group, limit, rng, records):
         routes.setdefault(allocation, c)
         if len(routes) == task.args.width:
             break
-
-    def measure(candidates, record):
-        candidates = list(dict.fromkeys(candidates))
-        pending = [c for c in candidates if c not in task.scores]
-        invalid = set()
-        try:
-            results = task.measure(pending, "screen", task.args.screen)
-            task.scores.update(results)
-            invalid.update(set(pending) - results.keys())
-        except Paused:
-            # measure() commits individual scenarios. Count a trial only after both finish.
-            for c in pending:
-                rows = [task.cache.get("screen-" + digest(sp.render(c, task.args.screen, secs, drops).encode()))
-                        for secs, drops in task.scenarios]
-                if all(rows):
-                    if any("invalidAction" in row for row in rows):
-                        invalid.add(c)
-                    else:
-                        task.scores[c] = tuple(row["mean"] for row in rows)
-            raise
-        finally:
-            valid = {c: task.scores[c] for c in candidates if c in task.scores}
-            group.update(valid)
-            record(valid, invalid)
 
     def sweep(anchor, remaining):
         slots, alternatives = [], []
@@ -98,7 +118,7 @@ def screen_weapons(task, group, limit, rng, records):
                             ranked=[dict(weapon=sp.axes[p][c[p]][0], refine=sp.axes[p][c[p]][1],
                                          means=valid[c]) for c in variants])
                 shortlists.append(variants[:2])
-        measure([anchor, *singles], record_singles)
+        measure_comparisons(task, group, [anchor, *singles], record_singles)
         # Single-slot gains only order proposals. Team buffs can stack or overlap.
         combos = {}
         for variants in itertools.product(*shortlists):
@@ -112,7 +132,7 @@ def screen_weapons(task, group, limit, rng, records):
         report["combined"]["scheduled"] = len(combined)
         def record_combos(valid, invalid):
             report["combined"].update(measured=len(valid), invalid=len(invalid))
-        measure(combined, record_combos)
+        measure_comparisons(task, group, combined, record_combos)
         tested = [c for c in [anchor, *singles, *combined] if c in group]
         best = min(tested, key=lambda c: (-sum(group[c]), c))
         return best, len(singles) + len(combined)
@@ -128,15 +148,20 @@ def screen_weapons(task, group, limit, rng, records):
             limit -= used
 
 
-def joint_neighbors(space, parents, limit, step, rng):
+def joint_neighbors(space, parents, limit, step, rng, scores=None):
     """Give every investment a turn. Couple equipment and policy moves within its exact spend."""
+    if limit <= 0:
+        return []
+    known = scores if scores is not None else {}
+
     def variants(c):
-        policies = list(space.policy_neighbors(c))
-        for rotation in space.anchors:
-            if rotation != c[-1]:
-                policies.append(c[:-1]+(rotation,))
-        rng.shuffle(policies)
-        gear = []
+        def edits():
+            for policy in proposals(space, c, known, rng):
+                yield c[:-1] + (space.register(policy),)
+
+        # The weapon catalog is much larger than the set and main-stat libraries.
+        # Rotate both by type and by member so each can get a single-slot trial.
+        gear = {1: [], 2: [], 3: []}
         for p in range(16):
             if p%4 == 0:
                 continue
@@ -144,46 +169,61 @@ def joint_neighbors(space, parents, limit, step, rng):
                        if price==space.prices[p][c[p]] and i!=c[p]]
             rng.shuffle(options)
             if options:
-                gear.append([c[:p]+(i,)+c[p+1:] for i in options[:limit]])
-        rng.shuffle(gear)
-        gear = [v for group in itertools.zip_longest(*gear) for v in group if v is not None]
+                gear[p % 4].append([c[:p]+(i,)+c[p+1:] for i in options[:limit]])
+        for groups in gear.values():
+            rng.shuffle(groups)
+        weapons, sets, sheets = (list(interleave(groups)) for groups in gear.values())
         rolls = list(space.redistribute(c,step))
         rng.shuffle(rolls)
+
         def coupled():
-            for entry in itertools.chain(gear,rolls):
-                if policies:
-                    rot = rng.choice(policies)[-1]
-                    yield entry[:-1]+(rot,)
-                    # Switch a set, its main/substat template and several action slots together.
-                    member = rng.randrange(4)
-                    combo = list(entry)
-                    for p in (4*member+2,4*member+3):
-                        combo[p] = rng.randrange(len(space.axes[p]))
-                    combo[-1] = space.register(tuple(rng.randrange(len(a)) for a in space.options))
-                    yield tuple(combo)
-        for batch in itertools.zip_longest(policies,rolls,gear,coupled()):
-            yield from (v for v in batch if v is not None)
+            # Pair a gear change with an alternative rotation that actually
+            # scored well on this investment, even if its free gear differs.
+            route = investments.investment(space, c)
+            ranked = sorted((v for v in known if investments.investment(space, v) == route),
+                            key=lambda v: (-sum(known[v]), v))
+            rotations = list(dict.fromkeys(v[-1] for v in ranked if v[-1] != c[-1]))[:3]
+            if not rotations:
+                rotations = [r for r in space.anchors if r != c[-1]]
+            for i, entry in enumerate(itertools.chain(interleave((sets, sheets, weapons)), rolls)):
+                if rotations:
+                    yield entry[:-1] + (rotations[i % len(rotations)],)
+                # Keep the winning loop for a paired set/sheet trial on the
+                # same member. Also retain an independent multi-slot restart.
+                member = next(p // 4 for p in range(16) if entry[p] != c[p])
+                combo = list(entry)
+                for p in (4*member+2, 4*member+3):
+                    if combo[p] == c[p] and len(space.axes[p]) > 1:
+                        combo[p] = (c[p] + rng.randrange(1, len(space.axes[p]))) % len(space.axes[p])
+                yield tuple(combo)
+                combo[-1] = space.register(tuple(rng.randrange(len(a)) for a in space.options))
+                yield tuple(combo)
 
-    streams = [variants(c) for c in parents]
-    picked = {}
-    for batch in itertools.zip_longest(*streams):
-        for c in batch:
-            if c is not None:
-                picked[c] = None
-                if len(picked) >= limit:
-                    return list(picked)
-    return list(picked)
+        yield from interleave((edits(), sets, sheets, coupled(), rolls, weapons))
+
+    return distinct_trials(space, (variants(c) for c in parents), limit, itertools.chain(known, parents))
 
 
-def budget_rankings(exact, caps, near):
+def budget_rankings(exact, caps, near, reviews=None):
     """Rank recorded plans for each ceiling. Ties keep the cheaper plan."""
-    result, eligible = {}, []
+    result, eligible, passing = {}, [], []
+    reviews = reviews or {}
     tiers = iter(sorted((int(g),tier) for g,tier in exact.items()))
     current = next(tiers,None)
     for cap in sorted(caps):
         while current and current[0] <= cap:
             spent,tier = current
             eligible.extend((spent,i,plan) for i,plan in enumerate(tier["plans"],1))
+            if tier["status"] == "verified":
+                for i, plan in enumerate(tier["plans"], 1):
+                    if plan.get("passesReactions"):
+                        passing.append(dict(spentGold=spent, rankAtSpend=i, mean=plan["mean"],
+                                            means=plan["means"], source="plan"))
+                alt = reviews.get(str(spent), {}).get("alternative")
+                if alt and alt["passes"]:
+                    passing.append(dict(spentGold=spent, rankAtSpend=1, mean=alt["meanDps"],
+                                        means=[r["mean"] for r in alt["scenarios"]],
+                                        source="alternative", change=alt["change"], scripts=alt["scripts"]))
             current = next(tiers,None)
         if not eligible:
             statuses = [tier["status"] for g,tier in exact.items() if int(g)<=cap]
@@ -213,6 +253,8 @@ def budget_rankings(exact, caps, near):
                               scenarioGaps=[a-b for a,b in zip(winner["means"],plan["means"])],
                               gap95HalfWidth=half_width))
         result[str(cap)] = dict(status=exact[str(ranked[0][0])]["status"],leaders=leaders,plans=plans)
+        if passing:
+            result[str(cap)]["reactionLeader"] = min(passing, key=lambda p: (-p["mean"], p["spentGold"]))
     return result
 
 
@@ -254,7 +296,8 @@ def refresh_report(out):
         require(state.get("complete") and "exactGold" in state, "Expected a completed range report")
         caps = manifest["caps"]
         require(all(str(cap) in state["exactGold"] for cap in caps), "Missing exact-spend results")
-        state["budgetGold"] = budget_rankings(state["exactGold"],caps,manifest["search"]["near"])
+        state["budgetGold"] = budget_rankings(state["exactGold"], caps, manifest["search"]["near"],
+                                              state.get("reactionReview"))
         export_rankings(out,state)
         write(out/"report.json",state)
 
@@ -272,8 +315,10 @@ def run(task,seeds):
     spends = sorted(set(sp.caps) | set(range(sp.cost(cheapest),max(sp.caps)+1)))
     for spent in spends:
         state["exactGold"].setdefault(str(spent),dict(status="pending",plans=[]))
-    state["budgetGold"] = budget_rankings(state["exactGold"],sp.caps,args.near)
-    write(path,state)
+    def save():
+        state["budgetGold"] = budget_rankings(state["exactGold"], sp.caps, args.near, state.get("reactionReview"))
+        write(path, state)
+    save()
     task.db.execute("CREATE TABLE IF NOT EXISTS range_schedule (key TEXT PRIMARY KEY, value TEXT)")
     def setting(key, decide):
         row = task.db.execute("SELECT value FROM range_schedule WHERE key=?",(key,)).fetchone()
@@ -304,15 +349,19 @@ def run(task,seeds):
                     cfg = sp.render(c,n,seconds,drop)
                     stats = task.cache["range-verify-"+digest(cfg.encode())]
                     variances.append(stats["sd"]**2/n)
+                    if "reactions" in stats:
+                        plan.setdefault("reactionChecks", []).append(stats["reactions"])
                 plan["meanSE"] = math.sqrt(sum(variances))/2
+                if "reactionChecks" in plan:
+                    plan["passesReactions"] = len(plan["reactionChecks"]) == 2 and all(
+                        reactions.passes(row, args.reaction_pass) for row in plan["reactionChecks"])
                 plan["gap95HalfWidth"] = (1.96*math.hypot(plans[0]["meanSE"],plan["meanSE"])
                                           if plans else 0)
             plans.append(plan)
         state["exactGold"][str(gold)] = dict(status=status, iterationsPerScenario=n, plans=plans)
-        state["budgetGold"] = budget_rankings(state["exactGold"],sp.caps,args.near)
         state["investmentSeeds"] = [plan for tier in state["exactGold"].values() for plan in tier["plans"]]
         state["invalidActionBatches"] = sum("invalidAction" in row for row in task.cache.values())
-        write(path,state)
+        save()
 
     choices = investments.paid_options(sp)
     basic = [cheapest,sp.base,*seeds,*sp.references.values()]
@@ -376,7 +425,29 @@ def run(task,seeds):
             for c in cs:
                 if c in task.scores:
                     group[c] = task.scores[c]
+        batches = []
+        state.setdefault("rotationScreen", {})[str(gold)] = batches
+        def compare_rotations(limit, when):
+            used = 0
+            for trials in rotation_batches(sp, group, args.width, limit, rng):
+                print(f"comparing {len(trials)} rotations {when} at {gold} gold", flush=True)
+                record = dict(stage=when, scheduled=len(trials), before=max(map(sum, group.values()))/2)
+                batches.append(record)
+                def measured(valid, invalid):
+                    best = min(group, key=lambda c: (-sum(group[c]), c))
+                    record.update(measured=len(valid), invalid=len(invalid),
+                                  after=sum(group[best])/2, rotation=sp.axes[-1][best[-1]])
+                try:
+                    measure_comparisons(task, group, trials, measured)
+                finally:
+                    publish(gold, "screened", comparison_plans(sp, group, args.near, pure), group, args.screen)
+                used += len(trials)
+            return used
         screen(initial,f"routes at {gold} gold")
+        # Transfer part of the existing allowance, never add extra jobs to it.
+        # Preserve the one-proposal mode for very short/resumable runs.
+        trial_limit = min(work, weapons // 3, 16 * args.width) if work > 1 else 0
+        weapons -= compare_rotations(trial_limit, "before weapon swaps")
         coverage = []
         state.setdefault("weaponScreen", {})[str(gold)] = coverage
         try:
@@ -385,8 +456,12 @@ def run(task,seeds):
             publish(gold,"screened",comparison_plans(sp,group,args.near,pure),group,args.screen)
         for round_id in range(args.rounds):
             leads = comparison_plans(sp,group,max(args.width,args.near),pure)
-            cs = joint_neighbors(sp,leads,work,(4,2,1)[min(round_id,2)],rng)
+            # A newly winning build can otherwise reach selection with only one loop tested.
+            revisit = min(work // 8, 4 * min(args.width, len(leads))) if round_id + 1 == args.rounds else 0
+            cs = joint_neighbors(sp,leads,work-revisit,(4,2,1)[min(round_id,2)],rng,group)
             screen(cs,f"joint tuning {round_id+1} at {gold} gold")
+            if revisit:
+                compare_rotations(revisit, "on tuned builds")
         new_jobs = task.new_jobs-start_jobs
         observed = 2*(time.monotonic()-start_time)/new_jobs if new_jobs else rate
         rate = max(rate,setting(f"throughput-{gold}",lambda:observed))
@@ -406,6 +481,10 @@ def run(task,seeds):
         ranked = sorted(verified,key=lambda c:(-sum(verified[c]),c))
         if ranked:
             publish(gold,"verified",ranked,verified,verify)
+            if task.goals:
+                review = reaction_search.review(task, ranked[0], f"gold-{gold}", verify, "range-verify")
+                state.setdefault("reactionReview", {})[str(gold)] = review
+                save()
             if sum(verified[ranked[0]])>incumbent_score:
                 incumbent = ranked[0]
                 incumbent_score = sum(verified[incumbent])

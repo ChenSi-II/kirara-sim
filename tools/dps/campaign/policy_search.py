@@ -20,12 +20,16 @@ from pathlib import Path
 
 import investments
 import gold_range
+import reactions
+import reaction_search
+import rotation_search
 import team_inputs
 from model import DATA, STANDARD_WEAPONS, Space, load, require
 from run import Campaign, Paused, digest, identity, lock_output, write
 
 SCENARIOS = ((90, 1), (180, 0))
-CONS_CHECK = re.compile(r"^([ ]*)if \.(\w+)\.cons > (\d+) \{ ([^{}]+) \}\n", re.M)
+# A single guarded statement may itself be a readiness check or a short action loop.
+CONS_CHECK = re.compile(r"^([ ]*)if \.(\w+)\.cons > (\d+) \{ ((?:[^{}\n]|\{[^{}\n]*\})+) \}\n", re.M)
 
 
 class InvalidRotation(ValueError):
@@ -143,9 +147,9 @@ class PolicySpace(Space):
                     return False
         return True
 
-    def register(self, policy):
-        if policy in self.policy_ids:
-            return self.policy_ids[policy]
+    def expand(self, policy, overrides=None):
+        """Expand whole slots without registering transient timing experiments."""
+        overrides = overrides or {}
         picks = dict(zip(self.slots, (axis[i] for axis, i in zip(self.options, policy))))
         def expand(items, path):
             for item in items:
@@ -154,8 +158,15 @@ class PolicySpace(Space):
                     continue
                 slot = item[1:]
                 require(slot not in path, f"Recursive policy slot {slot}")
-                yield from expand(self.spec["slots"][slot][picks[slot]], path + (slot,))
-        lines = list(expand(self.spec["layout"], ()))
+                lines = overrides.get(slot, self.spec["slots"][slot][picks[slot]])
+                yield from expand(lines, path + (slot,))
+        return list(expand(self.spec["layout"], ()))
+
+    def register(self, policy):
+        if policy in self.policy_ids:
+            return self.policy_ids[policy]
+        picks = dict(zip(self.slots, (axis[i] for axis, i in zip(self.options, policy))))
+        lines = self.expand(policy)
         name = "/".join(picks.values())
         require(name not in self.profile["rotations"], f"Duplicate policy name {name}")
         self.profile["rotations"][name] = [name]
@@ -167,15 +178,21 @@ class PolicySpace(Space):
         self.prices[-1].append(0)
         return index
 
-    def policy_neighbors(self, c):
+    def policy_neighbors_by_slot(self, c):
         policy = self.policies[c[-1]]
         for pos, axis in enumerate(self.options):
-            for index in range(len(axis)):
-                if index != policy[pos]:
-                    yield c[:-1] + (self.register(policy[:pos] + (index,) + policy[pos+1:]),)
+            yield [c[:-1] + (self.register(policy[:pos] + (index,) + policy[pos+1:]),)
+                   for index in range(len(axis)) if index != policy[pos]]
+
+    def policy_neighbors(self, c):
+        for variants in self.policy_neighbors_by_slot(c):
+            yield from variants
 
     def render(self, candidate, iterations, duration, drops):
         config = super().render(candidate, iterations, duration, drops)
+        return self.fold_constellations(candidate, config)
+
+    def fold_constellations(self, candidate, config):
         cons = {char["name"]: self.axes[4*i][candidate[4*i]] for i,char in enumerate(self.team)}
         def fold(match):
             indent, name, threshold, action = match.groups()
@@ -212,11 +229,14 @@ class PolicySpace(Space):
                         self.prices[pos].append(refine if paid else 0)
 
 
-def simulate(binary, directory, config, seconds, n, timeout):
+def simulate(binary, directory, config, seconds, n, timeout, goals=()):
     with tempfile.TemporaryDirectory(dir=directory) as temp:
         path = Path(temp)
         (path/"input").write_bytes(config.encode())
-        proc = subprocess.run([str(binary), "-c", str(path/"input"), "-out", str(path/"result")],
+        command = [str(binary), "-c", str(path/"input"), "-out", str(path/"result")]
+        if goals:
+            command.extend(["-reaction-trace", str(path/"trace.jsonl")])
+        proc = subprocess.run(command,
                               capture_output=True, text=True, timeout=timeout, start_new_session=True)
         if proc.returncode:
             failed = directory/("failed-" + digest(config.encode())[:12] + ".gcsim")
@@ -227,6 +247,8 @@ def simulate(binary, directory, config, seconds, n, timeout):
                 raise InvalidRotation(reason)
             raise ValueError(f"{failed}: {reason}")
         raw = load(path/"result")
+        if goals:
+            coverage = reactions.read_trace(path/"trace.jsonl", n, seconds, goals)
     stats = raw["statistics"]
     dps = stats["dps"]
     require(raw["config_file"].rstrip("\n") == config.rstrip("\n") and stats["iterations"] == n and
@@ -234,7 +256,10 @@ def simulate(binary, directory, config, seconds, n, timeout):
             math.isclose(stats["total_damage"]["mean"]/seconds, dps["mean"], rel_tol=1e-6) and
             math.isclose(sum(ch["mean"] for ch in stats["character_dps"]), dps["mean"], rel_tol=1e-6),
             "Engine returned inconsistent config, duration or damage")
-    return dict(mean=dps["mean"], sd=dps["sd"], iterations=n, seconds=seconds, warnings=stats["warnings"])
+    row = dict(mean=dps["mean"], sd=dps["sd"], iterations=n, seconds=seconds, warnings=stats["warnings"])
+    if goals:
+        row["reactions"] = coverage
+    return row
 
 
 class Search:
@@ -252,14 +277,22 @@ class Search:
         self.stages = []
         self.predictions = []
         self.refinement_checks = []
+        self.goals = getattr(args, "reaction_goals", [])
 
-    def measure(self, candidates, stage, n):
-        candidates = sorted(set(candidates))
+    def measure(self, candidates, stage, n, render=None):
+        # Preserve the scheduler's interleaving if a job cap cuts off a batch.
+        # Sets (e.g. finalists) have no priority and need a stable replay order.
+        if isinstance(candidates, (set, frozenset)):
+            candidates = sorted(candidates)
+        candidates = dict.fromkeys(candidates)
+        render = render or self.space.render
+        trace = stage == "range-verify" or stage.startswith("reaction-")
+        extra = {"goals": self.goals} if trace and self.goals else {}
         refs, pending = {}, {}
         for c in candidates:
             keys = []
             for secs, drops in self.scenarios:
-                cfg = self.space.render(c, n, secs, drops)
+                cfg = render(c, n, secs, drops)
                 key = f"{stage}-" + digest(cfg.encode())
                 keys.append(key)
                 if key not in self.cache:
@@ -288,13 +321,13 @@ class Search:
             timeout = self.args.timeout
             if getattr(self.args,"gold_range",None):
                 timeout = min(timeout,max(.001,self.args.hours*3600 - (time.monotonic()-self.start)))
-            futures = [self.pool.submit(simulate, self.args.binary, self.args.out, cfg, secs, n, timeout)
+            futures = [self.pool.submit(simulate, self.args.binary, self.args.out, cfg, secs, n, timeout, **extra)
                        for _, (cfg, secs) in batch]
             for (key, (cfg, _)), future in zip(batch, futures):
                 try:
                     row = future.result()
                 except InvalidRotation as error:
-                    if not getattr(self.args,"gold_range",None):
+                    if not getattr(self.args,"gold_range",None) and not stage.startswith("reaction-"):
                         raise
                     row = dict(invalidAction=str(error), iterations=n, seconds=pending[key][1])
                 except subprocess.TimeoutExpired:
@@ -455,7 +488,11 @@ class Search:
             for c in parents:
                 proposals.extend(sp.policy_neighbors(c))
                 proposals.extend(sp.gear_neighbors(c))
-                for _ in range(12):
+                # Use part of the existing twelve restarts for measured
+                # crossovers and two-slot jumps. Keep independent restarts.
+                jumps = rotation_search.jumps(sp, c, self.scores, rng, 8)
+                proposals.extend(jumps)
+                for _ in range(12 - len(jumps)):
                     idx = sp.register(tuple(rng.randrange(len(axis)) for axis in sp.options))
                     proposals.append(c[:-1]+(idx,))
             self.screen_refinements(proposals, f"gear and rotations {step+1}")
@@ -525,6 +562,9 @@ class Search:
             controls = {"winnerGearOldRotation":win[:-1]+(ref[-1],), "oldGearWinnerRotation":ref[:-1]+(win[-1],)}
             ctrl = self.measure(controls.values(),"controls",self.args.select)
             report["caps"][str(cap)] = {**alternatives,"controls":{k:ctrl[v] for k,v in controls.items()}}
+            if self.goals:
+                report["caps"][str(cap)]["reactionReview"] = reaction_search.review(
+                    self, win, f"cap-{cap}", self.args.verify)
         report["batches"], = self.db.execute("SELECT COUNT(*) FROM jobs").fetchone()
         report["iterations"] = sum(json.loads(s)["iterations"] for s, in self.db.execute("SELECT summary FROM jobs"))
         self.dataset()
@@ -543,6 +583,16 @@ def main():
                         help="prior plans or a policy report.json (repeat for additional sources)")
     parser.add_argument("--caps", help="override target budget ceilings, e.g. 6,8,12")
     parser.add_argument("--gold-range", help="inclusive target range, e.g. 0,48")
+    parser.add_argument("--reaction", action="append",
+                        help="KIND:ACTOR:ELEMENT[:SOURCE][@RATE], repeat for simultaneous goals, or off")
+    parser.add_argument("--reaction-pass", type=float, default=0.8,
+                        help="fraction of runs meeting all reaction goals in each scenario")
+    parser.add_argument("--reaction-min-count", type=int, default=3,
+                        help="minimum relevant applications per 90 seconds for each goal")
+    parser.add_argument("--reaction-trials", type=int, default=16,
+                        help="maximum fixed-gear rotation alternatives to test after a failed check")
+    parser.add_argument("--reaction-only", action="store_true",
+                        help="check just the starting build or a single supplied seed without gear search")
     for name, default in (("workers",3),("screen",32),("select",600),("verify",3000),("width",3),
                           ("rounds",3),("finalists",4),("near",5),("investment-limit",None),("seed",20261206),
                           ("timeout",300),("max-new-jobs",sys.maxsize)):
@@ -553,6 +603,8 @@ def main():
         args.investment_limit = 512 if args.gold_range or args.team else 96
     require(all(getattr(args,s)>0 for s in ("workers","screen","select","verify","width","rounds","finalists","near","investment_limit","timeout"))
             and args.hours>0 and args.max_new_jobs>=0, "Invalid budget")
+    require(0 < args.reaction_pass <= 1 and args.reaction_min_count > 0 and args.reaction_trials >= 0,
+            "Invalid reaction budget or pass rate")
     args.binary=args.binary.resolve()
     require(os.access(args.binary,os.X_OK), "Provide an executable simulator")
     args.preset="experiment"  # Reuse the standard independent verification/export path.
@@ -578,11 +630,22 @@ def main():
         seed_hashes.append(digest(data))
         seeds.extend(investments.load_seeds(space,json.loads(data),args.width,include_target=bool(args.gold_range)))
     seeds = list(dict.fromkeys(seeds))
+    args.reaction_goals = reactions.configure(args, space)
+    if args.reaction_only:
+        require(args.reaction_goals, "No automatic reaction goal. Supply --reaction.")
+        require(not args.seed_plans or len(seeds) == 1, "--reaction-only expects exactly one compatible seed")
+        subject = seeds[0] if seeds else space.base
+        require(space.cost(subject) <= max(space.caps), "Reaction check build exceeds budget")
     manifest=identity(args,space.input_profile)
     manifest.update(spec=space.spec, specSha256=digest(args.spec.read_bytes()) if args.spec else None,
                     references=space.reference_files,
                     searchSha256=digest(Path(__file__).read_bytes()), scenarios=SCENARIOS, caps=space.caps,
                     investmentsSha256=digest(Path(investments.__file__).read_bytes()),
+                    rotationsSha256=digest(Path(rotation_search.__file__).read_bytes()),
+                    reactionReview=dict(goals=args.reaction_goals, only=args.reaction_only,
+                                        trials=args.reaction_trials, minimumPassFraction=args.reaction_pass,
+                                        checksSha256=digest(Path(reactions.__file__).read_bytes()),
+                                        searchSha256=digest(Path(reaction_search.__file__).read_bytes())),
                     seedPlansSha256=seed_hashes,
                     rangeSha256=digest(Path(gold_range.__file__).read_bytes()), goldRange=args.gold_range,
                     search={k:getattr(args,k) for k in ("screen","select","verify","width","rounds","finalists","near","investment_limit","seed")})
@@ -613,7 +676,11 @@ def main():
             for sig in (signal.SIGTERM,signal.SIGINT):
                 signal.signal(sig,stop)
             try:
-                if args.gold_range:
+                if args.reaction_only:
+                    review = reaction_search.review(task, subject, "fixed", args.verify)
+                    write(args.out/"report.json", dict(build=space.build(subject), reactionReview=review))
+                    reaction_search.print_review(review)
+                elif args.gold_range:
                     gold_range.run(task,seeds)
                 else:
                     task.run(seeds)

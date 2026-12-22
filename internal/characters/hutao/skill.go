@@ -47,6 +47,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	})
 	// TODO: this applies a1 at the end of paramita without checking for "pp extend" (if that's real)
 	c.applyA1 = true
+	c.shadows, c.charges = 0, 0
 	c.QueueCharTask(c.a1, 540+skillStart)
 
 	// remove some hp

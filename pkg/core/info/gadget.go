@@ -22,6 +22,7 @@ const (
 	GadgetTypPolestarField
 	GadgetTypStellarVortex
 	GadgetTypTest
+	GadgetTypSeedOfDeceit
 	EndGadgetTyp
 )
 

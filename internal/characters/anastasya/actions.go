@@ -2,6 +2,7 @@ package anastasya
 
 import (
 	"fmt"
+
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -23,23 +24,15 @@ const releaseFrames = 90
 func anim(n int, s action.AnimationState) action.Info {
 	return action.Info{Frames: frames.NewAbilFunc(frames.InitAbilSlice(n)), AnimationLength: n, CanQueueAfter: n, State: s}
 }
-func (c *char) hit(name string, mult float64, tag attacks.AttackTag, ele attributes.Element, delay int, gloryBonus bool) {
+func (c *char) hit(ai info.AttackInfo, delay int, gloryBonus bool, cb ...info.AttackCBFunc) {
+	ai.ActorIndex = c.Index()
+	ai.IgnoreInfusion = ai.Element == attributes.Cryo
 	if gloryBonus && c.Core.F < c.c2GloryUntil {
-		mult *= 1.3
+		ai.Mult *= 1.3
 	}
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: name, Mult: mult, AttackTag: tag, Element: ele, IgnoreInfusion: ele == attributes.Cryo, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, Durability: 25}
-	if tag.IsStellar() {
-		ai.ICDTag = attacks.ICDTagNone
-		ai.Durability = 0
-	}
-	if tag == attacks.AttackTagNormal {
-		ai.ICDTag = attacks.ICDTagNormalAttack
-	}
-	if tag == attacks.AttackTagElementalBurst {
-		ai.ICDTag = attacks.ICDTagElementalBurst
-	}
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), delay, delay)
+	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), delay, delay, cb...)
 }
+
 func (c *char) stellarHit(name string, conduct, swirl float64, delay int, gloryBonus bool) {
 	tag := attacks.AttackTagDirectStellarConduct
 	mult := conduct
@@ -47,8 +40,13 @@ func (c *char) stellarHit(name string, conduct, swirl float64, delay int, gloryB
 		tag = attacks.AttackTagDirectStellarSwirl
 		mult = swirl
 	}
-	c.hit(name, mult, tag, attributes.Cryo, delay, gloryBonus)
+	// Radiance replaces a hit. Stellar damage never advances the Cryo counter.
+	c.hit(info.AttackInfo{
+		Abil: name, Mult: mult, AttackTag: tag, Element: attributes.Cryo,
+		Durability: 0, ICDTag: attacks.ICDTagNone,
+	}, delay, gloryBonus)
 }
+
 func (c *char) Attack(map[string]int) (action.Info, error) {
 	i := c.NormalCounter
 	if c.glory {
@@ -59,7 +57,11 @@ func (c *char) Attack(map[string]int) (action.Info, error) {
 			if j == count-1 && c.StellarRadiance() {
 				c.stellarHit(fmt.Sprintf("Glory Normal %d Stellar", i+1), p[10+i*2], p[11+i*2], delay, true)
 			} else {
-				c.hit(fmt.Sprintf("Glory Normal %d", i+1), p[5+i], attacks.AttackTagNormal, attributes.Cryo, delay, true)
+				c.hit(info.AttackInfo{
+					Abil: fmt.Sprintf("Glory Normal %d", i+1), Mult: p[5+i], AttackTag: attacks.AttackTagNormal,
+					Element: attributes.Cryo, Durability: 25,
+					ICDTag: attacks.ICDTagNormalAttack, ICDGroup: attacks.ICDGroupAnastasyaGlory,
+				}, delay, true)
 			}
 		}
 		if c.burstGlory && c.paused {
@@ -68,7 +70,11 @@ func (c *char) Attack(map[string]int) (action.Info, error) {
 	} else {
 		count := []int{1, 1, 2, 3, 1}[i]
 		for j := 0; j < count; j++ {
-			c.hit(fmt.Sprintf("Normal %d", i+1), normalParams[c.TalentLvlAttack()][i], attacks.AttackTagNormal, attributes.Physical, normalHit+j*6, true)
+			c.hit(info.AttackInfo{
+				Abil: fmt.Sprintf("Normal %d", i+1), Mult: normalParams[c.TalentLvlAttack()][i],
+				AttackTag: attacks.AttackTagNormal, Element: attributes.Physical,
+				ICDTag: attacks.ICDTagNormalAttack, Durability: 25,
+			}, normalHit+j*6, true)
 		}
 	}
 	c.AdvanceNormalIndex()
@@ -119,7 +125,10 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		c.crownRemaining = int(v[20] * 60)
 		c.crownNext = c.Core.F + 120
 	}
-	c.hit("Polestar Judgment", v[idx], attacks.AttackTagElementalArt, attributes.Cryo, skillHit, false)
+	c.hit(info.AttackInfo{
+		Abil: "Polestar Judgment", Mult: v[idx], AttackTag: attacks.AttackTagElementalArt,
+		Element: attributes.Cryo, Durability: 25, ICDTag: attacks.ICDTagElementalArt,
+	}, skillHit, false, c.SkillParticleCB(p))
 	c.SetCD(action.ActionSkill, int(v[22]*60))
 	if c.Base.Ascension >= 1 {
 		c.honorUntil = c.Core.F + 1200
@@ -141,11 +150,17 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 }
 func (c *char) crownAttack() {
 	p := skillParams[c.TalentLvlSkill()]
-	c.hit("Crown Cryo 1", p[2], attacks.AttackTagElementalArt, attributes.Cryo, 0, false)
+	ai := info.AttackInfo{
+		Abil: "Crown Cryo 1", Mult: p[2], AttackTag: attacks.AttackTagElementalArt,
+		Element: attributes.Cryo, Durability: 25,
+		ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupAnastasyaCrown,
+	}
+	c.hit(ai, 0, false)
 	if c.StellarRadiance() {
 		c.stellarHit("Crown Stellar", p[3], p[4], 6, false)
 	} else {
-		c.hit("Crown Cryo 2", p[2], attacks.AttackTagElementalArt, attributes.Cryo, 6, false)
+		ai.Abil = "Crown Cryo 2"
+		c.hit(ai, 6, false)
 	}
 	if c.paused && !c.burstGlory {
 		q := burstParams[c.TalentLvlBurst()]
@@ -172,7 +187,10 @@ func (c *char) Burst(map[string]int) (action.Info, error) {
 			}
 		}
 	} else {
-		c.hit("To the New World", p[0], attacks.AttackTagElementalBurst, attributes.Cryo, burstHit, false)
+		c.hit(info.AttackInfo{
+			Abil: "To the New World", Mult: p[0], AttackTag: attacks.AttackTagElementalBurst,
+			Element: attributes.Cryo, Durability: 25, ICDTag: attacks.ICDTagElementalBurst,
+		}, burstHit, false)
 	}
 	return anim(burstFrames, action.BurstState), nil
 }
@@ -190,8 +208,13 @@ func (c *char) annihilation(mult float64, thirdOnly bool) action.Info {
 	stage := c.releaseStage
 	switch stage {
 	case 1:
+		// Breaking_Descender01_IceAttack has its own source. Keep standard
+		// ICD for the five slashes until their shared rule is confirmed.
 		for j := 0; j < 5; j++ {
-			c.hit("Annihilation 1 Cryo", p[8]*mult, attacks.AttackTagElementalArt, attributes.Cryo, 12+j*10, true)
+			c.hit(info.AttackInfo{
+				Abil: "Annihilation 1 Cryo", Mult: p[8] * mult, AttackTag: attacks.AttackTagElementalArt,
+				Element: attributes.Cryo, Durability: 25, ICDTag: attacks.ICDTagAnastasyaAnnihilation,
+			}, 12+j*10, true)
 		}
 		c.stellarHit("Annihilation 1 Stellar", p[9]*mult, p[10]*mult, 66, true)
 	case 2:
@@ -218,7 +241,10 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 		idx = 6
 		ele = attributes.Cryo
 	}
-	c.hit("Aimed Shot", normalParams[c.TalentLvlAttack()][idx], attacks.AttackTagExtra, ele, 30, false)
+	c.hit(info.AttackInfo{
+		Abil: "Aimed Shot", Mult: normalParams[c.TalentLvlAttack()][idx], AttackTag: attacks.AttackTagExtra,
+		Element: ele, Durability: 25, ICDTag: attacks.ICDTagExtraAttack,
+	}, 30, false)
 	return anim(60, action.AimState), nil
 }
 func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
@@ -228,13 +254,13 @@ func (c *char) plunge(p map[string]int, high bool) (action.Info, error) {
 	c.Core.Player.SetAirborne(player.Grounded)
 	v := normalParams[c.TalentLvlAttack()]
 	if p["collision"] != 0 {
-		c.hit("Plunge Collision", v[7], attacks.AttackTagPlunge, attributes.Physical, 30, false)
+		c.hit(info.AttackInfo{Abil: "Plunge Collision", Mult: v[7], AttackTag: attacks.AttackTagPlunge, Element: attributes.Physical}, 30, false)
 	}
 	idx := 8
 	if high {
 		idx = 9
 	}
-	c.hit("Plunge", v[idx], attacks.AttackTagPlunge, attributes.Physical, 40, false)
+	c.hit(info.AttackInfo{Abil: "Plunge", Mult: v[idx], AttackTag: attacks.AttackTagPlunge, Element: attributes.Physical, Durability: 25}, 40, false)
 	return anim(65, action.PlungeAttackState), nil
 }
 func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error)  { return c.plunge(p, false) }

@@ -10,7 +10,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-var geoReactionEvents = []event.Event{event.OnCrystallizeCryo, event.OnCrystallizeElectro, event.OnCrystallizeHydro, event.OnCrystallizeElectro, event.OnLunarCrystallize}
+var geoReactionEvents = []event.Event{event.OnCrystallizeCryo, event.OnCrystallizeElectro, event.OnCrystallizeHydro, event.OnCrystallizePyro, event.OnLunarCrystallize}
 
 const (
 	c1EnergyKey      = "illuga-c1-energy"

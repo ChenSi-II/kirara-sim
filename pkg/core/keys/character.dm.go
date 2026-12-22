@@ -180,6 +180,9 @@ const (
 	Mitya                         // mitya
 	Valeriy                       // valeriy
 	Anastasya                     // anastasya
+	Danica                        // danica
+	Pingmo                        // pingmo
+	Qingping                      // qingping
 	InvalidChar                   // invalidchar
 )
 
@@ -322,6 +325,9 @@ var _CharNames = [...]string{
 	"mitya",
 	"valeriy",
 	"anastasya",
+	"danica",
+	"pingmo",
+	"qingping",
 	"invalidchar",
 }
 
@@ -464,5 +470,8 @@ var _CharValues = [...]Char{
 	Mitya,
 	Valeriy,
 	Anastasya,
+	Danica,
+	Pingmo,
+	Qingping,
 	InvalidChar,
 }

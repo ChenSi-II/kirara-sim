@@ -93,6 +93,8 @@ type CharWrapper struct {
 	BurstCon  int
 	HasArkhe  bool
 	IsHexerei bool
+	Qixuan    Polarity
+	MinorRite bool
 	Moonsign  int
 
 	Equip struct {
@@ -139,6 +141,7 @@ func New(
 ) (*CharWrapper, error) {
 	c := &CharWrapper{
 		Base:          p.Base,
+		Qixuan:        polarity(p),
 		Weapon:        p.Weapon,
 		Talents:       p.Talents,
 		ParticleDelay: 100, // default particle delay

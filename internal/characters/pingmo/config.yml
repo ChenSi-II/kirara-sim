@@ -1,0 +1,27 @@
+use: pipeline
+kind: character
+name: pingmo
+override:
+  id: 10000142
+shortcuts:
+  - 萍末
+docs:
+  issues:
+    - 7.3.50 preview. Action frames are estimates based on similar characters. Hitboxes, elemental application and particle generation still need measurements.
+abilities:
+  - name: default
+    params:
+      qixuan: Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1.
+  - name: attack
+  - name: charge
+  - name: low_plunge
+    params:
+      collision: Requires an airborne jump, for example with Xianyun. Set to 1 for collision damage.
+  - name: high_plunge
+    params:
+      collision: Requires an airborne jump, for example with Xianyun. Set to 1 for collision damage.
+  - name: skill
+    params:
+      particles: Assumed particles on first hit. Defaults to zero.
+      particle_delay: Frames before particle collection.
+  - name: burst

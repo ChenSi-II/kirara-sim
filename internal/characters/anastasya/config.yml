@@ -5,27 +5,47 @@ source: community
 version: 7.2.54
 override:
   id: 10000149
+  icd_group:
+    AnastasyaCrown:
+      name: Anastasya_Crown
+      timer: 1.6
+      durability: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+      damage: [1]
+    AnastasyaGlory:
+      name: Anastasya_Descender_NormalAttack
+      timer: 2.5
+      durability: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+      damage: [1]
+combat:
+  icd_groups:
+    - AnastasyaCrown
+    - AnastasyaGlory
+  icd_tags:
+    - AnastasyaAnnihilation
 shortcuts:
   - anna
   - 安娜
   - 安娜丝塔夏
 docs:
   issues:
-    - Animation frames, hitmarks, hitboxes and ICD are unmeasured assumptions; see README.md.
-    - Particle generation is unconfirmed and not modeled.
+    - Crown and Glory normal attack ICDs use Lunaris 7.2.54 preview data. Other ICDs, animation frames, hitmarks and hitboxes are unverified.
+    - Particle count and delay are unmeasured and can be supplied on the skill action.
     - Seal shortening and release window are configurable assumptions because Nanoka supplies no numeric values.
     - The additional Polestar Field buff magnitude is unspecified by Nanoka; see polestar_bonus parameter.
-  params:
-    seal_reduction: Frames removed per qualifying input or damage event; unmeasured default 60.
-    seal_icd: Minimum frames between seal reductions; unmeasured default 6.
-    release_window: Frames to use a release after unsealing; unmeasured default 600.
-    polestar_bonus: Additional Cryo/Electro DMG bonus from A4, in percent; unknown default 0.
 abilities:
+  - name: default
+    params:
+      seal_reduction: Frames removed per qualifying input or damage event. Unmeasured default 60.
+      seal_icd: Minimum frames between seal reductions. Unmeasured default 6.
+      release_window: Frames to use a release after unsealing. Unmeasured default 600.
+      polestar_bonus: Additional Cryo/Electro DMG bonus from A4, in percent. Defaults to 0 pending verification.
   - name: attack
   - name: charge
   - name: aim
   - name: skill
     params:
+      particles: Assumed particles generated on the first enemy hit of the ordinary skill cast (default 0).
+      particle_delay: Assumed frames from hit to collection (default uses the character particle delay).
       hold: 1 grants Glory; 0 grants Mercy or performs an available release stage.
   - name: burst
   - name: low_plunge

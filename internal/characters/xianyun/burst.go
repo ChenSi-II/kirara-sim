@@ -1,6 +1,7 @@
 package xianyun
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/genshinsim/gcsim/internal/frames"
@@ -12,6 +13,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player"
+	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
 var burstFrames []int
@@ -81,23 +83,38 @@ func (c *char) burstCast() {
 			Bonus:   c.Stat(attributes.Heal),
 		})
 
-		c.AddStatus(burstKey, burstDuration, false)
+		duration := burstDuration
+		if c.MinorRite {
+			duration += 240
+		}
+		c.restored = 0
+		c.AddStatus(burstKey, duration, false)
 
 		c.c6()
 
 		for _, char := range c.Core.Player.Chars() {
 			// Due to the mechanism for how other characters check if they can do higher jumps
 			// The other characters need to have the buff status on themselves.
-			char.AddStatus(player.XianyunAirborneBuff, burstDuration, false)
+			char.AddStatus(player.XianyunAirborneBuff, duration, false)
 		}
 
 		c.adeptalAssistStacks = 8
 
 		// TODO: From the frames sheet the heal timings are kind of all over the place
-		for i := burstHeal; i <= burstHeal+burstDuration; i += 2.5 * 60 {
-			// Unaffected by hitlag
-			c.Core.Tasks.Add(c.burstHealDoT, i)
+		expiry := c.StatusExpiry(burstKey)
+		for i := burstHeal; i < duration; i += 2.5 * 60 {
+			// Recasting the extended Burst replaces the previous Starwicker.
+			c.Core.Tasks.Add(func() {
+				if c.StatusExpiry(burstKey) == expiry {
+					c.burstHealDoT()
+				}
+			}, i)
 		}
+		c.Core.Tasks.Add(func() {
+			if c.StatusExpiry(burstKey) == expiry {
+				c.adeptalAssistStacks = 0
+			}
+		}, duration)
 
 		c.a4StartUpdate()
 	}, burstHitmark)
@@ -116,6 +133,7 @@ func (c *char) burstPlungeDoTTrigger() {
 			return
 		}
 
+		c.a4Eligible = false
 		if atk.Info.Durability == 0 {
 			// plunge collisions have 0 durability
 			return
@@ -125,7 +143,7 @@ func (c *char) burstPlungeDoTTrigger() {
 		if active.Index() != atk.Info.ActorIndex {
 			return
 		}
-		if !active.StatusIsActive(player.XianyunAirborneBuff) {
+		if active.StatusDuration(player.XianyunAirborneBuff) == 0 {
 			return
 		}
 
@@ -133,40 +151,20 @@ func (c *char) burstPlungeDoTTrigger() {
 			return
 		}
 
+		// A follow-up shares its landing's 0.4s window. It only costs a
+		// second stack if A4 actually buffs a second damage instance.
+		if slices.Contains(atk.Info.AdditionalTags, attacks.AttackTagPlungeFollowup) {
+			i := active.Index()
+			c.a4Eligible = c.IsQixuan() && c.Core.F < c.a4Ready[i] && c.a4Count[i] == 1
+			return
+		}
 		if c.StatusIsActive(lossKey) {
 			return
 		}
 		c.AddStatus(lossKey, lossIcd, false)
 
-		aoe := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, burstDoTRadius)
-		ai := info.AttackInfo{
-			ActorIndex: c.Index(),
-			Abil:       "Starwicker",
-			AttackTag:  attacks.AttackTagElementalBurst,
-			ICDTag:     attacks.ICDTagElementalBurst,
-			ICDGroup:   attacks.ICDGroupDefault,
-			StrikeType: attacks.StrikeTypeDefault,
-			Element:    attributes.Anemo,
-			Durability: 25,
-			Mult:       burstDot[c.TalentLvlBurst()],
-		}
-		c.Core.QueueAttack(
-			ai,
-			aoe,
-			burstDoTDelay,
-			burstDoTDelay,
-		)
-		c.adeptalAssistStacks--
-		c.Core.Log.NewEvent("Xianyun Adeptal Assistance stack consumed", glog.LogPreDamageMod, c.Core.Player.Active()).
-			Write("effect_ends_at", c.StatusExpiry(player.XianyunAirborneBuff)).
-			Write("stacks_left", c.adeptalAssistStacks)
-		if c.adeptalAssistStacks == 0 {
-			for _, char := range c.Core.Player.Chars() {
-				char.DeleteStatus(player.XianyunAirborneBuff)
-			}
-		}
-		// keep a window open for a4 to be able to apply
-		c.AddStatus(a4WindowKey, 1, false)
+		c.a4Eligible = true
+		c.starwicker()
 	}, "xianyun-starwicker-plunge-hook")
 }
 
@@ -178,4 +176,46 @@ func (c *char) burstHealDoT() {
 		Src:     healDotP[c.TalentLvlBurst()]*c.TotalAtk() + healDotFlat[c.TalentLvlBurst()],
 		Bonus:   c.Stat(attributes.Heal),
 	})
+}
+
+func (c *char) starwicker() {
+	if c.adeptalAssistStacks <= 0 {
+		return
+	}
+	aoe := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, burstDoTRadius)
+	ai := info.AttackInfo{
+		ActorIndex: c.Index(),
+		Abil:       "Starwicker",
+		AttackTag:  attacks.AttackTagElementalBurst,
+		ICDTag:     attacks.ICDTagElementalBurst,
+		ICDGroup:   attacks.ICDGroupDefault,
+		StrikeType: attacks.StrikeTypeDefault,
+		Element:    attributes.Anemo,
+		Durability: 25,
+		Mult:       burstDot[c.TalentLvlBurst()],
+	}
+	c.Core.QueueAttack(
+		ai,
+		aoe,
+		burstDoTDelay,
+		burstDoTDelay, c.starwickerHit,
+	)
+	c.adeptalAssistStacks--
+	c.Core.Log.NewEvent("Xianyun Adeptal Assistance stack consumed", glog.LogPreDamageMod, c.Core.Player.Active()).
+		Write("effect_ends_at", c.StatusExpiry(player.XianyunAirborneBuff)).
+		Write("stacks_left", c.adeptalAssistStacks)
+	if c.adeptalAssistStacks == 0 {
+		for _, char := range c.Core.Player.Chars() {
+			char.DeleteStatus(player.XianyunAirborneBuff)
+		}
+	}
+}
+
+func (c *char) starwickerHit(hit info.AttackCB) {
+	e, ok := hit.Target.(info.Enemy)
+	if !ok || !c.MajorRite() {
+		return
+	}
+	ele := c.Core.Player.ActiveChar().Base.Element
+	e.AddResistMod(info.ResistMod{Base: modifier.NewBase("xianyun-major-"+ele.String(), 270), Ele: ele, Value: -.40})
 }

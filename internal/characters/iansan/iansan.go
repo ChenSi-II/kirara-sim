@@ -55,7 +55,6 @@ func (c *char) Init() error {
 	c.c4Init()
 	c.c6Init()
 
-	// TODO: subscribe to a player moved event
 	return nil
 }
 

@@ -33,7 +33,7 @@ func (c *char) makeC2CB() info.AttackCBFunc {
 		if c.StatusIsActive(c2ICDKey) {
 			return
 		}
-		if c.Core.Rand.Float64() < 0.5 {
+		if c.IsQixuan() || c.Core.Rand.Float64() < 0.5 {
 			c.AddStatus(c2ICDKey, 5*60, true)
 			c.Core.QueueParticle("keqing-c2", 1, attributes.Electro, c.ParticleDelay)
 			c.Core.Log.NewEvent("keqing c2 proc'd", glog.LogCharacterEvent, c.Index())
@@ -75,7 +75,7 @@ func (c *char) c4() {
 func (c *char) c6(src string) {
 	c.AddStatMod(character.StatMod{
 		Base:         modifier.NewBaseWithHitlag("keqing-c6-"+src, 480),
-		AffectedStat: attributes.ElectroP,
+		AffectedStat: attributes.NoStat,
 		Amount: func() []float64 {
 			return c.c6buff
 		},

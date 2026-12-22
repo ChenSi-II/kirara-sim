@@ -14,7 +14,7 @@ func (c *char) ChargeAttack(map[string]int) (action.Info, error) {
 	for hit, mult := range charge {
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(), Abil: "Charged Attack", AttackTag: attacks.AttackTagExtra,
-			ICDTag: attacks.ICDTagNormalAttack, ICDGroup: attacks.ICDGroupDefault,
+			ICDTag: attacks.ICDTagExtraAttack, ICDGroup: attacks.ICDGroupPoleExtraAttack,
 			StrikeType: attacks.StrikeTypePierce, Element: attributes.Physical,
 			Durability: 25, Mult: mult[c.TalentLvlAttack()],
 		}

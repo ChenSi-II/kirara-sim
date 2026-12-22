@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: silverdawn
+override:
+  id: 15517
+shortcuts:
+  - 银昼

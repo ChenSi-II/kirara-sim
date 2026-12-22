@@ -1,0 +1,33 @@
+options iteration=600 duration=180 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1 particle_threshold=250000 particle_drop_count=0;
+xiangling char lvl=90/90 cons=6 talent=10,10,10;
+xiangling add weapon="favoniuslance" refine=5 lvl=90/90;
+xiangling add set="emblemofseveredfate" count=4;
+xiangling add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000 pyro%=0.466000;
+xingqiu char lvl=90/90 cons=6 talent=10,10,10;
+xingqiu add weapon="favoniussword" refine=5 lvl=90/90;
+xingqiu add set="emblemofseveredfate" count=4;
+xingqiu add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000 hydro%=0.466000;
+bennett char lvl=90/90 cons=6 talent=10,10,10;
+bennett add weapon="favoniussword" refine=5 lvl=90/90;
+bennett add set="emblemofseveredfate" count=4;
+bennett add stats atk=311.000000 atk%=0.862720 cd=1.057600 cr=0.575400 hp=4780.000000 pyro%=0.466000;
+sucrose char lvl=90/90 cons=6 talent=10,10,10;
+sucrose add weapon="sacrificialfragments" refine=5 lvl=90/90;
+sucrose add set="viridescentvenerer" count=4;
+sucrose add stats atk=311.000000 em=797.262000 er=1.101600 hp=4780.000000;
+active xiangling;
+while 1 {
+  if .xingqiu.skill.ready { xingqiu skill; }
+  if .xingqiu.burst.ready { xingqiu burst; }
+  if .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0) { xingqiu attack; }
+  if .bennett.skill.ready { bennett skill; }
+  if .bennett.burst.ready { bennett burst; }
+  if .bennett.onfield && (.xingqiu.status.xingqiuburst > 0) { bennett attack; }
+  if .sucrose.skill.ready { sucrose skill; }
+  if .sucrose.onfield && (.xingqiu.status.xingqiuburst > 0) { sucrose attack; }
+  if .xiangling.burst.ready && (.xingqiu.status.xingqiuburst > 540) { xiangling burst; }
+  if .xiangling.skill.ready { xiangling skill; }
+  while (.xingqiu.status.xingqiuburst > 0) && .status.xianglingburst > 0 { sucrose attack; }
+  wait(1);
+}

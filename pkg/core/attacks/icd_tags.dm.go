@@ -7,6 +7,7 @@ type ICDTag int
 const (
 	ICDTagNone ICDTag = iota
 	ICDTagAinoBurstMoonHit
+	ICDTagAnastasyaAnnihilation
 	ICDTagBloomDamage
 	ICDTagBountifulCoreDamage
 	ICDTagBurgeonDamage
@@ -59,6 +60,7 @@ const (
 	ICDTagLyneyEndBoom
 	ICDTagLyneyEndBoomEnhanced
 	ICDTagMavuikaFlamestrider
+	ICDTagMityaSteadyCore
 	ICDTagMonaWaterDamage
 	ICDTagNahidaC6
 	ICDTagNahidaSkill

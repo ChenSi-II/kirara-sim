@@ -1,6 +1,8 @@
 package zhongli
 
 import (
+	"slices"
+
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
@@ -11,7 +13,7 @@ import (
 
 const particleICDKey = "zhongli-particle-icd"
 
-func (c *char) newStele(dur int) {
+func (c *char) newStele(dur, destroyAfter int) {
 	flat := c.a4Skill()
 	// deal damage when created
 	ai := info.AttackInfo{
@@ -70,21 +72,29 @@ func (c *char) newStele(dur int) {
 		FlatDmg:    flat,
 	}
 	snap := c.Snapshot(&aiSnap)
-	c.steleSnapshot = info.AttackEvent{
+	steleSnapshot := info.AttackEvent{
 		Info:        aiSnap,
 		Snapshot:    snap,
 		SourceFrame: c.Core.F,
 	}
 
-	c.Core.Tasks.Add(c.resonance(c.Core.F), 120)
+	if destroyAfter > 0 && destroyAfter < dur {
+		c.Core.Tasks.Add(func() {
+			if c.Core.Constructs.Destroy(con.src) && c.MinorRite {
+				c.shadows = append(c.shadows, con)
+			}
+		}, destroyAfter)
+	}
+	c.Core.Tasks.Add(c.resonance(c.Core.F, steleSnapshot), 120)
 }
 
-func (c *char) resonance(src int) func() {
+func (c *char) resonance(src int, ae info.AttackEvent) func() {
 	return func() {
 		c.Core.Log.NewEvent("Stele checking for tick", glog.LogCharacterEvent, c.Index()).
 			Write("src", src).
 			Write("char", c.Index())
-		if !c.Core.Constructs.Has(src) {
+		steles, others := c.steles()
+		if !slices.ContainsFunc(steles, func(s construct.Construct) bool { return s.Key() == src }) {
 			return
 		}
 		c.Core.Log.NewEvent("Stele ticked", glog.LogCharacterEvent, c.Index()).
@@ -93,7 +103,6 @@ func (c *char) resonance(src int) func() {
 			Write("char", c.Index())
 
 		// Use snapshot for damage
-		ae := c.steleSnapshot
 
 		boxOffset := info.Point{Y: -4}
 		boxSize := 8.0
@@ -102,7 +111,9 @@ func (c *char) resonance(src int) func() {
 		ai := ae.Info
 		snap := ae.Snapshot
 
-		steles, others := c.Core.Constructs.ConstructsByType(construct.GeoConstructZhongliSkill)
+		if c.MinorRite {
+			c.specialResonance(steles)
+		}
 
 		particleCB := c.particleCB()
 		for _, s := range steles {
@@ -132,7 +143,7 @@ func (c *char) resonance(src int) func() {
 				c.Core.QueueAttackWithSnap(ai, snap, combat.NewBoxHitOnTarget(resonanceAttackPos, nil, boxSize, boxSize), 0, particleCB)
 			}
 		}
-		c.Core.Tasks.Add(c.resonance(src), 120)
+		c.Core.Tasks.Add(c.resonance(src, ae), 120)
 	}
 }
 

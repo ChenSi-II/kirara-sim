@@ -7,6 +7,8 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/enemy"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 	"github.com/genshinsim/gcsim/pkg/testhelper"
 	"math"
 	"testing"
@@ -40,7 +42,7 @@ func TestRefinementsTeamReactionsResetAndExpiry(t *testing.T) {
 		}
 		c.Player.SetActive(1)
 		c.Events.Emit(event.OnSkill)
-		if w.until != 0 {
+		if holder.Stat(attributes.EM) != em {
 			t.Fatal("teammate skill activated weapon")
 		}
 		c.Player.SetActive(0)
@@ -51,10 +53,10 @@ func TestRefinementsTeamReactionsResetAndExpiry(t *testing.T) {
 		}
 		c.Player.SetActive(1)
 		for i := 0; i < 6; i++ {
-			c.Events.Emit(event.OnStarSuperconduct, nil, &info.AttackEvent{Info: info.AttackInfo{ActorIndex: 1}})
+			c.Events.Emit(event.OnStarSuperconduct, &enemy.Enemy{}, &info.AttackEvent{Info: info.AttackInfo{ActorIndex: 1}})
 		}
 		want := base + 3*(18+6*float64(r))
-		if w.stacks != 3 || holder.Stat(attributes.EM)-em != want {
+		if holder.Stat(attributes.EM)-em != want {
 			t.Fatal("off-field team reaction stacking")
 		}
 		checkCD := func(tag attacks.AttackTag, want float64) {
@@ -65,12 +67,14 @@ func TestRefinementsTeamReactionsResetAndExpiry(t *testing.T) {
 			}
 		}
 		checkCD(attacks.AttackTagReactionStarSuperconduct, 0)
-		c.StarReactions.SuperconductActive = true
+		holder.AddStatus(reactable.RadianceSwirlKey, 1200, false)
+		checkCD(attacks.AttackTagReactionStarSuperconduct, 0)
+		holder.AddStatus(reactable.PolestarFieldKey, 1200, false)
 		checkCD(attacks.AttackTagReactionStarSuperconduct, 3*(.09+.03*float64(r)))
 		checkCD(attacks.AttackTagElementalArt, 0)
 		c.Player.SetActive(0)
 		c.Events.Emit(event.OnSkill)
-		if w.stacks != 0 || holder.Stat(attributes.EM)-em != base {
+		if holder.Stat(attributes.EM)-em != base {
 			t.Fatal("recast failed to reset")
 		}
 		c.F = 1200

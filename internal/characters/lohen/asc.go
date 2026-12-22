@@ -2,6 +2,7 @@ package lohen
 
 import (
 	"fmt"
+	"github.com/genshinsim/gcsim/pkg/core/attacks"
 
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
@@ -9,6 +10,24 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
+
+func (c *char) hexereiBuff(will int) {
+	threshold := 50
+	if c.Base.Cons >= 1 {
+		threshold = 150
+	}
+	if !c.IsHexerei || c.Core.Player.GetHexereiCount() < 2 || will < threshold {
+		return
+	}
+	bonus := make([]float64, attributes.EndStatType)
+	bonus[attributes.DmgP] = .40
+	c.AddAttackMod(character.AttackMod{Base: modifier.NewBaseWithHitlag("lohen-secret-rite", 360), Amount: func(a *info.AttackEvent, _ info.Target) []float64 {
+		if a.Info.AttackTag == attacks.AttackTagNormal || a.Info.AttackTag == attacks.AttackTagExtra {
+			return bonus
+		}
+		return nil
+	}})
+}
 
 func (c *char) initAscensions() {
 	c.Core.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {

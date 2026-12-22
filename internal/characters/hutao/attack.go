@@ -124,6 +124,13 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 }
 
 func (c *char) ppAttack() action.Info {
+	if c.MinorRite && c.Base.Cons >= 1 && c.charges < 3 {
+		c.shadows = min(4, c.shadows+1)
+	}
+	var blossom info.AttackCBFunc
+	if c.MinorRite && c.Base.Cons >= 2 {
+		blossom = c.applyBB
+	}
 	for i, mult := range attack[c.NormalCounter] {
 		ai := info.AttackInfo{
 			ActorIndex:         c.Index(),
@@ -157,7 +164,7 @@ func (c *char) ppAttack() action.Info {
 			)
 		}
 		c.QueueCharTask(func() {
-			c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB)
+			c.Core.QueueAttack(ai, ap, 0, 0, c.particleCB, blossom)
 		}, ppAttackHitmarks[c.NormalCounter][i])
 	}
 

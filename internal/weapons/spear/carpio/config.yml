@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: carpio
+override:
+  id: 13518
+shortcuts:
+  - 长柄13518

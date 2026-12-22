@@ -147,6 +147,9 @@ func TestGlorySealActualSwapAndThreeStageRelease(t *testing.T) {
 		if a.AttackTag != attacks.AttackTagElementalArt || a.Element != attributes.Cryo || !a.IgnoreInfusion {
 			t.Fatal("first-stage slashes have wrong classification")
 		}
+		if a.ICDTag != attacks.ICDTagAnastasyaAnnihilation {
+			t.Fatal("first-stage slashes should count separately from Polestar Judgment")
+		}
 	}
 	if err := c.Player.Exec(action.ActionSwap, keys.Albedo, nil); err != nil {
 		t.Fatal(err)

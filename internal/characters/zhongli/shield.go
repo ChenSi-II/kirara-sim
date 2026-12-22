@@ -83,7 +83,7 @@ func (s *shd) OnDamage(dmg float64, ele attributes.Element, bonus float64) (floa
 
 		active := s.c.Core.Player.ActiveChar()
 		heal := 0.4 * dmg
-		maxhp := s.c.MaxHP()
+		maxhp := active.MaxHP()
 		if heal > 0.08*maxhp {
 			heal = 0.08 * maxhp
 		}

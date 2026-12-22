@@ -34,13 +34,11 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		if a.Target.Type() != info.TargettableEnemy {
 			return
 		}
-		if done {
+		if done || c.Core.Player.Active() != c.Index() {
 			return
 		}
 		// Create max seals on hit
-		if c.sealCount < c.maxTags {
-			c.sealCount = c.maxTags
-		}
+		c.setSeals(c.maxTags)
 		c.AddStatus(sealBuffKey, 600, true)
 		c.Core.Log.NewEvent("yanfei gained max seals", glog.LogCharacterEvent, c.Index()).
 			Write("current_seals", c.sealCount)

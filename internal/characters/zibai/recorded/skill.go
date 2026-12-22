@@ -28,8 +28,12 @@ func (c *char) Skill(map[string]int) (action.Info, error) {
 	c.watchPhaseExpiry(src)
 	c.AddStatus("zibai-selenic-descent", 4*60, true)
 	c.SetCD(action.ActionSkill, int(skillParam[4][lvl]*60))
-	f := frames.InitAbilSlice(phaseSkillFrames)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: phaseSkillFrames, CanQueueAfter: phaseSkillFrames, State: action.SkillState}, nil
+	f := frames.InitAbilSlice(phaseEntryFrames)
+	f[action.ActionSkill] = phaseEntryToStride
+	return action.Info{
+		Frames: frames.NewAbilFunc(f), AnimationLength: phaseEntryFrames,
+		CanQueueAfter: min(phaseEntryFrames, phaseEntryToStride), State: action.SkillState,
+	}, nil
 }
 
 func (c *char) spiritSteed() (action.Info, error) {
@@ -68,8 +72,8 @@ func (c *char) spiritSteed() (action.Info, error) {
 	if c.strides >= c.maxStrides() {
 		c.endPhase()
 	}
-	f := frames.InitAbilSlice(phaseSkillFrames)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: phaseSkillFrames, CanQueueAfter: phaseSkillFrames, State: action.SkillState}, nil
+	f := frames.InitAbilSlice(strideFrames)
+	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: strideFrames, CanQueueAfter: strideFrames, State: action.SkillState}, nil
 }
 
 func (c *char) addPhase(v int) {

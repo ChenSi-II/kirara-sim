@@ -37,7 +37,8 @@ func (c *char) c4() {
 		Base:         modifier.NewBase("xiao-c4", -1),
 		AffectedStat: attributes.DEFP,
 		Amount: func() []float64 {
-			if c.CurrentHPRatio() <= 0.5 {
+			hp := c.CurrentHPRatio()
+			if hp < .5 || !c.IsQixuan() && hp == .5 {
 				return m
 			}
 			return nil
@@ -69,7 +70,11 @@ func (c *char) c6cb() info.AttackCBFunc {
 		if c.c6Count == 2 {
 			c.ResetActionCooldown(action.ActionSkill)
 			// 1.2s to cover 3 consecutive skills
-			c.AddStatus(c6BuffKey, 72, true)
+			duration := 72
+			if c.IsQixuan() {
+				duration = 60
+			}
+			c.AddStatus(c6BuffKey, duration, true)
 			c.Core.Log.NewEvent("Xiao C6 activated", glog.LogCharacterEvent, c.Index()).
 				Write("new E charges", c.Tags["eCharge"]).
 				Write("expiry", c.Core.F+60)

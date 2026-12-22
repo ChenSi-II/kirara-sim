@@ -24,6 +24,7 @@ const (
 	AttackTagWrioSSCCA
 	AttackTagSandroneBeam
 	AttackTagZibaiC1
+	AttackTagPlungeFollowup
 
 	AttackTagNoneStat // ignore attacker stats delim
 

@@ -55,7 +55,9 @@
       "vermillionhereafter": "辰砂往生录",
       "viridescentvenerer": "翠绿之影",
       "vourukashasglow": "花海甘露之光",
-      "wandererstroupe": "流浪大地的乐团"
+      "wandererstroupe": "流浪大地的乐团",
+      "epochaladvent": "肇史之遗",
+      "empyreansojourn": "遥天奉翠华引"
     },
     "character_names": {
       "aetheranemo": "空 (风元素)",
@@ -194,7 +196,10 @@
       "yunjin": "云堇",
       "zhongli": "钟离",
       "zibai": "兹白",
-      "anastasya": "安娜丝塔夏"
+      "anastasya": "安娜丝塔夏",
+      "danica": "达妮卡",
+      "pingmo": "萍末",
+      "qingping": "青枰"
     },
     "monster_names": {
       "abyssheraldfrostfall": "深渊使徒·霜落",
@@ -921,7 +926,12 @@
       "xinzhi": "新枝",
       "xiphosmoonlight": "西福斯的月光",
       "xuanliusongge": "漩流颂歌",
-      "yingang": "银釭"
+      "yingang": "银釭",
+      "blazinglionfang": "炎烈狮牙",
+      "torrentsofspring": "春潮",
+      "silverdawn": "银昼",
+      "carpio": "长柄13518",
+      "jiegui": "长柄13519"
     }
   },
   "English": {
@@ -980,7 +990,9 @@
       "vermillionhereafter": "Vermillion Hereafter",
       "viridescentvenerer": "Viridescent Venerer",
       "vourukashasglow": "Vourukasha's Glow",
-      "wandererstroupe": "Wanderer's Troupe"
+      "wandererstroupe": "Wanderer's Troupe",
+      "epochaladvent": "Epochal Advent",
+      "empyreansojourn": "Empyrean Sojourn"
     },
     "character_names": {
       "aetheranemo": "Aether (Anemo)",
@@ -1119,7 +1131,10 @@
       "yunjin": "Yun Jin",
       "zhongli": "Zhongli",
       "zibai": "Zibai",
-      "anastasya": "Anastasya"
+      "anastasya": "Anastasya",
+      "danica": "Danica",
+      "pingmo": "Pingmo",
+      "qingping": "Qingping"
     },
     "monster_names": {
       "abyssheraldfrostfall": "Abyss Herald: Frost Fall",
@@ -1846,7 +1861,12 @@
       "xinzhi": "Xinzhi",
       "xiphosmoonlight": "Xiphos' Moonlight",
       "xuanliusongge": "Xuanliu Songge",
-      "yingang": "Yingang"
+      "yingang": "Yingang",
+      "blazinglionfang": "Blazing Lionfang",
+      "torrentsofspring": "Torrents of Spring",
+      "silverdawn": "Silverdawn",
+      "carpio": "Carpio",
+      "jiegui": "Jiegui"
     }
   },
   "German": {
@@ -1905,7 +1925,9 @@
       "vermillionhereafter": "Vergangenheit des Zinnobers",
       "viridescentvenerer": "Grünlicher Schatten",
       "vourukashasglow": "Licht der Vourukasha-Oase",
-      "wandererstroupe": "Wanderorchester"
+      "wandererstroupe": "Wanderorchester",
+      "epochaladvent": "Epochal Advent",
+      "empyreansojourn": "Empyrean Sojourn"
     },
     "character_names": {
       "aetheranemo": "Leer (Anemo)",
@@ -2044,7 +2066,10 @@
       "yunjin": "Yun Jin",
       "zhongli": "Zhongli",
       "zibai": "Zibai",
-      "anastasya": "Anastasya"
+      "anastasya": "Anastasya",
+      "danica": "Danica",
+      "pingmo": "Pingmo",
+      "qingping": "Qingping"
     },
     "monster_names": {
       "abyssheraldfrostfall": "Abgrundbote – Frostfall",
@@ -2771,7 +2796,12 @@
       "xinzhi": "Xinzhi",
       "xiphosmoonlight": "Mondlicht von Xiphos",
       "xuanliusongge": "Xuanliu Songge",
-      "yingang": "Yingang"
+      "yingang": "Yingang",
+      "blazinglionfang": "Blazing Lionfang",
+      "torrentsofspring": "Torrents of Spring",
+      "silverdawn": "Silverdawn",
+      "carpio": "Carpio",
+      "jiegui": "Jiegui"
     }
   },
   "Japanese": {
@@ -2830,7 +2860,9 @@
       "vermillionhereafter": "辰砂往生録",
       "viridescentvenerer": "翠緑の影",
       "vourukashasglow": "花海甘露の光",
-      "wandererstroupe": "大地を流浪する楽団"
+      "wandererstroupe": "大地を流浪する楽団",
+      "epochaladvent": "創世の遺物",
+      "empyreansojourn": "遥天奉翠華引"
     },
     "character_names": {
       "aetheranemo": "空 (風元素)",
@@ -2969,7 +3001,10 @@
       "yunjin": "雲菫",
       "zhongli": "鍾離",
       "zibai": "兹白",
-      "anastasya": "アナスターシャ"
+      "anastasya": "アナスターシャ",
+      "danica": "ダニカ",
+      "pingmo": "Pingmo",
+      "qingping": "Qingping"
     },
     "monster_names": {
       "abyssheraldfrostfall": "アビスの使徒·落霜",
@@ -3696,7 +3731,12 @@
       "xinzhi": "Xinzhi",
       "xiphosmoonlight": "サイフォスの月明かり",
       "xuanliusongge": "Xuanliu Songge",
-      "yingang": "Yingang"
+      "yingang": "Yingang",
+      "blazinglionfang": "炎烈獅牙",
+      "torrentsofspring": "春の水",
+      "silverdawn": "白銀の夜明け",
+      "carpio": "Carpio",
+      "jiegui": "Jiegui"
     }
   },
   "Korean": {
@@ -3755,7 +3795,9 @@
       "vermillionhereafter": "진사 왕생록",
       "viridescentvenerer": "청록색 그림자",
       "vourukashasglow": "감로빛 꽃바다",
-      "wandererstroupe": "대지를 유랑하는 악단"
+      "wandererstroupe": "대지를 유랑하는 악단",
+      "epochaladvent": "창세의 유물",
+      "empyreansojourn": "옥빛 하늘 노래"
     },
     "character_names": {
       "aetheranemo": "아이테르 (바람 원소)",
@@ -3894,7 +3936,10 @@
       "yunjin": "운근",
       "zhongli": "종려",
       "zibai": "자백",
-      "anastasya": "아나스타샤"
+      "anastasya": "아나스타샤",
+      "danica": "다니카",
+      "pingmo": "Pingmo",
+      "qingping": "Qingping"
     },
     "monster_names": {
       "abyssheraldfrostfall": "심연 사도·서리 내림",
@@ -4621,7 +4666,12 @@
       "xinzhi": "Xinzhi",
       "xiphosmoonlight": "크시포스의 달빛",
       "xuanliusongge": "Xuanliu Songge",
-      "yingang": "Yingang"
+      "yingang": "Yingang",
+      "blazinglionfang": "라이언의 열정",
+      "torrentsofspring": "봄의 파도",
+      "silverdawn": "은빛 백야",
+      "carpio": "Carpio",
+      "jiegui": "Jiegui"
     }
   },
   "Russian": {
@@ -4680,7 +4730,9 @@
       "vermillionhereafter": "Киноварное загробье",
       "viridescentvenerer": "Изумрудная тень",
       "vourukashasglow": "Сияние Вурукаши",
-      "wandererstroupe": "Странствующий ансамбль"
+      "wandererstroupe": "Странствующий ансамбль",
+      "epochaladvent": "Epochal Advent",
+      "empyreansojourn": "Empyrean Sojourn"
     },
     "character_names": {
       "aetheranemo": "Итэр (Анемо)",
@@ -4819,7 +4871,10 @@
       "yunjin": "Юнь Цзинь",
       "zhongli": "Чжун Ли",
       "zibai": "Цзы Бай",
-      "anastasya": "Anastasya"
+      "anastasya": "Anastasya",
+      "danica": "Danica",
+      "pingmo": "Pingmo",
+      "qingping": "Qingping"
     },
     "monster_names": {
       "abyssheraldfrostfall": "Вестник Бездны: Наступление хлада",
@@ -5546,7 +5601,12 @@
       "xinzhi": "Xinzhi",
       "xiphosmoonlight": "Лунное сияние ксифоса",
       "xuanliusongge": "Xuanliu Songge",
-      "yingang": "Yingang"
+      "yingang": "Yingang",
+      "blazinglionfang": "Blazing Lionfang",
+      "torrentsofspring": "Torrents of Spring",
+      "silverdawn": "Silverdawn",
+      "carpio": "Carpio",
+      "jiegui": "Jiegui"
     }
   },
   "Spanish": {
@@ -5605,7 +5665,9 @@
       "vermillionhereafter": "Deceso del Cinabrio",
       "viridescentvenerer": "Sombra Verde Esmeralda",
       "vourukashasglow": "Fulgor de Vurukasha",
-      "wandererstroupe": "Orquesta del Errante"
+      "wandererstroupe": "Orquesta del Errante",
+      "epochaladvent": "Epochal Advent",
+      "empyreansojourn": "Empyrean Sojourn"
     },
     "character_names": {
       "aetheranemo": "Éter (Anemo)",
@@ -5744,7 +5806,10 @@
       "yunjin": "Yun Jin",
       "zhongli": "Zhongli",
       "zibai": "Zibai",
-      "anastasya": "Anastasya"
+      "anastasya": "Anastasya",
+      "danica": "Danica",
+      "pingmo": "Pingmo",
+      "qingping": "Qingping"
     },
     "monster_names": {
       "abyssheraldfrostfall": "Emisario del Abismo - Helada sombría",
@@ -6471,7 +6536,12 @@
       "xinzhi": "Xinzhi",
       "xiphosmoonlight": "Luz Lunar de Xifos",
       "xuanliusongge": "Xuanliu Songge",
-      "yingang": "Yingang"
+      "yingang": "Yingang",
+      "blazinglionfang": "Blazing Lionfang",
+      "torrentsofspring": "Torrents of Spring",
+      "silverdawn": "Silverdawn",
+      "carpio": "Carpio",
+      "jiegui": "Jiegui"
     }
   }
 }

@@ -816,6 +816,16 @@
   ],
   "ganyu": [
     {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
+    {
+      "ability": "burst",
+      "param": "giant_interval",
+      "desc": "Frames between giant icicles in a single-Cryo team. Default 108 (six regular intervals, estimated)."
+    },
+    {
       "ability": "attack",
       "param": "travel",
       "desc": "Projectile travel time. Default 10 frames."
@@ -860,6 +870,11 @@
   ],
   "hutao": [
     {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
+    {
       "ability": "low_plunge",
       "param": "collision",
       "desc": "0 for no collision dmg (default), 1 for collision dmg."
@@ -892,6 +907,11 @@
       "ability": "high_plunge",
       "param": "collision",
       "desc": "0 for no collision dmg (default), 1 for collision dmg."
+    },
+    {
+      "ability": "jump",
+      "param": "nightsoul_cost",
+      "desc": "Extra points consumed by a flight jump. Default 0 until measured."
     }
   ],
   "illuga": [
@@ -980,6 +1000,16 @@
       "ability": "skill",
       "param": "mount",
       "desc": "0 for off-field Turbo Twirly (default), 1 for mounted attacks."
+    },
+    {
+      "ability": "-",
+      "param": "slam_cost",
+      "desc": "Nightsoul points per slam. Provisional default 10."
+    },
+    {
+      "ability": "skill",
+      "param": "hold",
+      "desc": "1 to mount on the initial cast. Subsequent casts toggle riding."
     }
   ],
   "kaedeharakazuha": [
@@ -1063,6 +1093,11 @@
     }
   ],
   "keqing": [
+    {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
     {
       "ability": "low_plunge",
       "param": "collision",
@@ -1257,6 +1292,11 @@
       "ability": "high_plunge",
       "param": "collision",
       "desc": "0 to omit plunge collision damage (default), 1 to include it."
+    },
+    {
+      "ability": "-",
+      "param": "hexerei",
+      "desc": "0 disables the completed homework. Default 1."
     }
   ],
   "lumineanemo": [
@@ -1616,6 +1656,16 @@
       "ability": "skill",
       "param": "hold",
       "desc": "0 for a steady core (tap, default), 1 for an overloaded core (hold)."
+    },
+    {
+      "ability": "skill",
+      "param": "particles",
+      "desc": "Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero."
+    },
+    {
+      "ability": "skill",
+      "param": "particle_delay",
+      "desc": "Frames from hit to collection. Defaults to the character particle delay."
     }
   ],
   "mona": [
@@ -1676,6 +1726,11 @@
       "ability": "high_plunge",
       "param": "collision",
       "desc": "0 to omit plunge collision damage (default), 1 to include it."
+    },
+    {
+      "ability": "-",
+      "param": "seed_radius",
+      "desc": "Provisional Seed of Deceit absorption radius in metres, default 15."
     }
   ],
   "neuvillette": [
@@ -2102,6 +2157,16 @@
       "ability": "high_plunge",
       "param": "collision",
       "desc": "0 to omit plunge collision damage (default), 1 to include it."
+    },
+    {
+      "ability": "skill",
+      "param": "particles",
+      "desc": "Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero."
+    },
+    {
+      "ability": "skill",
+      "param": "particle_delay",
+      "desc": "Frames from hit to collection. Defaults to the character particle delay."
     }
   ],
   "varesa": [
@@ -2210,6 +2275,11 @@
   ],
   "xianyun": [
     {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
+    {
       "ability": "attack",
       "param": "travel",
       "desc": "Projectile travel time. Default 10 frames."
@@ -2231,6 +2301,11 @@
     }
   ],
   "xiao": [
+    {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
     {
       "ability": "low_plunge",
       "param": "collision",
@@ -2273,6 +2348,11 @@
   ],
   "yanfei": [
     {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
+    {
       "ability": "attack",
       "param": "travel",
       "desc": "Projectile travel time. Default 10 frames."
@@ -2289,6 +2369,11 @@
     }
   ],
   "yelan": [
+    {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
     {
       "ability": "-",
       "param": "breakthrough",
@@ -2317,7 +2402,7 @@
     {
       "ability": "skill",
       "param": "marked",
-      "desc": "Number of enemies to mark with the Lifeline. Default 1."
+      "desc": "Number of living enemies to mark with Lifeline. Default 1. Each mark adds 34% to one Breakthrough roll, capped at 100%. A hit triggers at most one coordinated attack per cast."
     },
     {
       "ability": "burst",
@@ -2393,6 +2478,16 @@
   ],
   "zhongli": [
     {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
+    {
+      "ability": "skill",
+      "param": "destroy_after",
+      "desc": "Frames from creation to simulated enemy destruction of this Stele. Default 0 disables destruction."
+    },
+    {
       "ability": "skill",
       "param": "hold",
       "desc": "0 for Tap (default), 1 for Hold."
@@ -2435,6 +2530,102 @@
       "ability": "skill",
       "param": "hold",
       "desc": "1 for Glory, 0 for Mercy or the next available release stage."
+    },
+    {
+      "ability": "skill",
+      "param": "particles",
+      "desc": "Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero."
+    },
+    {
+      "ability": "skill",
+      "param": "particle_delay",
+      "desc": "Frames from hit to collection. Defaults to the character particle delay."
+    }
+  ],
+  "danica": [
+    {
+      "ability": "charge",
+      "param": "hits",
+      "desc": "Number of ordinary charged slashes before the finisher, from 1 to 10."
+    },
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "1 to include plunge collision damage. Defaults to zero."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "1 to include plunge collision damage. Defaults to zero."
+    },
+    {
+      "ability": "skill",
+      "param": "particles",
+      "desc": "Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero."
+    },
+    {
+      "ability": "skill",
+      "param": "particle_delay",
+      "desc": "Frames from hit to collection. Defaults to the character particle delay."
+    }
+  ],
+  "pingmo": [
+    {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "Requires an airborne jump, for example with Xianyun. Set to 1 for collision damage."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "Requires an airborne jump, for example with Xianyun. Set to 1 for collision damage."
+    },
+    {
+      "ability": "skill",
+      "param": "particles",
+      "desc": "Assumed particles on first hit. Defaults to zero."
+    },
+    {
+      "ability": "skill",
+      "param": "particle_delay",
+      "desc": "Frames before particle collection."
+    }
+  ],
+  "qingping": [
+    {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+    },
+    {
+      "ability": "attack",
+      "param": "travel",
+      "desc": "Estimated catalyst projectile travel time. Default 10 frames."
+    },
+    {
+      "ability": "low_plunge",
+      "param": "collision",
+      "desc": "Requires an airborne jump, for example with Xianyun. Set to 1 for collision damage."
+    },
+    {
+      "ability": "high_plunge",
+      "param": "collision",
+      "desc": "Requires an airborne jump, for example with Xianyun. Set to 1 for collision damage."
+    },
+    {
+      "ability": "skill",
+      "param": "particles",
+      "desc": "Assumed particles on first hit. Defaults to zero."
+    },
+    {
+      "ability": "skill",
+      "param": "particle_delay",
+      "desc": "Frames before particle collection."
     }
   ]
 }

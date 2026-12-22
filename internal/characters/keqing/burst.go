@@ -42,7 +42,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Mult:       burstInitial[c.TalentLvlBurst()],
 	}
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 8)
-	c.Core.QueueAttack(ai, ap, burstHitmark, burstHitmark)
+	c.Core.QueueAttack(ai, ap, burstHitmark, burstHitmark, c.burstMark(c.Base.Cons >= 2))
 
 	// 8 hits
 	ai.Abil = "Starward Sword (Consecutive Slash)"
@@ -54,7 +54,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	// final
 	ai.Abil = "Starward Sword (Last Attack)"
 	ai.Mult = burstFinal[c.TalentLvlBurst()]
-	c.Core.QueueAttack(ai, ap, 197, 197)
+	c.Core.QueueAttack(ai, ap, 197, 197, c.burstMark(true))
 
 	if c.Base.Cons >= 6 {
 		c.c6("burst")

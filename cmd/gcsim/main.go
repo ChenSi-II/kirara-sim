@@ -29,6 +29,7 @@ type opts struct {
 	sample           string // file sample name
 	sampleMinDps     string // file sample name for the min-DPS run
 	sampleMaxDps     string // file sample name for the max-DPS run
+	reactionTrace    string
 	gz               bool
 	serve            bool
 	nobrowser        bool
@@ -65,6 +66,7 @@ func mainImpl() error {
 	flag.StringVar(&opt.sample, "sample", "", "create sample result. supply file path (otherwise empty string for disabled). default disabled")
 	flag.StringVar(&opt.sampleMinDps, "sampleMinDps", "", "create sample result for the min-DPS run. supply file path (otherwise empty string for disabled). default disabled")
 	flag.StringVar(&opt.sampleMaxDps, "sampleMaxDps", "", "create sample result for the max-DPS run. supply file path (otherwise empty string for disabled). default disabled")
+	flag.StringVar(&opt.reactionTrace, "reaction-trace", "", "write per-iteration enemy elemental applications and damage to a new JSONL file")
 	flag.BoolVar(&opt.gz, "gz", false, "gzip json results; require out flag")
 	flag.BoolVar(&opt.serve, "s", false, "serve results to viewer (local). default false")
 	flag.BoolVar(&opt.norun, "nr", false, "disable running the simulation (useful if you only want to generate a sample")
@@ -179,9 +181,22 @@ can be viewed in the browser via "go tool pprof -http=localhost:3000 mem.prof" (
 	var hash string
 
 	if !opt.norun {
+		var trace *reactionTrace
+		if opt.reactionTrace != "" {
+			trace, err = openReactionTrace(opt.reactionTrace)
+			if err != nil {
+				return err
+			}
+			defer trace.file.Close()
+		}
 		res, err = simulator.Run(context.Background(), simopt)
 		if err != nil {
 			return err
+		}
+		if trace != nil {
+			if err := trace.finish(int(res.Statistics.Iterations)); err != nil {
+				return err
+			}
 		}
 		var data []byte
 		data, hash, err = res.SignedJSON(key)

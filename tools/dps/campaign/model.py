@@ -39,12 +39,19 @@ class InfeasibleArtifact(ValueError):
 
 def witness(mains, rolls):
     """Find five four-line +20 pieces. Only the requested rolls enter GCSL."""
-    require(len(mains) == 3 and all(s in allowed for s, allowed in zip(mains, (
-        COMMON | {"er"}, COMMON | ELEMENTS | {"phys%"}, COMMON | {"cr", "cd", "heal"}))),
-        f"Illegal sands/goblet/circlet: {mains}")
     require(all(k in ROLL and integer(v, 0, 32) for k, v in rolls.items())
             and sum(rolls.values()) <= 32 and rolls.get("cr", 0) + rolls.get("cd", 0) <= 24,
             f"Illegal roll budget: {rolls}")
+    return allocate_pieces(mains, rolls)
+
+
+def allocate_pieces(mains, rolls):
+    """Check physical constraints only. Callers supply their own roll-budget rules."""
+    require(len(mains) == 3 and all(s in allowed for s, allowed in zip(mains, (
+        COMMON | {"er"}, COMMON | ELEMENTS | {"phys%"}, COMMON | {"cr", "cd", "heal"}))),
+        f"Illegal sands/goblet/circlet: {mains}")
+    require(all(k in ROLL and integer(v, 0, 30) for k, v in rolls.items()),
+            f"Invalid substat counts: {rolls}")
     useful = tuple(rolls)
     slots = ["hp", "atk", *mains]
     # Enumerate only useful lines present (at most four); fill each piece with real off-stats.

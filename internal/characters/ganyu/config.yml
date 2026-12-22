@@ -43,6 +43,9 @@ docs:
       video_credit: xsylent
 
 abilities:
+  - name: default
+    params:
+      qixuan: Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1.
   - name: attack
     params:
       travel: Projectile travel time. Default 10 frames.
@@ -147,6 +150,8 @@ abilities:
         radius: 4
 
   - name: burst
+    params:
+      giant_interval: Frames between giant icicles in a single-Cryo team. Default 108 (six regular intervals, estimated).
     hitbox:
       - name: Q-Start
         note: Q/A4/C4 has a detection area of 10m around the position of this hitbox. This hitbox is a 0 damage attack that is not implemented yet.

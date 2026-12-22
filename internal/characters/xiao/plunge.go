@@ -165,12 +165,15 @@ func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error) {
 		Durability: 25,
 		Mult:       lowPlunge[c.TalentLvlAttack()],
 	}
+	if c.MinorRite {
+		ai.Mult *= 1.20
+	}
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, lowPlungeRadius),
 		lowPlungeHitmark,
 		lowPlungeHitmark,
-		c.c6cb(),
+		c.c6cb(), c.featherCB(),
 	)
 
 	return a, nil
@@ -248,12 +251,15 @@ func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) {
 		Durability: 25,
 		Mult:       highPlunge[c.TalentLvlAttack()],
 	}
+	if c.MinorRite {
+		ai.Mult *= 1.20
+	}
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, highPlungeRadius),
 		highPlungeHitmark,
 		highPlungeHitmark,
-		c.c6cb(),
+		c.c6cb(), c.featherCB(),
 	)
 
 	return a, nil

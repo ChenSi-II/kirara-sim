@@ -78,32 +78,28 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 func (c *char) ppChargeAttack() action.Info {
 	// pp slide: add 1.8s to paramita on charge attack start which gets removed once the charge attack ends
 	c.ExtendStatus(paramitaBuff, 1.8*60)
+	extra := .30 * float64(c.shadows)
+	if c.shadows == 4 {
+		extra += 3.8
+	}
+	c.shadows = 0
+	c.charges++
 
 	// TODO: currently assuming snapshot is on cast since it's a bullet and nothing implemented re "pp slide"
 	ai := info.AttackInfo{
-		ActorIndex:         c.Index(),
-		Abil:               "Charge Attack",
-		AttackTag:          attacks.AttackTagExtra,
-		ICDTag:             attacks.ICDTagExtraAttack,
-		ICDGroup:           attacks.ICDGroupPoleExtraAttack,
-		StrikeType:         attacks.StrikeTypeSlash,
-		Element:            attributes.Physical,
-		Durability:         25,
-		Mult:               charge[c.TalentLvlAttack()],
-		HitlagFactor:       0.01,
-		CanBeDefenseHalted: true,
-		IsDeployable:       true,
+		ActorIndex:   c.Index(),
+		Abil:         "Charge Attack",
+		AttackTag:    attacks.AttackTagExtra,
+		ICDTag:       attacks.ICDTagExtraAttack,
+		ICDGroup:     attacks.ICDGroupPoleExtraAttack,
+		StrikeType:   attacks.StrikeTypeSlash,
+		Element:      attributes.Physical,
+		Durability:   25,
+		Mult:         charge[c.TalentLvlAttack()],
+		HitlagFactor: .01, CanBeDefenseHalted: true, IsDeployable: true,
 	}
-	c.Core.QueueAttack(
-		ai,
-		combat.NewCircleHit(
-			c.Core.Combat.Player(),
-			c.Core.Combat.PrimaryTarget(),
-			nil,
-			0.8,
-		),
-		0,
-		ppChargeHitmark,
+	ai.FlatDmg = extra * c.TotalAtk()
+	c.Core.QueueAttack(ai, combat.NewCircleHit(c.Core.Combat.Player(), c.Core.Combat.PrimaryTarget(), nil, .8), 0, ppChargeHitmark,
 		c.particleCB,
 		c.applyBB,
 	)

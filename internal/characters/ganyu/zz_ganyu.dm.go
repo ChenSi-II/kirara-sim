@@ -16,6 +16,7 @@ func init() {
 	core.RegisterCharFunc(keys.Ganyu, NewChar)
 	paramsFor := map[action.Action][]string{
 		action.ActionAttack: {"travel"},
+		action.ActionBurst:  {"giant_interval"},
 		action.ActionAim:    {"hold", "travel", "weakspot"},
 	}
 	validation.RegisterCharParamValidationFunc(keys.Ganyu, func(a action.Action, keys []string) error {

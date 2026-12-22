@@ -1,0 +1,7 @@
+use: pipeline
+kind: weapon
+name: jiegui
+override:
+  id: 13519
+shortcuts:
+  - 长柄13519

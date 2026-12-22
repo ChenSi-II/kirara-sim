@@ -53,6 +53,9 @@ docs:
       video_credit: matoba004.
 
 abilities:
+  - name: jump
+    params:
+      nightsoul_cost: Additional flight points consumed by this jump (default 0 pending measurement).
   - name: attack
     hitbox:
       - name: N1

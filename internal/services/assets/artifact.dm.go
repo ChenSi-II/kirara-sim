@@ -3,6 +3,16 @@
 package assets
 
 var artifactMap = map[string]string{
+	"empyreansojourn_flower":                     "UI_RelicIcon_15050_4",
+	"empyreansojourn_plume":                      "UI_RelicIcon_15050_2",
+	"empyreansojourn_sands":                      "UI_RelicIcon_15050_5",
+	"empyreansojourn_goblet":                     "UI_RelicIcon_15050_1",
+	"empyreansojourn_circlet":                    "UI_RelicIcon_15050_3",
+	"epochaladvent_flower":                       "UI_RelicIcon_15049_4",
+	"epochaladvent_plume":                        "UI_RelicIcon_15049_2",
+	"epochaladvent_sands":                        "UI_RelicIcon_15049_5",
+	"epochaladvent_goblet":                       "UI_RelicIcon_15049_1",
+	"epochaladvent_circlet":                      "UI_RelicIcon_15049_3",
 	"adaycarvedfromrisingwinds_flower":           "UI_RelicIcon_15044_4",
 	"adaycarvedfromrisingwinds_plume":            "UI_RelicIcon_15044_2",
 	"adaycarvedfromrisingwinds_sands":            "UI_RelicIcon_15044_5",

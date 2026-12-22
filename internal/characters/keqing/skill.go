@@ -64,6 +64,7 @@ func (c *char) skillFirst() action.Info {
 		combat.NewCircleHit(c.Core.Combat.Player(), c.Core.Combat.PrimaryTarget(), nil, 1.6),
 		skillHitmark,
 		skillHitmark,
+		c.mark,
 	)
 
 	if c.Base.Cons >= 6 {
