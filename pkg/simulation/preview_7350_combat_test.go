@@ -50,12 +50,12 @@ func TestPreview7350YanfeiExit(t *testing.T) {
 		case "Charge Attack":
 			charges++
 			weaponNear(t, a.Info.Mult, 1.599904*2.4)
-			weaponNear(t, a.Snapshot.Stats[attributes.DmgP], 0)
-			want := pyro
+			weaponNear(t, a.Snapshot.Stats[attributes.PyroP], pyro)
+			want := 0.
 			if charges == 1 {
 				want += .20 // A previously earned bonus survives, the seals do not.
 			}
-			weaponNear(t, a.Snapshot.Stats[attributes.PyroP], want)
+			weaponNear(t, a.Snapshot.Stats[attributes.DmgP], want)
 		case "Blazing Eye (A4)":
 			followups++
 			weaponNear(t, a.Info.Mult, .8*2.4)
@@ -267,21 +267,21 @@ func TestPreview7350HuTaoDamage(t *testing.T) {
 		advancePreview(t, c, 45)
 	}
 	h.SetHPByRatio(.50)
-	weaponNear(t, h.Stat(attributes.PyroP), .33)
+	weaponNear(t, h.Stat(attributes.PyroP), .44)
 	charges, bursts := 0, 0
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		a := args[1].(*info.AttackEvent)
 		switch a.Info.Abil {
 		case "Charge Attack":
 			charges++
-			weaponNear(t, a.Info.Mult, 2.42565*1.10)
-			weaponNear(t, a.Info.FlatDmg, (4*.30+3.80)*a.Snapshot.Stats.TotalATK()+.0333*h.MaxHP())
-			weaponNear(t, a.Snapshot.Stats[attributes.DmgP], .33)
+			weaponNear(t, a.Info.Mult, 2.42565*1.05)
+			weaponNear(t, a.Info.FlatDmg, (3*.30+3.10)*a.Snapshot.Stats.TotalATK()+.0333*h.MaxHP())
+			weaponNear(t, a.Snapshot.Stats[attributes.DmgP], .20)
 		case "Spirit Soother (Low HP)":
 			bursts++
 			weaponNear(t, a.Info.Mult, 6.1744)
 			weaponNear(t, a.Info.FlatDmg, 4.50*a.Snapshot.Stats.TotalATK())
-			weaponNear(t, a.Snapshot.Stats[attributes.PyroP], .33)
+			weaponNear(t, a.Snapshot.Stats[attributes.PyroP], .44)
 		}
 	}, "hutao-damage")
 	if _, err := h.ChargeAttack(nil); err != nil {
@@ -302,7 +302,7 @@ func TestPreview7350HalfHP(t *testing.T) {
 	c := previewTeam(t, previewProfile(keys.Xiao, 4), previewProfile(keys.HuTao, 0))
 	x, h := c.Player.ByIndex(0), c.Player.ByIndex(1)
 	for _, tt := range []struct{ hp, def, pyro float64 }{
-		{.499, 1, .44}, {.50, 0, .33}, {.75, 0, .33}, {.751, 0, 0},
+		{.499, 1, .44}, {.50, 0, .44}, {.75, 0, .33}, {.751, 0, 0},
 	} {
 		x.SetHPByRatio(tt.hp)
 		h.SetHPByRatio(tt.hp)
@@ -317,7 +317,7 @@ func TestPreview7350XiaoSkill(t *testing.T) {
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		a := args[1].(*info.AttackEvent)
 		if a.Info.AttackTag == attacks.AttackTagElementalArt {
-			weaponNear(t, a.Info.Mult, 4.5504*1.50)
+			weaponNear(t, a.Info.Mult, 4.5504*1.80)
 			weaponNear(t, a.Snapshot.Stats[attributes.DmgP], .15*float64(hits))
 			hits++
 		}

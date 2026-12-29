@@ -77,7 +77,7 @@ func (c *char) Init() error {
 			if c.Core.F >= c.until {
 				return nil
 			}
-			unit := .04
+			unit := .05
 			if c.Base.Cons >= 6 {
 				unit *= 1.5
 			}
@@ -86,7 +86,7 @@ func (c *char) Init() error {
 				if !c.MajorRite() {
 					return nil
 				}
-				unit *= .75
+				unit *= .60
 			} else {
 				b[attributes.DmgP] = float64(c.c2) * .25
 			}
@@ -131,7 +131,7 @@ func (c *char) place() {
 	c.white -= 4
 	mult := skill[c.TalentLvlSkill()][1]
 	if c.enhanced {
-		mult = 4.44
+		mult += 6 // A4 adds 600% ATK to the next capture, before the per-target black stone.
 		c.enhanced = false
 	}
 	if c.Base.Cons >= 2 {

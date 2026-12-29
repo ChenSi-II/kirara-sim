@@ -36,18 +36,22 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Element:    attributes.Geo,
 		Durability: 100,
 		Mult:       burst[c.TalentLvlBurst()],
-		FlatDmg:    c.a4Burst(),
+		FlatDmg:    c.a4Burst() + c.burstHPBonus*c.MaxHP(),
 	}
 	r := 7.5
 	if c.Base.Cons >= 4 {
 		r = 9
 	}
-	c.Core.QueueAttack(
-		ai,
-		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 5}, r),
-		burstHitmark,
-		burstHitmark,
-	)
+	area := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 5}, r)
+	c.Core.QueueAttack(ai, area, burstHitmark, burstHitmark)
+	if c.MinorRite {
+		c.Core.Tasks.Add(func() {
+			c.spawnStele(area.Shape.Pos(), 1860, 0)
+			if c.Base.Cons >= 2 {
+				c.spawnStele(area.Shape.Pos(), 1860, 0)
+			}
+		}, burstHitmark)
+	}
 
 	if c.Base.Cons >= 2 {
 		if c.IsQixuan() {

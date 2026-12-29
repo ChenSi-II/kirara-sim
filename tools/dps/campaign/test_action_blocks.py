@@ -53,7 +53,11 @@ class ActionBlocksTests(unittest.TestCase):
                             if arg:
                                 param = arg.partition("=")[0]
                                 self.assertIn((action, param), inputs)
-                                self.assertIn(param, {"hold", "taps", "mount", "short_hold", "final"})
+                                if param == "duration":
+                                    self.assertEqual((name, action), ("mitya", "charge"))
+                                    self.assertGreaterEqual(int(arg.split("=")[1].rstrip("]")), 60)
+                                else:
+                                    self.assertIn(param, {"hold", "taps", "mount", "short_hold", "final"})
 
     def test_missing_parameter_or_field_drops_the_dependent_option(self):
         actions, params, fields = action_tables()

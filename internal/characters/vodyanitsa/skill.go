@@ -2,7 +2,6 @@ package vodyanitsa
 
 import (
 	"fmt"
-	"github.com/genshinsim/gcsim/pkg/reactable"
 
 	"github.com/genshinsim/gcsim/internal/frames"
 	"github.com/genshinsim/gcsim/pkg/core/action"
@@ -13,6 +12,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/modifier"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 const (
@@ -29,7 +29,7 @@ const (
 func (c *char) Skill(map[string]int) (action.Info, error) {
 	lvl := c.TalentLvlSkill()
 	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Water Nymph Overture", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Hydro, Durability: 25, UseHP: true, Mult: skill[c.TalentLvlSkill()]}
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), skillHitmark, skillHitmark, c.microphoneResShred(lvl))
+	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), skillHitmark, skillHitmark)
 
 	c.skillSrc = c.Core.F
 	src := c.skillSrc
@@ -71,7 +71,7 @@ func (c *char) Skill(map[string]int) (action.Info, error) {
 			c.QueueCharTask(c.microphoneHeal(src, lvl), delay)
 		}
 	}
-	c.SetCD(action.ActionSkill, 16*60)
+	c.SetCDWithDelay(action.ActionSkill, 16*60, skillCDDelay)
 	f := frames.InitAbilSlice(skillLength)
 	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: skillLength, CanQueueAfter: skillLength, State: action.SkillState}, nil
 }
@@ -82,7 +82,7 @@ func (c *char) microphoneAttack(src int) func() {
 			return
 		}
 		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Microphone Performance", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Hydro, Durability: 25, UseHP: true, Mult: skill[c.TalentLvlSkill()]}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 0, 0, c.microphoneResShred(c.TalentLvlSkill()))
+		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 0, 0, c.SkillParticleCBWithICD(nil, 1, 0))
 		c.microphoneC2Buff()
 	}
 }
@@ -118,19 +118,12 @@ func (c *char) microphoneC2Buff() {
 	}
 }
 
-func (c *char) microphoneResShred(lvl int) info.AttackCBFunc {
-	return func(a info.AttackCB) {
-		target, ok := a.Target.(*enemy.Enemy)
-		if !ok {
-			return
-		}
-		for _, ele := range []attributes.Element{attributes.Hydro, attributes.Cryo} {
-			target.AddResistMod(info.ResistMod{
-				Base:  modifier.NewBaseWithHitlag("vodyanitsa-microphone-"+ele.String()+"-res", 6*60),
-				Ele:   ele,
-				Value: -skillResist[lvl],
-			})
-		}
+func (c *char) microphoneResShred(target *enemy.Enemy) {
+	for _, ele := range []attributes.Element{attributes.Hydro, attributes.Cryo} {
+		target.AddResistMod(info.ResistMod{
+			Base: modifier.NewBaseWithHitlag("vodyanitsa-microphone-"+ele.String()+"-res", 6*60),
+			Ele:  ele, Value: -skillResist[c.TalentLvlSkill()],
+		})
 	}
 }
 

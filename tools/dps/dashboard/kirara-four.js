@@ -485,7 +485,7 @@ function card(doc,p,r,key){
      <span>${avatar(t.names[i],24)}<b>${safe(nameOf(t.names[i]))}</b><b class="fCons">${c}命</b></span>
      <span>${safe(doc.gear[w])} <b>精${ref}</b>${icon('down',13)}</span></summary>
      <div><b>${r.payment[2*i]+r.payment[2*i+1]} 金 · 90 级</b>　${fmt(r.units[i])} DPS</div>
-     ${['carpio','jiegui'].includes(w)?'<div>7.3.50 预览长柄 · '+safe(w)+'</div>':''}
+     ${['carpio','jiegui'].includes(w)?'<div>预览长柄 · '+safe(w)+'</div>':''}
      <div>${safe(doc.sets[set])} · ${mains.map(x=>safe(attr(x))).join(' / ')}</div>
      <div>${rolls.map(([x,n])=>safe(attr(x))+' '+n).join(' · ')}</div></details>`).join('')}
      <p class="fOrder">${r.order.map(i=>safe(nameOf(t.names[i]))).join(' → ')}</p><p>${safe(r.field)}</p>

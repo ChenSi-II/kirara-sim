@@ -1,0 +1,1429 @@
+{
+  "gcsim": "bf8e49b2530e943d6dcece7e1d225717e55bfb464454c196a362979383afc1da",
+  "dpsbench": "629b5bce511c8c0ed4b9b59eb412e028bb6ce3cbcb8b2981ef6a178fae297c5e",
+  "policies": {
+    "free": {
+      "options": {
+        "screen": 32,
+        "select": 600,
+        "verify": 3000,
+        "width": 3,
+        "rounds": 3,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 512,
+        "seed": 20261206
+      },
+      "verified": true,
+      "leader": {
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 129989.1104638474
+      },
+      "exact4": {
+        "gold": 4,
+        "rotation": "mitya-columbina-ineffa-sucrose/QE/EQ/EQ/N1C",
+        "means": [
+          128931.04280222574,
+          131047.17812546907
+        ],
+        "policy": {
+          "order": "mitya-columbina-ineffa-sucrose",
+          "mitya": "QE",
+          "columbina": "EQ",
+          "ineffa": "EQ",
+          "sucrose": "N1C"
+        },
+        "members": [
+          {
+            "name": "mitya",
+            "cons": 0,
+            "weapon": "favoniuscodex",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "atk%",
+              "electro%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 12,
+              "cd": 12,
+              "atk%": 6,
+              "er": 2
+            }
+          },
+          {
+            "name": "columbina",
+            "cons": 0,
+            "weapon": "sacrificialjade",
+            "refine": 5,
+            "set": "aubadeofmorningstarandmoon",
+            "mains": [
+              "hp%",
+              "hp%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 7,
+              "cd": 17,
+              "em": 8
+            }
+          },
+          {
+            "name": "ineffa",
+            "cons": 1,
+            "weapon": "deathmatch",
+            "refine": 5,
+            "set": "silkenmoonsserenade",
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 10,
+              "cd": 14,
+              "em": 2,
+              "atk%": 6
+            }
+          },
+          {
+            "name": "sucrose",
+            "cons": 6,
+            "weapon": "wanderingevenstar",
+            "refine": 5,
+            "set": "viridescentvenerer",
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 12,
+              "er": 16,
+              "cr": 4
+            }
+          }
+        ],
+        "mean": 129989.1104638474,
+        "gapDps": 0.0,
+        "gapPct": 0.0,
+        "scenarioGaps": [
+          0,
+          0
+        ],
+        "meanSE": 36.90064204630423,
+        "passesReactions": true,
+        "gap95HalfWidth": 0
+      }
+    },
+    "fixed": {
+      "options": {
+        "screen": 12,
+        "select": 192,
+        "verify": 1200,
+        "width": 3,
+        "rounds": 4,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 100,
+        "seed": 96421
+      },
+      "verified": true,
+      "leader": {
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 123585.48932526229
+      },
+      "exact4": {
+        "gold": 4,
+        "rotation": "odette-alyosha-diona-mitya/N1C/late-duet/QE/hold-Q",
+        "means": [
+          124102.93728203503,
+          123068.04136848955
+        ],
+        "policy": {
+          "order": "odette-alyosha-diona-mitya",
+          "mitya": "N1C",
+          "odette": "late-duet",
+          "alyosha": "QE",
+          "diona": "hold-Q"
+        },
+        "members": [
+          {
+            "name": "mitya",
+            "cons": 2,
+            "weapon": "ningxuechenxin",
+            "refine": 5,
+            "set": "heartofthefurnace",
+            "mains": [
+              "em",
+              "em",
+              "em"
+            ],
+            "rolls": {
+              "em": 11,
+              "cr": 16,
+              "cd": 5
+            }
+          },
+          {
+            "name": "odette",
+            "cons": 0,
+            "weapon": "newbough",
+            "refine": 5,
+            "set": "epochaladvent",
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 8,
+              "cd": 12,
+              "atk%": 12
+            }
+          },
+          {
+            "name": "alyosha",
+            "cons": 6,
+            "weapon": "wavebreakersfin",
+            "refine": 5,
+            "set": "emblemofseveredfate",
+            "mains": [
+              "atk%",
+              "electro%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 8,
+              "cd": 16,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "diona",
+            "cons": 6,
+            "weapon": "breezebornerefrain",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "er",
+              "cryo%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 16,
+              "cd": 7,
+              "atk%": 9
+            }
+          }
+        ],
+        "mean": 123585.48932526229,
+        "gapDps": 0.0,
+        "gapPct": 0.0,
+        "scenarioGaps": [
+          0,
+          0
+        ],
+        "meanSE": 152.8676571780455,
+        "gap95HalfWidth": 0
+      }
+    },
+    "expanded": {
+      "options": {
+        "screen": 12,
+        "select": 192,
+        "verify": 1200,
+        "width": 3,
+        "rounds": 4,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 100,
+        "seed": 96421
+      },
+      "verified": true,
+      "leader": {
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 168410.0226582036
+      },
+      "exact4": {
+        "gold": 4,
+        "rotation": "E0-alyosha-diona-odette/Z1QZ4/EE/EQ-N2/hold-Q",
+        "means": [
+          171209.81517161356,
+          165610.23014479366
+        ],
+        "policy": {
+          "order": "E0-alyosha-diona-odette",
+          "mitya": "Z1QZ4",
+          "odette": "EE",
+          "alyosha": "EQ-N2",
+          "diona": "hold-Q"
+        },
+        "members": [
+          {
+            "name": "mitya",
+            "cons": 2,
+            "weapon": "ningxuechenxin",
+            "refine": 5,
+            "set": "gildeddreams",
+            "mains": [
+              "em",
+              "em",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 9,
+              "cd": 13,
+              "em": 10
+            }
+          },
+          {
+            "name": "odette",
+            "cons": 0,
+            "weapon": "newbough",
+            "refine": 5,
+            "set": "epochaladvent",
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 12,
+              "cd": 12,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "alyosha",
+            "cons": 6,
+            "weapon": "frostbreath",
+            "refine": 5,
+            "set": "heartofthefurnace",
+            "mains": [
+              "atk%",
+              "electro%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 8,
+              "cd": 16,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "diona",
+            "cons": 6,
+            "weapon": "breezebornerefrain",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 6,
+              "cd": 17,
+              "atk%": 9
+            }
+          }
+        ],
+        "mean": 168410.0226582036,
+        "gapDps": 0.0,
+        "gapPct": 0.0,
+        "scenarioGaps": [
+          0,
+          0
+        ],
+        "meanSE": 50.32460977401211,
+        "gap95HalfWidth": 0
+      }
+    },
+    "with_valeriy": {
+      "options": {
+        "screen": 5,
+        "select": 64,
+        "verify": 384,
+        "width": 2,
+        "rounds": 3,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 80,
+        "seed": 96421
+      },
+      "verified": true,
+      "leader": {
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 159310.1081452534
+      },
+      "exact4": {
+        "gold": 4,
+        "rotation": "E3-odette-valeriy-diona/Z1QZ5/EE/EQ-AC/hold-Q",
+        "means": [
+          153068.81885508087,
+          165551.39743542596
+        ],
+        "policy": {
+          "order": "E3-odette-valeriy-diona",
+          "mitya": "Z1QZ5",
+          "odette": "EE",
+          "valeriy": "EQ-AC",
+          "diona": "hold-Q"
+        },
+        "members": [
+          {
+            "name": "mitya",
+            "cons": 2,
+            "weapon": "ningxuechenxin",
+            "refine": 5,
+            "set": "gildeddreams",
+            "mains": [
+              "em",
+              "em",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 14,
+              "cd": 8,
+              "em": 10
+            }
+          },
+          {
+            "name": "odette",
+            "cons": 0,
+            "weapon": "newbough",
+            "refine": 5,
+            "set": "epochaladvent",
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 12,
+              "cd": 12,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "valeriy",
+            "cons": 6,
+            "weapon": "aquilafavonia",
+            "refine": 1,
+            "set": "heartofthefurnace",
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 14,
+              "cd": 4,
+              "atk%": 14
+            }
+          },
+          {
+            "name": "diona",
+            "cons": 6,
+            "weapon": "breezebornerefrain",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "er",
+              "cryo%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 16,
+              "cd": 8,
+              "atk%": 8
+            }
+          }
+        ],
+        "mean": 159310.1081452534,
+        "gapDps": 0.0,
+        "gapPct": 0.0,
+        "scenarioGaps": [
+          0,
+          0
+        ],
+        "meanSE": 132.81927728619917,
+        "gap95HalfWidth": 0
+      }
+    },
+    "with_anastasya": {
+      "options": {
+        "screen": 5,
+        "select": 64,
+        "verify": 384,
+        "width": 2,
+        "rounds": 3,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 80,
+        "seed": 96421
+      },
+      "verified": true,
+      "leader": {
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 149509.82849713444
+      },
+      "exact4": {
+        "gold": 4,
+        "rotation": "E0-alyosha-diona-anastasya/Z1QZ5/EQ/QE/hold-Q",
+        "means": [
+          144365.81618719405,
+          154653.8408070748
+        ],
+        "policy": {
+          "order": "E0-alyosha-diona-anastasya",
+          "mitya": "Z1QZ5",
+          "anastasya": "EQ",
+          "alyosha": "QE",
+          "diona": "hold-Q"
+        },
+        "members": [
+          {
+            "name": "mitya",
+            "cons": 2,
+            "weapon": "ningxuechenxin",
+            "refine": 5,
+            "set": "gildeddreams",
+            "mains": [
+              "em",
+              "em",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 9,
+              "cd": 13,
+              "em": 10
+            }
+          },
+          {
+            "name": "anastasya",
+            "cons": 0,
+            "weapon": "roufengyouxian",
+            "refine": 5,
+            "set": "epochaladvent",
+            "mains": [
+              "atk%",
+              "atk%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 11,
+              "cd": 13,
+              "atk%": 7,
+              "er": 1
+            }
+          },
+          {
+            "name": "alyosha",
+            "cons": 6,
+            "weapon": "frostbreath",
+            "refine": 5,
+            "set": "heartofthefurnace",
+            "mains": [
+              "er",
+              "electro%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 16,
+              "cd": 8,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "diona",
+            "cons": 6,
+            "weapon": "breezebornerefrain",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "er",
+              "cryo%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 16,
+              "cd": 8,
+              "er": 1,
+              "atk%": 7
+            }
+          }
+        ],
+        "mean": 149509.82849713444,
+        "gapDps": 0.0,
+        "gapPct": 0.0,
+        "scenarioGaps": [
+          0,
+          0
+        ],
+        "meanSE": 88.21077999100412,
+        "gap95HalfWidth": 0
+      }
+    }
+  },
+  "freeScout": {
+    "driver": "mitya",
+    "budget": 4,
+    "seed": 20261206,
+    "allies": 132,
+    "passes": 5,
+    "rounds": 2,
+    "width": 2,
+    "shortlist": 12,
+    "stages": [
+      {
+        "triples": 660,
+        "valid": 660,
+        "trials": 2746,
+        "invalid": 0,
+        "leader": [
+          "albedo",
+          "columbina",
+          "ineffa"
+        ],
+        "mean": 71351.09842152541
+      },
+      {
+        "triples": 767,
+        "valid": 767,
+        "trials": 3376,
+        "invalid": 0,
+        "leader": [
+          "columbina",
+          "ineffa",
+          "zhongli"
+        ],
+        "mean": 98123.25212477212
+      },
+      {
+        "triples": 380,
+        "valid": 380,
+        "trials": 1774,
+        "invalid": 0,
+        "leader": [
+          "columbina",
+          "ineffa",
+          "zhongli"
+        ],
+        "mean": 98123.25212477212
+      },
+      {
+        "triples": 12,
+        "valid": 12,
+        "trials": 180,
+        "invalid": 0,
+        "leader": [
+          "columbina",
+          "ineffa",
+          "zhongli"
+        ],
+        "mean": 99269.70659978397
+      }
+    ],
+    "finalists": [
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "zhongli"
+        ],
+        "means": [
+          97448.05588751938,
+          101091.35731204854
+        ],
+        "mean": 99269.70659978397,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotation": "zhongli-columbina-ineffa-mitya/charged/EQ/EQ/hold-Q"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "sucrose"
+        ],
+        "means": [
+          94115.04062678538,
+          92868.96564570919
+        ],
+        "mean": 93492.00313624728,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          1,
+          6
+        ],
+        "rotation": "columbina-ineffa-sucrose-mitya/charged/EQ/EQ/E"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "linnea",
+          "zhongli"
+        ],
+        "means": [
+          96056.2576494443,
+          89350.0476617938
+        ],
+        "mean": 92703.15265561905,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotation": "linnea-zhongli-columbina-mitya/charged/EQ/EQ/hold-Q"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "illuga",
+          "zhongli"
+        ],
+        "means": [
+          89987.5493819174,
+          91986.23713381431
+        ],
+        "mean": 90986.89325786586,
+        "gold": 4,
+        "cons": [
+          1,
+          0,
+          6,
+          0
+        ],
+        "rotation": "zhongli-columbina-illuga-mitya/charged/EQ/EQ/hold-Q"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "xiangling"
+        ],
+        "means": [
+          82366.38762503532,
+          82630.71169634144
+        ],
+        "mean": 82498.54966068838,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          1,
+          6
+        ],
+        "rotation": "ineffa-columbina-xiangling-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "durin",
+          "ineffa"
+        ],
+        "means": [
+          80949.61835809465,
+          82333.25465887079
+        ],
+        "mean": 81641.43650848273,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotation": "durin-ineffa-columbina-mitya/charged/EQ/white/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "illuga",
+          "ineffa"
+        ],
+        "means": [
+          79828.33699332783,
+          80397.79642711306
+        ],
+        "mean": 80113.06671022045,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          6,
+          1
+        ],
+        "rotation": "columbina-ineffa-illuga-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "xingqiu"
+        ],
+        "means": [
+          80050.32085118716,
+          78340.5278533122
+        ],
+        "mean": 79195.42435224968,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          1,
+          6
+        ],
+        "rotation": "ineffa-columbina-xingqiu-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "qingping"
+        ],
+        "means": [
+          78495.4098774931,
+          79114.68564650705
+        ],
+        "mean": 78805.04776200007,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          1,
+          6
+        ],
+        "rotation": "columbina-ineffa-qingping-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "aino",
+          "columbina",
+          "zhongli"
+        ],
+        "means": [
+          81255.36022260992,
+          76136.96057030294
+        ],
+        "mean": 78696.16039645643,
+        "gold": 4,
+        "cons": [
+          0,
+          6,
+          1,
+          0
+        ],
+        "rotation": "columbina-zhongli-aino-mitya/charged/EQ/EQ/hold-Q"
+      },
+      {
+        "team": [
+          "mitya",
+          "chevreuse",
+          "columbina",
+          "ineffa"
+        ],
+        "means": [
+          78460.28133318339,
+          78210.93223281443
+        ],
+        "mean": 78335.60678299892,
+        "gold": 4,
+        "cons": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "rotation": "ineffa-columbina-chevreuse-mitya/charged/hold-Q/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "alyosha",
+          "columbina",
+          "ineffa"
+        ],
+        "means": [
+          77454.06429719226,
+          78735.14027895694
+        ],
+        "mean": 78094.6022880746,
+        "gold": 4,
+        "cons": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "rotation": "ineffa-columbina-alyosha-mitya/charged/EQ/EQ/EQ"
+      }
+    ],
+    "promote": 3,
+    "previews": [
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "sucrose"
+        ],
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 129373.03751764423
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "zhongli"
+        ],
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 114680.30100641468
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "linnea",
+          "zhongli"
+        ],
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 110149.8679522539
+      }
+    ],
+    "winner": {
+      "team": [
+        "mitya",
+        "columbina",
+        "ineffa",
+        "sucrose"
+      ],
+      "spentGold": 4,
+      "rankAtSpend": 1,
+      "dps": 129989.1104638474
+    }
+  },
+  "secondScout": {
+    "driver": "mitya",
+    "budget": 4,
+    "seed": 96421,
+    "allies": 132,
+    "passes": 5,
+    "rounds": 2,
+    "width": 2,
+    "shortlist": 12,
+    "stages": [
+      {
+        "triples": 657,
+        "valid": 657,
+        "trials": 2716,
+        "invalid": 0,
+        "leader": [
+          "columbina",
+          "shikanoinheizou",
+          "sucrose"
+        ],
+        "mean": 52932.27777561068
+      },
+      {
+        "triples": 768,
+        "valid": 768,
+        "trials": 3440,
+        "invalid": 0,
+        "leader": [
+          "columbina",
+          "ineffa",
+          "sucrose"
+        ],
+        "mean": 95965.44382036681
+      },
+      {
+        "triples": 381,
+        "valid": 381,
+        "trials": 1778,
+        "invalid": 0,
+        "leader": [
+          "columbina",
+          "ineffa",
+          "zhongli"
+        ],
+        "mean": 97566.9589077061
+      },
+      {
+        "triples": 12,
+        "valid": 12,
+        "trials": 168,
+        "invalid": 0,
+        "leader": [
+          "columbina",
+          "ineffa",
+          "zhongli"
+        ],
+        "mean": 98311.3891002257
+      }
+    ],
+    "finalists": [
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "zhongli"
+        ],
+        "means": [
+          94357.21357353013,
+          102265.56462692127
+        ],
+        "mean": 98311.3891002257,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotation": "ineffa-zhongli-columbina-mitya/charged/EQ/EQ/hold-Q"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "sucrose"
+        ],
+        "means": [
+          94284.29902542334,
+          94202.10162220836
+        ],
+        "mean": 94243.20032381585,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          1,
+          6
+        ],
+        "rotation": "ineffa-columbina-sucrose-mitya/charged/EQ/EQ/E"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "durin",
+          "ineffa"
+        ],
+        "means": [
+          78050.05159395229,
+          86447.66358282328
+        ],
+        "mean": 82248.8575883878,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotation": "durin-ineffa-columbina-mitya/charged/EQ/white/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "xiangling"
+        ],
+        "means": [
+          81523.86292414689,
+          82839.59659407615
+        ],
+        "mean": 82181.72975911152,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          1,
+          6
+        ],
+        "rotation": "columbina-ineffa-xiangling-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "illuga",
+          "ineffa"
+        ],
+        "means": [
+          82843.29726092411,
+          80541.17791624786
+        ],
+        "mean": 81692.237588586,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          6,
+          1
+        ],
+        "rotation": "columbina-illuga-ineffa-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "valeriy"
+        ],
+        "means": [
+          81748.56636886086,
+          78347.50531456174
+        ],
+        "mean": 80048.0358417113,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          1,
+          6
+        ],
+        "rotation": "ineffa-columbina-valeriy-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "xilonen"
+        ],
+        "means": [
+          79525.29260875851,
+          80017.7476733457
+        ],
+        "mean": 79771.52014105211,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotation": "ineffa-columbina-xilonen-mitya/charged/EQ/EQ/E-N2"
+      },
+      {
+        "team": [
+          "mitya",
+          "chevreuse",
+          "columbina",
+          "ineffa"
+        ],
+        "means": [
+          79616.08670894826,
+          79047.00184200153
+        ],
+        "mean": 79331.5442754749,
+        "gold": 4,
+        "cons": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "rotation": "ineffa-columbina-chevreuse-mitya/charged/hold-Q/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "xingqiu"
+        ],
+        "means": [
+          79938.87299889798,
+          78517.48985983273
+        ],
+        "mean": 79228.18142936536,
+        "gold": 4,
+        "cons": [
+          0,
+          1,
+          0,
+          6
+        ],
+        "rotation": "columbina-ineffa-xingqiu-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "ineffa",
+          "qingping"
+        ],
+        "means": [
+          77434.96757829684,
+          80202.26343630775
+        ],
+        "mean": 78818.6155073023,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          1,
+          6
+        ],
+        "rotation": "columbina-ineffa-qingping-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "columbina",
+          "flins",
+          "ineffa"
+        ],
+        "means": [
+          78817.17948819656,
+          78310.50981754462
+        ],
+        "mean": 78563.84465287058,
+        "gold": 4,
+        "cons": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rotation": "ineffa-columbina-flins-mitya/charged/EQ/EQ/EQ"
+      },
+      {
+        "team": [
+          "mitya",
+          "alyosha",
+          "columbina",
+          "ineffa"
+        ],
+        "means": [
+          79117.47228647917,
+          77718.24788790102
+        ],
+        "mean": 78417.86008719009,
+        "gold": 4,
+        "cons": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "rotation": "alyosha-columbina-ineffa-mitya/charged/EQ/EQ/EQ"
+      }
+    ]
+  },
+  "beaconScout": {
+    "pool": [
+      "anastasya",
+      "odette",
+      "diona",
+      "qingping",
+      "citlali",
+      "layla",
+      "charlotte",
+      "ganyu",
+      "kaeya",
+      "rosaria",
+      "shenhe",
+      "escoffier",
+      "sandrone",
+      "lohen",
+      "alyosha",
+      "valeriy",
+      "danica",
+      "sucrose",
+      "fischl",
+      "lisa",
+      "iansan",
+      "ororon",
+      "kukishinobu",
+      "kaedeharakazuha",
+      "zhongli"
+    ],
+    "teams": 2135,
+    "stage1": 9088,
+    "stage2": 552,
+    "preliminary": [
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "diona",
+          "alyosha"
+        ],
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "idx": 0,
+        "avg": 143223.78227675904,
+        "driver": 92662.5421003066,
+        "beacon": 87219.26533393117
+      },
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "diona",
+          "valeriy"
+        ],
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "idx": 1,
+        "avg": 135248.23696939385,
+        "driver": 90129.60749612477,
+        "beacon": 86236.57180970708
+      },
+      {
+        "team": [
+          "mitya",
+          "anastasya",
+          "diona",
+          "alyosha"
+        ],
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "idx": 0,
+        "avg": 124918.7284822894,
+        "driver": 89794.51560600116,
+        "beacon": 84575.62352931303
+      },
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "alyosha",
+          "sucrose"
+        ],
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "idx": 5,
+        "avg": 121005.01660206274,
+        "driver": 73868.7143894521,
+        "beacon": 69343.32890966962
+      },
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "diona",
+          "sucrose"
+        ],
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "idx": 5,
+        "avg": 120425.75304754554,
+        "driver": 66049.41443593099,
+        "beacon": 62971.756166534375
+      },
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "alyosha",
+          "valeriy"
+        ],
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "idx": 0,
+        "avg": 115909.56796332666,
+        "driver": 78835.66521219627,
+        "beacon": 74420.94738476684
+      },
+      {
+        "team": [
+          "mitya",
+          "anastasya",
+          "diona",
+          "valeriy"
+        ],
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "idx": 5,
+        "avg": 113352.18220283918,
+        "driver": 82815.66094133427,
+        "beacon": 79525.28856311888
+      },
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "rosaria",
+          "alyosha"
+        ],
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "idx": 1,
+        "avg": 113103.78564995789,
+        "driver": 66477.80424264552,
+        "beacon": 61990.92282997478
+      }
+    ]
+  }
+}

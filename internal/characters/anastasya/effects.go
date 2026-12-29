@@ -1,12 +1,17 @@
 package anastasya
 
 import (
+	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
+
+func (c *char) sharingHonor(i int) bool {
+	return c.sealedUntil[i] > c.sealFrame() || c.Core.F < c.shareUntil[i]
+}
 
 func (c *char) honorUnits(recipient int) float64 {
 	if c.Core.F >= c.honorUntil {
@@ -15,22 +20,22 @@ func (c *char) honorUnits(recipient int) float64 {
 	// Sharing persists eight seconds after Sealing, independently of the release window.
 	receivers := 0
 	for i := range c.Core.Player.Chars() {
-		if c.Core.F >= c.shareUntil[i] {
+		if !c.sharingHonor(i) {
 			receivers++
 		}
 	}
 	units := 0.0
-	if c.Core.F >= c.shareUntil[recipient] || c.Base.Cons >= 1 {
+	if !c.sharingHonor(recipient) || c.Base.Cons >= 1 {
 		units = 1
 	}
-	if c.Core.F < c.shareUntil[recipient] {
+	if c.sharingHonor(recipient) {
 		return units
 	}
 	if receivers == 0 {
 		return units
 	}
 	for donor := range c.Core.Player.Chars() {
-		if c.Core.F >= c.shareUntil[donor] {
+		if !c.sharingHonor(donor) {
 			continue
 		}
 		amount := 1.0 / float64(receivers)
@@ -70,7 +75,7 @@ func (c *char) initEffects() {
 			return m
 		}})
 		ch.AddReactBonusMod(character.ReactBonusMod{Base: modifier.NewBase("anastasya-mercy-burst", -1), Amount: func(ai info.AttackInfo) float64 {
-			if !ai.AttackTag.IsStellar() || !c.paused || c.burstGlory {
+			if !ai.AttackTag.IsStellar() || c.Core.F >= c.mercyBuffUntil {
 				return 0
 			}
 			return burstParams[c.TalentLvlBurst()][1]
@@ -99,6 +104,11 @@ func (c *char) initEffects() {
 	}})
 
 	c.AddStarDamageMod("anastasya-star-blessing", func(a *info.AttackEvent) {
+		// Reaction contributions already include this coefficient in the
+		// vortex calculation. Talent hits have a base coefficient of one.
+		if c.Base.Ascension >= 4 && a.Info.IsDirectStarDamage() && tmpl.IsStarDiffusion(a.Info.AttackTag) {
+			a.Info.Mult *= c.Core.StarReactions.DiffusionBaseMultiplier
+		}
 		a.Info.BaseDmgBonus += min(.14, c.TotalAtk()*.00007)
 		if c.Base.Cons >= 2 {
 			a.Info.Elevation += .05
@@ -117,7 +127,7 @@ func (c *char) initEffects() {
 	c.Core.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		a := args[1].(*info.AttackEvent)
 		if !c.burstGlory && c.sealedUntil[c.Index()] > c.Core.F && a.Info.AttackTag.IsStellar() {
-			c.shortenSeals()
+			c.shortenSeals(c.sealReduction)
 		}
 	}, "anastasya-seal-damage")
 }

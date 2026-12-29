@@ -8,7 +8,6 @@ import (
 const (
 	starReactionAvatar150 int32 = 10000150
 	starReactionAvatar133 int32 = 10000133
-	starReactionVesnaID   int32 = 10000143
 	starReactionLumineID  int32 = 10000007
 	// The data pipeline represents the user's 10000007-5 placeholder as the
 	// Cryo Lumine skill-depot/sub-id 705.
@@ -29,7 +28,7 @@ type StarReactionState struct {
 	Enabled bool
 	// Characters such as Mitya convert only Superconduct, not Cryo Swirl.
 	SuperconductEnabled bool
-	// Mitya replaces prism settlements with expiring beacons.
+	// Mitya replaces the prism gadget with a field carried by her beacons.
 	BeaconSuperconduct bool
 
 	SuperconductActive      bool
@@ -45,7 +44,7 @@ type StarReactionState struct {
 
 func isStarReactionAvatar(id, subID int32) bool {
 	switch id {
-	case starReactionAvatar150, starReactionAvatar133, starReactionVesnaID, 10000149:
+	case starReactionAvatar150, starReactionAvatar133, 10000149:
 		return true
 	case starReactionLumineID:
 		return subID == starReactionLumineCryoSubID

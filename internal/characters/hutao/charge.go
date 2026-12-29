@@ -79,8 +79,8 @@ func (c *char) ppChargeAttack() action.Info {
 	// pp slide: add 1.8s to paramita on charge attack start which gets removed once the charge attack ends
 	c.ExtendStatus(paramitaBuff, 1.8*60)
 	extra := .30 * float64(c.shadows)
-	if c.shadows == 4 {
-		extra += 3.8
+	if c.shadows == maxShadows {
+		extra += 3.1
 	}
 	c.shadows = 0
 	c.charges++

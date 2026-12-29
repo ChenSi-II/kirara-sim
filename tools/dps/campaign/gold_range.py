@@ -10,7 +10,7 @@ import investments
 import reaction_search
 import reactions
 from model import load, require
-from rotation_search import distinct_trials, interleave, proposals, rotation_trials
+from rotation_search import distinct_trials, interleave, proposals, ranked_rotations, retime_trials, rotation_trials
 from run import Paused, digest, write
 
 
@@ -76,10 +76,44 @@ def measure_comparisons(task, group, candidates, record=None):
             record(valid, invalid)
 
 
+def recharge_swaps(space, parent):
+    """Toggle ER sands using real templates, without scanning dynamic roll edits."""
+    for slot, member in enumerate(space.team):
+        p = 4 * slot + 3
+        sheets = space.axes[p]
+        if len(sheets) == 1:
+            continue
+        current = sheets[parent[p]]["mains"][0] == "er"
+        for i, sheet in enumerate(member["artifacts"]):
+            if (sheet["mains"][0] == "er") != current:
+                yield p, i
+                break
+
+
+def cover_lost_particles(space, anchor, combined):
+    """A team can lose several Favonius procs when all four winners equip at once."""
+    lost = [p for p in investments.POSITIONS[1::2] if anchor[p] != combined[p]
+            and space.axes[p][anchor[p]][0].startswith("favonius")]
+    if len(lost) < 2:
+        return
+    upgrades = [(p, i) for p, i in recharge_swaps(space, combined) if p - 2 in lost
+                and space.axes[p][i]["mains"][0] == "er"]
+    for size in (2, 1):
+        for changes in itertools.combinations(upgrades, size):
+            trial = list(combined)
+            for p, i in changes:
+                trial[p] = i
+            yield tuple(trial)
+
+
 def screen_weapons(task, group, limit, rng, records):
     """Compare same-cost weapons on common builds and measure shortlisted combinations."""
     sp = task.space
     positions = investments.POSITIONS[1::2]
+
+    def favonius_slots(c):
+        return [p for p in positions if sp.axes[p][c[p]][0].startswith("favonius")]
+
     # A second route can spend its gold on completely different slots.
     routes = {}
     for c in sorted(group, key=lambda c: (-sum(group[c]), c)):
@@ -128,27 +162,84 @@ def screen_weapons(task, group, limit, rng, records):
             if sum(c[p] != anchor[p] for p in positions) >= 2:
                 combos[tuple(c)] = sum(sum(group[v]) for v in variants)
         ordered = sorted(combos, key=lambda c: (-combos[c], c))
-        combined = ordered[:remaining-len(singles)]
-        report["combined"]["scheduled"] = len(combined)
+        budget = min(len(ordered), remaining - len(singles))
+        combined = report["combined"]
+        combined["scheduled"] = budget
         def record_combos(valid, invalid):
-            report["combined"].update(measured=len(valid), invalid=len(invalid))
-        measure_comparisons(task, group, combined, record_combos)
-        tested = [c for c in [anchor, *singles, *combined] if c in group]
-        best = min(tested, key=lambda c: (-sum(group[c]), c))
-        return best, len(singles) + len(combined)
+            combined["measured"] += len(valid)
+            combined["invalid"] += len(invalid)
+
+        # Individual gains can invert after replacing several Favonius weapons.
+        # Compare the team and its runners-up before choosing where to add ER.
+        reserve = 0
+        if ordered and next(cover_lost_particles(sp, anchor, ordered[0]), None):
+            reserve = budget // 2
+            top = ordered[0]
+            ordered.sort(key=lambda c: sum(c[p] != top[p] for p in positions) > 1)
+        first = ordered[:budget-reserve]
+        measure_comparisons(task, group, first, record_combos)
+        ranked = sorted((c for c in first if c in group), key=lambda c: (-sum(group[c]), c))
+        energy = []
+        if ranked and reserve:
+            # A team that still has a Favonius proc can win the first pass.
+            # Give the strongest team with fewer procs a chance to catch up
+            # on ER sands before deciding which build gets the next sweep.
+            donors = dict.fromkeys((ranked[0], min(ranked, key=lambda c: len(favonius_slots(c)))))
+            energy = list(interleave(cover_lost_particles(sp, anchor, c) for c in donors))
+        rest = (energy + ordered[len(first):])[:reserve]
+        combined["recharge"] = min(len(energy), reserve)
+        if rest:
+            measure_comparisons(task, group, rest, record_combos)
+        tested = [c for c in [anchor, *singles, *first, *rest] if c in group]
+        used = len(singles) + budget
+        next_anchor = min(tested, key=lambda c: (-sum(group[c]), c))
+        # A remaining Favonius proc can make every replacement look bad.
+        # Keep the leader in the pool, but sweep weapons on a measured build
+        # that already covers the lost energy on those slots.
+        if energy and remaining > used:
+            slots_left = favonius_slots(next_anchor)
+            covered = [c for c in energy[:reserve] if c in group and len(favonius_slots(c)) < len(slots_left)
+                       and all(sp.axes[p+2][c[p+2]]["mains"][0] == "er" for p in slots_left)]
+            if covered:
+                next_anchor = min(covered, key=lambda c: (-sum(group[c]), c))
+        return next_anchor, used
 
     for anchor in routes.values():
         if limit <= 0 and records:
             break
-        winner, used = sweep(anchor, limit)
+        next_anchor, used = sweep(anchor, limit)
         limit -= used
-        # Recheck in the winning team context, e.g. once a buff has moved to another holder.
-        if limit > 0 and winner != anchor:
-            _, used = sweep(winner, limit)
+        if limit > 0 and next_anchor != anchor:
+            _, used = sweep(next_anchor, limit)
             limit -= used
 
 
-def joint_neighbors(space, parents, limit, step, rng, scores=None):
+def recharge_pairs(space, parent, ranked):
+    """Revisit measured weapons alongside one or two recharge changes."""
+    swaps = dict(recharge_swaps(space, parent))
+
+    def variants(p):
+        weapon = p - 2
+        alternatives = dict.fromkeys(v[weapon] for v in ranked if v[weapon] != parent[weapon])
+        tested = {v[weapon] for v in ranked if v[p] == swaps[p]}
+        # Give untested weapon/sands combinations priority over reruns on
+        # slightly different team gear, preserving the score order within each.
+        choices = sorted(alternatives, key=lambda w: w in tested)[:3]
+        paired = []
+        for w in choices:
+            child = list(parent)
+            child[weapon], child[p] = w, swaps[p]
+            paired.append(tuple(child))
+        # Losing a particle-generating weapon can also change another
+        # member's recharge needs. Leave room for both types of comparison.
+        together = (child[:other] + (i,) + child[other+1:]
+                    for child in paired for other, i in swaps.items() if other != p)
+        yield from interleave((paired, together))
+
+    yield from interleave(variants(p) for p in swaps)
+
+
+def joint_neighbors(space, parents, limit, step, rng, scores=None, *, excluded=()):
     """Give every investment a turn. Couple equipment and policy moves within its exact spend."""
     if limit <= 0:
         return []
@@ -176,12 +267,13 @@ def joint_neighbors(space, parents, limit, step, rng, scores=None):
         rolls = list(space.redistribute(c,step))
         rng.shuffle(rolls)
 
+        route = investments.investment(space, c)
+        ranked = sorted((v for v in known if investments.investment(space, v) == route),
+                        key=lambda v: (-sum(known[v]), v))
+
         def coupled():
             # Pair a gear change with an alternative rotation that actually
             # scored well on this investment, even if its free gear differs.
-            route = investments.investment(space, c)
-            ranked = sorted((v for v in known if investments.investment(space, v) == route),
-                            key=lambda v: (-sum(known[v]), v))
             rotations = list(dict.fromkeys(v[-1] for v in ranked if v[-1] != c[-1]))[:3]
             if not rotations:
                 rotations = [r for r in space.anchors if r != c[-1]]
@@ -199,9 +291,71 @@ def joint_neighbors(space, parents, limit, step, rng, scores=None):
                 combo[-1] = space.register(tuple(rng.randrange(len(a)) for a in space.options))
                 yield tuple(combo)
 
-        yield from interleave((edits(), sets, sheets, coupled(), rolls, weapons))
+        yield from interleave((edits(), sets, sheets, recharge_pairs(space, c, ranked), coupled(), rolls, weapons))
 
-    return distinct_trials(space, (variants(c) for c in parents), limit, itertools.chain(known, parents))
+    return distinct_trials(space, (variants(c) for c in parents), limit, itertools.chain(known, parents, excluded))
+
+
+def mastery_sands(space, parent, scores=None):
+    """Test EM sands individually and together, then revisit recharge and timing."""
+    combined = list(parent)
+    changed = []
+    for slot, member in enumerate(space.team):
+        templates = member.get("masterySands")
+        if not templates:
+            continue
+        p = 4 * slot + 3
+        current = space.axes[p][parent[p]]
+        sand, cup, crown = current["mains"]
+        if sand not in templates or crown not in ("cr", "cd"):
+            continue
+        for source, sheet in templates.items():
+            if sheet["mains"][1] != cup or sum(sheet["rolls"].values()) != sum(current["rolls"].values()):
+                continue
+            index = space.register_sheet(slot, sheet)
+            if source == sand:
+                combined[p] = index
+                changed.append(p)
+            yield parent[:p] + (index,) + parent[p+1:]
+    if not changed:
+        return
+    if len(changed) > 1:
+        yield tuple(combined)
+    # When replacing an ER main stat, Emblem can recover some of the cost.
+    # Retest whole loops here: changing both the sands and the setup may be
+    # profitable even if the incumbent rotation loses on the new gear.
+    for p in changed:
+        sets = space.axes[p-1]
+        if space.axes[p][parent[p]]["mains"][0] == "er" and "emblemofseveredfate" in sets:
+            combined[p-1] = sets.index("emblemofseveredfate")
+    if any(combined[p-1] != parent[p-1] for p in changed):
+        yield tuple(combined)
+    if scores:
+        for rotation in itertools.islice(ranked_rotations(space, parent, scores), 2):
+            yield (*combined[:-1], rotation)
+
+
+def tune_recharge(space, parents, scores, limit, rng, *, final=False):
+    """Test how much ER a newly equipped team can trade for damage."""
+    def variants(c):
+        if final:
+            yield from mastery_sands(space, c, scores)
+        if not any(space.axes[p][c[p]]["rolls"].get("er") for p in range(3, 16, 4)):
+            return
+        # A weapon or sands may have changed late in the search. Try steps
+        # larger than one roll again, retaining all the usual piece checks.
+        for step in (4, 2, 1):
+            for child in space.redistribute(c, step):
+                p = next(p for p in range(3, 16, 4) if child[p] != c[p])
+                old, new = (space.axes[p][v[p]]["rolls"] for v in (c, child))
+                if new.get("er", 0) < old.get("er", 0) and any(
+                        new.get(stat, 0) > old.get(stat, 0) for stat in ("atk%", "em", "cr", "cd")):
+                    yield child
+
+    trials = distinct_trials(space, (variants(c) for c in parents), limit, scores)
+    if len(trials) < limit:
+        trials += joint_neighbors(space, parents, limit - len(trials), 1, rng, scores, excluded=trials)
+    return trials
 
 
 def budget_rankings(exact, caps, near, reviews=None):
@@ -457,9 +611,21 @@ def run(task,seeds):
         for round_id in range(args.rounds):
             leads = comparison_plans(sp,group,max(args.width,args.near),pure)
             # A newly winning build can otherwise reach selection with only one loop tested.
-            revisit = min(work // 8, 4 * min(args.width, len(leads))) if round_id + 1 == args.rounds else 0
-            cs = joint_neighbors(sp,leads,work-revisit,(4,2,1)[min(round_id,2)],rng,group)
+            final = round_id + 1 == args.rounds
+            revisit = min(work // 8, 4 * min(args.width, len(leads))) if final else 0
+            refine = min(12 * len(leads), work // 8) if round_id and work >= 24 else 0
+            # Use the existing allowance. New gear can change burst access
+            # and the best number of normals between skill casts.
+            timed = retime_trials(sp, group, work // 3, rng)
+            if timed:
+                screen(timed, f"retiming {round_id+1} at {gold} gold")
+                leads = comparison_plans(sp, group, max(args.width, args.near), pure)
+            cs = joint_neighbors(sp,leads,work-revisit-refine-len(timed),(4,2,1)[min(round_id,2)],rng,group)
             screen(cs,f"joint tuning {round_id+1} at {gold} gold")
+            if refine:
+                winners = comparison_plans(sp, group, max(args.width, args.near), pure)
+                trials = tune_recharge(sp, winners, group, refine, rng, final=final)
+                screen(trials, f"recharge tuning {round_id+1} at {gold} gold")
             if revisit:
                 compare_rotations(revisit, "on tuned builds")
         new_jobs = task.new_jobs-start_jobs

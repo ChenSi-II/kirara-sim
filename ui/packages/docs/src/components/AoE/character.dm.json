@@ -2936,7 +2936,6 @@
     {
       "ability": "charge",
       "name": "CA-Spinning",
-      "note": "not implemented yet",
       "shape": "Circle",
       "center": "Player",
       "offset_y": 0.3,
@@ -2945,7 +2944,6 @@
     {
       "ability": "charge",
       "name": "CA-Final",
-      "note": "not implemented yet",
       "shape": "Circle",
       "center": "Player",
       "radius": 3.5

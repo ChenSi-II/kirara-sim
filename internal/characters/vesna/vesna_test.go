@@ -61,7 +61,7 @@ func TestVesnaSkillStagesUseSourceMultipliers(t *testing.T) {
 			hits = append(hits, a.Info.Mult)
 		}
 	}, "test-stage-hits")
-	for stage, want := range [][]float64{{.72}, {1.08, 2.016 * 1.1}, {.8064 * 1.2, .8064 * 1.2, .8064 * 1.2, .8064 * 1.2, 2.8224 * 1.2}} {
+	for stage, want := range [][]float64{{.72}, {1.08, 2.016 * 1.2}, {.8064 * 1.3, .8064 * 1.3, .8064 * 1.3, .8064 * 1.3, 2.8224 * 1.3}} {
 		hits = nil
 		ch.magic = 5
 		if _, err := ch.Skill(nil); err != nil {

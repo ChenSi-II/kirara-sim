@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from functools import cached_property
 from pathlib import Path
 
@@ -24,10 +24,12 @@ import reactions
 import reaction_search
 import rotation_search
 import team_inputs
+from live import bench
 from model import DATA, STANDARD_WEAPONS, Space, load, require
 from run import Campaign, Paused, digest, identity, lock_output, write
 
 SCENARIOS = ((90, 1), (180, 0))
+INVALID_INPUTS = ("need to use attack right before charge", "player must use low_plunge or high_plunge while airborne")
 # A single guarded statement may itself be a readiness check or a short action loop.
 CONS_CHECK = re.compile(r"^([ ]*)if \.(\w+)\.cons > (\d+) \{ ((?:[^{}\n]|\{[^{}\n]*\})+) \}\n", re.M)
 
@@ -242,8 +244,7 @@ def simulate(binary, directory, config, seconds, n, timeout, goals=()):
             failed = directory/("failed-" + digest(config.encode())[:12] + ".gcsim")
             failed.write_text(config)
             reason = (proc.stderr or proc.stdout)[-2000:].strip()
-            if reason.endswith(("need to use attack right before charge",
-                                "player must use low_plunge or high_plunge while airborne")):
+            if reason.endswith(INVALID_INPUTS):
                 raise InvalidRotation(reason)
             raise ValueError(f"{failed}: {reason}")
         raw = load(path/"result")
@@ -262,11 +263,32 @@ def simulate(binary, directory, config, seconds, n, timeout, goals=()):
     return row
 
 
+def bench_trial(worker, cfg, seconds, n, seed):
+    """Run the same script with common seeds for comparisons within a stage."""
+    try:
+        sample = worker.run(cfg, n, seed, "")
+    except bench.InvalidRotation as exc:
+        if str(exc).endswith(INVALID_INPUTS):
+            raise InvalidRotation(str(exc)) from exc
+        # A malformed script or a broken worker must not be scored as a losing rotation.
+        raise ValueError(f"dpsbench: {exc}") from exc
+    except RuntimeError as exc:
+        raise ValueError(f"dpsbench: {exc}") from exc
+    total = math.fsum(member["damage"] for member in sample["members"])
+    require(len(sample["members"]) == 4 and math.isfinite(sample["sd"]) and sample["sd"] >= 0
+            and math.isclose(total / (n * seconds), sample["mean"], rel_tol=1e-6),
+            "Inconsistent dpsbench result")
+    return dict(mean=sample["mean"], sd=sample["sd"], iterations=n, seconds=seconds, seed=seed,
+                warnings={k: True for k, frames in sample["wait"].items() if frames >= 60 * n})
+
+
 class Search:
     scenarios = SCENARIOS
 
-    def __init__(self, space, args, db, pool, warm=None):
+    def __init__(self, space, args, db, pool, warm=None, *, benches=()):
         self.space, self.args, self.db, self.pool = space, args, db, pool
+        self.benches = benches
+        require(not benches or len(benches) == args.workers, "Expected one bench per worker")
         self.warm = warm
         self.start = time.monotonic()
         self.new_jobs = 0
@@ -278,6 +300,52 @@ class Search:
         self.predictions = []
         self.refinement_checks = []
         self.goals = getattr(args, "reaction_goals", [])
+
+    def run_batch(self, batch, stage, n, deadline, extra):
+        """Start long fights first. A worker owns its pipe until its reply arrives."""
+        workers = self.benches if stage in ("screen", "select", "range-select") else ()
+        free = list(workers) or [None] * self.args.workers
+        queue = sorted(reversed(batch), key=lambda entry: entry[1][1])
+        active, results, expired = {}, {}, {}
+        while True:
+            while free and queue and not self.stop and not expired and time.monotonic() < deadline:
+                worker = free.pop()
+                key, (cfg, secs) = queue.pop()
+                timeout = min(self.args.timeout, max(.001, deadline - time.monotonic()))
+                if worker is None:
+                    future = self.pool.submit(simulate, self.args.binary, self.args.out, cfg, secs, n, timeout, **extra)
+                else:
+                    worker.start()
+                    seed = bench.stable_seed("policy", self.args.seed, stage, secs)
+                    future = self.pool.submit(bench_trial, worker, cfg, secs, n, seed)
+                active[future] = worker, min(deadline, time.monotonic() + timeout)
+                results[key] = future
+            if not active:
+                if expired:
+                    wait(expired)
+                    for worker in expired.values():
+                        worker.close()
+                return results, expired
+            # subprocess.run enforces its own timeout. A stalled JSON Lines
+            # request needs the parent to close that worker's pipe by killing it.
+            timeout = None
+            if workers:
+                timeout = max(0, min(end for _, end in active.values()) - time.monotonic())
+            done, pending = wait(active, timeout=timeout, return_when=FIRST_COMPLETED)
+            for future in done:
+                worker, _ = active.pop(future)
+                free.append(worker)
+                error = future.exception()
+                if error is not None and not isinstance(error, InvalidRotation):
+                    # Finish the other in-flight jobs, but never send another
+                    # request to a broken process or retry a timeout mid-batch.
+                    queue.clear()
+            for future in pending:
+                worker, end = active[future]
+                if worker is not None and time.monotonic() >= end and not future.done():
+                    worker.abort()
+                    expired[future] = worker
+                    del active[future]
 
     def measure(self, candidates, stage, n, render=None):
         # Preserve the scheduler's interleaving if a job cap cuts off a batch.
@@ -309,35 +377,50 @@ class Search:
             refs[c] = keys
         self.db.commit()
         queue = iter(pending.items())
+        # Keep enough short jobs in flight to fill gaps between long ones.
+        # Large verification batches checkpoint after one wave of workers.
+        width = self.args.workers * (6 if stage == "screen" else 1)
+        deadline = self.start + self.args.hours * 3600
+        skip_invalid = getattr(self.args, "gold_range", None) or stage.startswith("reaction-")
         while True:
-            count = min(self.args.workers, self.args.max_new_jobs-self.new_jobs)
-            if count <= 0 or self.stop or time.monotonic()-self.start >= self.args.hours*3600:
+            count = min(width, self.args.max_new_jobs-self.new_jobs)
+            if count <= 0 or self.stop or time.monotonic() >= deadline:
                 if any(k not in self.cache for k in pending):
                     raise Paused
                 break
             batch = list(itertools.islice(queue, count))
             if not batch:
                 break
-            timeout = self.args.timeout
-            if getattr(self.args,"gold_range",None):
-                timeout = min(timeout,max(.001,self.args.hours*3600 - (time.monotonic()-self.start)))
-            futures = [self.pool.submit(simulate, self.args.binary, self.args.out, cfg, secs, n, timeout, **extra)
-                       for _, (cfg, secs) in batch]
-            for (key, (cfg, _)), future in zip(batch, futures):
-                try:
-                    row = future.result()
-                except InvalidRotation as error:
-                    if not getattr(self.args,"gold_range",None) and not stage.startswith("reaction-"):
-                        raise
-                    row = dict(invalidAction=str(error), iterations=n, seconds=pending[key][1])
-                except subprocess.TimeoutExpired:
-                    if time.monotonic()-self.start >= self.args.hours*3600:
-                        raise Paused
-                    raise
-                with self.db:
-                    self.db.execute("INSERT INTO jobs VALUES (?,?,?,NULL)", (key,json.dumps(row),cfg))
-                self.cache[key] = row
-                self.new_jobs += 1
+            futures, expired = self.run_batch(batch, stage, n, deadline, extra)
+            completed = {}
+            failure = None
+            timeout_error = subprocess.TimeoutExpired(self.args.bench, self.args.timeout) if expired else None
+            for key, (_, secs) in batch:
+                future = futures.get(key)
+                if future is None or future in expired:
+                    continue
+                error = future.exception()
+                if error is None:
+                    completed[key] = future.result()
+                elif skip_invalid and isinstance(error, InvalidRotation):
+                    completed[key] = dict(invalidAction=str(error), iterations=n, seconds=secs)
+                elif isinstance(error, subprocess.TimeoutExpired):
+                    timeout_error = error
+                elif failure is None:
+                    failure = error
+            # Keep every successful scenario, including those after a failed
+            # job in the input order. The failed job stays pending for resume.
+            with self.db:
+                self.db.executemany("INSERT INTO jobs VALUES (?,?,?,NULL)",
+                                    ((key, json.dumps(row), pending[key][0]) for key, row in completed.items()))
+            self.cache.update(completed)
+            self.new_jobs += len(completed)
+            if failure is not None:
+                raise failure
+            if timeout_error:
+                if time.monotonic() >= deadline:
+                    raise Paused
+                raise timeout_error
             if self.new_jobs % 500 < len(batch):
                 print(f"{stage}: {self.new_jobs} new batches", flush=True)
         return {c: tuple(self.cache[k]["mean"] for k in keys) for c,keys in refs.items()
@@ -577,6 +660,7 @@ def main():
     roster.add_argument("--spec", type=Path)
     roster.add_argument("--team",help="four comma-separated gcsim character keys")
     parser.add_argument("--binary", type=Path, required=True)
+    parser.add_argument("--bench", type=Path, help="optional persistent dpsbench for screening and selection")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--reuse-screen", type=Path, help="reuse identical screened inputs from a local search")
     parser.add_argument("--seed-plans", action="append", type=Path, default=[],
@@ -607,6 +691,10 @@ def main():
             "Invalid reaction budget or pass rate")
     args.binary=args.binary.resolve()
     require(os.access(args.binary,os.X_OK), "Provide an executable simulator")
+    if args.bench:
+        args.bench = args.bench.resolve()
+        require(args.bench.is_file() and os.access(args.bench, os.X_OK), "Provide an executable dpsbench")
+        require(max(args.screen, args.select) <= 10000, "dpsbench accepts at most 10000 runs per batch")
     args.preset="experiment"  # Reuse the standard independent verification/export path.
     names = tuple(s.strip().lower() for s in args.team.split(",")) if args.team else None
     if names:
@@ -637,6 +725,9 @@ def main():
         subject = seeds[0] if seeds else space.base
         require(space.cost(subject) <= max(space.caps), "Reaction check build exceeds budget")
     manifest=identity(args,space.input_profile)
+    if args.bench:
+        manifest["bench"] = dict(binary=digest(args.bench.read_bytes()), seed=args.seed,
+                                 client=digest(Path(bench.__file__).read_bytes()))
     manifest.update(spec=space.spec, specSha256=digest(args.spec.read_bytes()) if args.spec else None,
                     references=space.reference_files,
                     searchSha256=digest(Path(__file__).read_bytes()), scenarios=SCENARIOS, caps=space.caps,
@@ -661,14 +752,17 @@ def main():
         with contextlib.ExitStack() as stack:
             warm = None
             if args.reuse_screen:
-                require(load(args.reuse_screen/"manifest.json")["binarySha256"] == manifest["binarySha256"],
-                        "Screen cache belongs to another engine")
+                prior = load(args.reuse_screen/"manifest.json")
+                require(prior["binarySha256"] == manifest["binarySha256"] and prior.get("bench") == manifest.get("bench"),
+                        "Screen cache belongs to another engine or seed")
                 uri = (args.reuse_screen/"checkpoint.sqlite3").resolve().as_uri()+"?mode=ro"
                 warm = stack.enter_context(contextlib.closing(sqlite3.connect(uri,uri=True)))
             db = stack.enter_context(contextlib.closing(sqlite3.connect(args.out/"checkpoint.sqlite3")))
+            benches = [stack.enter_context(contextlib.closing(bench.Bench(args.bench)))
+                       for _ in range(args.workers)] if args.bench else []
             pool = stack.enter_context(ThreadPoolExecutor(args.workers))
             db.execute("CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY,summary TEXT,config TEXT,raw BLOB)")
-            task=Search(space,args,db,pool,warm)
+            task=Search(space,args,db,pool,warm,benches=benches)
             def stop(*_):
                 task.stop=True
                 if hasattr(task,"verifier"):

@@ -5,14 +5,17 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 )
 
-// Minor Rite checks the party's two polarities. Major Rite additionally
-// requires casts by distinct characters, even with a dual-polarity caster.
+// A dual-polarity character supplies both traits but counts as one member.
 func (h *Handler) initQixuan() {
 	var party character.Polarity
+	members := 0
 	for _, ch := range h.chars {
-		party |= ch.Qixuan
+		if ch.IsQixuan() {
+			members++
+			party |= ch.Qixuan
+		}
 	}
-	if party != character.Xianyang|character.Dongyin {
+	if members < 2 || party != character.Xianyang|character.Dongyin {
 		return
 	}
 	last := make([]int, len(h.chars))

@@ -37,6 +37,9 @@ func (h *Handler) KillEnemy(i int) {
 func (h *Handler) AddEnemy(t info.Target) {
 	h.enemies = append(h.enemies, t)
 	t.SetKey(h.nextkey())
+	if h.Events != nil {
+		h.Events.Emit(event.OnEnemyAdded, t)
+	}
 }
 
 func (h *Handler) Enemies() []info.Target {

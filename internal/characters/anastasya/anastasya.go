@@ -2,6 +2,7 @@ package anastasya
 
 import (
 	"fmt"
+
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/action"
@@ -10,19 +11,16 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/keys"
 	"github.com/genshinsim/gcsim/pkg/core/player"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
-	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
-// All animation/hitmarks, seal shortening and release-window defaults are
-// explicitly unmeasured assumptions, not Nanoka numeric talent data. See README.
 type char struct {
-	chainUntil    int
-	polestarBonus float64
-
 	*tmpl.Character
+	crownIndex                                           int
+	overrideReduction                                    bool
+	polestarBonus                                        float64
 	glory                                                bool
 	blessingRemaining, crownRemaining                    int
-	burstUntil                                           int
+	burstUntil, mercyBuffUntil                           int
 	burstGlory, paused                                   bool
 	crownNext, honorUntil                                int
 	sealedUntil, releaseUntil, shareUntil                [info.MaxChars]int
@@ -35,9 +33,10 @@ type char struct {
 
 func init() { core.RegisterCharFunc(keys.Anastasya, NewChar) }
 func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) error {
-	c := &char{Character: tmpl.NewWithWrapper(s, w), sealReduction: 60, sealICD: 6, releaseWindow: 600}
+	c := &char{Character: tmpl.NewWithWrapper(s, w), sealReduction: mercyReduction, sealICD: 1, releaseWindow: triumphWindow}
 	if v, ok := p.Params["seal_reduction"]; ok {
 		c.sealReduction = max(0, v)
+		c.overrideReduction = true
 	}
 	if v, ok := p.Params["seal_icd"]; ok {
 		c.sealICD = max(0, v)
@@ -56,18 +55,22 @@ func NewChar(s *core.Core, w *character.CharWrapper, p info.CharacterProfile) er
 func (c *char) Init() error {
 	c.InitStellarRadiance()
 	c.Core.StarReactions.Enabled = true
-	c.Core.Flags.Custom[reactable.StellarConductEnableKey] = 1
-	c.Core.Flags.Custom[reactable.StellarSwirlEnableKey] = 1
 	c.initEffects()
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
 		from, to := args[0].(int), args[1].(int)
+		if from == c.Index() && c.glory {
+			c.glory = false
+			c.blessingRemaining = 0
+			c.c6Glory = false
+			c.resume()
+		}
 		if from == c.Index() && !c.burstGlory && c.Core.F < c.burstUntil && c.sealedUntil[c.Index()] <= c.Core.F && c.releaseUntil[c.Index()] <= c.Core.F {
-			// Hyperlink 11490002: Sealing starts at the full corresponding Burst duration.
-			c.seal(c.Index(), int(burstParams[c.TalentLvlBurst()][15]*60))
+			c.seal(c.Index(), mercySeal)
 		}
 		if to == c.Index() && c.releaseUntil[c.Index()] > c.Core.F {
 			c.releaseUntil[c.Index()] = 0
 			c.triumph(1)
+			c.LockSwapSkill(anim(triumphFrames, action.SkillState))
 			c.resume()
 		}
 		if from == c.Index() && c.Base.Cons >= 6 && c.c6Mercy && c.Core.F < c.c6Until {
@@ -78,16 +81,27 @@ func (c *char) Init() error {
 	c.QueueCharTask(c.tick, 1)
 	return nil
 }
+
+// Glory's seal, release inputs and burst window all stop during hitlag.
+// Mercy uses world time, including while Anastasya is off field.
+func (c *char) sealFrame() int {
+	if c.burstGlory {
+		return c.TimePassed
+	}
+	return c.Core.F
+}
+
 func (c *char) tick() {
-	now := c.Core.F
+	now := c.sealFrame()
+	// The 25.2s counter must be reduced by normals before QB ends.
+	// Natural QB expiry releases teammates without granting a new chain.
+	if c.paused && now >= c.burstUntil {
+		c.resume()
+	}
 	for i := range c.Core.Player.Chars() {
 		if c.sealedUntil[i] > 0 && now >= c.sealedUntil[i] {
 			c.unseal(i)
 		}
-	}
-	// A late Mercy swap can leave Sealing active after the Burst's crown pause expires.
-	if c.paused && !c.burstGlory && now >= c.burstUntil {
-		c.resume()
 	}
 	if !c.paused {
 		if c.blessingRemaining > 0 {
@@ -100,88 +114,90 @@ func (c *char) tick() {
 			c.crownRemaining--
 		}
 	}
-	if c.crownRemaining > 0 && now >= c.crownNext {
-		c.crownNext = now + 120
+	if c.crownRemaining > 0 && c.Core.F >= c.crownNext {
+		c.crownIndex++
+		if c.crownIndex < len(crownHits) {
+			c.crownNext += crownHits[c.crownIndex] - crownHits[c.crownIndex-1]
+		} else {
+			c.crownNext += crownInterval
+		}
 		c.crownAttack()
-	}
-	if c.paused && now >= c.burstUntil {
-		pending := c.releaseStage > 0 && now < c.chainUntil
-		if c.releaseStage > 0 && now >= c.chainUntil {
-			c.resume()
-		}
-		for i := range c.Core.Player.Chars() {
-			if c.sealedUntil[i] > now || c.releaseUntil[i] > now {
-				pending = true
-			}
-		}
-		if !pending {
-			c.resume()
-		}
 	}
 	c.QueueCharTask(c.tick, 1)
 }
 func (c *char) seal(i, duration int) {
-	c.sealedUntil[i] = c.Core.F + duration
+	c.sealedUntil[i] = c.sealFrame() + duration
 	c.releaseUntil[i] = 0
-	c.shareUntil[i] = c.sealedUntil[i] + 480
+	c.shareUntil[i] = 0
 }
 func (c *char) unseal(i int) {
 	c.sealedUntil[i] = 0
 	c.releaseUntil[i] = c.Core.F + c.releaseWindow
 	c.shareUntil[i] = c.Core.F + 480
 	if i != c.Index() {
+		c.releaseUntil[i] = c.burstUntil
 		c.c6Glory = false
 	}
 }
-func (c *char) shortenSeals() {
-	if c.Core.F < c.nextReduction || c.sealReduction == 0 {
+func (c *char) shortenSeals(amount int) {
+	if c.Core.F < c.nextReduction || amount == 0 {
 		return
 	}
 	c.nextReduction = c.Core.F + c.sealICD
+	now := c.sealFrame()
 	for i := range c.Core.Player.Chars() {
-		if c.sealedUntil[i] <= c.Core.F {
+		if c.sealedUntil[i] <= now {
 			continue
 		}
-		c.sealedUntil[i] -= c.sealReduction
-		if c.sealedUntil[i] <= c.Core.F {
+		c.sealedUntil[i] -= amount
+		if c.sealedUntil[i] <= now {
 			c.unseal(i)
-		} else {
-			c.shareUntil[i] = c.sealedUntil[i] + 480
 		}
 	}
 }
-func (c *char) resume() { c.paused = false; c.burstUntil = 0; c.releaseStage = 0 }
+func (c *char) resume() {
+	if c.burstGlory {
+		for i := range c.Core.Player.Chars() {
+			if c.sealedUntil[i] > 0 {
+				c.shareUntil[i] = c.Core.F + 480
+			}
+			c.sealedUntil[i] = 0
+			c.releaseUntil[i] = 0
+		}
+	}
+	c.paused = false
+	c.burstUntil = 0
+	c.releaseStage = 0
+}
 func (c *char) CheckSwap(to keys.Char) error {
 	ch, ok := c.Core.Player.ByKey(to)
-	if ok && c.sealedUntil[ch.Index()] > c.Core.F {
+	if ok && c.sealedUntil[ch.Index()] > c.sealFrame() {
 		return player.ErrActionNotReady
 	}
 	return nil
 }
 func (c *char) OverridesSwap(to keys.Char) bool {
-	if c.Core.Player.Active() != c.Index() || !c.burstGlory {
+	if c.Core.Player.Active() != c.Index() || !c.releaseAvailable() {
 		return false
 	}
 	ch, ok := c.Core.Player.ByKey(to)
-	return ok && ch.Index() != c.Index() && c.releaseUntil[ch.Index()] > c.Core.F
+	return ok && ch.Index() != c.Index() && c.releaseUntil[ch.Index()] > c.sealFrame()
 }
 func (c *char) ExecuteSwapOverride(to keys.Char) (action.Info, error) {
 	if !c.OverridesSwap(to) {
 		return action.Info{}, fmt.Errorf("no release available for %s", to)
 	}
-	ch, _ := c.Core.Player.ByKey(to)
-	c.releaseUntil[ch.Index()] = 0
-	return c.annihilation(1, false), nil
+	return c.annihilation(), nil
 }
 func (c *char) releaseAvailable() bool {
-	if !c.burstGlory {
+	if !c.burstGlory || !c.paused || c.sealFrame() >= c.burstUntil || c.releaseStage >= 3 {
 		return false
 	}
-	if c.releaseStage > 0 && c.Core.F < c.chainUntil {
+	if c.releaseStage > 0 {
 		return true
 	}
 	for i := range c.Core.Player.Chars() {
-		if i != c.Index() && c.releaseUntil[i] > c.Core.F {
+		if i != c.Index() && c.releaseUntil[i] > c.sealFrame() {
 			return true
 		}
 	}

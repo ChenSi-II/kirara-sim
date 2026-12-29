@@ -20,7 +20,7 @@ type char struct {
 	c1AtkSpd       []float64
 	c1EM           []float64
 	c2Stacks       int
-	c2RevStacks    int
+	c2RevStacks    []int
 	c4Counter      int
 	c6Stacks       int
 	a1Extended     bool

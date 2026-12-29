@@ -1,0 +1,7039 @@
+{
+  "base_diona": {
+    "iterations": 1024,
+    "team": 279143.82,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {},
+      "diona": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 67.533,
+      "odette": 13,
+      "valeriy": 30.467,
+      "diona": 9
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 11
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 6,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 90,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 23,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 27,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Signature Mix (Initial)": 6,
+        "Signature Mix (Tick)": 35
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 12
+      },
+      "odette": {
+        "stellar-conduct": 31
+      },
+      "valeriy": {
+        "stellar-conduct": 16
+      },
+      "diona": {
+        "stellar-conduct": 7
+      }
+    },
+    "sample": {
+      "seed": "15950307531203008186",
+      "core_frames": [
+        1,
+        1258,
+        2530,
+        3802,
+        5074,
+        6346
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.0": 3,
+        "1.65": 3,
+        "1.7": 54,
+        "1.75": 25,
+        "1.8": 5
+      },
+      "em": {
+        "1159.643": 5,
+        "1223.643": 20,
+        "1423.643": 65
+      },
+      "cr": {
+        "0.7136": 5,
+        "0.7736": 3,
+        "0.8736": 81,
+        "1": 1
+      },
+      "flat_buff_hits": 85,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          5,
+          1.65
+        ],
+        [
+          481,
+          6,
+          1.7
+        ],
+        [
+          788,
+          5,
+          1.65
+        ],
+        [
+          1067,
+          7,
+          1.75
+        ],
+        [
+          1498,
+          8,
+          1.8
+        ],
+        [
+          1738,
+          6,
+          1.7
+        ],
+        [
+          1978,
+          6,
+          1.7
+        ],
+        [
+          2339,
+          7,
+          1.75
+        ],
+        [
+          2770,
+          8,
+          1.8
+        ],
+        [
+          3010,
+          6,
+          1.7
+        ],
+        [
+          3250,
+          6,
+          1.7
+        ],
+        [
+          3611,
+          7,
+          1.75
+        ],
+        [
+          4042,
+          8,
+          1.8
+        ],
+        [
+          4282,
+          6,
+          1.7
+        ],
+        [
+          4522,
+          6,
+          1.7
+        ],
+        [
+          4883,
+          7,
+          1.75
+        ],
+        [
+          5314,
+          8,
+          1.8
+        ],
+        [
+          5554,
+          6,
+          1.7
+        ],
+        [
+          5794,
+          6,
+          1.7
+        ],
+        [
+          6155,
+          7,
+          1.75
+        ],
+        [
+          6586,
+          8,
+          1.8
+        ],
+        [
+          6826,
+          6,
+          1.7
+        ],
+        [
+          7066,
+          6,
+          1.7
+        ]
+      ]
+    }
+  },
+  "before": {
+    "iterations": 1024,
+    "team": 282545.87,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "alyosha": {},
+      "odette": {},
+      "valeriy": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "alyosha": 1.57297,
+      "odette": 1,
+      "valeriy": 1.72269
+    },
+    "field_time_s": {
+      "mitya": 75.15,
+      "alyosha": 11.7,
+      "odette": 13,
+      "valeriy": 20.15
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 23,
+        "skill": 6,
+        "swap": 12
+      },
+      "alyosha": {
+        "attack": 6,
+        "burst": 6,
+        "skill": 6,
+        "swap": 6
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 6,
+        "charge": 7,
+        "skill": 7,
+        "swap": 7
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 89,
+        "Gradation Detonation": 23,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "alyosha": {
+        "Fulgurite Hunting Field": 58,
+        "Normal 0": 6,
+        "Skill": 6,
+        "Tugarin": 58
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 29,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 29,
+        "\"Wing\" Dance Move": 28,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 28,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 7,
+        "Point-Blank Mortar": 7,
+        "Thunder Barrage": 6,
+        "Thunder Shrapnel": 56
+      }
+    },
+    "reactions": {
+      "mitya": {},
+      "alyosha": {
+        "stellar-conduct": 1
+      },
+      "odette": {
+        "stellar-conduct": 59
+      },
+      "valeriy": {
+        "stellar-conduct": 6
+      }
+    },
+    "sample": {
+      "seed": "14989936088006611078",
+      "core_frames": [
+        1,
+        1295,
+        2490,
+        3725,
+        4920,
+        6115
+      ],
+      "beacons_by_charge": [
+        4,
+        5,
+        1,
+        4,
+        5,
+        5,
+        1,
+        4,
+        6,
+        6,
+        1,
+        4,
+        5,
+        5,
+        1,
+        4,
+        5,
+        5,
+        1,
+        4,
+        6,
+        6,
+        1
+      ],
+      "coefficient_histogram": {
+        "1.0": 10,
+        "1.7": 6,
+        "1.75": 44,
+        "1.8": 12,
+        "1.85": 17
+      },
+      "em": {
+        "1200.008": 2,
+        "1212.008": 5,
+        "1312.008": 82
+      },
+      "cr": {
+        "0.8458": 2,
+        "0.9058": 2,
+        "1": 85
+      },
+      "flat_buff_hits": 85,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          5,
+          1.65
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          721,
+          6,
+          1.7
+        ],
+        [
+          1068,
+          7,
+          1.75
+        ],
+        [
+          1308,
+          8,
+          1.8
+        ],
+        [
+          1548,
+          7,
+          1.75
+        ],
+        [
+          1788,
+          7,
+          1.75
+        ],
+        [
+          2028,
+          7,
+          1.75
+        ],
+        [
+          2268,
+          7,
+          1.75
+        ],
+        [
+          2508,
+          8,
+          1.8
+        ],
+        [
+          2748,
+          9,
+          1.85
+        ],
+        [
+          3246,
+          7,
+          1.75
+        ],
+        [
+          3594,
+          8,
+          1.8
+        ],
+        [
+          3942,
+          8,
+          1.8
+        ],
+        [
+          4182,
+          8,
+          1.8
+        ],
+        [
+          4422,
+          7,
+          1.75
+        ],
+        [
+          4692,
+          7,
+          1.75
+        ],
+        [
+          4932,
+          8,
+          1.8
+        ],
+        [
+          5172,
+          9,
+          1.85
+        ],
+        [
+          5412,
+          7,
+          1.75
+        ],
+        [
+          5652,
+          7,
+          1.75
+        ],
+        [
+          5892,
+          7,
+          1.75
+        ],
+        [
+          6132,
+          8,
+          1.8
+        ],
+        [
+          6372,
+          9,
+          1.85
+        ],
+        [
+          6870,
+          7,
+          1.75
+        ],
+        [
+          7131,
+          7,
+          1.75
+        ]
+      ]
+    }
+  },
+  "diona": {
+    "iterations": 1024,
+    "team": 301972.65,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {
+        "skill_cd": 0.002962
+      },
+      "odette": {},
+      "valeriy": {
+        "swap_cd": 0.000358
+      },
+      "diona": {
+        "swap_cd": 0.002018
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.41372
+    },
+    "field_time_s": {
+      "mitya": 70.52,
+      "odette": 13,
+      "valeriy": 27.481,
+      "diona": 8.999
+    },
+    "actions": {
+      "mitya": {
+        "attack": 5.001,
+        "burst": 5.998,
+        "charge": 17.001,
+        "dash": 5.001,
+        "skill": 6,
+        "swap": 11
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 6,
+        "charge": 5,
+        "skill": 10.9971,
+        "swap": 10.9971
+      },
+      "diona": {
+        "burst": 5.9961,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 82.001,
+        "Gradation Detonation": 17.001,
+        "Normal 1": 5.001,
+        "Theory of Gradation": 5.998,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28.001,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 28,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 23.002,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 10.9971,
+        "Point-Blank Mortar": 5,
+        "Thunder Barrage": 6,
+        "Thunder Shrapnel": 60.9971
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 75.0029,
+        "Signature Mix (Initial)": 5.9961,
+        "Signature Mix (Tick)": 31.9824
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 26.9893
+      },
+      "odette": {
+        "stellar-conduct": 18.001
+      },
+      "valeriy": {
+        "stellar-conduct": 30.999
+      },
+      "diona": {
+        "stellar-conduct": 7.002
+      }
+    },
+    "sample": {
+      "seed": "379978208469812561",
+      "core_frames": [
+        1,
+        1288,
+        2576,
+        3864,
+        5152,
+        6440
+      ],
+      "beacons_by_charge": [
+        4,
+        6,
+        5,
+        4,
+        6,
+        5,
+        4,
+        6,
+        5,
+        4,
+        6,
+        5,
+        4,
+        6,
+        5,
+        4,
+        3
+      ],
+      "coefficient_histogram": {
+        "1.6": 1,
+        "1.7": 8,
+        "1.75": 27,
+        "1.8": 12,
+        "1.85": 31,
+        "1.9": 3
+      },
+      "em": {
+        "1148.008": 1,
+        "1212.008": 4,
+        "1412.008": 77
+      },
+      "cr": {
+        "0.8636": 1,
+        "0.8736": 30,
+        "1": 51
+      },
+      "flat_buff_hits": 63,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          4,
+          1.6
+        ],
+        [
+          481,
+          10,
+          1.9
+        ],
+        [
+          721,
+          6,
+          1.7
+        ],
+        [
+          1056,
+          7,
+          1.75
+        ],
+        [
+          1509,
+          4,
+          1.6
+        ],
+        [
+          1749,
+          9,
+          1.85
+        ],
+        [
+          1989,
+          9,
+          1.85
+        ],
+        [
+          2346,
+          7,
+          1.75
+        ],
+        [
+          2799,
+          5,
+          1.65
+        ],
+        [
+          3039,
+          9,
+          1.85
+        ],
+        [
+          3279,
+          8,
+          1.8
+        ],
+        [
+          3636,
+          7,
+          1.75
+        ],
+        [
+          4089,
+          4,
+          1.6
+        ],
+        [
+          4329,
+          9,
+          1.85
+        ],
+        [
+          4569,
+          9,
+          1.85
+        ],
+        [
+          4926,
+          7,
+          1.75
+        ],
+        [
+          5379,
+          5,
+          1.65
+        ],
+        [
+          5619,
+          9,
+          1.85
+        ],
+        [
+          5859,
+          8,
+          1.8
+        ],
+        [
+          6216,
+          7,
+          1.75
+        ],
+        [
+          6456,
+          6,
+          1.7
+        ],
+        [
+          6696,
+          6,
+          1.7
+        ],
+        [
+          6936,
+          9,
+          1.85
+        ],
+        [
+          7176,
+          7,
+          1.75
+        ]
+      ],
+      "first_two_loops": [
+        [
+          1,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          64,
+          "odette",
+          "skill"
+        ],
+        [
+          105,
+          "odette",
+          "skill"
+        ],
+        [
+          194,
+          "valeriy",
+          "burst"
+        ],
+        [
+          258,
+          "valeriy",
+          "skill"
+        ],
+        [
+          308,
+          "diona",
+          "skill[hold=1]"
+        ],
+        [
+          345,
+          "diona",
+          "burst"
+        ],
+        [
+          398,
+          "mitya",
+          "charge[duration=100]"
+        ],
+        [
+          547,
+          "mitya",
+          "burst"
+        ],
+        [
+          653,
+          "mitya",
+          "charge"
+        ],
+        [
+          841,
+          "mitya",
+          "dash"
+        ],
+        [
+          868,
+          "mitya",
+          "attack"
+        ],
+        [
+          922,
+          "valeriy",
+          "skill"
+        ],
+        [
+          960,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1115,
+          "mitya",
+          "charge"
+        ],
+        [
+          1288,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          1351,
+          "odette",
+          "skill"
+        ],
+        [
+          1392,
+          "odette",
+          "skill"
+        ],
+        [
+          1481,
+          "valeriy",
+          "burst"
+        ],
+        [
+          1545,
+          "valeriy",
+          "skill"
+        ],
+        [
+          1595,
+          "diona",
+          "skill[hold=1]"
+        ],
+        [
+          1632,
+          "diona",
+          "burst"
+        ],
+        [
+          1685,
+          "mitya",
+          "charge[duration=100]"
+        ],
+        [
+          1835,
+          "mitya",
+          "burst"
+        ],
+        [
+          1941,
+          "mitya",
+          "charge"
+        ],
+        [
+          2129,
+          "mitya",
+          "dash"
+        ],
+        [
+          2156,
+          "mitya",
+          "attack"
+        ],
+        [
+          2210,
+          "valeriy",
+          "skill"
+        ],
+        [
+          2248,
+          "valeriy",
+          "charge"
+        ],
+        [
+          2403,
+          "mitya",
+          "charge"
+        ]
+      ],
+      "first_beacons": [
+        {
+          "frame": 467,
+          "base_dmg": 11659.70689,
+          "em": 1412.008,
+          "cr": 1,
+          "cd": 3.09458,
+          "react_bonus": 2.86,
+          "flat_dmg": 0,
+          "avg_crit_dmg": 317966.70701
+        },
+        {
+          "frame": 485,
+          "base_dmg": 13845.90193,
+          "em": 1412.008,
+          "cr": 0.87355,
+          "cd": 3.09458,
+          "react_bonus": 2.86,
+          "flat_dmg": 0,
+          "avg_crit_dmg": 341500.48575
+        },
+        {
+          "frame": 505,
+          "base_dmg": 13845.90193,
+          "em": 1412.008,
+          "cr": 0.87355,
+          "cd": 3.09458,
+          "react_bonus": 2.86,
+          "flat_dmg": 0,
+          "avg_crit_dmg": 341500.48575
+        },
+        {
+          "frame": 532,
+          "base_dmg": 13845.90193,
+          "em": 1412.008,
+          "cr": 0.87355,
+          "cd": 3.09458,
+          "react_bonus": 2.86,
+          "flat_dmg": 0,
+          "avg_crit_dmg": 341500.48575
+        },
+        {
+          "frame": 724,
+          "base_dmg": 12388.43857,
+          "em": 1412.008,
+          "cr": 0.87355,
+          "cd": 3.09458,
+          "react_bonus": 2.86,
+          "flat_dmg": 0,
+          "avg_crit_dmg": 305553.0662
+        },
+        {
+          "frame": 741,
+          "base_dmg": 12388.43857,
+          "em": 1412.008,
+          "cr": 0.87355,
+          "cd": 3.09458,
+          "react_bonus": 2.86,
+          "flat_dmg": 0,
+          "avg_crit_dmg": 305553.0662
+        }
+      ]
+    }
+  },
+  "em": {
+    "iterations": 1024,
+    "team": 324940.61,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {
+        "skill_cd": 3.3e-05
+      },
+      "diona": {
+        "swap_cd": 0.000505
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 67.534,
+      "odette": 13,
+      "valeriy": 30.467,
+      "diona": 9.0
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 11.001
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 5.999,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 90,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 23.001,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 27,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 84,
+        "Signature Mix (Initial)": 5.999,
+        "Signature Mix (Tick)": 34.9941
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 22.998
+      },
+      "odette": {
+        "stellar-conduct": 20.0029
+      },
+      "valeriy": {
+        "stellar-conduct": 26.998
+      },
+      "diona": {
+        "stellar-conduct": 6
+      }
+    },
+    "sample": {
+      "seed": "3385104199750532555",
+      "core_frames": [
+        1,
+        1258,
+        2530,
+        3802,
+        5074,
+        6346
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.0": 3,
+        "1.7": 3,
+        "1.75": 54,
+        "1.8": 25,
+        "1.85": 5
+      },
+      "em": {
+        "1148.008": 5,
+        "1212.008": 20,
+        "1412.008": 65
+      },
+      "cr": {
+        "0.7136": 1,
+        "0.8636": 4,
+        "0.8736": 41,
+        "0.9236": 3,
+        "1": 41
+      },
+      "flat_buff_hits": 85,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          788,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1498,
+          9,
+          1.85
+        ],
+        [
+          1738,
+          7,
+          1.75
+        ],
+        [
+          1978,
+          7,
+          1.75
+        ],
+        [
+          2339,
+          8,
+          1.8
+        ],
+        [
+          2770,
+          9,
+          1.85
+        ],
+        [
+          3010,
+          7,
+          1.75
+        ],
+        [
+          3250,
+          7,
+          1.75
+        ],
+        [
+          3611,
+          8,
+          1.8
+        ],
+        [
+          4042,
+          9,
+          1.85
+        ],
+        [
+          4282,
+          7,
+          1.75
+        ],
+        [
+          4522,
+          7,
+          1.75
+        ],
+        [
+          4883,
+          8,
+          1.8
+        ],
+        [
+          5314,
+          9,
+          1.85
+        ],
+        [
+          5554,
+          7,
+          1.75
+        ],
+        [
+          5794,
+          7,
+          1.75
+        ],
+        [
+          6155,
+          8,
+          1.8
+        ],
+        [
+          6586,
+          9,
+          1.85
+        ],
+        [
+          6826,
+          7,
+          1.75
+        ],
+        [
+          7066,
+          7,
+          1.75
+        ]
+      ]
+    }
+  },
+  "fixed": {
+    "iterations": 1024,
+    "team": 271819.96,
+    "warnings": {
+      "swap_cd": true,
+      "skill_cd": true
+    },
+    "failed_actions": {
+      "mitya": {
+        "swap_cd": 0.772933,
+        "skill_cd": 1.079574
+      },
+      "odette": {},
+      "valeriy": {},
+      "sucrose": {
+        "swap_cd": 0.387305
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.55128,
+      "sucrose": 1
+    },
+    "field_time_s": {
+      "mitya": 73.093,
+      "odette": 13.021,
+      "valeriy": 18.956,
+      "sucrose": 14.929
+    },
+    "actions": {
+      "mitya": {
+        "attack": 6,
+        "burst": 4.0186,
+        "charge": 18,
+        "dash": 6,
+        "skill": 6.0537,
+        "swap": 18.2236
+      },
+      "odette": {
+        "skill": 12.2051,
+        "swap": 5.8984
+      },
+      "valeriy": {
+        "burst": 5.8779,
+        "charge": 6,
+        "skill": 6.0234,
+        "swap": 11.8779
+      },
+      "sucrose": {
+        "attack": 5.6172,
+        "skill": 11.4268,
+        "swap": 11.4268
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Charged Attack": 0.1563,
+        "Gradation Beacon": 82.2402,
+        "Gradation Detonation": 17.8311,
+        "Normal 1": 6,
+        "Theory of Gradation": 4.0186,
+        "Variable Detection": 6.0381
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28.5625,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 27.8994,
+        "\"Wing\" Dance Move": 27.2803,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 26.0723,
+        "Adagio: Phantom Night Dancers": 6.0781,
+        "Coda at Dawn's Tolling": 18.1504,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 5.8994
+      },
+      "valeriy": {
+        "Bastion Advance": 6,
+        "Point-Blank Mortar": 6,
+        "Skyward Blade Proc": 4.9014,
+        "Thunder Barrage": 5.8779,
+        "Thunder Shrapnel": 56.4639
+      },
+      "sucrose": {
+        "Astable Anemohypostasis Creation-6308": 11.4268,
+        "Normal 0": 5.6172,
+        "swirl-electro": 12.9004
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 8.1035
+      },
+      "odette": {
+        "stellar-conduct": 50.2725
+      },
+      "valeriy": {
+        "stellar-conduct": 5.0283
+      },
+      "sucrose": {
+        "swirl-electro": 12.9004
+      }
+    },
+    "sample": {
+      "seed": "12779760247963365679",
+      "core_frames": [
+        143,
+        1382,
+        2660,
+        3766,
+        5042,
+        6320
+      ],
+      "beacons_by_charge": [
+        4,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        1,
+        6,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        1,
+        3
+      ],
+      "coefficient_histogram": {
+        "1.0": 3,
+        "1.6": 2,
+        "1.65": 46,
+        "1.7": 14,
+        "1.75": 18
+      },
+      "em": {
+        "1466.3628": 5,
+        "1516.3628": 36,
+        "1612.3628": 42
+      },
+      "cr": {
+        "0.8458": 5,
+        "0.9058": 5,
+        "1": 73
+      },
+      "flat_buff_hits": 78,
+      "field_frame_layers_coefficient": [
+        [
+          383,
+          5,
+          1.65
+        ],
+        [
+          770,
+          4,
+          1.6
+        ],
+        [
+          1049,
+          5,
+          1.65
+        ],
+        [
+          1484,
+          5,
+          1.65
+        ],
+        [
+          1724,
+          7,
+          1.75
+        ],
+        [
+          1964,
+          5,
+          1.65
+        ],
+        [
+          2321,
+          5,
+          1.65
+        ],
+        [
+          2756,
+          5,
+          1.65
+        ],
+        [
+          2996,
+          7,
+          1.75
+        ],
+        [
+          3236,
+          4,
+          1.6
+        ],
+        [
+          3476,
+          6,
+          1.7
+        ],
+        [
+          3872,
+          6,
+          1.7
+        ],
+        [
+          4112,
+          6,
+          1.7
+        ],
+        [
+          4352,
+          5,
+          1.65
+        ],
+        [
+          4709,
+          5,
+          1.65
+        ],
+        [
+          5144,
+          5,
+          1.65
+        ],
+        [
+          5384,
+          7,
+          1.75
+        ],
+        [
+          5624,
+          5,
+          1.65
+        ],
+        [
+          5981,
+          5,
+          1.65
+        ],
+        [
+          6416,
+          5,
+          1.65
+        ],
+        [
+          6656,
+          7,
+          1.75
+        ],
+        [
+          6896,
+          4,
+          1.6
+        ],
+        [
+          7136,
+          6,
+          1.7
+        ]
+      ],
+      "first_two_loops": [
+        [
+          13,
+          "odette",
+          "skill"
+        ],
+        [
+          54,
+          "odette",
+          "skill"
+        ],
+        [
+          143,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          215,
+          "valeriy",
+          "skill"
+        ],
+        [
+          253,
+          "valeriy",
+          "charge"
+        ],
+        [
+          333,
+          "sucrose",
+          "skill"
+        ],
+        [
+          405,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          554,
+          "mitya",
+          "burst"
+        ],
+        [
+          660,
+          "mitya",
+          "charge"
+        ],
+        [
+          828,
+          "mitya",
+          "dash"
+        ],
+        [
+          855,
+          "mitya",
+          "attack"
+        ],
+        [
+          909,
+          "valeriy",
+          "burst"
+        ],
+        [
+          982,
+          "sucrose",
+          "attack"
+        ],
+        [
+          999,
+          "sucrose",
+          "skill"
+        ],
+        [
+          1067,
+          "mitya",
+          "charge"
+        ],
+        [
+          1252,
+          "odette",
+          "skill"
+        ],
+        [
+          1293,
+          "odette",
+          "skill"
+        ],
+        [
+          1382,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          1454,
+          "valeriy",
+          "skill"
+        ],
+        [
+          1492,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1572,
+          "sucrose",
+          "skill"
+        ],
+        [
+          1644,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          1812,
+          "mitya",
+          "burst"
+        ],
+        [
+          1918,
+          "mitya",
+          "charge"
+        ],
+        [
+          2106,
+          "mitya",
+          "dash"
+        ],
+        [
+          2133,
+          "mitya",
+          "attack"
+        ],
+        [
+          2187,
+          "valeriy",
+          "burst"
+        ],
+        [
+          2260,
+          "sucrose",
+          "attack"
+        ],
+        [
+          2277,
+          "sucrose",
+          "skill"
+        ],
+        [
+          2345,
+          "mitya",
+          "charge"
+        ],
+        [
+          2530,
+          "odette",
+          "skill"
+        ],
+        [
+          2571,
+          "odette",
+          "skill"
+        ]
+      ],
+      "first_beacons": [
+        {
+          "frame": 474,
+          "base_dmg": 13730.21086,
+          "em": 1612.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1,
+          "flat_dmg": 8858.49722,
+          "avg_crit_dmg": 349932.17221
+        },
+        {
+          "frame": 492,
+          "base_dmg": 13730.21086,
+          "em": 1612.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1,
+          "flat_dmg": 8858.49722,
+          "avg_crit_dmg": 349932.17221
+        },
+        {
+          "frame": 512,
+          "base_dmg": 13730.21086,
+          "em": 1612.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1,
+          "flat_dmg": 8858.49722,
+          "avg_crit_dmg": 349932.17221
+        },
+        {
+          "frame": 539,
+          "base_dmg": 13730.21086,
+          "em": 1612.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1,
+          "flat_dmg": 8858.49722,
+          "avg_crit_dmg": 349932.17221
+        },
+        {
+          "frame": 731,
+          "base_dmg": 8321.33992,
+          "em": 1612.3628,
+          "cr": 0.90575,
+          "cd": 2.43018,
+          "react_bonus": 1,
+          "flat_dmg": 8858.49722,
+          "avg_crit_dmg": 191213.21089
+        },
+        {
+          "frame": 748,
+          "base_dmg": 8321.33992,
+          "em": 1612.3628,
+          "cr": 0.90575,
+          "cd": 2.43018,
+          "react_bonus": 1,
+          "flat_dmg": 8858.49722,
+          "avg_crit_dmg": 191213.21089
+        }
+      ]
+    }
+  },
+  "free": {
+    "iterations": 1024,
+    "team": 288221.38,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {
+        "swap_cd": 0.9
+      },
+      "alyosha": {},
+      "odette": {},
+      "valeriy": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "alyosha": 1.7847,
+      "odette": 1,
+      "valeriy": 1.55128
+    },
+    "field_time_s": {
+      "mitya": 76.683,
+      "alyosha": 9.4,
+      "odette": 13,
+      "valeriy": 20.917
+    },
+    "actions": {
+      "mitya": {
+        "attack": 6,
+        "burst": 6,
+        "charge": 18,
+        "dash": 6,
+        "skill": 6,
+        "swap": 18
+      },
+      "alyosha": {
+        "burst": 6,
+        "skill": 6,
+        "swap": 6
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 6,
+        "charge": 7,
+        "skill": 7,
+        "swap": 12
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 87,
+        "Gradation Detonation": 18,
+        "Normal 1": 6,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "alyosha": {
+        "Fulgurite Hunting Field": 59,
+        "Skill": 6,
+        "Tugarin": 59
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 29,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 29,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 26,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 7,
+        "Point-Blank Mortar": 7,
+        "Skyward Blade Proc": 1,
+        "Thunder Barrage": 6,
+        "Thunder Shrapnel": 66
+      }
+    },
+    "reactions": {
+      "mitya": {},
+      "alyosha": {},
+      "odette": {
+        "stellar-conduct": 58
+      },
+      "valeriy": {
+        "stellar-conduct": 6
+      }
+    },
+    "sample": {
+      "seed": "17026973058272145054",
+      "core_frames": [
+        107,
+        1371,
+        2562,
+        3753,
+        4944,
+        6135
+      ],
+      "beacons_by_charge": [
+        3,
+        6,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        3
+      ],
+      "coefficient_histogram": {
+        "1.0": 3,
+        "1.7": 4,
+        "1.75": 32,
+        "1.8": 28,
+        "1.85": 4,
+        "1.9": 16
+      },
+      "em": {
+        "1100.008": 1,
+        "1200.008": 4,
+        "1212.008": 4,
+        "1312.008": 78
+      },
+      "cr": {
+        "0.7958": 1,
+        "0.8458": 4,
+        "0.9558": 2,
+        "1": 80
+      },
+      "flat_buff_hits": 82,
+      "field_frame_layers_coefficient": [
+        [
+          347,
+          7,
+          1.75
+        ],
+        [
+          587,
+          7,
+          1.75
+        ],
+        [
+          882,
+          7,
+          1.75
+        ],
+        [
+          1161,
+          10,
+          1.9
+        ],
+        [
+          1509,
+          7,
+          1.75
+        ],
+        [
+          1749,
+          8,
+          1.8
+        ],
+        [
+          1989,
+          7,
+          1.75
+        ],
+        [
+          2328,
+          8,
+          1.8
+        ],
+        [
+          2676,
+          6,
+          1.7
+        ],
+        [
+          2916,
+          10,
+          1.9
+        ],
+        [
+          3156,
+          7,
+          1.75
+        ],
+        [
+          3513,
+          8,
+          1.8
+        ],
+        [
+          3861,
+          6,
+          1.7
+        ],
+        [
+          4101,
+          9,
+          1.85
+        ],
+        [
+          4341,
+          8,
+          1.8
+        ],
+        [
+          4716,
+          8,
+          1.8
+        ],
+        [
+          5064,
+          6,
+          1.7
+        ],
+        [
+          5304,
+          10,
+          1.9
+        ],
+        [
+          5544,
+          7,
+          1.75
+        ],
+        [
+          5901,
+          8,
+          1.8
+        ],
+        [
+          6249,
+          6,
+          1.7
+        ],
+        [
+          6489,
+          10,
+          1.9
+        ],
+        [
+          6729,
+          7,
+          1.75
+        ],
+        [
+          7086,
+          8,
+          1.8
+        ]
+      ],
+      "first_two_loops": [
+        [
+          13,
+          "alyosha",
+          "skill"
+        ],
+        [
+          43,
+          "alyosha",
+          "burst"
+        ],
+        [
+          107,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          179,
+          "valeriy",
+          "burst"
+        ],
+        [
+          243,
+          "valeriy",
+          "skill"
+        ],
+        [
+          281,
+          "valeriy",
+          "charge"
+        ],
+        [
+          361,
+          "odette",
+          "skill"
+        ],
+        [
+          402,
+          "odette",
+          "skill"
+        ],
+        [
+          491,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          620,
+          "mitya",
+          "burst"
+        ],
+        [
+          726,
+          "mitya",
+          "charge"
+        ],
+        [
+          917,
+          "mitya",
+          "dash"
+        ],
+        [
+          944,
+          "mitya",
+          "attack"
+        ],
+        [
+          998,
+          "valeriy",
+          "skill"
+        ],
+        [
+          1036,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1116,
+          "mitya",
+          "charge"
+        ],
+        [
+          1277,
+          "alyosha",
+          "skill"
+        ],
+        [
+          1307,
+          "alyosha",
+          "burst"
+        ],
+        [
+          1371,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          1443,
+          "valeriy",
+          "burst"
+        ],
+        [
+          1516,
+          "odette",
+          "skill"
+        ],
+        [
+          1557,
+          "odette",
+          "skill"
+        ],
+        [
+          1646,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          1814,
+          "mitya",
+          "burst"
+        ],
+        [
+          1920,
+          "mitya",
+          "charge"
+        ],
+        [
+          2108,
+          "mitya",
+          "dash"
+        ],
+        [
+          2135,
+          "mitya",
+          "attack"
+        ],
+        [
+          2189,
+          "valeriy",
+          "skill"
+        ],
+        [
+          2227,
+          "valeriy",
+          "charge"
+        ],
+        [
+          2307,
+          "mitya",
+          "charge"
+        ],
+        [
+          2468,
+          "alyosha",
+          "skill"
+        ],
+        [
+          2498,
+          "alyosha",
+          "burst"
+        ]
+      ],
+      "first_beacons": [
+        {
+          "frame": 560,
+          "base_dmg": 11849.63641,
+          "em": 1312.008,
+          "cr": 0.95575,
+          "cd": 2.83018,
+          "react_bonus": 1.93,
+          "flat_dmg": 9609.72042,
+          "avg_crit_dmg": 282014.0523
+        },
+        {
+          "frame": 578,
+          "base_dmg": 11849.63641,
+          "em": 1312.008,
+          "cr": 0.95575,
+          "cd": 2.83018,
+          "react_bonus": 2.08,
+          "flat_dmg": 9609.72042,
+          "avg_crit_dmg": 288928.656
+        },
+        {
+          "frame": 605,
+          "base_dmg": 10838.08825,
+          "em": 1200.008,
+          "cr": 0.79575,
+          "cd": 2.83018,
+          "react_bonus": 1.2,
+          "flat_dmg": 0,
+          "avg_crit_dmg": 141163.40037
+        },
+        {
+          "frame": 795,
+          "base_dmg": 11849.63641,
+          "em": 1312.008,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 2.38,
+          "flat_dmg": 9140.20592,
+          "avg_crit_dmg": 311103.51935
+        },
+        {
+          "frame": 813,
+          "base_dmg": 11849.63641,
+          "em": 1312.008,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 2.38,
+          "flat_dmg": 9140.20592,
+          "avg_crit_dmg": 311103.51935
+        },
+        {
+          "frame": 833,
+          "base_dmg": 6771.22081,
+          "em": 1312.008,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 2.38,
+          "flat_dmg": 9140.20592,
+          "avg_crit_dmg": 193527.32488
+        }
+      ]
+    }
+  },
+  "full_first": {
+    "iterations": 1024,
+    "team": 298226.55,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {
+        "skill_cd": 0.133366
+      },
+      "diona": {
+        "swap_cd": 0.000505
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 67.4,
+      "odette": 13,
+      "valeriy": 30.601,
+      "diona": 9.0
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 12
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5.001,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 5.999,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 88.999,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 23.999,
+        "\"Wing\" Dance Move": 27.001,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 27.001,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 84,
+        "Signature Mix (Initial)": 5.999,
+        "Signature Mix (Tick)": 34.9951
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 22.998
+      },
+      "odette": {
+        "stellar-conduct": 19.0039
+      },
+      "valeriy": {
+        "stellar-conduct": 25.9971
+      },
+      "diona": {
+        "stellar-conduct": 8
+      }
+    },
+    "sample": {
+      "seed": "14521777178631414459",
+      "core_frames": [
+        1,
+        1258,
+        2550,
+        3798,
+        5058,
+        6330
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        5,
+        6,
+        6,
+        5,
+        6,
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        6,
+        5
+      ],
+      "coefficient_histogram": {
+        "1.0": 17,
+        "1.7": 12,
+        "1.75": 24,
+        "1.8": 28,
+        "1.85": 8
+      },
+      "em": {
+        "1159.643": 4,
+        "1223.643": 20,
+        "1359.643": 4,
+        "1423.643": 61
+      },
+      "cr": {
+        "0.7136": 1,
+        "0.8636": 7,
+        "0.8736": 45,
+        "0.9236": 3,
+        "1": 33
+      },
+      "flat_buff_hits": 81,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          788,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1498,
+          9,
+          1.85
+        ],
+        [
+          1738,
+          7,
+          1.75
+        ],
+        [
+          2078,
+          6,
+          1.7
+        ],
+        [
+          2357,
+          8,
+          1.8
+        ],
+        [
+          2790,
+          9,
+          1.85
+        ],
+        [
+          3030,
+          7,
+          1.75
+        ],
+        [
+          3368,
+          6,
+          1.7
+        ],
+        [
+          3647,
+          8,
+          1.8
+        ],
+        [
+          3887,
+          7,
+          1.75
+        ],
+        [
+          4127,
+          9,
+          1.85
+        ],
+        [
+          4367,
+          8,
+          1.8
+        ],
+        [
+          4607,
+          6,
+          1.7
+        ],
+        [
+          4847,
+          8,
+          1.8
+        ],
+        [
+          5285,
+          9,
+          1.85
+        ],
+        [
+          5525,
+          7,
+          1.75
+        ],
+        [
+          5861,
+          6,
+          1.7
+        ],
+        [
+          6140,
+          8,
+          1.8
+        ],
+        [
+          6570,
+          9,
+          1.85
+        ],
+        [
+          6810,
+          7,
+          1.75
+        ],
+        [
+          7133,
+          6,
+          1.7
+        ]
+      ]
+    }
+  },
+  "gilded": {
+    "iterations": 1024,
+    "team": 308871.79,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {},
+      "diona": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 67.533,
+      "odette": 13,
+      "valeriy": 30.467,
+      "diona": 9
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 11
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 6,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 90,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 23,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 27,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 84,
+        "Signature Mix (Initial)": 6,
+        "Signature Mix (Tick)": 35
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 23
+      },
+      "odette": {
+        "stellar-conduct": 20
+      },
+      "valeriy": {
+        "stellar-conduct": 27
+      },
+      "diona": {
+        "stellar-conduct": 6
+      }
+    },
+    "sample": {
+      "seed": "364558101593129094",
+      "core_frames": [
+        1,
+        1258,
+        2530,
+        3802,
+        5074,
+        6346
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.0": 3,
+        "1.7": 3,
+        "1.75": 54,
+        "1.8": 25,
+        "1.85": 5
+      },
+      "em": {
+        "1239.643": 5,
+        "1303.643": 16,
+        "1403.643": 4,
+        "1503.643": 10,
+        "1603.643": 55
+      },
+      "cr": {
+        "0.7136": 42,
+        "0.7636": 3,
+        "0.8636": 45
+      },
+      "flat_buff_hits": 85,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          788,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1498,
+          9,
+          1.85
+        ],
+        [
+          1738,
+          7,
+          1.75
+        ],
+        [
+          1978,
+          7,
+          1.75
+        ],
+        [
+          2339,
+          8,
+          1.8
+        ],
+        [
+          2770,
+          9,
+          1.85
+        ],
+        [
+          3010,
+          7,
+          1.75
+        ],
+        [
+          3250,
+          7,
+          1.75
+        ],
+        [
+          3611,
+          8,
+          1.8
+        ],
+        [
+          4042,
+          9,
+          1.85
+        ],
+        [
+          4282,
+          7,
+          1.75
+        ],
+        [
+          4522,
+          7,
+          1.75
+        ],
+        [
+          4883,
+          8,
+          1.8
+        ],
+        [
+          5314,
+          9,
+          1.85
+        ],
+        [
+          5554,
+          7,
+          1.75
+        ],
+        [
+          5794,
+          7,
+          1.75
+        ],
+        [
+          6155,
+          8,
+          1.8
+        ],
+        [
+          6586,
+          9,
+          1.85
+        ],
+        [
+          6826,
+          7,
+          1.75
+        ],
+        [
+          7066,
+          7,
+          1.75
+        ]
+      ]
+    }
+  },
+  "no_pause": {
+    "iterations": 1024,
+    "team": 292886.13,
+    "warnings": {
+      "skill_cd": true
+    },
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {
+        "skill_cd": 1.166667
+      },
+      "diona": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 65.217,
+      "odette": 13,
+      "valeriy": 29.783,
+      "diona": 12
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 12
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 6,
+        "charge": 11,
+        "skill": 12,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 6,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 83,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 28,
+        "\"Wing\" Dance Move": 28,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 26,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 12,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 6,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 84,
+        "Signature Mix (Initial)": 6,
+        "Signature Mix (Tick)": 36
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 13
+      },
+      "odette": {
+        "stellar-conduct": 24
+      },
+      "valeriy": {
+        "stellar-conduct": 28
+      },
+      "diona": {
+        "stellar-conduct": 12
+      }
+    },
+    "sample": {
+      "seed": "206976677994399175",
+      "core_frames": [
+        1,
+        1192,
+        2448,
+        3684,
+        4940,
+        6176
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        4,
+        5,
+        6,
+        4,
+        5,
+        5,
+        4,
+        5,
+        6,
+        4,
+        5,
+        5,
+        4,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.0": 9,
+        "1.7": 19,
+        "1.75": 10,
+        "1.8": 21,
+        "1.85": 24
+      },
+      "em": {
+        "1159.643": 2,
+        "1223.643": 18,
+        "1359.643": 3,
+        "1423.643": 60
+      },
+      "cr": {
+        "0.7136": 2,
+        "0.8636": 3,
+        "0.8736": 54,
+        "0.9236": 3,
+        "1": 21
+      },
+      "flat_buff_hits": 78,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          788,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1415,
+          7,
+          1.75
+        ],
+        [
+          1655,
+          9,
+          1.85
+        ],
+        [
+          1895,
+          7,
+          1.75
+        ],
+        [
+          2357,
+          9,
+          1.85
+        ],
+        [
+          2688,
+          8,
+          1.8
+        ],
+        [
+          2928,
+          9,
+          1.85
+        ],
+        [
+          3281,
+          6,
+          1.7
+        ],
+        [
+          3560,
+          8,
+          1.8
+        ],
+        [
+          3908,
+          8,
+          1.8
+        ],
+        [
+          4148,
+          9,
+          1.85
+        ],
+        [
+          4388,
+          6,
+          1.7
+        ],
+        [
+          4850,
+          8,
+          1.8
+        ],
+        [
+          5180,
+          9,
+          1.85
+        ],
+        [
+          5420,
+          8,
+          1.8
+        ],
+        [
+          5774,
+          6,
+          1.7
+        ],
+        [
+          6053,
+          8,
+          1.8
+        ],
+        [
+          6401,
+          8,
+          1.8
+        ],
+        [
+          6641,
+          9,
+          1.85
+        ],
+        [
+          6881,
+          6,
+          1.7
+        ]
+      ]
+    }
+  },
+  "prior": {
+    "iterations": 1024,
+    "team": 272327.97,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "alyosha": {},
+      "diona": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "alyosha": 1.7261,
+      "diona": 2.7442
+    },
+    "field_time_s": {
+      "mitya": 83.733,
+      "odette": 13,
+      "alyosha": 11.7,
+      "diona": 11.567
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 34,
+        "skill": 6,
+        "swap": 6
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "alyosha": {
+        "attack": 6,
+        "burst": 6,
+        "skill": 6,
+        "swap": 6
+      },
+      "diona": {
+        "burst": 6,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 87,
+        "Gradation Detonation": 33,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 27,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 25,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "alyosha": {
+        "Fulgurite Hunting Field": 58,
+        "Normal 0": 6,
+        "Skill": 6,
+        "Tugarin": 58
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 87,
+        "Signature Mix (Initial)": 6,
+        "Signature Mix (Tick)": 35
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 23
+      },
+      "odette": {
+        "stellar-conduct": 14
+      },
+      "alyosha": {
+        "stellar-conduct": 38
+      },
+      "diona": {
+        "stellar-conduct": 15
+      }
+    },
+    "sample": {
+      "seed": "10012220548510247572",
+      "core_frames": [
+        1,
+        1196,
+        2476,
+        3677,
+        4958,
+        6159
+      ],
+      "beacons_by_charge": [
+        4,
+        6,
+        0,
+        1,
+        1,
+        2,
+        6,
+        6,
+        0,
+        1,
+        1,
+        2,
+        5,
+        5,
+        0,
+        1,
+        1,
+        2,
+        6,
+        6,
+        0,
+        1,
+        1,
+        2,
+        5,
+        5,
+        0,
+        1,
+        1,
+        2,
+        6,
+        6,
+        0,
+        1
+      ],
+      "coefficient_histogram": {
+        "1.0": 29,
+        "1.65": 1,
+        "1.75": 12,
+        "1.8": 32,
+        "1.85": 13
+      },
+      "em": {
+        "1205.508": 5,
+        "1305.508": 6,
+        "1341.508": 7,
+        "1405.508": 69
+      },
+      "cr": {
+        "0.8585": 51,
+        "0.9585": 1,
+        "1": 35
+      },
+      "flat_buff_hits": 0,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          5,
+          1.65
+        ],
+        [
+          481,
+          8,
+          1.8
+        ],
+        [
+          800,
+          8,
+          1.8
+        ],
+        [
+          1061,
+          8,
+          1.8
+        ],
+        [
+          1409,
+          7,
+          1.75
+        ],
+        [
+          1649,
+          8,
+          1.8
+        ],
+        [
+          2072,
+          8,
+          1.8
+        ],
+        [
+          2699,
+          7,
+          1.75
+        ],
+        [
+          2939,
+          9,
+          1.85
+        ],
+        [
+          3275,
+          8,
+          1.8
+        ],
+        [
+          3902,
+          8,
+          1.8
+        ],
+        [
+          4142,
+          7,
+          1.75
+        ],
+        [
+          4565,
+          8,
+          1.8
+        ],
+        [
+          4826,
+          8,
+          1.8
+        ],
+        [
+          5174,
+          7,
+          1.75
+        ],
+        [
+          5414,
+          9,
+          1.85
+        ],
+        [
+          5750,
+          8,
+          1.8
+        ],
+        [
+          6377,
+          8,
+          1.8
+        ],
+        [
+          6617,
+          7,
+          1.75
+        ],
+        [
+          7040,
+          9,
+          1.85
+        ]
+      ]
+    }
+  },
+  "reference": {
+    "iterations": 1024,
+    "team": 260449.41,
+    "warnings": {
+      "swap_cd": true
+    },
+    "failed_actions": {
+      "mitya": {
+        "swap_cd": 0.899414,
+        "skill_cd": 0.002751
+      },
+      "odette": {},
+      "valeriy": {},
+      "sucrose": {
+        "swap_cd": 0.380273
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "sucrose": 1
+    },
+    "field_time_s": {
+      "mitya": 75.11,
+      "odette": 13.017,
+      "valeriy": 17.95,
+      "sucrose": 13.924
+    },
+    "actions": {
+      "mitya": {
+        "attack": 5.2939,
+        "burst": 5.9912,
+        "charge": 17.0039,
+        "dash": 5.2939,
+        "skill": 6,
+        "swap": 16.2949
+      },
+      "odette": {
+        "skill": 12.001,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5.2939,
+        "charge": 6,
+        "skill": 6,
+        "swap": 11.0381
+      },
+      "sucrose": {
+        "attack": 5.0137,
+        "skill": 10.7168,
+        "swap": 10.6943
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 88.627,
+        "Gradation Detonation": 17.0029,
+        "Normal 1": 5.2939,
+        "Theory of Gradation": 5.9912,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28.2139,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 28.2139,
+        "\"Wing\" Dance Move": 28.0,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 26.999,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 6,
+        "Point-Blank Mortar": 6,
+        "Thunder Barrage": 5.0381,
+        "Thunder Shrapnel": 55.0098
+      },
+      "sucrose": {
+        "Astable Anemohypostasis Creation-6308": 10.6943,
+        "Normal 0": 5.0127,
+        "swirl-electro": 13.498
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 8
+      },
+      "odette": {
+        "stellar-conduct": 51.9736
+      },
+      "valeriy": {
+        "stellar-conduct": 5.0078
+      },
+      "sucrose": {
+        "swirl-electro": 13.498
+      }
+    },
+    "sample": {
+      "seed": "9526277895763034772",
+      "core_frames": [
+        131,
+        1370,
+        2648,
+        3926,
+        5204,
+        6482
+      ],
+      "beacons_by_charge": [
+        4,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5
+      ],
+      "coefficient_histogram": {
+        "1.0": 18,
+        "1.6": 2,
+        "1.65": 41,
+        "1.7": 18,
+        "1.75": 10
+      },
+      "em": {
+        "1370.3628": 1,
+        "1420.3628": 10,
+        "1442.3628": 4,
+        "1492.3628": 74
+      },
+      "cr": {
+        "0.7136": 11,
+        "0.7736": 5,
+        "0.8736": 73
+      },
+      "flat_buff_hits": 78,
+      "field_frame_layers_coefficient": [
+        [
+          371,
+          5,
+          1.65
+        ],
+        [
+          758,
+          4,
+          1.6
+        ],
+        [
+          1037,
+          5,
+          1.65
+        ],
+        [
+          1472,
+          5,
+          1.65
+        ],
+        [
+          1712,
+          7,
+          1.75
+        ],
+        [
+          2048,
+          5,
+          1.65
+        ],
+        [
+          2327,
+          5,
+          1.65
+        ],
+        [
+          2762,
+          6,
+          1.7
+        ],
+        [
+          3002,
+          6,
+          1.7
+        ],
+        [
+          3320,
+          5,
+          1.65
+        ],
+        [
+          3599,
+          5,
+          1.65
+        ],
+        [
+          4034,
+          6,
+          1.7
+        ],
+        [
+          4274,
+          6,
+          1.7
+        ],
+        [
+          4592,
+          5,
+          1.65
+        ],
+        [
+          4871,
+          5,
+          1.65
+        ],
+        [
+          5306,
+          5,
+          1.65
+        ],
+        [
+          5546,
+          7,
+          1.75
+        ],
+        [
+          5882,
+          5,
+          1.65
+        ],
+        [
+          6161,
+          5,
+          1.65
+        ],
+        [
+          6596,
+          6,
+          1.7
+        ],
+        [
+          6836,
+          6,
+          1.7
+        ],
+        [
+          7154,
+          5,
+          1.65
+        ]
+      ]
+    }
+  },
+  "signature": {
+    "iterations": 1024,
+    "team": 247864.21,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {
+        "skill_cd": 6.5e-05
+      },
+      "diona": {
+        "swap_cd": 0.001009
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 67.534,
+      "odette": 13,
+      "valeriy": 30.467,
+      "diona": 8.999
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 11.002
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 5.998,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 90,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 23.002,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 27,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 84,
+        "Signature Mix (Initial)": 5.998,
+        "Signature Mix (Tick)": 34.9883
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 22.9961
+      },
+      "odette": {
+        "stellar-conduct": 20.0059
+      },
+      "valeriy": {
+        "stellar-conduct": 26.9961
+      },
+      "diona": {
+        "stellar-conduct": 6
+      }
+    },
+    "sample": {
+      "seed": "5597430593745429497",
+      "core_frames": [
+        1,
+        1258,
+        2530,
+        3802,
+        5074,
+        6346
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.0": 3,
+        "1.7": 3,
+        "1.75": 54,
+        "1.8": 25,
+        "1.85": 5
+      },
+      "em": {
+        "829.643": 14,
+        "949.643": 11,
+        "1149.643": 65
+      },
+      "cr": {
+        "0.7136": 1,
+        "0.8636": 4,
+        "0.8736": 41,
+        "0.9236": 3,
+        "1": 41
+      },
+      "flat_buff_hits": 85,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          788,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1498,
+          9,
+          1.85
+        ],
+        [
+          1738,
+          7,
+          1.75
+        ],
+        [
+          1978,
+          7,
+          1.75
+        ],
+        [
+          2339,
+          8,
+          1.8
+        ],
+        [
+          2770,
+          9,
+          1.85
+        ],
+        [
+          3010,
+          7,
+          1.75
+        ],
+        [
+          3250,
+          7,
+          1.75
+        ],
+        [
+          3611,
+          8,
+          1.8
+        ],
+        [
+          4042,
+          9,
+          1.85
+        ],
+        [
+          4282,
+          7,
+          1.75
+        ],
+        [
+          4522,
+          7,
+          1.75
+        ],
+        [
+          4883,
+          8,
+          1.8
+        ],
+        [
+          5314,
+          9,
+          1.85
+        ],
+        [
+          5554,
+          7,
+          1.75
+        ],
+        [
+          5794,
+          7,
+          1.75
+        ],
+        [
+          6155,
+          8,
+          1.8
+        ],
+        [
+          6586,
+          9,
+          1.85
+        ],
+        [
+          6826,
+          7,
+          1.75
+        ],
+        [
+          7066,
+          7,
+          1.75
+        ]
+      ]
+    }
+  },
+  "split": {
+    "iterations": 1024,
+    "team": 265946.78,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {
+        "skill_cd": 3.3e-05
+      },
+      "diona": {
+        "swap_cd": 0.000505
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 67.534,
+      "odette": 13,
+      "valeriy": 30.467,
+      "diona": 9.0
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 11.001
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 5.999,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 90,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 23.001,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 27,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6,
+        "Daybreak Finale (C1) (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 84,
+        "Signature Mix (Initial)": 5.999,
+        "Signature Mix (Tick)": 34.9941
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 22.998
+      },
+      "odette": {
+        "stellar-conduct": 20.0029
+      },
+      "valeriy": {
+        "stellar-conduct": 26.998
+      },
+      "diona": {
+        "stellar-conduct": 6
+      }
+    },
+    "sample": {
+      "seed": "7383491562102867156",
+      "core_frames": [
+        1,
+        1258,
+        2530,
+        3802,
+        5074,
+        6346
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.0": 3,
+        "1.7": 3,
+        "1.75": 54,
+        "1.8": 25,
+        "1.85": 5
+      },
+      "em": {
+        "925.643": 5,
+        "989.643": 20,
+        "1189.643": 65
+      },
+      "cr": {
+        "0.7136": 1,
+        "0.8636": 4,
+        "0.8736": 41,
+        "0.9236": 3,
+        "1": 41
+      },
+      "flat_buff_hits": 85,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          788,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1498,
+          9,
+          1.85
+        ],
+        [
+          1738,
+          7,
+          1.75
+        ],
+        [
+          1978,
+          7,
+          1.75
+        ],
+        [
+          2339,
+          8,
+          1.8
+        ],
+        [
+          2770,
+          9,
+          1.85
+        ],
+        [
+          3010,
+          7,
+          1.75
+        ],
+        [
+          3250,
+          7,
+          1.75
+        ],
+        [
+          3611,
+          8,
+          1.8
+        ],
+        [
+          4042,
+          9,
+          1.85
+        ],
+        [
+          4282,
+          7,
+          1.75
+        ],
+        [
+          4522,
+          7,
+          1.75
+        ],
+        [
+          4883,
+          8,
+          1.8
+        ],
+        [
+          5314,
+          9,
+          1.85
+        ],
+        [
+          5554,
+          7,
+          1.75
+        ],
+        [
+          5794,
+          7,
+          1.75
+        ],
+        [
+          6155,
+          8,
+          1.8
+        ],
+        [
+          6586,
+          9,
+          1.85
+        ],
+        [
+          6826,
+          7,
+          1.75
+        ],
+        [
+          7066,
+          7,
+          1.75
+        ]
+      ]
+    }
+  },
+  "sucrose": {
+    "iterations": 1024,
+    "team": 300136.72,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {
+        "swap_cd": 0.843018,
+        "skill_cd": 0.262256
+      },
+      "odette": {},
+      "valeriy": {},
+      "sucrose": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "sucrose": 1
+    },
+    "field_time_s": {
+      "mitya": 72.951,
+      "odette": 13.024,
+      "valeriy": 18.607,
+      "sucrose": 15.418
+    },
+    "actions": {
+      "mitya": {
+        "attack": 5.249,
+        "burst": 5.7666,
+        "charge": 17.1143,
+        "dash": 6,
+        "skill": 6,
+        "swap": 16.0059
+      },
+      "odette": {
+        "skill": 12.0146,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5.249,
+        "charge": 6,
+        "skill": 6,
+        "swap": 11.2275
+      },
+      "sucrose": {
+        "attack": 10.9609,
+        "skill": 10.9609,
+        "swap": 10.8477
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 83.1016,
+        "Gradation Detonation": 17.1055,
+        "Normal 1": 5.249,
+        "Theory of Gradation": 5.7666,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28.8799,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 27.8799,
+        "\"Wing\" Dance Move": 28,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 28,
+        "Adagio: Phantom Night Dancers": 6.0059,
+        "Coda at Dawn's Tolling": 18.0176,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 6,
+        "Point-Blank Mortar": 6,
+        "Thunder Barrage": 5.2275,
+        "Thunder Shrapnel": 55.2275
+      },
+      "sucrose": {
+        "Astable Anemohypostasis Creation-6308": 10.8477,
+        "Normal 0": 10.9609,
+        "swirl-electro": 20.4492
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 3.3838
+      },
+      "odette": {
+        "stellar-conduct": 45.6143
+      },
+      "valeriy": {
+        "stellar-conduct": 15.7402
+      },
+      "sucrose": {
+        "swirl-electro": 20.4492
+      }
+    },
+    "sample": {
+      "seed": "12867035082343410661",
+      "core_frames": [
+        249,
+        1482,
+        2754,
+        4026,
+        5298,
+        6570
+      ],
+      "beacons_by_charge": [
+        4,
+        5,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6,
+        4,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.0": 1,
+        "1.55": 6,
+        "1.6": 20,
+        "1.65": 36,
+        "1.7": 5,
+        "1.75": 16
+      },
+      "em": {
+        "1309.1168": 8,
+        "1409.1168": 12,
+        "1505.1168": 64
+      },
+      "cr": {
+        "0.9058": 5,
+        "1": 79
+      },
+      "flat_buff_hits": 84,
+      "field_frame_layers_coefficient": [
+        [
+          489,
+          4,
+          1.6
+        ],
+        [
+          729,
+          4,
+          1.6
+        ],
+        [
+          969,
+          5,
+          1.65
+        ],
+        [
+          1209,
+          5,
+          1.65
+        ],
+        [
+          1449,
+          6,
+          1.7
+        ],
+        [
+          1689,
+          6,
+          1.7
+        ],
+        [
+          1929,
+          3,
+          1.55
+        ],
+        [
+          2323,
+          5,
+          1.65
+        ],
+        [
+          2563,
+          6,
+          1.7
+        ],
+        [
+          2803,
+          7,
+          1.75
+        ],
+        [
+          3043,
+          4,
+          1.6
+        ],
+        [
+          3283,
+          5,
+          1.65
+        ],
+        [
+          3595,
+          5,
+          1.65
+        ],
+        [
+          3835,
+          6,
+          1.7
+        ],
+        [
+          4075,
+          7,
+          1.75
+        ],
+        [
+          4315,
+          4,
+          1.6
+        ],
+        [
+          4555,
+          5,
+          1.65
+        ],
+        [
+          4867,
+          5,
+          1.65
+        ],
+        [
+          5107,
+          6,
+          1.7
+        ],
+        [
+          5347,
+          7,
+          1.75
+        ],
+        [
+          5587,
+          4,
+          1.6
+        ],
+        [
+          5827,
+          5,
+          1.65
+        ],
+        [
+          6139,
+          5,
+          1.65
+        ],
+        [
+          6379,
+          6,
+          1.7
+        ],
+        [
+          6619,
+          7,
+          1.75
+        ],
+        [
+          6859,
+          4,
+          1.6
+        ],
+        [
+          7099,
+          5,
+          1.65
+        ]
+      ],
+      "first_two_loops": [
+        [
+          1,
+          "odette",
+          "skill"
+        ],
+        [
+          42,
+          "odette",
+          "skill"
+        ],
+        [
+          131,
+          "valeriy",
+          "skill"
+        ],
+        [
+          169,
+          "valeriy",
+          "charge"
+        ],
+        [
+          249,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          321,
+          "sucrose",
+          "attack"
+        ],
+        [
+          338,
+          "sucrose",
+          "skill"
+        ],
+        [
+          406,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          555,
+          "mitya",
+          "burst"
+        ],
+        [
+          661,
+          "mitya",
+          "charge"
+        ],
+        [
+          829,
+          "mitya",
+          "dash"
+        ],
+        [
+          856,
+          "mitya",
+          "attack"
+        ],
+        [
+          910,
+          "valeriy",
+          "burst"
+        ],
+        [
+          988,
+          "sucrose",
+          "attack"
+        ],
+        [
+          1005,
+          "sucrose",
+          "skill"
+        ],
+        [
+          1073,
+          "mitya",
+          "charge[duration=101]"
+        ],
+        [
+          1234,
+          "odette",
+          "skill"
+        ],
+        [
+          1275,
+          "odette",
+          "skill"
+        ],
+        [
+          1364,
+          "valeriy",
+          "skill"
+        ],
+        [
+          1402,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1482,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          1554,
+          "sucrose",
+          "attack"
+        ],
+        [
+          1571,
+          "sucrose",
+          "skill"
+        ],
+        [
+          1639,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          1807,
+          "mitya",
+          "burst"
+        ],
+        [
+          1913,
+          "mitya",
+          "charge"
+        ],
+        [
+          2101,
+          "mitya",
+          "dash"
+        ],
+        [
+          2128,
+          "mitya",
+          "attack"
+        ],
+        [
+          2182,
+          "valeriy",
+          "burst"
+        ],
+        [
+          2260,
+          "sucrose",
+          "attack"
+        ],
+        [
+          2277,
+          "sucrose",
+          "skill"
+        ],
+        [
+          2345,
+          "mitya",
+          "charge[duration=101]"
+        ],
+        [
+          2506,
+          "odette",
+          "skill"
+        ],
+        [
+          2547,
+          "odette",
+          "skill"
+        ],
+        [
+          2636,
+          "valeriy",
+          "skill"
+        ],
+        [
+          2674,
+          "valeriy",
+          "charge"
+        ]
+      ],
+      "first_beacons": [
+        {
+          "frame": 475,
+          "base_dmg": 7767.8476,
+          "em": 1505.1168,
+          "cr": 1,
+          "cd": 3.18778,
+          "react_bonus": 1.5,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 246533.4985
+        },
+        {
+          "frame": 493,
+          "base_dmg": 12428.55616,
+          "em": 1505.1168,
+          "cr": 1,
+          "cd": 3.18778,
+          "react_bonus": 1.5,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 370385.92818
+        },
+        {
+          "frame": 513,
+          "base_dmg": 12428.55616,
+          "em": 1505.1168,
+          "cr": 1,
+          "cd": 3.18778,
+          "react_bonus": 1.5,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 370385.92818
+        },
+        {
+          "frame": 540,
+          "base_dmg": 12428.55616,
+          "em": 1505.1168,
+          "cr": 1,
+          "cd": 3.18778,
+          "react_bonus": 1.5,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 370385.92818
+        },
+        {
+          "frame": 732,
+          "base_dmg": 12428.55616,
+          "em": 1505.1168,
+          "cr": 0.90575,
+          "cd": 2.78778,
+          "react_bonus": 1.5,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 311769.51775
+        },
+        {
+          "frame": 749,
+          "base_dmg": 12428.55616,
+          "em": 1505.1168,
+          "cr": 0.90575,
+          "cd": 2.78778,
+          "react_bonus": 1.5,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 311769.51775
+        }
+      ]
+    }
+  },
+  "tight": {
+    "iterations": 1024,
+    "team": 327304.61,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {},
+      "diona": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 67.45,
+      "odette": 13,
+      "valeriy": 30.55,
+      "diona": 9
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 11
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 6,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 90,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 27,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 27,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 87,
+        "Signature Mix (Initial)": 6,
+        "Signature Mix (Tick)": 35
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 23
+      },
+      "odette": {
+        "stellar-conduct": 19
+      },
+      "valeriy": {
+        "stellar-conduct": 27
+      },
+      "diona": {
+        "stellar-conduct": 8
+      }
+    },
+    "sample": {
+      "seed": "1158425775240772888",
+      "core_frames": [
+        1,
+        1255,
+        2528,
+        3801,
+        5074,
+        6347
+      ],
+      "beacons_by_charge": [
+        4,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.7": 7,
+        "1.75": 53,
+        "1.8": 25,
+        "1.85": 5
+      },
+      "em": {
+        "1159.643": 5,
+        "1223.643": 20,
+        "1423.643": 65
+      },
+      "cr": {
+        "0.7136": 1,
+        "0.8636": 4,
+        "0.8736": 46,
+        "0.9236": 2,
+        "1": 37
+      },
+      "flat_buff_hits": 85,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          721,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1495,
+          9,
+          1.85
+        ],
+        [
+          1735,
+          7,
+          1.75
+        ],
+        [
+          1975,
+          7,
+          1.75
+        ],
+        [
+          2339,
+          8,
+          1.8
+        ],
+        [
+          2768,
+          9,
+          1.85
+        ],
+        [
+          3008,
+          7,
+          1.75
+        ],
+        [
+          3248,
+          7,
+          1.75
+        ],
+        [
+          3611,
+          8,
+          1.8
+        ],
+        [
+          4041,
+          9,
+          1.85
+        ],
+        [
+          4281,
+          7,
+          1.75
+        ],
+        [
+          4521,
+          7,
+          1.75
+        ],
+        [
+          4883,
+          8,
+          1.8
+        ],
+        [
+          5314,
+          9,
+          1.85
+        ],
+        [
+          5554,
+          7,
+          1.75
+        ],
+        [
+          5794,
+          7,
+          1.75
+        ],
+        [
+          6155,
+          8,
+          1.8
+        ],
+        [
+          6587,
+          9,
+          1.85
+        ],
+        [
+          6827,
+          7,
+          1.75
+        ],
+        [
+          7067,
+          7,
+          1.75
+        ]
+      ],
+      "first_two_loops": [
+        [
+          1,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          64,
+          "diona",
+          "skill[hold=1]"
+        ],
+        [
+          101,
+          "diona",
+          "burst"
+        ],
+        [
+          154,
+          "odette",
+          "skill"
+        ],
+        [
+          195,
+          "odette",
+          "skill"
+        ],
+        [
+          284,
+          "valeriy",
+          "skill"
+        ],
+        [
+          322,
+          "valeriy",
+          "charge"
+        ],
+        [
+          402,
+          "mitya",
+          "charge[duration=114]"
+        ],
+        [
+          551,
+          "mitya",
+          "burst"
+        ],
+        [
+          657,
+          "mitya",
+          "charge"
+        ],
+        [
+          857,
+          "valeriy",
+          "burst"
+        ],
+        [
+          921,
+          "valeriy",
+          "skill"
+        ],
+        [
+          959,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1082,
+          "mitya",
+          "charge"
+        ],
+        [
+          1255,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          1318,
+          "diona",
+          "skill[hold=1]"
+        ],
+        [
+          1355,
+          "diona",
+          "burst"
+        ],
+        [
+          1408,
+          "odette",
+          "skill"
+        ],
+        [
+          1449,
+          "odette",
+          "skill"
+        ],
+        [
+          1538,
+          "valeriy",
+          "skill"
+        ],
+        [
+          1576,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1656,
+          "mitya",
+          "charge[duration=114]"
+        ],
+        [
+          1824,
+          "mitya",
+          "burst"
+        ],
+        [
+          1930,
+          "mitya",
+          "charge"
+        ],
+        [
+          2130,
+          "valeriy",
+          "burst"
+        ],
+        [
+          2194,
+          "valeriy",
+          "skill"
+        ],
+        [
+          2232,
+          "valeriy",
+          "charge"
+        ],
+        [
+          2355,
+          "mitya",
+          "charge"
+        ]
+      ],
+      "first_beacons": [
+        {
+          "frame": 471,
+          "base_dmg": 12490.51978,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.71,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 329602.57227
+        },
+        {
+          "frame": 489,
+          "base_dmg": 12857.88801,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 345815.30204
+        },
+        {
+          "frame": 509,
+          "base_dmg": 12857.88801,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 345815.30204
+        },
+        {
+          "frame": 536,
+          "base_dmg": 12857.88801,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 345815.30204
+        },
+        {
+          "frame": 728,
+          "base_dmg": 12490.51978,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 336820.83492
+        },
+        {
+          "frame": 745,
+          "base_dmg": 12490.51978,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 336820.83492
+        }
+      ]
+    }
+  },
+  "tuned": {
+    "iterations": 1024,
+    "team": 324697.72,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {
+        "skill_cd": 3.3e-05
+      },
+      "diona": {
+        "swap_cd": 0.000505
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 67.534,
+      "odette": 13,
+      "valeriy": 30.467,
+      "diona": 9.0
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 11.001
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 5.999,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 90,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 23.001,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 27,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 84,
+        "Signature Mix (Initial)": 5.999,
+        "Signature Mix (Tick)": 34.9941
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 22.998
+      },
+      "odette": {
+        "stellar-conduct": 20.0029
+      },
+      "valeriy": {
+        "stellar-conduct": 26.998
+      },
+      "diona": {
+        "stellar-conduct": 6
+      }
+    },
+    "sample": {
+      "seed": "2768810372098569511",
+      "core_frames": [
+        1,
+        1258,
+        2530,
+        3802,
+        5074,
+        6346
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.0": 3,
+        "1.7": 3,
+        "1.75": 54,
+        "1.8": 25,
+        "1.85": 5
+      },
+      "em": {
+        "1159.643": 5,
+        "1223.643": 20,
+        "1423.643": 65
+      },
+      "cr": {
+        "0.7136": 1,
+        "0.8636": 4,
+        "0.8736": 41,
+        "0.9236": 3,
+        "1": 41
+      },
+      "flat_buff_hits": 85,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          788,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1498,
+          9,
+          1.85
+        ],
+        [
+          1738,
+          7,
+          1.75
+        ],
+        [
+          1978,
+          7,
+          1.75
+        ],
+        [
+          2339,
+          8,
+          1.8
+        ],
+        [
+          2770,
+          9,
+          1.85
+        ],
+        [
+          3010,
+          7,
+          1.75
+        ],
+        [
+          3250,
+          7,
+          1.75
+        ],
+        [
+          3611,
+          8,
+          1.8
+        ],
+        [
+          4042,
+          9,
+          1.85
+        ],
+        [
+          4282,
+          7,
+          1.75
+        ],
+        [
+          4522,
+          7,
+          1.75
+        ],
+        [
+          4883,
+          8,
+          1.8
+        ],
+        [
+          5314,
+          9,
+          1.85
+        ],
+        [
+          5554,
+          7,
+          1.75
+        ],
+        [
+          5794,
+          7,
+          1.75
+        ],
+        [
+          6155,
+          8,
+          1.8
+        ],
+        [
+          6586,
+          9,
+          1.85
+        ],
+        [
+          6826,
+          7,
+          1.75
+        ],
+        [
+          7066,
+          7,
+          1.75
+        ]
+      ],
+      "first_two_loops": [
+        [
+          1,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          64,
+          "diona",
+          "skill[hold=1]"
+        ],
+        [
+          101,
+          "diona",
+          "burst"
+        ],
+        [
+          154,
+          "odette",
+          "skill"
+        ],
+        [
+          195,
+          "odette",
+          "skill"
+        ],
+        [
+          284,
+          "valeriy",
+          "skill"
+        ],
+        [
+          322,
+          "valeriy",
+          "charge"
+        ],
+        [
+          402,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          575,
+          "mitya",
+          "burst"
+        ],
+        [
+          681,
+          "mitya",
+          "charge"
+        ],
+        [
+          861,
+          "valeriy",
+          "burst"
+        ],
+        [
+          925,
+          "valeriy",
+          "skill"
+        ],
+        [
+          963,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1085,
+          "mitya",
+          "charge"
+        ],
+        [
+          1258,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          1321,
+          "diona",
+          "skill[hold=1]"
+        ],
+        [
+          1358,
+          "diona",
+          "burst"
+        ],
+        [
+          1411,
+          "odette",
+          "skill"
+        ],
+        [
+          1452,
+          "odette",
+          "skill"
+        ],
+        [
+          1541,
+          "valeriy",
+          "skill"
+        ],
+        [
+          1579,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1659,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          1827,
+          "mitya",
+          "burst"
+        ],
+        [
+          1933,
+          "mitya",
+          "charge"
+        ],
+        [
+          2133,
+          "valeriy",
+          "burst"
+        ],
+        [
+          2197,
+          "valeriy",
+          "skill"
+        ],
+        [
+          2235,
+          "valeriy",
+          "charge"
+        ],
+        [
+          2357,
+          "mitya",
+          "charge"
+        ]
+      ],
+      "first_beacons": [
+        {
+          "frame": 471,
+          "base_dmg": 12490.51978,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.71,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 329602.57227
+        },
+        {
+          "frame": 489,
+          "base_dmg": 12857.88801,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 345815.30204
+        },
+        {
+          "frame": 509,
+          "base_dmg": 12857.88801,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 345815.30204
+        },
+        {
+          "frame": 533,
+          "base_dmg": 12857.88801,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 345815.30204
+        },
+        {
+          "frame": 560,
+          "base_dmg": 12857.88801,
+          "em": 1423.643,
+          "cr": 1,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 382230.70233
+        },
+        {
+          "frame": 752,
+          "base_dmg": 7347.36458,
+          "em": 1423.643,
+          "cr": 0.87355,
+          "cd": 3.05558,
+          "react_bonus": 2.86,
+          "flat_dmg": 8048.70833,
+          "avg_crit_dmg": 210898.29521
+        }
+      ]
+    }
+  },
+  "unlimited": {
+    "iterations": 1024,
+    "team": 290031.05,
+    "warnings": {
+      "skill_cd": true
+    },
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {
+        "skill_cd": 3.083626
+      },
+      "diona": {
+        "swap_cd": 0.000505
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 66.867,
+      "odette": 13,
+      "valeriy": 30.05,
+      "diona": 10.083
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 11
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 5.999,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 89,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 27,
+        "\"Wing\" Dance Move": 28,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 25.999,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 81,
+        "Signature Mix (Initial)": 5.999,
+        "Signature Mix (Tick)": 35.9941
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 16
+      },
+      "odette": {
+        "stellar-conduct": 18
+      },
+      "valeriy": {
+        "stellar-conduct": 38.999
+      },
+      "diona": {
+        "stellar-conduct": 3
+      }
+    },
+    "sample": {
+      "seed": "16999783278988509810",
+      "core_frames": [
+        1,
+        1192,
+        2468,
+        3744,
+        5020,
+        6296
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        4,
+        6,
+        6,
+        4,
+        6,
+        6,
+        4,
+        6,
+        6,
+        4,
+        6,
+        6,
+        4,
+        6,
+        5
+      ],
+      "coefficient_histogram": {
+        "1.0": 25,
+        "1.65": 2,
+        "1.7": 7,
+        "1.75": 9,
+        "1.8": 34,
+        "1.85": 12
+      },
+      "em": {
+        "1159.643": 2,
+        "1223.643": 18,
+        "1359.643": 6,
+        "1423.643": 63
+      },
+      "cr": {
+        "0.7136": 4,
+        "0.8636": 4,
+        "0.8736": 47,
+        "0.9236": 3,
+        "1": 31
+      },
+      "flat_buff_hits": 81,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          788,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1415,
+          7,
+          1.75
+        ],
+        [
+          1655,
+          9,
+          1.85
+        ],
+        [
+          2078,
+          6,
+          1.7
+        ],
+        [
+          2339,
+          8,
+          1.8
+        ],
+        [
+          2687,
+          8,
+          1.8
+        ],
+        [
+          2927,
+          9,
+          1.85
+        ],
+        [
+          3350,
+          5,
+          1.65
+        ],
+        [
+          3629,
+          8,
+          1.8
+        ],
+        [
+          3977,
+          8,
+          1.8
+        ],
+        [
+          4217,
+          8,
+          1.8
+        ],
+        [
+          4640,
+          6,
+          1.7
+        ],
+        [
+          4901,
+          8,
+          1.8
+        ],
+        [
+          5249,
+          7,
+          1.75
+        ],
+        [
+          5489,
+          8,
+          1.8
+        ],
+        [
+          5912,
+          6,
+          1.7
+        ],
+        [
+          6173,
+          7,
+          1.75
+        ],
+        [
+          6521,
+          7,
+          1.75
+        ],
+        [
+          6761,
+          8,
+          1.8
+        ],
+        [
+          7184,
+          7,
+          1.75
+        ]
+      ]
+    }
+  },
+  "wide-diona": {
+    "iterations": 1024,
+    "team": 289538.49,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "diona": {
+        "swap_cd": 0.019352
+      },
+      "odette": {},
+      "valeriy": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "diona": 2.63404,
+      "odette": 1,
+      "valeriy": 1.72269
+    },
+    "field_time_s": {
+      "mitya": 69.428,
+      "diona": 10.418,
+      "odette": 18.511,
+      "valeriy": 21.642
+    },
+    "actions": {
+      "mitya": {
+        "burst": 5,
+        "charge": 20.9756,
+        "skill": 5.9922,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 5.9883,
+        "skill": 6,
+        "swap": 6.0156
+      },
+      "odette": {
+        "burst": 3,
+        "skill": 12,
+        "swap": 6.667
+      },
+      "valeriy": {
+        "burst": 6,
+        "charge": 7.666,
+        "skill": 7.666,
+        "swap": 9.9951
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 85.0898,
+        "Gradation Detonation": 20.9756,
+        "Theory of Gradation": 4.9961,
+        "Variable Detection": 5.9658
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 71.8037,
+        "Signature Mix (Initial)": 5.9883,
+        "Signature Mix (Tick)": 30.3496
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 25.9736,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 22.9727,
+        "\"Wing\" Dance Move": 24.0264,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 23.3574,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6,
+        "Presto: Bluebird Finale (Final)": 3,
+        "Presto: Bluebird Finale (Slash)": 9
+      },
+      "valeriy": {
+        "Bastion Advance": 7.666,
+        "Point-Blank Mortar": 7.666,
+        "Thunder Barrage": 6,
+        "Thunder Shrapnel": 65.9414
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 24.084
+      },
+      "diona": {
+        "stellar-conduct": 2.3242
+      },
+      "odette": {
+        "stellar-conduct": 22.7383
+      },
+      "valeriy": {
+        "stellar-conduct": 31.1826
+      }
+    },
+    "sample": {
+      "seed": "8712702747043519976",
+      "core_frames": [
+        520,
+        1761,
+        3206,
+        4533,
+        5857,
+        7098
+      ],
+      "beacons_by_charge": [
+        5,
+        6,
+        5,
+        1,
+        5,
+        1,
+        5,
+        6,
+        5,
+        1,
+        5,
+        6,
+        5,
+        1,
+        5,
+        6,
+        5,
+        1,
+        5,
+        5,
+        0
+      ],
+      "coefficient_histogram": {
+        "1.0": 4,
+        "1.55": 1,
+        "1.65": 8,
+        "1.7": 15,
+        "1.75": 14,
+        "1.8": 27,
+        "1.85": 15
+      },
+      "em": {
+        "1292.008": 11,
+        "1328.008": 2,
+        "1392.008": 16,
+        "1492.008": 8,
+        "1528.008": 3,
+        "1592.008": 44
+      },
+      "cr": {
+        "0.8458": 53,
+        "0.9958": 31
+      },
+      "flat_buff_hits": 72,
+      "field_frame_layers_coefficient": [
+        [
+          545,
+          5,
+          1.65
+        ],
+        [
+          785,
+          8,
+          1.8
+        ],
+        [
+          1286,
+          8,
+          1.8
+        ],
+        [
+          1526,
+          6,
+          1.7
+        ],
+        [
+          1766,
+          7,
+          1.75
+        ],
+        [
+          2006,
+          7,
+          1.75
+        ],
+        [
+          2246,
+          9,
+          1.85
+        ],
+        [
+          2486,
+          9,
+          1.85
+        ],
+        [
+          2726,
+          6,
+          1.7
+        ],
+        [
+          3098,
+          3,
+          1.55
+        ],
+        [
+          3338,
+          9,
+          1.85
+        ],
+        [
+          3743,
+          8,
+          1.8
+        ],
+        [
+          3983,
+          8,
+          1.8
+        ],
+        [
+          4223,
+          6,
+          1.7
+        ],
+        [
+          4562,
+          8,
+          1.8
+        ],
+        [
+          4802,
+          8,
+          1.8
+        ],
+        [
+          5042,
+          8,
+          1.8
+        ],
+        [
+          5282,
+          5,
+          1.65
+        ],
+        [
+          5573,
+          6,
+          1.7
+        ],
+        [
+          5852,
+          7,
+          1.75
+        ],
+        [
+          6092,
+          6,
+          1.7
+        ],
+        [
+          6332,
+          9,
+          1.85
+        ],
+        [
+          6776,
+          7,
+          1.75
+        ],
+        [
+          7055,
+          6,
+          1.7
+        ]
+      ],
+      "first_two_loops": [
+        [
+          13,
+          "valeriy",
+          "skill"
+        ],
+        [
+          51,
+          "valeriy",
+          "charge"
+        ],
+        [
+          119,
+          "valeriy",
+          "burst"
+        ],
+        [
+          192,
+          "odette",
+          "skill"
+        ],
+        [
+          233,
+          "odette",
+          "skill"
+        ],
+        [
+          312,
+          "odette",
+          "burst"
+        ],
+        [
+          430,
+          "diona",
+          "skill[hold=1]"
+        ],
+        [
+          467,
+          "diona",
+          "burst"
+        ],
+        [
+          520,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          571,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          744,
+          "mitya",
+          "burst"
+        ],
+        [
+          850,
+          "mitya",
+          "charge"
+        ],
+        [
+          1050,
+          "valeriy",
+          "skill"
+        ],
+        [
+          1088,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1156,
+          "valeriy",
+          "burst"
+        ],
+        [
+          1229,
+          "odette",
+          "skill"
+        ],
+        [
+          1270,
+          "odette",
+          "skill"
+        ],
+        [
+          1359,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          1532,
+          "mitya",
+          "charge"
+        ],
+        [
+          1644,
+          "diona",
+          "skill[hold=1]"
+        ],
+        [
+          1708,
+          "diona",
+          "burst"
+        ],
+        [
+          1761,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          1812,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          1985,
+          "mitya",
+          "charge"
+        ],
+        [
+          2097,
+          "valeriy",
+          "skill"
+        ],
+        [
+          2135,
+          "valeriy",
+          "charge"
+        ],
+        [
+          2203,
+          "valeriy",
+          "burst"
+        ],
+        [
+          2276,
+          "odette",
+          "skill"
+        ],
+        [
+          2317,
+          "odette",
+          "skill"
+        ],
+        [
+          2406,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          2574,
+          "mitya",
+          "burst"
+        ],
+        [
+          2680,
+          "mitya",
+          "charge"
+        ],
+        [
+          2880,
+          "valeriy",
+          "skill"
+        ],
+        [
+          2918,
+          "valeriy",
+          "charge"
+        ],
+        [
+          2998,
+          "odette",
+          "burst"
+        ],
+        [
+          3116,
+          "diona",
+          "skill[hold=1]"
+        ],
+        [
+          3153,
+          "diona",
+          "burst"
+        ]
+      ],
+      "first_beacons": [
+        {
+          "frame": 640,
+          "base_dmg": 13556.87785,
+          "em": 1592.008,
+          "cr": 0.84575,
+          "cd": 2.83018,
+          "react_bonus": 2.46,
+          "flat_dmg": 7857.34886,
+          "avg_crit_dmg": 323602.61672
+        },
+        {
+          "frame": 658,
+          "base_dmg": 13556.87785,
+          "em": 1592.008,
+          "cr": 0.84575,
+          "cd": 2.83018,
+          "react_bonus": 2.46,
+          "flat_dmg": 7857.34886,
+          "avg_crit_dmg": 323602.61672
+        },
+        {
+          "frame": 678,
+          "base_dmg": 13556.87785,
+          "em": 1592.008,
+          "cr": 0.99575,
+          "cd": 2.83018,
+          "react_bonus": 2.46,
+          "flat_dmg": 7857.34886,
+          "avg_crit_dmg": 364083.8304
+        },
+        {
+          "frame": 702,
+          "base_dmg": 13556.87785,
+          "em": 1592.008,
+          "cr": 0.99575,
+          "cd": 2.83018,
+          "react_bonus": 2.46,
+          "flat_dmg": 7857.34886,
+          "avg_crit_dmg": 364083.8304
+        },
+        {
+          "frame": 729,
+          "base_dmg": 13556.87785,
+          "em": 1592.008,
+          "cr": 0.84575,
+          "cd": 2.83018,
+          "react_bonus": 2.46,
+          "flat_dmg": 7857.34886,
+          "avg_crit_dmg": 323602.61672
+        },
+        {
+          "frame": 921,
+          "base_dmg": 14789.32129,
+          "em": 1592.008,
+          "cr": 0.84575,
+          "cd": 2.83018,
+          "react_bonus": 2.46,
+          "flat_dmg": 7857.34886,
+          "avg_crit_dmg": 350475.75114
+        }
+      ]
+    }
+  },
+  "wide-sucrose": {
+    "iterations": 1024,
+    "team": 287983.19,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {
+        "skill_cd": 0.00026
+      },
+      "odette": {},
+      "sucrose": {
+        "swap_cd": 0.003499
+      },
+      "valeriy": {}
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "sucrose": 1,
+      "valeriy": 1.61253
+    },
+    "field_time_s": {
+      "mitya": 60.237,
+      "odette": 13,
+      "sucrose": 20.484,
+      "valeriy": 26.279
+    },
+    "actions": {
+      "mitya": {
+        "burst": 5,
+        "charge": 15.0117,
+        "skill": 6,
+        "swap": 11
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "sucrose": {
+        "attack": 10,
+        "skill": 9.9951,
+        "swap": 10
+      },
+      "valeriy": {
+        "burst": 5.0117,
+        "charge": 10.9883,
+        "skill": 10.9883,
+        "swap": 10.0117
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 79.9902,
+        "Gradation Detonation": 15.0117,
+        "Theory of Gradation": 4.998,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 26.0078,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 26.0039,
+        "\"Wing\" Dance Move": 25.0117,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 25.0059,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "sucrose": {
+        "Astable Anemohypostasis Creation-6308": 9.9951,
+        "Normal 0": 10,
+        "swirl-electro": 19.9668
+      },
+      "valeriy": {
+        "Bastion Advance": 10.9883,
+        "Point-Blank Mortar": 10.9883,
+        "Thunder Barrage": 5.0117,
+        "Thunder Shrapnel": 55.0273
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 0.0059
+      },
+      "odette": {
+        "stellar-conduct": 46.0244
+      },
+      "sucrose": {
+        "swirl-electro": 19.9668
+      },
+      "valeriy": {
+        "stellar-conduct": 10.9814
+      }
+    },
+    "sample": {
+      "seed": "7156471112489620964",
+      "core_frames": [
+        1,
+        1384,
+        2767,
+        4150,
+        5533,
+        6916
+      ],
+      "beacons_by_charge": [
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5
+      ],
+      "coefficient_histogram": {
+        "1.6": 18,
+        "1.65": 27,
+        "1.7": 30,
+        "1.75": 5
+      },
+      "em": {
+        "1150.008": 1,
+        "1222.008": 4,
+        "1492.3628": 75
+      },
+      "cr": {
+        "0.8458": 1,
+        "1": 79
+      },
+      "flat_buff_hits": 79,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          5,
+          1.65
+        ],
+        [
+          481,
+          5,
+          1.65
+        ],
+        [
+          721,
+          4,
+          1.6
+        ],
+        [
+          1143,
+          6,
+          1.7
+        ],
+        [
+          1596,
+          3,
+          1.55
+        ],
+        [
+          1836,
+          6,
+          1.7
+        ],
+        [
+          2076,
+          5,
+          1.65
+        ],
+        [
+          2520,
+          6,
+          1.7
+        ],
+        [
+          2760,
+          4,
+          1.6
+        ],
+        [
+          3000,
+          5,
+          1.65
+        ],
+        [
+          3240,
+          5,
+          1.65
+        ],
+        [
+          3480,
+          4,
+          1.6
+        ],
+        [
+          3915,
+          5,
+          1.65
+        ],
+        [
+          4368,
+          3,
+          1.55
+        ],
+        [
+          4608,
+          7,
+          1.75
+        ],
+        [
+          4848,
+          4,
+          1.6
+        ],
+        [
+          5292,
+          6,
+          1.7
+        ],
+        [
+          5745,
+          3,
+          1.55
+        ],
+        [
+          5985,
+          6,
+          1.7
+        ],
+        [
+          6225,
+          5,
+          1.65
+        ],
+        [
+          6669,
+          6,
+          1.7
+        ],
+        [
+          6909,
+          4,
+          1.6
+        ],
+        [
+          7149,
+          5,
+          1.65
+        ]
+      ],
+      "first_two_loops": [
+        [
+          1,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          64,
+          "odette",
+          "skill"
+        ],
+        [
+          105,
+          "odette",
+          "skill"
+        ],
+        [
+          194,
+          "valeriy",
+          "skill"
+        ],
+        [
+          232,
+          "valeriy",
+          "charge"
+        ],
+        [
+          300,
+          "valeriy",
+          "burst"
+        ],
+        [
+          373,
+          "sucrose",
+          "skill"
+        ],
+        [
+          430,
+          "sucrose",
+          "attack"
+        ],
+        [
+          459,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          627,
+          "mitya",
+          "burst"
+        ],
+        [
+          733,
+          "mitya",
+          "charge"
+        ],
+        [
+          933,
+          "valeriy",
+          "skill"
+        ],
+        [
+          971,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1051,
+          "sucrose",
+          "attack"
+        ],
+        [
+          1068,
+          "sucrose",
+          "skill"
+        ],
+        [
+          1211,
+          "mitya",
+          "charge"
+        ],
+        [
+          1384,
+          "mitya",
+          "skill[hold=1]"
+        ],
+        [
+          1447,
+          "odette",
+          "skill"
+        ],
+        [
+          1488,
+          "odette",
+          "skill"
+        ],
+        [
+          1577,
+          "valeriy",
+          "skill"
+        ],
+        [
+          1615,
+          "valeriy",
+          "charge"
+        ],
+        [
+          1683,
+          "valeriy",
+          "burst"
+        ],
+        [
+          1756,
+          "sucrose",
+          "skill"
+        ],
+        [
+          1813,
+          "sucrose",
+          "attack"
+        ],
+        [
+          1842,
+          "mitya",
+          "charge[duration=120]"
+        ],
+        [
+          2010,
+          "mitya",
+          "burst"
+        ],
+        [
+          2116,
+          "mitya",
+          "charge"
+        ],
+        [
+          2316,
+          "valeriy",
+          "skill"
+        ],
+        [
+          2354,
+          "valeriy",
+          "charge"
+        ],
+        [
+          2434,
+          "sucrose",
+          "attack"
+        ],
+        [
+          2451,
+          "sucrose",
+          "skill"
+        ],
+        [
+          2594,
+          "mitya",
+          "charge"
+        ]
+      ],
+      "first_beacons": [
+        {
+          "frame": 530,
+          "base_dmg": 12708.34078,
+          "em": 1492.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1.86,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 366701.37119
+        },
+        {
+          "frame": 547,
+          "base_dmg": 12708.34078,
+          "em": 1492.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1.86,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 366701.37119
+        },
+        {
+          "frame": 565,
+          "base_dmg": 12708.34078,
+          "em": 1492.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1.86,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 366701.37119
+        },
+        {
+          "frame": 583,
+          "base_dmg": 12708.34078,
+          "em": 1492.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1.86,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 366701.37119
+        },
+        {
+          "frame": 612,
+          "base_dmg": 12708.34078,
+          "em": 1492.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1.86,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 366701.37119
+        },
+        {
+          "frame": 804,
+          "base_dmg": 12323.23955,
+          "em": 1492.3628,
+          "cr": 1,
+          "cd": 2.83018,
+          "react_bonus": 1.86,
+          "flat_dmg": 7662.82515,
+          "avg_crit_dmg": 356700.95084
+        }
+      ]
+    }
+  },
+  "without_c6": {
+    "iterations": 1024,
+    "team": 275808.52,
+    "warnings": {},
+    "failed_actions": {
+      "mitya": {},
+      "odette": {},
+      "valeriy": {
+        "skill_cd": 3.3e-05
+      },
+      "diona": {
+        "swap_cd": 0.000505
+      }
+    },
+    "opening_er": {
+      "mitya": 1,
+      "odette": 1,
+      "valeriy": 1.61253,
+      "diona": 2.63404
+    },
+    "field_time_s": {
+      "mitya": 67.534,
+      "odette": 13,
+      "valeriy": 30.467,
+      "diona": 9.0
+    },
+    "actions": {
+      "mitya": {
+        "burst": 6,
+        "charge": 17,
+        "skill": 6,
+        "swap": 11.001
+      },
+      "odette": {
+        "skill": 12,
+        "swap": 6
+      },
+      "valeriy": {
+        "burst": 5,
+        "charge": 11,
+        "skill": 11,
+        "swap": 11
+      },
+      "diona": {
+        "burst": 5.999,
+        "skill": 6,
+        "swap": 6
+      }
+    },
+    "instances": {
+      "mitya": {
+        "Gradation Beacon": 90,
+        "Gradation Detonation": 17,
+        "Theory of Gradation": 6,
+        "Variable Detection": 6
+      },
+      "odette": {
+        "\"Plume\" Dance Move": 28,
+        "\"Plume\" Dance Move (Stellar-Conduct)": 23.001,
+        "\"Wing\" Dance Move": 27,
+        "\"Wing\" Dance Move (Stellar-Conduct)": 27,
+        "Adagio: Phantom Night Dancers": 6,
+        "Coda at Dawn's Tolling": 18,
+        "Coda at Dawn's Tolling (Stellar-Conduct)": 6
+      },
+      "valeriy": {
+        "Bastion Advance": 11,
+        "Point-Blank Mortar": 11,
+        "Thunder Barrage": 5,
+        "Thunder Shrapnel": 55
+      },
+      "diona": {
+        "Icy Paw": 30,
+        "Icy Paw (Revelation)": 84,
+        "Signature Mix (Initial)": 5.999,
+        "Signature Mix (Tick)": 34.9941
+      }
+    },
+    "reactions": {
+      "mitya": {
+        "stellar-conduct": 22.998
+      },
+      "odette": {
+        "stellar-conduct": 20.0029
+      },
+      "valeriy": {
+        "stellar-conduct": 26.998
+      },
+      "diona": {
+        "stellar-conduct": 6
+      }
+    },
+    "sample": {
+      "seed": "16490117986994450195",
+      "core_frames": [
+        1,
+        1258,
+        2530,
+        3802,
+        5074,
+        6346
+      ],
+      "beacons_by_charge": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6,
+        5,
+        5,
+        6
+      ],
+      "coefficient_histogram": {
+        "1.0": 3,
+        "1.7": 3,
+        "1.75": 54,
+        "1.8": 25,
+        "1.85": 5
+      },
+      "em": {
+        "1159.643": 5,
+        "1223.643": 85
+      },
+      "cr": {
+        "0.7136": 1,
+        "0.8636": 4,
+        "0.8736": 41,
+        "0.9236": 3,
+        "1": 41
+      },
+      "flat_buff_hits": 85,
+      "field_frame_layers_coefficient": [
+        [
+          241,
+          6,
+          1.7
+        ],
+        [
+          481,
+          7,
+          1.75
+        ],
+        [
+          788,
+          6,
+          1.7
+        ],
+        [
+          1067,
+          8,
+          1.8
+        ],
+        [
+          1498,
+          9,
+          1.85
+        ],
+        [
+          1738,
+          7,
+          1.75
+        ],
+        [
+          1978,
+          7,
+          1.75
+        ],
+        [
+          2339,
+          8,
+          1.8
+        ],
+        [
+          2770,
+          9,
+          1.85
+        ],
+        [
+          3010,
+          7,
+          1.75
+        ],
+        [
+          3250,
+          7,
+          1.75
+        ],
+        [
+          3611,
+          8,
+          1.8
+        ],
+        [
+          4042,
+          9,
+          1.85
+        ],
+        [
+          4282,
+          7,
+          1.75
+        ],
+        [
+          4522,
+          7,
+          1.75
+        ],
+        [
+          4883,
+          8,
+          1.8
+        ],
+        [
+          5314,
+          9,
+          1.85
+        ],
+        [
+          5554,
+          7,
+          1.75
+        ],
+        [
+          5794,
+          7,
+          1.75
+        ],
+        [
+          6155,
+          8,
+          1.8
+        ],
+        [
+          6586,
+          9,
+          1.85
+        ],
+        [
+          6826,
+          7,
+          1.75
+        ],
+        [
+          7066,
+          7,
+          1.75
+        ]
+      ]
+    }
+  }
+}

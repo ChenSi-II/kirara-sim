@@ -1,0 +1,39 @@
+options iteration=1024 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+
+anastasya char lvl=90/90 cons=0 talent=10,10,10;
+anastasya add weapon="silverdawn" refine=1 lvl=90/90;
+anastasya add set="epochaladvent" count=4;
+anastasya add stats atk=311.000000 atk%=1.031180 cd=1.283000 cr=0.462700 em=158.508000 er=0.110160 hp=4780.000000;
+
+odette char lvl=90/90 cons=0 talent=10,10,10;
+odette add weapon="newbough" refine=5 lvl=90/90;
+odette add set="epochaladvent" count=4;
+odette add stats atk=311.000000 atk%=1.031180 cd=1.283000 cr=0.462700 em=158.508000 er=0.110160 hp=4780.000000;
+
+alyosha char lvl=90/90 cons=6 talent=10,10,10;
+alyosha add weapon="frostbreath" refine=5 lvl=90/90;
+alyosha add set="noblesseoblige" count=4;
+alyosha add stats atk=311.000000 atk%=0.247950 cd=0.661000 cr=0.773700 electro%=0.466000 em=39.627000 er=0.793400 hp=4780.000000;
+
+danica char lvl=90/90 cons=0 talent=10,10,10;
+danica add weapon="wolfsgravestone" refine=1 lvl=90/90;
+danica add set="heartofthefurnace" count=4;
+danica add stats atk=311.000000 atk%=1.031180 cd=0.661000 cr=0.773700 em=39.627000 er=0.440640 hp=4780.000000;
+
+active danica;
+danica skill;
+
+while 1 {
+  odette skill, skill;
+  alyosha skill;
+  if .alyosha.energy >= 65 { alyosha burst; }
+  danica swap;
+  if .danica.energy >= 53 { danica burst; }
+  anastasya skill[hold=1];
+  if .anastasya.energy >= 36 {
+    anastasya burst, attack:6, skill, attack, skill, attack:3, skill;
+  } else { anastasya attack:10; }
+  anastasya attack:3;
+}

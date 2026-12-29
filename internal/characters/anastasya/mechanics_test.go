@@ -113,7 +113,7 @@ func TestGlorySealActualSwapAndThreeStageRelease(t *testing.T) {
 	if err := c.Player.Exec(action.ActionBurst, keys.Anastasya, nil); err != nil {
 		t.Fatal(err)
 	}
-	tick(t, c, 91)
+	tick(t, c, 110)
 	if err := c.Player.ReadyCheck(action.ActionSwap, keys.Albedo, nil); err != player.ErrActionNotReady {
 		t.Fatalf("sealed ready check: %v", err)
 	}
@@ -121,11 +121,18 @@ func TestGlorySealActualSwapAndThreeStageRelease(t *testing.T) {
 		t.Fatalf("forced sealed swap: %v", err)
 	}
 	remaining := ch.blessingRemaining
-	tick(t, c, 840)
+	for range 5 {
+		if err := c.Player.Exec(action.ActionAttack, keys.Anastasya, nil); err != nil {
+			t.Fatal(err)
+		}
+		for c.Player.IsAnimationLocked(action.ActionAttack) {
+			tick(t, c, 1)
+		}
+	}
 	if ch.blessingRemaining != remaining {
 		t.Fatal("Glory timer progressed while paused")
 	}
-	for _, k := range []keys.Char{keys.Albedo, keys.Jean, keys.Fischl} {
+	for i, k := range []keys.Char{keys.Albedo, keys.Jean, keys.Fischl} {
 		if err := c.Player.ReadyCheck(action.ActionSwap, k, nil); err != nil {
 			t.Fatal(err)
 		}
@@ -135,7 +142,7 @@ func TestGlorySealActualSwapAndThreeStageRelease(t *testing.T) {
 		if c.Player.Active() != 0 {
 			t.Fatal("release click swapped character")
 		}
-		tick(t, c, 91)
+		tick(t, c, []int{45, 46, 107}[i])
 	}
 	if len(hits["Annihilation 1 Cryo"]) != 5 || len(hits["Annihilation 1 Stellar"]) != 1 || len(hits["Annihilation 2 Stellar"]) != 1 || len(hits["Annihilation 3 Stellar"]) != 1 {
 		t.Fatalf("wrong three-stage hits: %+v", hits)
@@ -165,7 +172,8 @@ func TestReleaseSkillInputsAndSwirlConversion(t *testing.T) {
 	ch.burstGlory = true
 	ch.paused = true
 	ch.blessingRemaining = 900
-	ch.releaseUntil[1] = 600
+	ch.burstUntil = 942
+	ch.releaseUntil[1] = 942
 	ch.AddStatus(tmpl.DiffusionRadianceKey, 480, true)
 	for range 3 {
 		if err := c.Player.Exec(action.ActionSkill, keys.Anastasya, nil); err != nil {
@@ -221,16 +229,16 @@ func TestDelayedMercySwapStartsFullSealWithoutExtendingBurst(t *testing.T) {
 	ch.Skill(nil)
 	ch.Burst(nil)
 	expiry := ch.burstUntil
-	tick(t, c, 180)
+	tick(t, c, 360)
 	if err := c.Player.Exec(action.ActionSwap, keys.Albedo, nil); err != nil {
 		t.Fatal(err)
 	}
 	// Count from the actual character switch (including any configured swap delay).
-	for c.Player.Active() == ch.Index() && c.F < 240 {
+	for c.Player.Active() == ch.Index() && c.F < 420 {
 		tick(t, c, 1)
 	}
 	start := c.F
-	if c.Player.Active() == ch.Index() || ch.sealedUntil[ch.Index()] != start+20*60 {
+	if c.Player.Active() == ch.Index() || ch.sealedUntil[ch.Index()] != start+1089 {
 		t.Fatalf("Mercy swap at %d: seal expiry = %d", start, ch.sealedUntil[ch.Index()])
 	}
 	tick(t, c, expiry-c.F)
@@ -279,7 +287,7 @@ func TestC6GloryThirdStageAndMercySwapProc(t *testing.T) {
 		tick(t, c, 61)
 		if hold == 1 {
 			ch.Skill(nil)
-			tick(t, c, 61)
+			tick(t, c, 81)
 			if len(hits["Annihilation C6"]) != 1 {
 				t.Fatal("Glory C6 missing")
 			}
@@ -307,12 +315,12 @@ func TestGloryNormalsShortenSealOnInput(t *testing.T) {
 	ch.Burst(nil)
 	before := ch.sealedUntil[1]
 	ch.Attack(nil)
-	if ch.sealedUntil[1] != before-60 {
+	if ch.sealedUntil[1] != before-117 {
 		t.Fatal("Glory normal input did not shorten seal")
 	}
 	c.F += 6
 	ch.Attack(nil)
-	if ch.sealedUntil[1] != before-120 {
+	if ch.sealedUntil[1] != before-117-228 {
 		t.Fatal("next normal did not shorten seal")
 	}
 }

@@ -1,0 +1,42 @@
+options iteration=1024 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+anastasya char lvl=90/90 cons=0 talent=10,10,10;
+anastasya add weapon="skywardharp" refine=1 lvl=90/90;
+anastasya add set="epochaladvent" count=4;
+anastasya add stats atk=311.000000 atk%=1.279130 cd=1.283000 cr=0.198300 em=178.321500 er=0.220320 hp=4780.000000;
+mitya char lvl=90/90 cons=2 talent=10,10,10;
+mitya add weapon="wanderingevenstar" refine=5 lvl=90/90;
+mitya add set="gildeddreams" count=4;
+mitya add stats atk=311.000000 atk%=0.099180 cd=0.925400 cr=0.542350 em=590.948500 er=0.110160 hp=4780.000000;
+qingping char lvl=90/90 cons=6 talent=10,10,10;
+qingping add weapon="thewidsith" refine=5 lvl=90/90;
+qingping add set="goldentroupe" count=4;
+qingping add stats atk=311.000000 atk%=0.862720 cd=0.859300 cr=0.674550 cryo%=0.466000 er=0.110160 hp=4780.000000;
+fischl char lvl=90/90 cons=6 talent=10,10,10;
+fischl add weapon="skywardharp" refine=1 lvl=90/90;
+fischl add set="goldentroupe" count=4;
+fischl add stats atk=311.000000 atk%=0.862720 cd=0.886400 cr=0.661000 electro%=0.466000 em=39.627000 hp=4780.000000;
+active fischl;
+while 1 {
+  if .fischl.oz-duration < 75 && .fischl.burst.ready { fischl burst; }
+  if .fischl.skill.ready { fischl skill; }
+  if .mitya.skill.ready { mitya skill[particles=4,particle_delay=100]; }
+  if .qingping.skill.ready { qingping skill[particles=4,particle_delay=100]; }
+  if .anastasya.skill.cd == 0 { anastasya skill[hold=1,particles=4,particle_delay=100]; }
+  if .anastasya.glory && .anastasya.burst.ready {
+  anastasya burst;
+  anastasya attack:10;
+  if .anastasya.skill.ready == 0 { anastasya attack; }
+  if .anastasya.skill.ready == 0 { anastasya attack; }
+  if .anastasya.skill.ready == 0 { anastasya attack; }
+  if .anastasya.skill.ready == 0 { anastasya attack; }
+  if .anastasya.skill.ready && .anastasya.paused {
+  anastasya skill:3;
+  }
+  anastasya attack:6;
+  } else {
+  anastasya attack:7;
+  }
+  wait(1);
+}

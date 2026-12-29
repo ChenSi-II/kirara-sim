@@ -71,7 +71,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 	c.Core.Tasks.Add(func() {
 		snapshot := c.Snapshot(&ai)
 		if bonus {
-			snapshot.Stats[attributes.PyroP] += .2
+			snapshot.Stats[attributes.DmgP] += .2
 		}
 		if c.IsQixuan() && c.Base.Cons >= 6 {
 			snapshot.Stats[attributes.CR] += .05 * float64(seals)

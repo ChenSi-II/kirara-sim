@@ -52,8 +52,8 @@ func TestDanicaCleanerBurstResolve(t *testing.T) {
 		wantRefill       bool
 	}{
 		{"burst during Cleaner", true, true, false, 180, true},
-		{"enter Cleaner before expiry", false, true, false, 1199, true},
-		{"enter Cleaner at expiry", false, true, false, 1200, false},
+		{"enter Cleaner before expiry", false, true, false, 1217, true},
+		{"enter Cleaner at expiry", false, true, false, 1218, false},
 		{"enter without Radiance", false, false, false, 180, false},
 		{"gain Radiance during Cleaner", false, false, true, 180, true},
 	} {

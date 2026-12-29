@@ -5,7 +5,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from model import DATA, STANDARD_WEAPONS, load, require, witness
+from model import DATA, STANDARD_WEAPONS, load, require
 from policy_search import PolicySpace, SCENARIOS, digest, simulate
 from run import write
 
@@ -17,12 +17,10 @@ def restore(space, features, candidate):
         value = features["gear"][pos][index]
         if pos % 4 == 1:
             value = tuple(value)
-        axis = space.axes[pos]
-        if value not in axis and pos % 4 == 3:
-            space.proofs[pos//4].append(witness(value["mains"], value["rolls"]))
-            axis.append(value)
-            space.prices[pos].append(0)
-        result.append(axis.index(value))
+        if pos % 4 == 3:
+            result.append(space.register_sheet(pos//4, value))
+        else:
+            result.append(space.axes[pos].index(value))
     result.append(space.register(tuple(features["rotationIndices"][candidate[-1]])))
     return tuple(result)
 

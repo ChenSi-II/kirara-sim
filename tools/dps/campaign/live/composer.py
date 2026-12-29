@@ -141,7 +141,7 @@ class Writer:
         return self.pre, self.lines, collapse(self.names)
 
 
-# Hu Tao earns one shadow per normal INPUT, not per hit, up to four per
+# Hu Tao earns one shadow per normal INPUT, not per hit, up to three per
 # charge. The first three Paramita charges can spend them with C1 + Minor Rite.
 # Indices are independent for charge 1, 2 and 3 so mixed openers can evolve.
 HU_OPEN = ((4,), (2, 2), (3, 1), (1, 3), (2,), (1,), (3,))
@@ -623,7 +623,8 @@ def stars(w):
     s, b = w.seq,w.b
     n = w.name
     e,q = w.e,w.q
-    hold = w.cast(f'skill[hold=1,particles={w.particles},particle_delay=100]', f'.{n}.skill.cd == 0')
+    held = 'skill[hold=1]' if n == 'mitya' else f'skill[hold=1,particles={w.particles},particle_delay=100]'
+    hold = w.cast(held, f'.{n}.skill.cd == 0')
     if n == 'anastasya':
         if s.start == 3:
             w.pre = [hold]

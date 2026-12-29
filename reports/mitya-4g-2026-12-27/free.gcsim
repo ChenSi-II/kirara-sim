@@ -1,0 +1,33 @@
+options iteration=1024 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+
+mitya char lvl=90/90 cons=0 talent=10,10,10;
+mitya add weapon="favoniuscodex" refine=5 lvl=90/90;
+mitya add set="noblesseoblige" count=4;
+mitya add stats atk=311.000000 atk%=0.763540 cd=0.793200 cr=0.707600 electro%=0.466000 er=0.110160 hp=4780.000000;
+columbina char lvl=90/90 cons=0 talent=10,10,10;
+columbina add weapon="sacrificialjade" refine=5 lvl=90/90;
+columbina add set="aubadeofmorningstarandmoon" count=4;
+columbina add stats atk=311.000000 cd=1.745700 cr=0.231350 em=158.508000 hp=4780.000000 hp%=0.932000;
+ineffa char lvl=90/90 cons=1 talent=10,10,10;
+ineffa add weapon="deathmatch" refine=5 lvl=90/90;
+ineffa add set="silkenmoonsserenade" count=4;
+ineffa add stats atk=311.000000 atk%=1.229540 cd=1.547400 cr=0.330500 em=39.627000 hp=4780.000000;
+sucrose char lvl=90/90 cons=6 talent=10,10,10;
+sucrose add weapon="wanderingevenstar" refine=5 lvl=90/90;
+sucrose add set="viridescentvenerer" count=4;
+sucrose add stats atk=311.000000 cr=0.132200 em=797.262000 er=0.881280 hp=4780.000000;
+active mitya;
+while 1 {
+  if .mitya.burst.ready { mitya burst; }
+  if .mitya.skill.ready { mitya skill; }
+  if .columbina.skill.ready { columbina skill; }
+  if .columbina.burst.ready { columbina burst; }
+  if .ineffa.skill.ready { ineffa skill; }
+  if .ineffa.burst.ready { ineffa burst; }
+  if .sucrose.skill.ready { sucrose skill; }
+  if .sucrose.burst.ready { sucrose burst; }
+  sucrose attack, charge;
+  wait(1);
+}

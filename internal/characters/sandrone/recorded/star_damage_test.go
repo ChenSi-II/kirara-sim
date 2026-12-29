@@ -23,7 +23,7 @@ func TestStellarTalentDamageUsesReactionFormula(t *testing.T) {
 				t.Run(name, func(t *testing.T) {
 					c, ch, _ := setupTiming(t, cons)
 					coefficient := 1.0
-					tag := attacks.AttackTagReactionStarDiffusionCryo
+					tag := attacks.AttackTagDirectStellarSwirl
 					if mode == "superconduct" {
 						c.StarReactions.SuperconductActive = true
 						c.StarReactions.SuperconductCoefficient = 1.45

@@ -30,6 +30,7 @@ func init() {
 }
 
 func (c *char) Skill(p map[string]int) (action.Info, error) {
+	c.c6Rite()
 	ai := info.AttackInfo{
 		ActorIndex:         c.Index(),
 		Abil:               "Spirit Blade: Chonghua's Layered Frost",

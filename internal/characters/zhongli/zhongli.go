@@ -3,7 +3,6 @@ package zhongli
 import (
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 	"github.com/genshinsim/gcsim/pkg/core"
-	"github.com/genshinsim/gcsim/pkg/core/action"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 )
@@ -12,6 +11,8 @@ type char struct {
 	*tmpl.Character
 	maxStele                   int
 	steleCount                 int
+	steleSerial                int
+	burstHPBonus               float64
 	shadows                    []*stoneStele
 	resonanceReady, spearReady int
 }
@@ -38,10 +39,7 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 
 func (c *char) Init() error {
 	c.a1()
-	if c.Base.Cons >= 1 && c.IsQixuan() {
-		c.SetNumCharges(action.ActionSkill, 2)
-	}
-	if c.MinorRite {
+	if c.IsQixuan() {
 		c.initQixuan()
 	}
 	return nil

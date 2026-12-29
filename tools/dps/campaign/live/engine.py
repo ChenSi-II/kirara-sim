@@ -1,61 +1,12 @@
 """Fixed 120-second trials. Score on fresh seeds after the policy is locked."""
-import hashlib
-import json
 import math
-import os
-import subprocess
 import time
-from pathlib import Path
 
+from .bench import Bench, InvalidRotation, stable_seed
 from .rules import DURATION, render, validate, proof
 from .rotations import label
 
 SEED_SPACE = 'live-7350-120s-drop6-firstfree-v2'
-
-
-def stable_seed(*parts):
-    data = json.dumps(parts, separators=(',', ':')).encode()
-    # Go uses a 64-bit generator. Keep public seeds safely representable in JS.
-    return int(hashlib.sha256(data).hexdigest()[:12], 16)
-
-
-class InvalidRotation(RuntimeError):
-    pass
-
-
-class Bench:
-    def __init__(self, binary):
-        self.binary = str(Path(binary).resolve())
-        self.proc = None
-
-    def close(self):
-        if self.proc:
-            self.proc.stdin.close()
-            try:
-                self.proc.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                self.proc.kill()
-                self.proc.wait()
-            self.proc.stdout.close()
-            self.proc = None
-
-    def run(self, config, n, seed, goal, detail=False):
-        if self.proc is None:
-            env = dict(os.environ, GOMAXPROCS='1', GOMEMLIMIT='192MiB')
-            self.proc = subprocess.Popen([self.binary], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         env=env, text=True, encoding='utf8')
-        q = dict(config=config, n=n, seed=seed, goal=goal, detail=detail)
-        self.proc.stdin.write(json.dumps(q, separators=(',', ':')) + '\n')
-        self.proc.stdin.flush()
-        line = self.proc.stdout.readline()
-        if not line:
-            raise RuntimeError('Simulator closed its output stream')
-        data = json.loads(line)
-        if 'error' in data:
-            raise InvalidRotation(data['error'])
-        if data['n'] != n or data['mean'] <= 0 or not math.isfinite(data['mean']):
-            raise RuntimeError('Incomplete or invalid simulation output')
-        return data
 
 
 def ratio(x, y):

@@ -1,0 +1,397 @@
+{
+  "seed": 276515800,
+  "seconds_n": [
+    120,
+    1024
+  ],
+  "scenarios": {
+    "prior": {
+      "original": {
+        "team": 181318.323,
+        "half95": 174.47,
+        "dps": {
+          "mitya": 123476.5496,
+          "odette": 45325.8042,
+          "alyosha": 8806.0064,
+          "diona": 3709.9631
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "share_pct": 68.099,
+        "mitya_sources": {
+          "Gradation Beacon": 117979.3375,
+          "Gradation Detonation": 2506.9136,
+          "Theory of Gradation": 2670.6811,
+          "Variable Detection": 319.6174
+        }
+      },
+      "before_field": {
+        "team": 179173.929,
+        "half95": 173.185,
+        "dps": {
+          "mitya": 122164.7212,
+          "odette": 44493.2387,
+          "alyosha": 8806.0064,
+          "diona": 3709.9631
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "share_pct": 68.182,
+        "mitya_sources": {
+          "Gradation Beacon": 116667.5091,
+          "Gradation Detonation": 2506.9136,
+          "Theory of Gradation": 2670.6811,
+          "Variable Detection": 319.6174
+        }
+      },
+      "clear_on_end": {
+        "team": 243235.798,
+        "half95": 253.825,
+        "dps": {
+          "mitya": 157474.0187,
+          "odette": 71689.9489,
+          "alyosha": 9835.364,
+          "diona": 4236.4662
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "share_pct": 64.741,
+        "mitya_sources": {
+          "Gradation Beacon": 150795.0918,
+          "Gradation Detonation": 3090.5687,
+          "Theory of Gradation": 3204.8173,
+          "Variable Detection": 383.5409
+        }
+      },
+      "current": {
+        "team": 272329.941,
+        "half95": 269.458,
+        "dps": {
+          "mitya": 184289.9748,
+          "odette": 73968.1355,
+          "alyosha": 9835.364,
+          "diona": 4236.4662
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "share_pct": 67.672,
+        "mitya_sources": {
+          "Gradation Beacon": 177611.0479,
+          "Gradation Detonation": 3090.5687,
+          "Theory of Gradation": 3204.8173,
+          "Variable Detection": 383.5409
+        }
+      }
+    },
+    "tuned": {
+      "before_field": {
+        "team": 198959.039,
+        "half95": 174.095,
+        "dps": {
+          "mitya": 152797.1831,
+          "odette": 38006.4105,
+          "valeriy": 4844.6594,
+          "diona": 3310.7861
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "valeriy": 5.0,
+          "diona": 5.999
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "valeriy": 11.0,
+          "diona": 6.0
+        },
+        "share_pct": 76.798,
+        "mitya_sources": {
+          "Gradation Beacon": 149130.9364,
+          "Gradation Detonation": 1039.802,
+          "Theory of Gradation": 2371.816,
+          "Variable Detection": 254.6287
+        }
+      },
+      "clear_on_end": {
+        "team": 312301.483,
+        "half95": 279.686,
+        "dps": {
+          "mitya": 238229.8052,
+          "odette": 64676.4111,
+          "valeriy": 5700.8241,
+          "diona": 3694.4426
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "valeriy": 5.0,
+          "diona": 5.999
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "valeriy": 11.0,
+          "diona": 6.0
+        },
+        "share_pct": 76.282,
+        "mitya_sources": {
+          "Gradation Beacon": 233379.1529,
+          "Gradation Detonation": 1402.4463,
+          "Theory of Gradation": 3142.6516,
+          "Variable Detection": 305.5545
+        }
+      },
+      "current": {
+        "team": 324750.996,
+        "half95": 284.987,
+        "dps": {
+          "mitya": 249574.1219,
+          "odette": 65781.6069,
+          "valeriy": 5700.8241,
+          "diona": 3694.4426
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "valeriy": 5.0,
+          "diona": 5.999
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "valeriy": 11.0,
+          "diona": 6.0
+        },
+        "share_pct": 76.851,
+        "mitya_sources": {
+          "Gradation Beacon": 244723.4696,
+          "Gradation Detonation": 1402.4463,
+          "Theory of Gradation": 3142.6516,
+          "Variable Detection": 305.5545
+        }
+      }
+    },
+    "sucrose": {
+      "before_field": {
+        "team": 195858.196,
+        "half95": 378.497,
+        "dps": {
+          "mitya": 163330.5341,
+          "odette": 27254.9904,
+          "valeriy": 3350.7919,
+          "sucrose": 1921.8798
+        },
+        "bursts": {
+          "mitya": 5.7617,
+          "odette": 0.0,
+          "valeriy": 5.2568,
+          "sucrose": 0.0
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0117,
+          "valeriy": 6.0,
+          "sucrose": 10.9619
+        },
+        "share_pct": 83.392,
+        "mitya_sources": {
+          "Gradation Beacon": 158900.6234,
+          "Gradation Detonation": 1207.5699,
+          "Normal 1": 127.9979,
+          "Theory of Gradation": 2777.0917,
+          "Variable Detection": 317.2511
+        }
+      },
+      "clear_on_end": {
+        "team": 293725.551,
+        "half95": 578.921,
+        "dps": {
+          "mitya": 245424.4449,
+          "odette": 42412.6605,
+          "valeriy": 3966.5657,
+          "sucrose": 1921.8798
+        },
+        "bursts": {
+          "mitya": 5.7617,
+          "odette": 0.0,
+          "valeriy": 5.2568,
+          "sucrose": 0.0
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0117,
+          "valeriy": 6.0,
+          "sucrose": 10.9619
+        },
+        "share_pct": 83.556,
+        "mitya_sources": {
+          "Gradation Beacon": 239589.4981,
+          "Gradation Detonation": 1598.6564,
+          "Normal 1": 156.3961,
+          "Theory of Gradation": 3660.8915,
+          "Variable Detection": 419.0028
+        }
+      },
+      "current": {
+        "team": 299989.858,
+        "half95": 592.497,
+        "dps": {
+          "mitya": 250714.0753,
+          "odette": 43387.3368,
+          "valeriy": 3966.5657,
+          "sucrose": 1921.8798
+        },
+        "bursts": {
+          "mitya": 5.7617,
+          "odette": 0.0,
+          "valeriy": 5.2568,
+          "sucrose": 0.0
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0117,
+          "valeriy": 6.0,
+          "sucrose": 10.9619
+        },
+        "share_pct": 83.574,
+        "mitya_sources": {
+          "Gradation Beacon": 244879.1285,
+          "Gradation Detonation": 1598.6564,
+          "Normal 1": 156.3961,
+          "Theory of Gradation": 3660.8915,
+          "Variable Detection": 419.0028
+        }
+      }
+    },
+    "tight": {
+      "before_field": {
+        "team": 198858.912,
+        "half95": 189.747,
+        "dps": {
+          "mitya": 152435.404,
+          "odette": 38239.4159,
+          "valeriy": 4813.6345,
+          "diona": 3370.4574
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "valeriy": 5.0,
+          "diona": 5.998
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "valeriy": 11.0,
+          "diona": 6.0
+        },
+        "share_pct": 76.655,
+        "mitya_sources": {
+          "Gradation Beacon": 148769.1318,
+          "Gradation Detonation": 1039.8782,
+          "Theory of Gradation": 2371.7653,
+          "Variable Detection": 254.6287
+        }
+      },
+      "clear_on_end": {
+        "team": 316810.589,
+        "half95": 314.35,
+        "dps": {
+          "mitya": 241907.5855,
+          "odette": 65426.8631,
+          "valeriy": 5664.1858,
+          "diona": 3811.9546
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "valeriy": 5.0,
+          "diona": 5.998
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "valeriy": 11.0,
+          "diona": 6.0
+        },
+        "share_pct": 76.357,
+        "mitya_sources": {
+          "Gradation Beacon": 236987.8123,
+          "Gradation Detonation": 1412.3389,
+          "Theory of Gradation": 3201.8798,
+          "Variable Detection": 305.5545
+        }
+      },
+      "current": {
+        "team": 327764.516,
+        "half95": 318.773,
+        "dps": {
+          "mitya": 252069.3368,
+          "odette": 66219.0391,
+          "valeriy": 5664.1858,
+          "diona": 3811.9546
+        },
+        "bursts": {
+          "mitya": 6.0,
+          "odette": 0.0,
+          "valeriy": 5.0,
+          "diona": 5.998
+        },
+        "skills": {
+          "mitya": 6.0,
+          "odette": 12.0,
+          "valeriy": 11.0,
+          "diona": 6.0
+        },
+        "share_pct": 76.906,
+        "mitya_sources": {
+          "Gradation Beacon": 247149.5636,
+          "Gradation Detonation": 1412.3389,
+          "Theory of Gradation": 3201.8798,
+          "Variable Detection": 305.5545
+        }
+      }
+    }
+  }
+}

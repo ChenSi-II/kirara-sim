@@ -12,24 +12,28 @@ import (
 
 func (c *char) initEffects() {
 	c.Core.StarReactions.SuperconductEnabled = true
-	c.Core.StarReactions.BeaconSuperconduct = true
+	c.field.Init(c.Core)
 	c.Core.Events.Subscribe(event.OnStarSuperconduct, func(...any) {
-		// Refresh a single generation window; repeated reactions do not create
-		// overlapping periodic generators. Cadence is stated in the passive.
-		dur := 180
+		// A second reaction extends the current window without restarting
+		// the clock (including the gap between the last tick and expiry).
+		duration, first := 180, 90
 		if c.Base.Ascension >= 1 && c.reactorActive() && c.overloaded {
-			dur = 360
+			duration, first = 360, 33
+			if c.Base.Cons >= 1 && c.beaconCount() == 1 {
+				first = 84 // C1's opening beacon preceded the reaction
+			}
 		}
-		c.generationUntil = c.Core.F + dur
-		if !c.generationRunning {
-			c.generationRunning = true
-			c.QueueCharTask(c.generateBeacon, 90)
+		if c.Core.F > c.generationUntil || c.generationNext == 0 {
+			c.generationNext = c.Core.F + first
+			c.scheduleBeacon()
 		}
+		c.generationUntil = c.Core.F + duration
 	}, "mitya-beacons")
 	for _, ch := range c.Core.Player.Chars() {
 		ally := ch
 
-		ally.AddStatMod(character.StatMod{Base: modifier.NewBase("mitya-core-buffs", -1), AffectedStat: attributes.NoStat, Extra: true, Amount: func() []float64 {
+		// Fixed EM from the core is eligible for conversion by e.g. Sucrose A4.
+		ally.AddStatMod(character.StatMod{Base: modifier.NewBase("mitya-core-buffs", -1), AffectedStat: attributes.NoStat, Amount: func() []float64 {
 			if !c.reactorActive() {
 				return nil
 			}
@@ -74,18 +78,25 @@ func (c *char) initEffects() {
 		}
 	}, "mitya-star-base-and-elevation")
 }
-func (c *char) generateBeacon() {
-	if c.Core.F > c.generationUntil {
-		c.generationRunning = false
-		return
-	}
-	c.addBeacon()
-	if c.Core.F+90 <= c.generationUntil {
-		c.QueueCharTask(c.generateBeacon, 90)
-	} else {
-		c.generationRunning = false
-	}
+func (c *char) scheduleBeacon() {
+	next := c.generationNext
+	c.Core.Tasks.Add(func() {
+		if next != c.generationNext || c.Core.F > c.generationUntil {
+			return
+		}
+		c.addBeacon()
+		interval := 90
+		if c.Base.Ascension >= 1 && c.reactorActive() && c.overloaded {
+			interval = 87
+			if c.beaconCount() >= c.beaconCap() {
+				interval += 18
+			}
+		}
+		c.generationNext = c.Core.F + interval
+		c.scheduleBeacon()
+	}, next-c.Core.F)
 }
+
 func (c *char) refreshShred() {
 	if c.Base.Cons < 2 {
 		return

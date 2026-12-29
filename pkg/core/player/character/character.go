@@ -74,9 +74,10 @@ type HP interface {
 }
 
 type CharWrapper struct {
-	index int
-	f     *int // current frame
-	debug bool // debug mode?
+	TraceModifiers bool
+	index          int
+	f              *int // current frame
+	debug          bool // debug mode?
 	Character
 	events *event.Handler
 	log    glog.Logger

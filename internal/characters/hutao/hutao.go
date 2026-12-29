@@ -85,18 +85,18 @@ func (c *char) Snapshot(ai *info.AttackInfo) info.Snapshot {
 		switch ai.AttackTag {
 		case attacks.AttackTagNormal:
 			if c.MinorRite {
-				ai.Mult *= 1.75
+				ai.Mult *= 1.50
 			}
 		case attacks.AttackTagExtra:
 			if c.MinorRite {
-				ai.Mult *= 1.10
+				ai.Mult *= 1.05
 			}
 		case attacks.AttackTagPlunge:
 		default:
 			return ds
 		}
 		if c.MinorRite && c.Base.Cons >= 1 && ai.AttackTag != attacks.AttackTagPlunge {
-			ds.Stats[attributes.DmgP] += .33
+			ds.Stats[attributes.DmgP] += .20
 		}
 		ai.Element = attributes.Pyro
 	}

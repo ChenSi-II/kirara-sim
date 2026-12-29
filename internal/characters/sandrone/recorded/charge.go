@@ -172,7 +172,7 @@ func (c *char) resolutionSweepHit(src int, recorded bool) func() {
 		if !c.StatusIsActive("sandrone-resolution") && !tail {
 			return
 		}
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Faggio Resolution Sweep", AttackTag: attacks.AttackTagExtra, ICDTag: attacks.ICDTagNormalAttack, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeBlunt, Element: attributes.Cryo, Durability: 25, Mult: resolutionSweep[c.TalentLvlAttack()]}
+		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Faggio Resolution Sweep", AttackTag: attacks.AttackTagExtra, ICDTag: attacks.ICDTagSandroneExtraAttackSweepingFire, ICDGroup: attacks.ICDGroupSandroneSweepRecorded, StrikeType: attacks.StrikeTypeBlunt, Element: attributes.Cryo, Durability: 25, Mult: resolutionSweep[c.TalentLvlAttack()]}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 2), 0, 0)
 	}
 }
@@ -224,7 +224,7 @@ func (c *char) overdriveRay(src, shot int) func() {
 			return
 		}
 		lvl := c.TalentLvlAttack()
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Faggio Power Overdrive Ray", AttackTag: attacks.AttackTagExtra, ICDTag: attacks.ICDTagNormalAttack, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: resolutionSweep[lvl]}
+		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Faggio Power Overdrive Ray", AttackTag: attacks.AttackTagExtra, ICDTag: attacks.ICDTagSandroneExtraAttackSweepingFire, ICDGroup: attacks.ICDGroupSandroneOverdriveRecorded, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: resolutionSweep[lvl]}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 0, 0)
 		if c.powerOverdrive {
 			delay := nextChannelHit(overdriveHitmarks, shot+1, 24) - nextChannelHit(overdriveHitmarks, shot, 24)
@@ -251,17 +251,18 @@ func (c *char) resolutionRay(src int) func() {
 		// switch until the next once-per-second power tick.
 		c.gainResolutionPower(gain)
 		// Image 6 identifies Z2/Z3 as blunt, including their Stellar variants.
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Faggio Condensing Ray", AttackTag: attacks.AttackTagExtra, ICDTag: attacks.ICDTagNormalAttack, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeBlunt, Element: attributes.Cryo, Durability: 25, Mult: resolutionRay[c.TalentLvlAttack()]}
+		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Faggio Condensing Ray", AttackTag: attacks.AttackTagExtra, ICDTag: attacks.ICDTagSandroneExtraAttackLaser, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeBlunt, Element: attributes.Cryo, Durability: 25, Mult: resolutionRay[c.TalentLvlAttack()]}
 		clusterMult := 1.0
 		if c.SuperconductRadiance() {
 			ai.AttackTag, ai.ICDTag, ai.Durability = attacks.AttackTagReactionStarSuperconduct, attacks.ICDTagNone, 0
 			ai.Mult *= 2.0 / 3.0 // Talent table: 81.7% superconduct vs 122.55% ordinary/diffusion at level 1.
 			clusterMult = .80
 		} else if c.DiffusionRadiance() {
-			ai.AttackTag, ai.ICDTag, ai.Durability = attacks.AttackTagReactionStarDiffusionCryo, attacks.ICDTagNone, 0
+			ai.AttackTag, ai.ICDTag, ai.Durability = attacks.AttackTagDirectStellarSwirl, attacks.ICDTagNone, 0
 			clusterMult = 1.20
 		}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 0, 0)
+		// E1, ordinary and Stellar condensing rays share a 2.5s particle cooldown.
+		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 0, 0, c.particleCB)
 		if c.Base.Cons >= 6 && c.resolutionRays == 3 {
 			cluster := ai
 			cluster.Abil = "Faggio Cluster Condensing Ray"

@@ -11,8 +11,9 @@ import (
 )
 
 const (
-	erBufffKey      = "breezeborne-refrain-er"
+	erBuffKey       = "breezeborne-refrain-er"
 	viperKey        = "thus-lied-the-viper"
+	viperCDKey      = "thus-lied-the-viper-cd"
 	hymnStackICDKey = "hymn-of-the-pure-stack-icd"
 )
 
@@ -34,31 +35,21 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 	stellarBuff := 0.18 + 0.06*float64(r)
 
 	char.AddStatMod(character.StatMod{
-		Base: modifier.NewBase(erBufffKey, -1),
+		Base:         modifier.NewBase(erBuffKey, -1),
+		AffectedStat: attributes.ER,
 		Amount: func() []float64 {
 			return erBuff
 		},
 	})
 
-	// TODO: how does this work with multiple holders that are different refine levels?
-	for _, ch := range c.Player.Chars() {
-		ch.AddReactBonusMod(character.ReactBonusMod{
-			Base: modifier.NewBase(viperKey, -1),
-			Amount: func(ai info.AttackInfo) float64 {
-				if !char.StatusIsActive(viperKey) {
-					return 0
-				}
-				switch ai.AttackTag {
-				case
-					attacks.AttackTagDirectStellarConduct,
-					attacks.AttackTagDirectStellarSwirl,
-					attacks.AttackTagReactionStellarSwirl:
-					return stellarBuff
-				default:
-					return 0
-				}
-			},
-		})
+	bonus := func(ai info.AttackInfo) float64 {
+		switch ai.AttackTag {
+		case attacks.AttackTagDirectStellarConduct, attacks.AttackTagDirectStellarSwirl,
+			attacks.AttackTagReactionStellarSwirl, attacks.AttackTagReactionStarDiffusionCryo:
+			return stellarBuff
+		default:
+			return 0
+		}
 	}
 
 	onSkillOrBurstHit := func(args ...any) {
@@ -79,11 +70,11 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 
-		if char.StatusIsActive(viperKey) {
+		if char.StatusDuration(viperCDKey) > 0 {
 			return
 		}
 
-		if char.StatusIsActive(hymnStackICDKey) {
+		if char.StatusDuration(hymnStackICDKey) > 0 {
 			return
 		}
 
@@ -95,7 +86,15 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		}
 
 		w.stackCounter = 0
-		char.AddStatus(viperKey, 12*60, true)
+		// At construction time later party members have not been added yet.
+		// Keep the holder's lockout separate from the shared, non-stacking buff.
+		char.AddStatus(viperCDKey, 12*60, true)
+		for _, ch := range c.Player.Chars() {
+			ch.AddReactBonusMod(character.ReactBonusMod{
+				Base:   modifier.NewBase(viperKey, 12*60),
+				Amount: bonus,
+			})
+		}
 	}
 
 	c.Events.Subscribe(event.OnEnemyHit, onSkillOrBurstHit, "breezeborne-refrain-on-hit-"+char.Base.Key.String())

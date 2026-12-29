@@ -32,6 +32,9 @@ docs:
       video_credit: GaspNAwe
 
 abilities:
+  - name: default
+    params:
+      qixuan: Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1.
   - name: attack
     hitbox:
       - name: N1
@@ -64,9 +67,11 @@ abilities:
         hitlag: {time: 0.12, scale: 0.01, defense_halt: true}
 
   - name: charge
+    note: Spin timing is estimated from Noelle. Dash, jump or swap to cancel the finisher.
+    params:
+      spins: Number of spins before the finisher, from 1 (default) to 13.
     hitbox:
       - name: CA-Spinning
-        note: not implemented yet
         shape: Circle
         center: Player
         offset: [0, 0.3]
@@ -74,7 +79,6 @@ abilities:
         hitlag: {time: 0.03, scale: 0.01, defense_halt: true, deployable: true}
 
       - name: CA-Final
-        note: not implemented yet
         shape: Circle
         center: Player
         radius: 3.5

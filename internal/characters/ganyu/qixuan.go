@@ -22,6 +22,22 @@ func (c *char) initQixuan() {
 		if m.Base.Element == attributes.Cryo {
 			c.cryoCount++
 		}
+		if c.Base.Ascension < 4 {
+			continue
+		}
+		// The extra elemental bonus stacks with the party-wide Cryo bonus.
+		fieldBonus := attributes.Stats{attributes.CryoP: .20}
+		if m.IsQixuan() {
+			for stat := attributes.PyroP; stat <= attributes.DendroP; stat++ {
+				fieldBonus[stat] += .20
+			}
+		}
+		m.AddStatMod(character.StatMod{Base: modifier.NewBase("ganyu-field", -1), AffectedStat: attributes.NoStat, Amount: func() []float64 {
+			if c.fieldUntil > 0 && c.Core.F < c.fieldUntil && c.Core.Combat.Player().IsWithinArea(c.field) {
+				return fieldBonus[:]
+			}
+			return nil
+		}})
 	}
 	if c.MinorRite {
 		c.SetNumCharges(action.ActionSkill, c.Charges(action.ActionSkill)+1)
@@ -68,7 +84,7 @@ func (c *char) extraBloom(a info.AttackInfo, snap info.Snapshot, cb info.AttackC
 		c.frostStacks--
 		a.Abil = "Frostflake Arrow Bloom (Extra)"
 		a.HitWeakPoint = false
-		a.Mult = 2 * ffb[c.TalentLvlAttack()]
+		a.Mult = 3 * ffb[c.TalentLvlAttack()]
 		c.Core.QueueAttackWithSnap(a, snap, combat.NewCircleHitOnTarget(hit.Target, nil, 5), 18, cb)
 	}
 }

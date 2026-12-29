@@ -19,14 +19,19 @@ function createDefaultBuildRuntime() {
     if (!/^[a-zA-Z0-9]+\.js$/.test(name)) throw new Error(`Unsupported source module: ${name}`);
     if (modules.has(name)) return modules.get(name).exports;
     const filename = path.join(utilsRoot, name);
-    const source = fs.readFileSync(filename, 'utf8');
-    sources.set(`src/utils/${name}`, crypto.createHash('sha256').update(source).digest('hex'));
     const compiledFile = path.resolve(__dirname, '../../compiled', name.replace(/\.js$/, '.cjs'));
-    const code = fs.readFileSync(compiledFile, 'utf8');
     const digest = text => crypto.createHash('sha256').update(text).digest('hex');
-    if (!ruleManifest[name] || digest(source) !== ruleManifest[name].source || digest(code) !== ruleManifest[name].compiled) {
+    // Git may check the LF rules out as CRLF. Execute only bytes matching the manifest.
+    function verified(file, hash) {
+      const raw = fs.readFileSync(file, 'utf8');
+      if (digest(raw) === hash) return raw;
+      const lf = raw.replace(/\r\n/g, '\n');
+      if (digest(lf) === hash) return lf;
       throw new Error(`Rule source/compiled mismatch: ${name}; run npm run compile:rules in tools/dps`);
     }
+    verified(filename, ruleManifest[name]?.source);
+    const code = verified(compiledFile, ruleManifest[name].compiled);
+    sources.set(`src/utils/${name}`, ruleManifest[name].source);
     const module = { exports: {} };
     modules.set(name, module);
     const localRequire = request => {

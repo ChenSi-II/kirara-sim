@@ -1,0 +1,77 @@
+options iteration=256 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+hutao char lvl=90/90 cons=1 talent=10,10,10;
+hutao add weapon="deathmatch" refine=5 lvl=90/90;
+hutao add set="gildeddreams" count=4;
+hutao add stats atk=311.000000 cd=1.283000 cr=0.462700 em=79.254000 hp=4780.000000 hp%=0.763540 pyro%=0.466000;
+pingmo char lvl=90/90 cons=0 talent=10,10,10;
+pingmo add weapon="carpio" refine=1 lvl=90/90;
+pingmo add set="empyreansojourn" count=4;
+pingmo add stats atk=311.000000 atk%=0.862720 cd=1.216900 cr=0.495750 er=0.110160 hp=4780.000000 hydro%=0.466000;
+yelan char lvl=90/90 cons=0 talent=10,10,10;
+yelan add weapon="favoniuswarbow" refine=5 lvl=90/90;
+yelan add set="noblesseoblige" count=4;
+yelan add stats atk=311.000000 cd=1.255900 cr=0.476250 er=0.220320 hp=4780.000000 hp%=0.763540 hydro%=0.466000;
+xingqiu char lvl=90/90 cons=6 talent=10,10,10;
+xingqiu add weapon="sacrificialsword" refine=5 lvl=90/90;
+xingqiu add set="emblemofseveredfate" count=4;
+xingqiu add stats atk=311.000000 atk%=0.813130 cd=0.925400 cr=0.641500 er=0.165240 hp=4780.000000 hydro%=0.466000;
+active pingmo;
+while 1 {
+  if .pingmo.skill.ready { pingmo skill[particles=4,particle_delay=100]; }
+  if .pingmo.onfield && .pingmo.burst.ready == 0 && .pingmo.burst.cd < 90 && .pingmo.energy + 32 >= .pingmo.energymax { pingmo attack; } if .pingmo.onfield && .pingmo.burst.ready == 0 && .pingmo.burst.cd < 90 && .pingmo.energy + 32 >= .pingmo.energymax { pingmo attack; } if .pingmo.onfield && .pingmo.burst.ready == 0 && .pingmo.burst.cd < 90 && .pingmo.energy + 32 >= .pingmo.energymax { wait(16); } if .pingmo.burst.ready { pingmo burst; }
+  if .pingmo.onfield && (.yelan.status.yelanburst > 0 || .xingqiu.status.xingqiuburst > 0) { pingmo attack; }
+  if .yelan.skill.ready { yelan skill; }
+  yelan attack;
+  if .yelan.burst.ready { yelan burst; }
+  if .yelan.onfield && (.yelan.status.yelanburst > 0 || .xingqiu.status.xingqiuburst > 0) { yelan attack; }
+  if .xingqiu.burst.ready { xingqiu burst; }
+  xingqiu attack;
+  if .xingqiu.skill.ready { xingqiu skill; }
+  if .xingqiu.onfield && (.yelan.status.yelanburst > 0 || .xingqiu.status.xingqiuburst > 0) { xingqiu attack; }
+  if .hutao.skill.ready {
+  hutao skill;
+  if .hutao.status.paramita > 72 {
+  if .stam >= 23 && .hutao.dash.cd == 0 {
+  hutao attack:2, dash, attack:2, charge;
+  } else {
+  hutao attack:4, charge;
+  }
+  if .stam >= 22 && .hutao.dash.cd == 0 { hutao dash; } else { hutao jump; }
+  }
+  if .hutao.status.paramita > 24 {
+  hutao attack:4, charge;
+  if .stam >= 22 && .hutao.dash.cd == 0 { hutao dash; } else { hutao jump; }
+  }
+  if .hutao.status.paramita > 24 {
+  hutao attack:4, charge;
+  if .stam >= 22 && .hutao.dash.cd == 0 { hutao dash; } else { hutao jump; }
+  }
+  if .hutao.status.paramita > 10 {
+  hutao attack:2, charge;
+  if .stam >= 22 && .hutao.dash.cd == 0 { hutao dash; } else { hutao jump; }
+  }
+  if .hutao.status.paramita > 10 {
+  hutao attack:2, charge;
+  if .stam >= 22 && .hutao.dash.cd == 0 { hutao dash; } else { hutao jump; }
+  }
+  if .hutao.status.paramita > 10 {
+  hutao attack:2, charge;
+  if .stam >= 22 && .hutao.dash.cd == 0 { hutao dash; } else { hutao jump; }
+  }
+  if .hutao.status.paramita > 10 {
+  hutao attack:2, charge;
+  if .stam >= 22 && .hutao.dash.cd == 0 { hutao dash; } else { hutao jump; }
+  }
+  if .hutao.status.paramita > 10 {
+  hutao attack:2, charge;
+  if .stam >= 22 && .hutao.dash.cd == 0 { hutao dash; } else { hutao jump; }
+  }
+  if .hutao.status.paramita > 10 {
+  hutao attack:2, charge;
+  if .stam >= 22 && .hutao.dash.cd == 0 { hutao dash; } else { hutao jump; }
+  }
+  } else { hutao attack:2; }
+  wait(1);
+}

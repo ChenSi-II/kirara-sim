@@ -45,7 +45,7 @@ func TestTrialMatchesSimulator(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	req := request{Config: iceParty, N: len(seeds), Seed: seeds[0], Goal: "freeze", Detail: true}
+	req := request{Config: iceParty, N: len(seeds), Seed: seeds[0], Goal: "freeze", Detail: true, PerMember: true}
 	out, err := trial(req)
 	if err != nil {
 		t.Fatal(err)
@@ -63,12 +63,17 @@ func TestTrialMatchesSimulator(t *testing.T) {
 		t.Fatalf("unexpected neutral particle deliveries: %+v", out.Trace)
 	}
 	for i, frame := range out.Trace.Drops {
-		if expected := (i+1)*360+1; frame != expected {
+		if expected := (i+1)*360 + 1; frame != expected {
 			t.Fatalf("drop %d reached frame %d, expected %d", i+1, frame, expected)
 		}
 	}
+	field := 0
 	total := 0.
 	for _, m := range out.Members {
+		field += m.Field
+		if m.Field <= 0 {
+			t.Fatal("missing field time for a party member")
+		}
 		sum := 0.
 		for _, dmg := range m.Sources {
 			sum += dmg
@@ -78,12 +83,28 @@ func TestTrialMatchesSimulator(t *testing.T) {
 		}
 		total += sum
 	}
+	if field != 7200*req.N || out.Members[0].Field < 3600*req.N || out.Members[1].Normals != 3*req.N {
+		t.Fatalf("invalid activity counts: %d, %+v", field, out.Members)
+	}
 	if math.Abs(out.Mean-total/(120*4)) > 1e-6 {
 		t.Fatal("team total does not match")
 	}
+	for i, v := range out.Values {
+		var sum float64
+		frames := 0
+		for _, m := range out.Members {
+			sum += m.DPSValues[i]
+			frames += m.FieldValues[i]
+		}
+		if math.Abs(sum-v) > 1e-6 || frames != 7200 {
+			t.Fatalf("sample %d: got %.9f DPS over %d frames, want %.9f over 7200", i, sum, frames, v)
+		}
+	}
 	req.Detail = false
+	req.PerMember = false
 	again, err := trial(req)
-	if err != nil || again.Mean != out.Mean || again.SD != out.SD || len(again.Values) != 0 {
+	if err != nil || again.Mean != out.Mean || again.SD != out.SD || len(again.Values) != 0 ||
+		len(again.Members[0].FieldValues) != 0 || len(again.Members[0].DPSValues) != 0 {
 		t.Fatalf("summary and full modes diverge: %v", err)
 	}
 }

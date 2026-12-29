@@ -1,0 +1,886 @@
+{
+  "policy": {
+    "team": {
+      "search": {
+        "screen": 12,
+        "select": 192,
+        "verify": 1200,
+        "width": 3,
+        "rounds": 4,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 96,
+        "seed": 96421
+      },
+      "engine": "bf8e49b2530e943d6dcece7e1d225717e55bfb464454c196a362979383afc1da",
+      "code": "01bc8610f6737cd45bd2883c0cbdad6a8b84bb7b0fe7ea7d8c719e151480bd7d",
+      "bench": {
+        "binary": "629b5bce511c8c0ed4b9b59eb412e028bb6ce3cbcb8b2981ef6a178fae297c5e",
+        "seed": 96421,
+        "client": "45624dd7d96c1c123430e7a7f6802047dea06f8f1ac71e1f3506f7637b85e9db"
+      },
+      "batches": {
+        "screen": {
+          "tasks": 5298,
+          "n": 63576
+        },
+        "select": {
+          "tasks": 44,
+          "n": 8448
+        },
+        "verify": {
+          "tasks": 22,
+          "n": 26400
+        }
+      },
+      "coverage": {
+        "allFourWeapons4ScreenMean": 99956.52,
+        "counts": {
+          "2": 684,
+          "3": 915,
+          "4": 1050
+        },
+        "rotations4": 40,
+        "orders4": 15,
+        "weaponRefinements4": [
+          56,
+          61,
+          36,
+          41
+        ],
+        "catalog": [
+          56,
+          72,
+          53,
+          56
+        ],
+        "glory4": 985,
+        "allFourWeapons4": 1,
+        "manualWeapons4": [
+          32,
+          12,
+          340,
+          212
+        ]
+      },
+      "screened": {
+        "bodies": 2649,
+        "rotations": 132,
+        "epochaladvent": 0,
+        "heartofthefurnace": 0
+      },
+      "invalid": 0,
+      "leaderByCost": {
+        "4": 161994.09,
+        "2": 106495.26,
+        "3": 122946.41
+      },
+      "cap4": {
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 161994.08842643767
+      },
+      "winner": {
+        "gold": 4,
+        "rotation": "diona-alyosha-odette-anastasya/glory/QE/EQ/hold-Q",
+        "means": [
+          163342.5743962483,
+          160645.60245662704
+        ],
+        "policy": {
+          "order": "diona-alyosha-odette-anastasya",
+          "anastasya": "glory",
+          "odette": "QE",
+          "alyosha": "EQ",
+          "diona": "hold-Q"
+        },
+        "members": [
+          {
+            "name": "anastasya",
+            "cons": 0,
+            "weapon": "jadevista",
+            "refine": 5,
+            "set": "gladiatorsfinale",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 6,
+              "cd": 17,
+              "atk%": 9
+            }
+          },
+          {
+            "name": "odette",
+            "cons": 2,
+            "weapon": "favoniussword",
+            "refine": 5,
+            "set": "gladiatorsfinale",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 8,
+              "cd": 14,
+              "atk%": 10
+            }
+          },
+          {
+            "name": "alyosha",
+            "cons": 6,
+            "weapon": "frostbreath",
+            "refine": 5,
+            "set": "emblemofseveredfate",
+            "mains": [
+              "er",
+              "electro%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 16,
+              "cd": 8,
+              "er": 2,
+              "atk%": 6
+            }
+          },
+          {
+            "name": "diona",
+            "cons": 6,
+            "weapon": "favoniuswarbow",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 8,
+              "cd": 16,
+              "atk%": 8
+            }
+          }
+        ],
+        "mean": 161994.08842643767,
+        "gapDps": 0.0,
+        "gapPct": 0.0,
+        "scenarioGaps": [
+          0,
+          0
+        ],
+        "meanSE": 219.984035989615,
+        "gap95HalfWidth": 0
+      }
+    },
+    "repeat": {
+      "search": {
+        "screen": 12,
+        "select": 192,
+        "verify": 1200,
+        "width": 3,
+        "rounds": 4,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 96,
+        "seed": 96422
+      },
+      "engine": "bf8e49b2530e943d6dcece7e1d225717e55bfb464454c196a362979383afc1da",
+      "code": "01bc8610f6737cd45bd2883c0cbdad6a8b84bb7b0fe7ea7d8c719e151480bd7d",
+      "bench": {
+        "binary": "629b5bce511c8c0ed4b9b59eb412e028bb6ce3cbcb8b2981ef6a178fae297c5e",
+        "seed": 96422,
+        "client": "45624dd7d96c1c123430e7a7f6802047dea06f8f1ac71e1f3506f7637b85e9db"
+      },
+      "batches": {
+        "screen": {
+          "tasks": 5370,
+          "n": 64440
+        },
+        "select": {
+          "tasks": 44,
+          "n": 8448
+        },
+        "verify": {
+          "tasks": 22,
+          "n": 26400
+        }
+      },
+      "coverage": {
+        "allFourWeapons4ScreenMean": 103427.34,
+        "counts": {
+          "2": 717,
+          "3": 915,
+          "4": 1053
+        },
+        "rotations4": 44,
+        "orders4": 15,
+        "weaponRefinements4": [
+          56,
+          61,
+          36,
+          42
+        ],
+        "catalog": [
+          56,
+          72,
+          53,
+          56
+        ],
+        "glory4": 986,
+        "allFourWeapons4": 1,
+        "manualWeapons4": [
+          31,
+          13,
+          201,
+          854
+        ]
+      },
+      "screened": {
+        "bodies": 2685,
+        "rotations": 128,
+        "epochaladvent": 0,
+        "heartofthefurnace": 0
+      },
+      "invalid": 0,
+      "leaderByCost": {
+        "4": 171591.91,
+        "2": 116224.89,
+        "3": 134441.84
+      },
+      "cap4": {
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 171591.9097952106
+      },
+      "winner": {
+        "gold": 4,
+        "rotation": "diona-alyosha-odette-anastasya/glory/QE/EQ/hold-Q",
+        "means": [
+          172352.58322354816,
+          170831.23636687305
+        ],
+        "policy": {
+          "order": "diona-alyosha-odette-anastasya",
+          "anastasya": "glory",
+          "odette": "QE",
+          "alyosha": "EQ",
+          "diona": "hold-Q"
+        },
+        "members": [
+          {
+            "name": "anastasya",
+            "cons": 2,
+            "weapon": "jadevista",
+            "refine": 5,
+            "set": "emblemofseveredfate",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 20,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "odette",
+            "cons": 0,
+            "weapon": "favoniussword",
+            "refine": 5,
+            "set": "emblemofseveredfate",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 4,
+              "cd": 16,
+              "atk%": 8,
+              "er": 4
+            }
+          },
+          {
+            "name": "alyosha",
+            "cons": 6,
+            "weapon": "songofthevigil",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "er",
+              "electro%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 16,
+              "cd": 8,
+              "er": 8
+            }
+          },
+          {
+            "name": "diona",
+            "cons": 6,
+            "weapon": "breezebornerefrain",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 6,
+              "cd": 17,
+              "atk%": 9
+            }
+          }
+        ],
+        "mean": 171591.9097952106,
+        "gapDps": 0.0,
+        "gapPct": 0.0,
+        "scenarioGaps": [
+          0,
+          0
+        ],
+        "meanSE": 272.21767661264704,
+        "gap95HalfWidth": 0
+      }
+    },
+    "deep": {
+      "search": {
+        "screen": 12,
+        "select": 192,
+        "verify": 1200,
+        "width": 5,
+        "rounds": 6,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 384,
+        "seed": 96421
+      },
+      "engine": "bf8e49b2530e943d6dcece7e1d225717e55bfb464454c196a362979383afc1da",
+      "code": "01bc8610f6737cd45bd2883c0cbdad6a8b84bb7b0fe7ea7d8c719e151480bd7d",
+      "bench": {
+        "binary": "629b5bce511c8c0ed4b9b59eb412e028bb6ce3cbcb8b2981ef6a178fae297c5e",
+        "seed": 96421,
+        "client": "45624dd7d96c1c123430e7a7f6802047dea06f8f1ac71e1f3506f7637b85e9db"
+      },
+      "batches": {
+        "screen": {
+          "tasks": 19106,
+          "n": 229272
+        },
+        "select": {
+          "tasks": 44,
+          "n": 8448
+        },
+        "verify": {
+          "tasks": 22,
+          "n": 26400
+        }
+      },
+      "coverage": {
+        "allFourWeapons4ScreenMean": null,
+        "counts": {
+          "2": 2633,
+          "3": 3491,
+          "4": 3429
+        },
+        "rotations4": 209,
+        "orders4": 24,
+        "weaponRefinements4": [
+          56,
+          72,
+          53,
+          56
+        ],
+        "catalog": [
+          56,
+          72,
+          53,
+          56
+        ],
+        "glory4": 3080,
+        "allFourWeapons4": 0,
+        "manualWeapons4": [
+          57,
+          8,
+          2933,
+          55
+        ]
+      },
+      "screened": {
+        "bodies": 9553,
+        "rotations": 714,
+        "epochaladvent": 0,
+        "heartofthefurnace": 0
+      },
+      "invalid": 0,
+      "leaderByCost": {
+        "4": 177246.12,
+        "2": 114325.27,
+        "3": 134609.76
+      },
+      "cap4": {
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 177246.1184220121
+      },
+      "winner": {
+        "gold": 4,
+        "rotation": "diona-alyosha-odette-anastasya/glory/late-duet/EQ/hold-Q",
+        "means": [
+          177802.39107806602,
+          176689.8457659582
+        ],
+        "policy": {
+          "order": "diona-alyosha-odette-anastasya",
+          "anastasya": "glory",
+          "odette": "late-duet",
+          "alyosha": "EQ",
+          "diona": "hold-Q"
+        },
+        "members": [
+          {
+            "name": "anastasya",
+            "cons": 0,
+            "weapon": "jadevista",
+            "refine": 5,
+            "set": "gladiatorsfinale",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 6,
+              "cd": 18,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "odette",
+            "cons": 2,
+            "weapon": "favoniussword",
+            "refine": 5,
+            "set": "gildeddreams",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 11,
+              "cd": 12,
+              "atk%": 9
+            }
+          },
+          {
+            "name": "alyosha",
+            "cons": 6,
+            "weapon": "frostbreath",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "er",
+              "electro%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 17,
+              "cd": 7,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "diona",
+            "cons": 6,
+            "weapon": "favoniuswarbow",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 8,
+              "cd": 16,
+              "atk%": 8
+            }
+          }
+        ],
+        "mean": 177246.1184220121,
+        "gapDps": 0.0,
+        "gapPct": 0.0,
+        "scenarioGaps": [
+          0,
+          0
+        ],
+        "meanSE": 124.30687982391815,
+        "gap95HalfWidth": 0
+      }
+    },
+    "default": {
+      "search": {
+        "screen": 32,
+        "select": 600,
+        "verify": 3000,
+        "width": 3,
+        "rounds": 3,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 512,
+        "seed": 20261206
+      },
+      "engine": "bf8e49b2530e943d6dcece7e1d225717e55bfb464454c196a362979383afc1da",
+      "code": "01bc8610f6737cd45bd2883c0cbdad6a8b84bb7b0fe7ea7d8c719e151480bd7d",
+      "bench": {
+        "binary": "629b5bce511c8c0ed4b9b59eb412e028bb6ce3cbcb8b2981ef6a178fae297c5e",
+        "seed": 20261206,
+        "client": "45624dd7d96c1c123430e7a7f6802047dea06f8f1ac71e1f3506f7637b85e9db"
+      },
+      "batches": {
+        "screen": {
+          "tasks": 13582,
+          "n": 434624
+        },
+        "select": {
+          "tasks": 44,
+          "n": 26400
+        },
+        "verify": {
+          "tasks": 22,
+          "n": 66000
+        }
+      },
+      "coverage": {
+        "allFourWeapons4ScreenMean": null,
+        "counts": {
+          "2": 1869,
+          "3": 2405,
+          "4": 2517
+        },
+        "rotations4": 171,
+        "orders4": 23,
+        "weaponRefinements4": [
+          56,
+          72,
+          53,
+          56
+        ],
+        "catalog": [
+          56,
+          72,
+          53,
+          56
+        ],
+        "glory4": 2232,
+        "allFourWeapons4": 0,
+        "manualWeapons4": [
+          35,
+          5,
+          2127,
+          2106
+        ]
+      },
+      "screened": {
+        "bodies": 6791,
+        "rotations": 547,
+        "epochaladvent": 0,
+        "heartofthefurnace": 0
+      },
+      "invalid": 0,
+      "leaderByCost": {
+        "4": 187734.45,
+        "2": 123322.15,
+        "3": 144482.26
+      },
+      "cap4": {
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 187734.44867349858
+      },
+      "winner": {
+        "gold": 4,
+        "rotation": "diona-alyosha-odette-anastasya/glory/QE/EQ/hold-Q",
+        "means": [
+          188556.489641603,
+          186912.4077053942
+        ],
+        "policy": {
+          "order": "diona-alyosha-odette-anastasya",
+          "anastasya": "glory",
+          "odette": "QE",
+          "alyosha": "EQ",
+          "diona": "hold-Q"
+        },
+        "members": [
+          {
+            "name": "anastasya",
+            "cons": 0,
+            "weapon": "jadevista",
+            "refine": 5,
+            "set": "gladiatorsfinale",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 7,
+              "cd": 17,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "odette",
+            "cons": 2,
+            "weapon": "favoniussword",
+            "refine": 5,
+            "set": "gildeddreams",
+            "mains": [
+              "atk%",
+              "cryo%",
+              "cr"
+            ],
+            "rolls": {
+              "cr": 10,
+              "cd": 14,
+              "atk%": 8
+            }
+          },
+          {
+            "name": "alyosha",
+            "cons": 6,
+            "weapon": "frostbreath",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "er",
+              "electro%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 16,
+              "cd": 8,
+              "er": 8
+            }
+          },
+          {
+            "name": "diona",
+            "cons": 6,
+            "weapon": "breezebornerefrain",
+            "refine": 5,
+            "set": "noblesseoblige",
+            "mains": [
+              "er",
+              "cryo%",
+              "cd"
+            ],
+            "rolls": {
+              "cr": 16,
+              "cd": 8,
+              "atk%": 8
+            }
+          }
+        ],
+        "mean": 187734.44867349858,
+        "gapDps": 0.0,
+        "gapPct": 0.0,
+        "scenarioGaps": [
+          0,
+          0
+        ],
+        "meanSE": 132.06454495262906,
+        "gap95HalfWidth": 0
+      }
+    }
+  },
+  "live": {
+    "crown": {
+      "means": {
+        "survey": 58711.094,
+        "refine": 61472.76,
+        "deep": 65543.161,
+        "review": 66449.301
+      },
+      "cost": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rotation": {
+        "order": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "field": "荣耀 → Q → 7A → 裁灭 → 6A",
+        "wave": false,
+        "split": false,
+        "weaveSlots": [],
+        "composed": true
+      },
+      "half": 68.328,
+      "duration": 120,
+      "n": 1024,
+      "candidates": {
+        "survey": 48,
+        "refine": 207,
+        "deep": 398,
+        "review": 531
+      },
+      "samples": {
+        "survey": 380,
+        "refine": 1852,
+        "deep": 3416,
+        "review": 6244
+      }
+    },
+    "snowstar": {
+      "means": {
+        "survey": 64675.078,
+        "refine": 69381.157,
+        "deep": 88171.092,
+        "review": 89394.831
+      },
+      "cost": [
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rotation": {
+        "order": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "field": "荣耀 → Q → 10A → 裁灭 → 6A",
+        "wave": false,
+        "split": false,
+        "weaveSlots": [],
+        "composed": true
+      },
+      "half": 110.555,
+      "duration": 120,
+      "n": 1024,
+      "candidates": {
+        "survey": 48,
+        "refine": 209,
+        "deep": 380,
+        "review": 522
+      },
+      "samples": {
+        "survey": 380,
+        "refine": 1860,
+        "deep": 3396,
+        "review": 5856
+      }
+    },
+    "beacon": {
+      "means": {
+        "survey": 67445.774,
+        "refine": 71555.018,
+        "deep": 73917.844,
+        "review": 76702.317
+      },
+      "cost": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rotation": {
+        "order": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "field": "过载 · 先引爆再普重",
+        "wave": false
+      },
+      "half": 38.407,
+      "duration": 120,
+      "n": 1024,
+      "candidates": {
+        "survey": 48,
+        "refine": 204,
+        "deep": 374,
+        "review": 505
+      },
+      "samples": {
+        "survey": 392,
+        "refine": 1840,
+        "deep": 3464,
+        "review": 5972
+      }
+    },
+    "anchor": {
+      "means": {
+        "survey": 65747.405,
+        "refine": 67564.737,
+        "deep": 69829.432,
+        "review": 71527.774
+      },
+      "cost": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "rotation": {
+        "order": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "field": "定锚 · 四普起步",
+        "wave": false
+      },
+      "half": 56.9,
+      "duration": 120,
+      "n": 1024,
+      "candidates": {
+        "survey": 48,
+        "refine": 203,
+        "deep": 378,
+        "review": 520
+      },
+      "samples": {
+        "survey": 392,
+        "refine": 1836,
+        "deep": 3482,
+        "review": 6384
+      }
+    }
+  }
+}

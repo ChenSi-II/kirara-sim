@@ -15,6 +15,7 @@ import (
 func init() {
 	core.RegisterCharFunc(keys.Chongyun, NewChar)
 	paramsFor := map[action.Action][]string{
+		action.ActionCharge:     {"spins"},
 		action.ActionLowPlunge:  {"collision"},
 		action.ActionHighPlunge: {"collision"},
 	}

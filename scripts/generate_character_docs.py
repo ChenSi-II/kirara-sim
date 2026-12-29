@@ -43,7 +43,8 @@ def generate():
             raise ValueError(f"Duplicate ability in {path}")
         abilities = sorted(abilities, key=lambda a: ABILITY_ORDER.index(a["name"]))
         by_action = {a["name"]: a for a in abilities}
-        aliases = sorted({re.sub(r"[^a-z0-9]", "", s.lower()) for s in config.get("shortcuts", [])})
+        # Preserve Chinese shortcuts such as 萍末 and 青枰.
+        aliases = sorted({re.sub(r"[\W_]", "", s.lower()) for s in config.get("shortcuts", [])})
         if aliases:
             outputs["Names"][name] = aliases
         outputs["Actions"][name] = []

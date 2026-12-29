@@ -2,7 +2,10 @@
 
 from functools import lru_cache
 
-from model import ROOT, load, require
+if __package__:
+    from .model import ROOT, load, require
+else:
+    from model import ROOT, load, require
 
 
 @lru_cache(maxsize=1)
@@ -79,6 +82,10 @@ def character_blocks(name, weapon, flins_field):
         hold = skill("skill[hold=1]")
         add("hold-Q", hold, q, role="support" if name in ("diona", "zhongli", "chevreuse") else None)
         add("hold", hold)
+        if name == "diona":
+            # A missed Q costs the entire field. Wait at most two seconds
+            # for the cooldown, then check actual energy before casting.
+            add("hold-sync-Q", hold, "if .diona.burst.cd > 0 && .diona.burst.cd <= 120 { wait(.diona.burst.cd); }", q)
     if name == "kaedeharakazuha":
         add("E-plunge", skill("skill, high_plunge"), q, role="support")
         add("hold-plunge", skill("skill[hold=1], high_plunge"), q)
@@ -94,6 +101,19 @@ def character_blocks(name, weapon, flins_field):
     elif name == "odette":
         add("duet", skill("skill, skill"), q, role="support")
         add("late-duet", e, q, e)
+        add("EE", skill("skill, skill"))
+    elif name == "valeriy":
+        # E always supplies enough Potential for the immediate mortar.
+        ez = skill("skill, charge")
+        add("EZ", ez, role="support")
+        add("EZ-Q", ez, q)
+        add("Q-EZ", q, ez)
+        add("Q", q)
+    elif name == "alyosha":
+        # A quick EQ can leave before the tap particles arrive. Keep the
+        # normals in the same guard so a missed burst doesn't extend the visit.
+        for count in range(1, 4):
+            add(f"EQ-N{count}", e, cast(f"burst, attack:{count}", ".alyosha.burst.ready"))
     elif name == "sayu":
         add("roll", skill("skill[short_hold=1]"), q)
     elif name == "furina" and ".furina.c6-count" in queries:
@@ -196,8 +216,18 @@ def character_blocks(name, weapon, flins_field):
         add("burst-combo", e, cast("burst, " + ", ".join([combo] * 3), f".{name}.burst.ready"),
             role="driver")
         if name == "raidenshogun":
-            add("burst-window", e, q, during(".raidenshogun.status.raidenburst > 0", "attack"),
-                role="driver")
+            stance = ".raidenshogun.status.raidenburst"
+            finish = during(f"{stance} > 0", "attack")
+            add("burst-window", e, q, finish, role="driver")
+            # Give incoming particles a chance to land before giving up this visit.
+            # Recheck after each normal, even if the burst never becomes affordable.
+            receive = cast("attack", ".raidenshogun.onfield && .raidenshogun.burst.cd < 90 "
+                           "&& .raidenshogun.burst.ready == 0")
+            # Leave room for N4 and its dash. Finish with singles on low stamina
+            # or a short remaining infusion instead of starting another full string.
+            dash = during(f"{stance} > 113 && .raidenshogun.dash.ready", "attack:4, dash")
+            before_swap = cast("attack", ".raidenshogun.onfield && .raidenshogun.swap.cd > 15")
+            add("burst-N4D", e, *([receive] * 4), q, dash, finish, before_swap, role="driver")
     elif name == "kamisatoayaka":
         add("infuse", cast("dash"), e, q, cast("attack:2, charge, attack:2, charge"), role="driver")
     elif name == "arlecchino":
@@ -212,13 +242,47 @@ def character_blocks(name, weapon, flins_field):
         add("bike", skill("skill[hold=1]"), q, cast("charge"), role="driver")
     elif name == "navia":
         add("cannon", q, e, cast("attack:4"), e, cast("attack:4"), role="driver")
-    elif name in ("nefer", "mitya"):
-        start = skill("skill[hold=1]") if name == "mitya" else e
-        add("charged", start, q, cast("attack:2, charge, attack:2, charge, attack:2, charge"), role="driver")
+    elif name == "mitya":
+        # Each charge channels the current supply, not one beacon per input.
+        # A hold cast is not a stance toggle even when the tap is ready.
+        hold = cast("skill[hold=1]", ".mitya.skill.cd == 0")
+        add("hold", cast("skill[hold=1]"))
+        for n in (5, 1, 3, 4, 6, 2):
+            add(f"ZQ-{n}Z", hold, cast("charge"), q, cast(f"charge:{n}"), role="driver")
+        # Releasing before the last beacon keeps the field through the
+        # burst. These are hold lengths in frames, not forced hit counts.
+        for duration in (80, 100, 120):
+            short = cast(f"charge[duration={duration}]")
+            add(f"Z{duration}QZ", hold, short, q, cast("charge"), role="driver")
+            add(f"Z{duration}QZ-exit", hold, short, q, cast("charge, dash, attack"), role="driver")
+            add(f"ZQZ{duration}", hold, cast("charge"), q, short, role="driver")
+        add("ZQZ-exit", hold, cast("charge"), q, cast("charge, dash, attack"), role="driver")
+        add("charged", hold, q, cast("attack:2, charge, attack:2, charge, attack:2, charge"), role="driver")
+    elif name == "nefer":
+        add("charged", e, q, cast("attack:2, charge, attack:2, charge, attack:2, charge"), role="driver")
     elif name in ("danica", "varka", "vesna", "lohen", "valeriy", "diluc"):
         add("recast", e, q, *([cast("attack:3"), e] * 3), role="driver")
     elif name == "anastasya":
         add("glory", skill("skill[hold=1]"), q, cast("attack:10"), e, e, e, role="driver")
+        # Normal inputs shorten the seal. Explore how much of the string
+        # to play before, between and after the three releases independently.
+        # Wait for the real held E instead of substituting the tap stance.
+        start = cast("skill[hold=1]")
+        receive = cast("attack", ".anastasya.burst.ready == 0 && .anastasya.burst.cd < 90")
+        # Cap the total string as well as the individual segments to avoid
+        # delaying the final release beyond the burst window.
+        for opening in range(7, 11):
+            for gap in range(5):
+                for tail in range(8):
+                    if not 10 <= opening + 2 * gap + tail <= 18:
+                        continue
+                    release = ["skill"] + ([f"attack:{gap}"] if gap else [])
+                    chain = cast(", ".join(release * 2 + ["skill"]), ".anastasya.skill.ready")
+                    combo = ["if .anastasya.burst.ready {", cast(f"burst, attack:{opening}"),
+                             chain, "} else {", cast("attack:5"), "}"]
+                    if tail:
+                        combo.append(cast(f"attack:{tail}"))
+                    add(f"glory-{opening}-{gap}-{tail}", start, receive, receive, *combo, role="driver")
     elif name == "wanderer" and ".wanderer.skydweller-points" in queries:
         add("infused", e, during(".wanderer.skydweller-points > 12", "attack"), q, role="driver")
         add("charge", e, during(".wanderer.skydweller-points > 12", "charge"), q, role="driver")

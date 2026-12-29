@@ -47,7 +47,7 @@ func (c *char) initConstellations() {
 		last = c.Core.F
 		mult, tag := .66, attacks.AttackTagReactionStarSuperconduct
 		if !c.SuperconductRadiance() && c.DiffusionRadiance() {
-			mult, tag = .99, attacks.AttackTagReactionStarDiffusionCryo
+			mult, tag = .99, attacks.AttackTagDirectStellarSwirl
 		}
 		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Bluebird Coordinated Attack (C4)", AttackTag: tag, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Mult: mult}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(args[0].(info.Target), nil, 4), 0, 0)

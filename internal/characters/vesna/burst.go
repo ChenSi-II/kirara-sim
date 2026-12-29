@@ -12,7 +12,7 @@ import (
 // User image 2 gives Q end at 133, damage at 135 and Q -> EE3 at 131.
 // See PLACEHOLDER_FRAMES.md; unmeasured transitions use the animation end.
 func (c *char) Burst(map[string]int) (action.Info, error) {
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Spiritblade: Burst", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Anemo, Durability: 25, Mult: burst[c.TalentLvlBurst()] * c.spiritbladeBonus()}
+	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Spiritblade: Burst", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Anemo, Durability: 25, Mult: burst[c.TalentLvlBurst()] * c.spiritbladeBonus()}
 	if c.StatusIsActive(radianceKey) {
 		ai.AttackTag = attacks.AttackTagReactionStarDiffusionAnemo
 		ai.ICDTag = attacks.ICDTagNone
@@ -21,7 +21,7 @@ func (c *char) Burst(map[string]int) (action.Info, error) {
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), burstHitmark, burstHitmark)
 	c.addMagic(1)
 	c.addComposure()
-	c.SetCD(action.ActionBurst, 15*60)
+	c.SetCDWithDelay(action.ActionBurst, 15*60, burstCDDelay)
 	c.ConsumeEnergy(60)
 	f := frames.InitAbilSlice(burstLength)
 	canQueue := burstLength

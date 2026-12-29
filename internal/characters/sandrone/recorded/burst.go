@@ -15,15 +15,19 @@ func (c *char) Burst(map[string]int) (action.Info, error) {
 	lvl := c.TalentLvlBurst()
 	c.AddStatus("sandrone-qed", 99, true)
 	for i := 0; i < 3; i++ {
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: fmt.Sprintf("Prismatic Bombardment %d", i+1), AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: burst[0][lvl]}
+		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: fmt.Sprintf("Prismatic Bombardment %d", i+1), AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: burstParam[0][lvl]}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), burstBombardmentHitmarks[i], burstBombardmentHitmarks[i])
 	}
-	beam := info.AttackInfo{ActorIndex: c.Index(), Abil: "Convective Inhibition Ray", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: burst[1][lvl]}
+	// The generated hit list repeats the first three slashes. Use the talent
+	// parameters for the ordinary, Stellar-Conduct and Stellar Swirl finishers.
+	beam := info.AttackInfo{ActorIndex: c.Index(), Abil: "Convective Inhibition Ray", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: burstParam[1][lvl]}
 	if c.SuperconductRadiance() {
-		beam.AttackTag, beam.ICDTag, beam.Mult = attacks.AttackTagReactionStarSuperconduct, attacks.ICDTagNone, burst[2][lvl]
+		beam.Durability = 0
+		beam.AttackTag, beam.ICDTag, beam.Mult = attacks.AttackTagReactionStarSuperconduct, attacks.ICDTagNone, burstParam[2][lvl]
 	}
 	if c.DiffusionRadiance() {
-		beam.AttackTag, beam.ICDTag, beam.Mult = attacks.AttackTagReactionStarDiffusionCryo, attacks.ICDTagNone, burst[3][lvl]
+		beam.Durability = 0
+		beam.AttackTag, beam.ICDTag, beam.Mult = attacks.AttackTagDirectStellarSwirl, attacks.ICDTagNone, burstParam[5][lvl]
 	}
 	if (c.SuperconductRadiance() || c.DiffusionRadiance()) && c.tacticStacks > 0 && c.Core.F < c.tacticExpiry {
 		beam.Mult *= 1 + .10*float64(c.tacticStacks)

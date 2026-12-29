@@ -115,7 +115,7 @@ func TestAuditOdetteSplendorRecipientsAndC6(t *testing.T) {
 			c.Events.Emit(event.OnEnemyHit, e, atk)
 			closeEnh(t, atk.Info.Elevation, .45)
 			enhancedAdvance(c, 180)
-			closeEnh(t, c.Player.ByIndex(2).ReactBonus(ai), 1.2) // Four grants of two layers.
+			closeEnh(t, c.Player.ByIndex(2).ReactBonus(ai), .90) // Six stacks, even when C6 keeps Odette’s own stacks.
 		}
 		ch.DeleteStatus("odette-solo-dance-double")
 		closeEnh(t, c.Player.ByIndex(2).ReactBonus(ai), 0)

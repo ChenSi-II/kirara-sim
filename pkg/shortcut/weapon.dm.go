@@ -9,6 +9,7 @@ import (
 var WeaponNameToKey = map[string]keys.Weapon{
 	"jiegui":                          keys.Jiegui,
 	"长柄13519":                         keys.Jiegui,
+	"金滕之镗":                            keys.Jiegui,
 	"carpio":                          keys.Carpio,
 	"长柄13518":                         keys.Carpio,
 	"silverdawn":                      keys.Silverdawn,

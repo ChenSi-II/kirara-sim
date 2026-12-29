@@ -5,14 +5,15 @@ from .support_moves import extra_block, first_extra, size
 
 ORDERS = list(permutations((1, 2, 3)))
 START = (0, 0, 0, 0, 0, 0)
-ASSUMED_PARTICLES = frozenset(('pingmo','qingping','anastasya','mitya','danica','valeriy'))
+ASSUMED_PARTICLES = frozenset(('pingmo','qingping','anastasya','danica'))
 DRIVERS = {
     'kamisatoayaka': ('冲刺 A E Q · 4 组双普重', '冲刺 E A Q · 3 组普重', 'E 冲刺 A Q · 3 组三普重',
                       '冲刺 A Q E · 双普重', '冲刺重击 EQ · 重击收尾', '冲刺 E Q · 再 E'),
     'anastasya': ('荣耀 · 10 普裁灭', '荣耀 · 8 普裁灭', '荣耀 · 12 普裁灭',
                   '荣耀 · 9 普裁灭追击', '荣耀 · 10 普裁灭追击'),
     'mitya': ('过载 · 双普重', '过载 · 先引爆再普重', '过载 · 三普重',
-              '稳态 · 短轴', '过载 · 四组普重', '过载 · 长按重击'),
+              '稳态 · 短轴', '过载 · 四组普重', '过载 · 长按重击',
+              '前置过载 · 重击 Q 重击', '前置过载 · 重击 Q 连续重击'),
     'danica': ('定锚 · 四普起步', '定锚 · 连续普攻穿插战技', '定锚 · 先 Q 后 E',
                '定锚 · 短轴', '定锚 · 首次荡除后爆发'),
     'ganyu': ('Q · 4 蓄', 'E 接 Q · 5 蓄', '纯蓄力 · 4 蓄', 'Q · 3 蓄', 'Q · 6 蓄',
@@ -132,9 +133,8 @@ def support(n, b, variant, particles, wave):
     elif n == 'ganyu':
         blocks = ([e, q], [q, e, cast(n, 'aim')], [e, q, cast(n, 'aim'), e])
     elif n == 'valeriy':
-        ec = cast(n, f'skill[particles={particles},particle_delay=100], attack, charge',
-                  '.valeriy.skill.ready')
-        blocks = ([ec, q], [q, ec], [e, q, cast(n, 'attack, charge')])
+        ec = skill(n, particles, 'skill, charge')
+        blocks = ([ec, q], [q, ec], [ec])
     elif n == 'anastasya':
         # Mercy seals the character on exit. Only swap back when legal.
         blocks = ([e, q], [e], [e, q, atk])
@@ -187,7 +187,9 @@ def field(team, b, k, particles):
             out += [a('attack:3' if k == 3 else 'attack:5')]
         return [*out, '} else { anastasya attack:5; }']
     if n == 'mitya':
-        hold = f'skill[hold=1,particles={particles},particle_delay=100]'
+        if k in (6, 7):
+            return [a('charge'), q, a('charge' if k == 6 else 'charge:5')]
+        hold = 'skill[hold=1]'
         start = e if k == 3 else cast(n, hold, '.mitya.skill.cd == 0')
         out = [start, q]
         if k == 3:
@@ -441,7 +443,10 @@ def script(team, plan, particles):
     slots = ORDERS[order]
     body = []
     pre = team.goal == 'melt' and driver in (15, 16)
-    if pre:
+    if team.names[0] == 'mitya' and driver in (6, 7):
+        pre = True
+        body.append(cast('mitya', 'skill[hold=1]'))
+    elif pre:
         body.append(skill('ganyu', particles))
         if driver == 16:
             body.append(cast('ganyu', 'burst', '.ganyu.burst.ready'))
@@ -456,5 +461,6 @@ def label(team, plan):
         from .composer import compose
         return compose(team, plan, 4)[2]
     order, driver = plan.rotation[:2]
-    pre = [0] if team.goal == 'melt' and driver in (15, 16) else []
+    pre = [0] if (team.goal == 'melt' and driver in (15, 16) or
+                  team.names[0] == 'mitya' and driver in (6, 7)) else []
     return {'order': [*pre, *ORDERS[order], 0], 'field': drivers(team)[driver], 'wave': bool(plan.rotation[-1])}

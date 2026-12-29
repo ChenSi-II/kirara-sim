@@ -131,15 +131,15 @@ def opening_trials(pool, gold, base, rng):
         hu = paths[0]
         tail = 4 if pool.team.goal == 'plunge-vape' else 0
         for other in paths[1:]:
-            for start in (0, 57, 225):
+            for start in (342, 0, 57, 225):
                 yield attach(other, Sequence(start, 2, 0, tail, 6, 0))
-        # 0=4AZ x3. 57=(2A dash 2AZ) x3. 225=2A dash followed by
-        # (2AZ) x3. Try dash, jump, and no cancel; then a separate tail.
+        # 342 is three 3AZ strings, the shortest full-shadow opener in v3.
+        # Retain 4AZ and the split openers for timing and reaction comparisons.
         for how, end in ((2,0),(1,1),(0,0),(3,1)):
-            for start in (0,57,225,228,285,114,171):
+            for start in (342,0,57,225,228,285,114,171):
                 yield attach(hu,Sequence(start,how,0,tail,6,end))
         for i in range(6):
-            for start in (0,57):
+            for start in (342,0,57):
                 yield change(attach(hu,Sequence(start,2,0,4 if pool.team.goal == 'plunge-vape' else 1,5,0)),0,i)
         if base != hu:
             yield attach(base,Sequence(228,1,0,1,5,0))
@@ -180,7 +180,7 @@ def random_child(pool, parent, rng):
     name = pool.team.names[0]
     if name == 'hutao':
         if parent.members[0].cons and rng.random() < .65:
-            s = s._replace(start=rng.choice((0,57,114,171,225,228)))
+            s = s._replace(start=rng.choice((342,0,57,114,171,225,228)))
         if pool.team.goal == 'plunge-vape':
             s = s._replace(right=rng.choice((4,5,6)),times=rng.randrange(2))
     if name == 'xiao' and rng.random() < .78:

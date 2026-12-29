@@ -1,0 +1,38 @@
+options iteration=1024 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+
+vesna char lvl=90/90 cons=0 talent=10,10,10;
+vesna add weapon="newbough" refine=5 lvl=90/90;
+vesna add set="scarletproof" count=4;
+vesna add stats atk=311.000000 atk%=1.031180 cd=1.349100 cr=0.429650 em=158.508000 er=0.110160 hp=4780.000000;
+
+anastasya char lvl=90/90 cons=0 talent=10,10,10;
+anastasya add weapon="breezebornerefrain" refine=5 lvl=90/90;
+anastasya add set="heartofthefurnace" count=4;
+anastasya add stats atk=311.000000 atk%=1.279130 cd=1.189800 cr=0.509300 em=39.627000 er=0.165240 hp=4780.000000;
+
+odette char lvl=90/90 cons=0 talent=10,10,10;
+odette add weapon="newbough" refine=5 lvl=90/90;
+odette add set="epochaladvent" count=4;
+odette add stats atk=311.000000 atk%=1.328720 cd=1.415200 cr=0.396600 em=39.627000 er=0.110160 hp=4780.000000;
+
+vodyanitsa char lvl=90/90 cons=0 talent=10,10,10;
+vodyanitsa add weapon="prototypeamber" refine=5 lvl=90/90;
+vodyanitsa add set="tenacityofthemillelith" count=4;
+vodyanitsa add stats atk=311.000000 cd=0.925400 cr=0.330500 em=39.627000 er=0.110160 hp=4780.000000 hp%=1.794720;
+
+active vodyanitsa;
+
+while 1 {
+  vodyanitsa skill;
+  if .odette.burst.ready { odette burst, skill; } else { odette skill, skill; }
+  anastasya skill;
+  if .anastasya.energy >= 36 { anastasya burst; }
+  vesna skill, attack, charge, skill, attack, charge, skill;
+  if .vesna.burst.ready {
+    vesna burst, skill, attack, charge, skill, attack, charge, skill;
+  } else {
+    vesna attack, charge, skill, attack, charge, skill, attack, charge, attack, charge, skill;
+  }
+}

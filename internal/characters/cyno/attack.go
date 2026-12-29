@@ -55,7 +55,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 			Element:            attributes.Physical,
 			Durability:         25,
 			HitlagFactor:       0.01,
-			HitlagHaltFrames:   attackHitlagHaltFrame[c.NormalCounter][i],
+			HitlagHaltFrames:   attackHitlagHaltFrame[c.NormalCounter][i] * 60,
 			CanBeDefenseHalted: attackDefHalt[c.NormalCounter][i],
 		}
 		if c.NormalCounter == 2 {
@@ -140,7 +140,7 @@ func (c *char) attackB() (action.Info, error) {
 			Element:            attributes.Electro,
 			Durability:         25,
 			HitlagFactor:       0.01,
-			HitlagHaltFrames:   attackBHitlagHaltFrame[c.normalBCounter][i],
+			HitlagHaltFrames:   attackBHitlagHaltFrame[c.normalBCounter][i] * 60,
 			CanBeDefenseHalted: attackBDefHalt[c.normalBCounter][i],
 			Mult:               mult[c.TalentLvlBurst()],
 			FlatDmg:            c.a4NormalAttack(),

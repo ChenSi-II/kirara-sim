@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0c4844">
+<title>启玄 DPS 对比 · V1 → V3 | Kirara Sim</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,@MARK@">
+<style>@STYLE@</style>
+</head>
+<body>
+<header><div class="bar wrap">
+  <div class="brand"><img alt="" width="35" height="35" src="data:image/svg+xml;base64,@MARK@">Kirara Sim</div>
+  <nav aria-label="查看数据">
+    <button data-tab="main">队伍对比</button>
+    <button data-tab="hu">胡桃手法</button>
+    <button data-tab="kit">技能数值</button>
+    <button data-tab="extra">专项测试</button>
+  </nav>
+  <button class="quiet" data-help><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>数据说明</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="version">V1 · 7.3.50　⟶　V3 · 7.3.52</div>
+    <h1>启玄 DPS 对比</h1>
+    <div id="deck">单目标 120 秒　·　同配装复测</div>
+  </section>
+  <div id="summary"></div>
+  <div id="workbench">
+    <section class="panel" id="filters" aria-label="选择对比范围"></section>
+    <div class="columns">
+      <section class="panel" id="ranking" aria-label="对比列表"></section>
+      <section class="panel" id="detail" tabindex="-1" aria-label="本档详情"></section>
+    </div>
+  </div>
+  <section id="kit" hidden></section>
+  <footer><span>Kirara Sim　/　2026.12.28 复测</span><span>本地快照 · 数据与脚本均可离线使用</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialoghead"><h2 id="dialog-title"></h2><button data-close aria-label="关闭">×</button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用浏览器的 JavaScript 查看本地数据。</noscript>
+<script type="application/json" id="dataset">@DATA@</script>
+<script>@CLIENT@</script>
+</body>
+</html>

@@ -11,11 +11,11 @@ import IssuesTable from "@site/src/components/Issues/IssuesTable";
 import NamesList from "@site/src/components/Names/NamesList";
 import ParamsTable from "@site/src/components/Params/ParamsTable";
 
-Qingping (青枰) is a Cryo catalyst user in the 7.3.50 preview. During her Skill, hits on enemies inside the board place white stones. The active character and off-field characters use separate cooldowns of 1.5s and 1s. Every four stones trigger an area attack. Each enemy can take the black stone bonus once per board.
+Qingping (青枰) is a Cryo catalyst user in the 7.3.52 preview. During her Skill, hits on enemies inside the board place white stones. The active character and off-field characters use separate cooldowns of 1.5s and 1s. Every four stones trigger an area attack. Each enemy can take the black stone bonus once per board.
 
-At Burst level 10, `qingping skill, burst;` places four additional stones if she is near the board. With her fourth ascension passive and Skill level 10, the first enhanced capture deals 444% ATK plus 403.2% ATK against each enemy with a black stone.
+At Burst level 10, `qingping skill, burst;` places four additional stones if she is near the board. With her fourth ascension passive and Skill level 10, the first capture after her Burst deals 216% ATK plus 600% ATK. Each enemy with a black stone takes an additional 403.2% ATK. Capture counts as Skill damage.
 
-Her first ascension passive randomly grants DMG Bonus, CRIT Rate or Energy Recharge. The Minor Rite raises each cap from four stacks to six. The Major Rite shares 75% of these effects with other Qixuan characters.
+Her first ascension passive randomly grants 5% DMG Bonus, CRIT Rate or Energy Recharge per stack. The Minor Rite raises each cap from four stacks to six. The Major Rite shares 60% of these effects with other Qixuan characters.
 
 ## Known issues
 

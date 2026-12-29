@@ -8,9 +8,9 @@ import IssuesTable from "@site/src/components/Issues/IssuesTable";
 import NamesList from "@site/src/components/Names/NamesList";
 import ParamsTable from "@site/src/components/Params/ParamsTable";
 
-Jiegui is the temporary name of preview polearm 13519. At level 90 it grants 476 Base ATK and 110.3% CRIT DMG.
+The 7.3.52 polearm 金滕之镗 (13519) accepts the names `金滕之镗`, `jiegui` and `长柄13519`. At level 90 it grants 476 Base ATK and 110.3% CRIT DMG.
 
-At R1, Max HP increases by 16%. Creating a shield grants the wielder and the active character 0.7% DMG Bonus per 1,000 Max HP of the wielder for 20s, up to 28%. A wielder from Liyue increases that bonus by 50%, bringing the cap to 42%. At R5 the Max HP increase is 32% and the DMG Bonus caps are 56% and 84%.
+At R1, Max HP increases by 16%. Creating a shield grants the wielder and the active character 0.7% DMG Bonus per 1,000 Max HP of the wielder for 20s, up to 28%. A wielder from Liyue increases that bonus by 50%, bringing the cap to 42%. At R5 the Max HP increase is 32% and the DMG Bonus caps are 60% and 90% respectively. Both caps are reached at 40,000 Max HP. A wielder from Liyue also recovers 14/15/16/17/18 Energy at R1–R5, once every 18s.
 
 Use `zhongli skill[hold=1];` to create a shield and trigger the effect. The active character bonus follows swaps.
 

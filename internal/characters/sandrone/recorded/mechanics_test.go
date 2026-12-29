@@ -70,7 +70,7 @@ func TestTacticsExpireAndCannotBuffLaterBurst(t *testing.T) {
 			t.Fatal(err)
 		}
 		advanceTo(t, c, c.F+181)
-		want := burst[2][ch.TalentLvlBurst()]
+		want := burstParam[2][ch.TalentLvlBurst()]
 		if !expired {
 			want *= 1.2
 		}

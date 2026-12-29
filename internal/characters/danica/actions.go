@@ -14,15 +14,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/player"
 )
 
-// Timing and geometry are provisional. All talent coefficients are from 7.2.54.
-const (
-	normalHit    = 18
-	normalLength = 42
-	skillHit     = 24
-	skillLength  = 60
-	burstLength  = 90
-)
-
 func animation(n int, state action.AnimationState) action.Info {
 	return action.Info{Frames: frames.NewAbilFunc(frames.InitAbilSlice(n)), AnimationLength: n, CanQueueAfter: n, State: state}
 }
@@ -36,15 +27,15 @@ func (c *char) hit(ai info.AttackInfo, delay int, cb ...info.AttackCBFunc) {
 func (c *char) anchorHit(name string, mult float64, delay int, cb ...info.AttackCBFunc) {
 	c.hit(info.AttackInfo{
 		Abil: name, Mult: mult, AttackTag: attacks.AttackTagElementalArt,
-		Element: attributes.Electro, Durability: 25, ICDTag: attacks.ICDTagElementalArt,
+		Element: attributes.Electro, Durability: 25, ICDTag: attacks.ICDTagNone,
 	}, delay, cb...)
 }
 
-func (c *char) stellarHit(name string, mult float64, delay int) {
+func (c *char) stellarHit(name string, mult float64, delay int, cb ...info.AttackCBFunc) {
 	c.hit(info.AttackInfo{
 		Abil: name, Mult: mult, AttackTag: attacks.AttackTagDirectStellarConduct,
 		Element: attributes.Electro, Durability: 0, ICDTag: attacks.ICDTagNone,
-	}, delay)
+	}, delay, cb...)
 }
 
 func (c *char) Attack(map[string]int) (action.Info, error) {
@@ -89,42 +80,58 @@ func (c *char) Attack(map[string]int) (action.Info, error) {
 func (c *char) Skill(params map[string]int) (action.Info, error) {
 	switch {
 	case c.openingGuard:
-		c.specialGuard()
+		return c.specialGuard(params), nil
 	case c.canSweep():
 		c.specialSweep(1)
+		return animation(sweepLength, action.SkillState), nil
 	default:
 		if !c.anchored() {
 			c.resetAnchor()
 		}
 		p := skill[c.TalentLvlSkill()]
-		c.anchorHit("Cleansing Anchor", p[0], skillHit, c.SkillParticleCB(params))
-		c.SetCD(action.ActionSkill, int(p[12]*60))
+		c.anchorHit("Cleansing Anchor", p[0], skillHit, c.SkillParticleCBWithICD(params, 5, 16*60))
+		c.SetCDWithDelay(action.ActionSkill, int(p[12]*60), skillCDDelay)
 	}
 	return animation(skillLength, action.SkillState), nil
 }
 func (c *char) Burst(map[string]int) (action.Info, error) {
 	p := burst[c.TalentLvlBurst()]
-	c.burstUntil = c.Core.F + int(p[8]*60)
+	// Snapshot once, excluding a previous copy of the guard buff.
+	c.burstUntil = 0
+	c.guardBuff = min(p[6], c.TotalAtk()*p[5])
+	if c.Base.Cons >= 1 {
+		c.guardBuff *= 2
+	}
+	c.burstUntil = c.Core.F + burstDuration
 	c.burstResolveGranted = false
 	c.grantBurstResolve()
-	// Lunaris 7.2.54 specifies the gauge by hit number. A missed hit must
-	// not shift the sequence or put the next nonzero hit on standard ICD.
+	// BV1q9C4zAEY4 01:55 labels the Radiance opener and finisher as
+	// Stellar. Only hits 2-4 advance the per-target two-hit counter.
+	// Keep the Lunaris 7.2.54 hit-by-hit gauges outside Radiance.
+	radiant := c.radiance()
 	gauges := [...]info.Durability{25, 0, 25, 0, 25}
 	for i, m := range [...]float64{p[0], p[2], p[2], p[2], p[3]} {
-		delay := 30 + i*10
-		c.hit(info.AttackInfo{
-			Abil: "Purifying Ceremonial Guard", Mult: m, AttackTag: attacks.AttackTagElementalBurst,
-			Element: attributes.Electro, Durability: gauges[i], ICDTag: attacks.ICDTagNone,
-		}, delay)
-		if c.radiance() && (i == 0 || i == 4) {
+		delay := burstHits[i]
+		if radiant && (i == 0 || i == 4) {
 			mult := p[1]
 			if i == 4 {
 				mult = p[4]
 			}
 			c.stellarHit("Purifying Ceremonial Guard (Stellar)", mult, delay)
+			continue
 		}
+		ai := info.AttackInfo{
+			Abil: "Purifying Ceremonial Guard", Mult: m, AttackTag: attacks.AttackTagElementalBurst,
+			Element: attributes.Electro, Durability: gauges[i], ICDTag: attacks.ICDTagNone,
+		}
+		if radiant {
+			ai.Durability = 25
+			ai.ICDTag = attacks.ICDTagElementalBurst
+			ai.ICDGroup = attacks.ICDGroupDanicaBurst
+		}
+		c.hit(ai, delay)
 	}
-	c.SetCD(action.ActionBurst, int(p[9]*60))
+	c.SetCD(action.ActionBurst, burstCooldown)
 	c.ConsumeEnergy(0)
 	return animation(burstLength, action.BurstState), nil
 }
@@ -142,7 +149,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 			c.songs[i] = 10
 		}
 		c.specialSweep(1.5)
-		return animation(skillLength, action.SkillState), nil
+		return animation(sweepLength, action.SkillState), nil
 	}
 	if c.anchored() {
 		return action.Info{}, errors.New("Danica cannot charge while the anchor is active")

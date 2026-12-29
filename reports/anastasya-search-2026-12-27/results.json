@@ -1,0 +1,903 @@
+{
+  "first_seed": 276515800,
+  "seconds_n": {
+    "short": [
+      90,
+      1024
+    ],
+    "standard": [
+      120,
+      1024
+    ],
+    "no_drops": [
+      120,
+      512
+    ],
+    "long": [
+      180,
+      512
+    ]
+  },
+  "results": {
+    "old_default": {
+      "short": {
+        "mean": 188848.74,
+        "half95": 552.36,
+        "dps": {
+          "anastasya": 127987.5455,
+          "odette": 45829.8279,
+          "alyosha": 8930.7118,
+          "diona": 6100.6547
+        },
+        "bursts": {
+          "anastasya": 4.96,
+          "odette": 4.9736,
+          "alyosha": 4.9785,
+          "diona": 3.0088
+        },
+        "skills": {
+          "anastasya": 16.8896,
+          "odette": 5.0352,
+          "alyosha": 4.9785,
+          "diona": 4.9785
+        },
+        "annihilation_dps": [
+          6397.52,
+          8882.92,
+          12065.28
+        ]
+      },
+      "standard": {
+        "mean": 186492.24,
+        "half95": 176.05,
+        "dps": {
+          "anastasya": 123545.1079,
+          "odette": 47696.6878,
+          "alyosha": 9211.2988,
+          "diona": 6039.1443
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 7.0,
+          "alyosha": 7.0,
+          "diona": 4.0
+        },
+        "skills": {
+          "anastasya": 24.0,
+          "odette": 7.0,
+          "alyosha": 7.0,
+          "diona": 7.0
+        },
+        "annihilation_dps": [
+          7213.29,
+          10027.23,
+          13750.01
+        ]
+      },
+      "no_drops": {
+        "mean": 184635.3,
+        "half95": 899.25,
+        "dps": {
+          "anastasya": 122256.0232,
+          "odette": 47214.3373,
+          "alyosha": 9150.1293,
+          "diona": 6014.8135
+        },
+        "bursts": {
+          "anastasya": 5.9746,
+          "odette": 6.9277,
+          "alyosha": 6.9473,
+          "diona": 4.0195
+        },
+        "skills": {
+          "anastasya": 23.7148,
+          "odette": 7.0566,
+          "alyosha": 6.9473,
+          "diona": 6.9473
+        },
+        "annihilation_dps": [
+          7085.68,
+          9848.31,
+          13531.31
+        ]
+      },
+      "long": {
+        "mean": 187031.27,
+        "half95": 951.93,
+        "dps": {
+          "anastasya": 127052.3626,
+          "odette": 44943.4022,
+          "alyosha": 9058.5483,
+          "diona": 5976.9521
+        },
+        "bursts": {
+          "anastasya": 9.8789,
+          "odette": 9.8984,
+          "alyosha": 9.9082,
+          "diona": 5.0781
+        },
+        "skills": {
+          "anastasya": 36.4316,
+          "odette": 10.1035,
+          "alyosha": 9.9082,
+          "diona": 9.9082
+        },
+        "annihilation_dps": [
+          7060.33,
+          9875.26,
+          13682.93
+        ]
+      }
+    },
+    "old_team": {
+      "short": {
+        "mean": 163981.2,
+        "half95": 459.94,
+        "dps": {
+          "anastasya": 112127.9829,
+          "odette": 35258.2089,
+          "alyosha": 11072.4016,
+          "diona": 5522.6072
+        },
+        "bursts": {
+          "anastasya": 4.9697,
+          "odette": 4.9697,
+          "alyosha": 4.9697,
+          "diona": 3.0
+        },
+        "skills": {
+          "anastasya": 16.8789,
+          "odette": 5.0303,
+          "alyosha": 4.9697,
+          "diona": 4.9697
+        },
+        "annihilation_dps": [
+          5782.28,
+          7860.06,
+          10514.99
+        ]
+      },
+      "standard": {
+        "mean": 160935.11,
+        "half95": 173.51,
+        "dps": {
+          "anastasya": 107970.6162,
+          "odette": 36127.0801,
+          "alyosha": 11374.8848,
+          "diona": 5462.5317
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 7.0,
+          "alyosha": 7.0,
+          "diona": 4.0
+        },
+        "skills": {
+          "anastasya": 24.0,
+          "odette": 7.0,
+          "alyosha": 7.0,
+          "diona": 7.0
+        },
+        "annihilation_dps": [
+          6503.73,
+          8854.76,
+          12106.62
+        ]
+      },
+      "no_drops": {
+        "mean": 159574.73,
+        "half95": 725.67,
+        "dps": {
+          "anastasya": 107047.829,
+          "odette": 35746.1216,
+          "alyosha": 11335.5699,
+          "diona": 5445.2073
+        },
+        "bursts": {
+          "anastasya": 5.9746,
+          "odette": 6.9492,
+          "alyosha": 6.9492,
+          "diona": 4.0254
+        },
+        "skills": {
+          "anastasya": 23.7969,
+          "odette": 7.0254,
+          "alyosha": 6.9746,
+          "diona": 6.9746
+        },
+        "annihilation_dps": [
+          6417.82,
+          8739.25,
+          11946.19
+        ]
+      },
+      "long": {
+        "mean": 161576.1,
+        "half95": 843.97,
+        "dps": {
+          "anastasya": 111364.9959,
+          "odette": 33571.9535,
+          "alyosha": 11248.7302,
+          "diona": 5390.424
+        },
+        "bursts": {
+          "anastasya": 9.9238,
+          "odette": 9.9238,
+          "alyosha": 9.9238,
+          "diona": 5.0508
+        },
+        "skills": {
+          "anastasya": 36.6191,
+          "odette": 10.0762,
+          "alyosha": 9.9492,
+          "diona": 9.9492
+        },
+        "annihilation_dps": [
+          6397.69,
+          8768.78,
+          12121.17
+        ]
+      }
+    },
+    "old_repeat": {
+      "short": {
+        "mean": 172402.6,
+        "half95": 818.11,
+        "dps": {
+          "anastasya": 135287.3614,
+          "odette": 24089.9779,
+          "alyosha": 7107.6674,
+          "diona": 5917.5948
+        },
+        "bursts": {
+          "anastasya": 4.917,
+          "odette": 4.9219,
+          "alyosha": 4.9268,
+          "diona": 3.0029
+        },
+        "skills": {
+          "anastasya": 16.7207,
+          "odette": 5.0908,
+          "alyosha": 4.9834,
+          "diona": 4.9834
+        },
+        "annihilation_dps": [
+          6804.57,
+          9433.58,
+          12663.57
+        ]
+      },
+      "standard": {
+        "mean": 170785.23,
+        "half95": 284.69,
+        "dps": {
+          "anastasya": 132424.2805,
+          "odette": 25228.9755,
+          "alyosha": 7281.985,
+          "diona": 5849.9928
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 7.0,
+          "alyosha": 7.0,
+          "diona": 4.0
+        },
+        "skills": {
+          "anastasya": 24.0,
+          "odette": 7.0,
+          "alyosha": 7.0,
+          "diona": 7.0
+        },
+        "annihilation_dps": [
+          7814.44,
+          10799.5,
+          14721.58
+        ]
+      },
+      "no_drops": {
+        "mean": 167997.72,
+        "half95": 1008.57,
+        "dps": {
+          "anastasya": 130131.5769,
+          "odette": 24883.2956,
+          "alyosha": 7202.194,
+          "diona": 5780.6527
+        },
+        "bursts": {
+          "anastasya": 5.9238,
+          "odette": 6.8262,
+          "alyosha": 6.8438,
+          "diona": 4.0
+        },
+        "skills": {
+          "anastasya": 23.4941,
+          "odette": 7.0898,
+          "alyosha": 6.9023,
+          "diona": 6.9023
+        },
+        "annihilation_dps": [
+          7535.4,
+          10415.29,
+          14220.22
+        ]
+      },
+      "long": {
+        "mean": 171147.45,
+        "half95": 1239.54,
+        "dps": {
+          "anastasya": 134387.3789,
+          "odette": 23944.4258,
+          "alyosha": 7126.5773,
+          "diona": 5689.0686
+        },
+        "bursts": {
+          "anastasya": 9.7305,
+          "odette": 9.7422,
+          "alyosha": 9.7617,
+          "diona": 5.0781
+        },
+        "skills": {
+          "anastasya": 35.8535,
+          "odette": 10.2012,
+          "alyosha": 9.8164,
+          "diona": 9.8164
+        },
+        "annihilation_dps": [
+          7440.03,
+          10425.53,
+          14355.62
+        ]
+      }
+    },
+    "hand32": {
+      "short": {
+        "mean": 344412.37,
+        "half95": 627.57,
+        "dps": {
+          "anastasya": 216302.8795,
+          "odette": 113631.0932,
+          "alyosha": 8805.7574,
+          "diona": 5672.6411
+        },
+        "bursts": {
+          "anastasya": 4.9482,
+          "odette": 0.0,
+          "alyosha": 4.9922,
+          "diona": 4.9932
+        },
+        "skills": {
+          "anastasya": 16.9268,
+          "odette": 9.9707,
+          "alyosha": 5.0,
+          "diona": 5.0
+        },
+        "annihilation_dps": [
+          11082.59,
+          16086.78,
+          17968.35
+        ]
+      },
+      "standard": {
+        "mean": 354749.39,
+        "half95": 186.71,
+        "dps": {
+          "anastasya": 234866.0077,
+          "odette": 105296.6085,
+          "alyosha": 8766.3159,
+          "diona": 5820.4559
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "skills": {
+          "anastasya": 23.0,
+          "odette": 12.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "annihilation_dps": [
+          12538.22,
+          18463.46,
+          16927.61
+        ]
+      },
+      "no_drops": {
+        "mean": 352798.64,
+        "half95": 822.26,
+        "dps": {
+          "anastasya": 233055.4071,
+          "odette": 105189.8187,
+          "alyosha": 8750.0669,
+          "diona": 5803.3474
+        },
+        "bursts": {
+          "anastasya": 5.9824,
+          "odette": 0.0,
+          "alyosha": 5.9883,
+          "diona": 5.9961
+        },
+        "skills": {
+          "anastasya": 22.8555,
+          "odette": 12.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "annihilation_dps": [
+          12369.6,
+          18100.21,
+          16850.88
+        ]
+      },
+      "long": {
+        "mean": 351367.61,
+        "half95": 818.37,
+        "dps": {
+          "anastasya": 230922.9763,
+          "odette": 105731.5893,
+          "alyosha": 8875.7685,
+          "diona": 5837.2808
+        },
+        "bursts": {
+          "anastasya": 8.9453,
+          "odette": 0.0,
+          "alyosha": 8.9727,
+          "diona": 8.9844
+        },
+        "skills": {
+          "anastasya": 33.7695,
+          "odette": 18.0,
+          "alyosha": 9.0,
+          "diona": 9.0
+        },
+        "annihilation_dps": [
+          12243.15,
+          16279.66,
+          18039.39
+        ]
+      }
+    },
+    "default": {
+      "short": {
+        "mean": 299465.59,
+        "half95": 670.37,
+        "dps": {
+          "anastasya": 247852.5778,
+          "odette": 40056.8371,
+          "alyosha": 7647.4003,
+          "diona": 3908.774
+        },
+        "bursts": {
+          "anastasya": 3.999,
+          "odette": 0.0,
+          "alyosha": 4.9697,
+          "diona": 4.9697
+        },
+        "skills": {
+          "anastasya": 15.9512,
+          "odette": 9.9512,
+          "alyosha": 4.9756,
+          "diona": 4.9756
+        },
+        "annihilation_dps": [
+          12024.93,
+          18747.33,
+          24277.01
+        ]
+      },
+      "standard": {
+        "mean": 307902.76,
+        "half95": 242.81,
+        "dps": {
+          "anastasya": 257242.3192,
+          "odette": 38931.4629,
+          "alyosha": 7662.9595,
+          "diona": 4066.02
+        },
+        "bursts": {
+          "anastasya": 5.999,
+          "odette": 0.0,
+          "alyosha": 5.999,
+          "diona": 5.999
+        },
+        "skills": {
+          "anastasya": 21.999,
+          "odette": 11.998,
+          "alyosha": 5.999,
+          "diona": 5.999
+        },
+        "annihilation_dps": [
+          11659.08,
+          17750.71,
+          22703.67
+        ]
+      },
+      "no_drops": {
+        "mean": 305821.2,
+        "half95": 984.26,
+        "dps": {
+          "anastasya": 255551.525,
+          "odette": 38617.0964,
+          "alyosha": 7620.403,
+          "diona": 4032.1716
+        },
+        "bursts": {
+          "anastasya": 5.959,
+          "odette": 0.0,
+          "alyosha": 5.9551,
+          "diona": 5.9551
+        },
+        "skills": {
+          "anastasya": 21.9551,
+          "odette": 11.9258,
+          "alyosha": 5.9629,
+          "diona": 5.9629
+        },
+        "annihilation_dps": [
+          11641.06,
+          17674.82,
+          22636.72
+        ]
+      },
+      "long": {
+        "mean": 308731.58,
+        "half95": 740.52,
+        "dps": {
+          "anastasya": 257435.4836,
+          "odette": 39558.0766,
+          "alyosha": 7702.0752,
+          "diona": 4035.9451
+        },
+        "bursts": {
+          "anastasya": 8.9395,
+          "odette": 0.0,
+          "alyosha": 8.9355,
+          "diona": 8.9355
+        },
+        "skills": {
+          "anastasya": 32.9414,
+          "odette": 17.8906,
+          "alyosha": 8.9434,
+          "diona": 8.9434
+        },
+        "annihilation_dps": [
+          12061.85,
+          18819.11,
+          24044.94
+        ]
+      }
+    },
+    "example": {
+      "short": {
+        "mean": 294517.09,
+        "half95": 1710.17,
+        "dps": {
+          "anastasya": 259050.7524,
+          "odette": 24015.8531,
+          "alyosha": 7045.0344,
+          "diona": 4405.4514
+        },
+        "bursts": {
+          "anastasya": 4.0,
+          "odette": 0.0,
+          "alyosha": 4.6562,
+          "diona": 4.9053
+        },
+        "skills": {
+          "anastasya": 15.8359,
+          "odette": 9.8301,
+          "alyosha": 4.915,
+          "diona": 4.915
+        },
+        "annihilation_dps": [
+          13078.61,
+          19158.84,
+          16456.23
+        ]
+      },
+      "standard": {
+        "mean": 314553.56,
+        "half95": 434.79,
+        "dps": {
+          "anastasya": 278897.8252,
+          "odette": 23697.2934,
+          "alyosha": 7372.4984,
+          "diona": 4585.9405
+        },
+        "bursts": {
+          "anastasya": 5.9941,
+          "odette": 0.0,
+          "alyosha": 5.9951,
+          "diona": 6.0
+        },
+        "skills": {
+          "anastasya": 21.0049,
+          "odette": 12.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "annihilation_dps": [
+          12754.51,
+          18892.15,
+          16391.51
+        ]
+      },
+      "no_drops": {
+        "mean": 299165.13,
+        "half95": 2053.92,
+        "dps": {
+          "anastasya": 265281.4643,
+          "odette": 22523.8306,
+          "alyosha": 6924.249,
+          "diona": 4435.5836
+        },
+        "bursts": {
+          "anastasya": 5.834,
+          "odette": 0.0,
+          "alyosha": 5.6367,
+          "diona": 5.918
+        },
+        "skills": {
+          "anastasya": 21.2109,
+          "odette": 11.8438,
+          "alyosha": 5.9219,
+          "diona": 5.9219
+        },
+        "annihilation_dps": [
+          12448.21,
+          18256.21,
+          15514.63
+        ]
+      },
+      "long": {
+        "mean": 296179.36,
+        "half95": 2098.56,
+        "dps": {
+          "anastasya": 262572.0418,
+          "odette": 22338.9612,
+          "alyosha": 6863.0424,
+          "diona": 4405.3119
+        },
+        "bursts": {
+          "anastasya": 8.7363,
+          "odette": 0.0,
+          "alyosha": 8.2148,
+          "diona": 8.7617
+        },
+        "skills": {
+          "anastasya": 32.5352,
+          "odette": 17.5312,
+          "alyosha": 8.7793,
+          "diona": 8.7656
+        },
+        "annihilation_dps": [
+          13072.11,
+          18738.28,
+          16140.11
+        ]
+      }
+    },
+    "alternate": {
+      "short": {
+        "mean": 287601.46,
+        "half95": 687.9,
+        "dps": {
+          "anastasya": 234476.0843,
+          "odette": 41737.4187,
+          "alyosha": 7192.4688,
+          "diona": 4195.4868
+        },
+        "bursts": {
+          "anastasya": 4.0,
+          "odette": 0.0,
+          "alyosha": 4.9736,
+          "diona": 4.9678
+        },
+        "skills": {
+          "anastasya": 16.9209,
+          "odette": 9.9473,
+          "alyosha": 4.9736,
+          "diona": 4.9736
+        },
+        "annihilation_dps": [
+          11684.55,
+          17813.27,
+          23990.47
+        ]
+      },
+      "standard": {
+        "mean": 301395.29,
+        "half95": 395.21,
+        "dps": {
+          "anastasya": 250943.7389,
+          "odette": 39125.5904,
+          "alyosha": 7132.4168,
+          "diona": 4193.5481
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "skills": {
+          "anastasya": 23.0,
+          "odette": 12.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "annihilation_dps": [
+          13030.12,
+          20268.26,
+          22844.73
+        ]
+      },
+      "no_drops": {
+        "mean": 299765.21,
+        "half95": 947.53,
+        "dps": {
+          "anastasya": 249467.6626,
+          "odette": 39006.8269,
+          "alyosha": 7120.6049,
+          "diona": 4170.1113
+        },
+        "bursts": {
+          "anastasya": 5.9609,
+          "odette": 0.0,
+          "alyosha": 5.9688,
+          "diona": 5.9629
+        },
+        "skills": {
+          "anastasya": 22.916,
+          "odette": 11.9375,
+          "alyosha": 5.9688,
+          "diona": 5.9688
+        },
+        "annihilation_dps": [
+          12913.1,
+          20057.57,
+          22770.39
+        ]
+      },
+      "long": {
+        "mean": 298244.61,
+        "half95": 730.43,
+        "dps": {
+          "anastasya": 246929.6675,
+          "odette": 39920.3486,
+          "alyosha": 7197.5661,
+          "diona": 4197.0249
+        },
+        "bursts": {
+          "anastasya": 8.9395,
+          "odette": 0.0,
+          "alyosha": 8.9473,
+          "diona": 8.9414
+        },
+        "skills": {
+          "anastasya": 33.0,
+          "odette": 17.8945,
+          "alyosha": 8.9473,
+          "diona": 8.9473
+        },
+        "annihilation_dps": [
+          11545.17,
+          17858.93,
+          24133.07
+        ]
+      }
+    },
+    "roster": {
+      "short": {
+        "mean": 314581.67,
+        "half95": 1455.92,
+        "dps": {
+          "anastasya": 200539.8602,
+          "alyosha": 7692.3974,
+          "diona": 4811.4247,
+          "odette": 101537.9904
+        },
+        "bursts": {
+          "anastasya": 3.9922,
+          "alyosha": 4.8184,
+          "diona": 4.8125,
+          "odette": 0.0
+        },
+        "skills": {
+          "anastasya": 16.4639,
+          "alyosha": 4.8184,
+          "diona": 4.8184,
+          "odette": 9.6367
+        },
+        "annihilation_dps": [
+          9917.85,
+          14295.35,
+          17616.59
+        ]
+      },
+      "standard": {
+        "mean": 328681.59,
+        "half95": 424.7,
+        "dps": {
+          "anastasya": 217412.1878,
+          "alyosha": 7913.5919,
+          "diona": 5097.0855,
+          "odette": 98258.7244
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "alyosha": 6.0,
+          "diona": 6.0,
+          "odette": 0.0
+        },
+        "skills": {
+          "anastasya": 23.0,
+          "alyosha": 6.0,
+          "diona": 6.0,
+          "odette": 12.0
+        },
+        "annihilation_dps": [
+          11925.15,
+          14422.39,
+          17977.08
+        ]
+      },
+      "no_drops": {
+        "mean": 314626.74,
+        "half95": 1934.87,
+        "dps": {
+          "anastasya": 208122.1545,
+          "alyosha": 7527.3573,
+          "diona": 4799.9891,
+          "odette": 94177.2411
+        },
+        "bursts": {
+          "anastasya": 5.7441,
+          "alyosha": 5.6543,
+          "diona": 5.6348,
+          "odette": 0.0
+        },
+        "skills": {
+          "anastasya": 22.4688,
+          "alyosha": 5.7988,
+          "diona": 5.7988,
+          "odette": 11.5977
+        },
+        "annihilation_dps": [
+          11019.02,
+          14158.78,
+          17186.36
+        ]
+      },
+      "long": {
+        "mean": 312398.89,
+        "half95": 1661.94,
+        "dps": {
+          "anastasya": 205263.7836,
+          "alyosha": 7566.9661,
+          "diona": 4816.8339,
+          "odette": 94751.3082
+        },
+        "bursts": {
+          "anastasya": 8.5879,
+          "alyosha": 8.5117,
+          "diona": 8.4707,
+          "odette": 0.0
+        },
+        "skills": {
+          "anastasya": 32.8516,
+          "alyosha": 8.6777,
+          "diona": 8.6465,
+          "odette": 17.293
+        },
+        "annihilation_dps": [
+          10105.21,
+          14590.26,
+          17427.03
+        ]
+      }
+    }
+  }
+}

@@ -156,6 +156,9 @@ func (e *Eval) evalWhileStmt(w *ast.WhileStmt, env *Env) (Obj, error) {
 		if err != nil {
 			return nil, err
 		}
+		if e.OnWhileEnd != nil {
+			e.OnWhileEnd(w)
+		}
 
 		// if result is a break stmt, stop loo
 		if t, ok := res.(*ctrl); ok && t.typ == ast.CtrlBreak {

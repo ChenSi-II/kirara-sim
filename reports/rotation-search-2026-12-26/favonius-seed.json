@@ -1,0 +1,80 @@
+[
+  {
+    "gold": 1,
+    "members": [
+      {
+        "name": "raidenshogun",
+        "cons": 0,
+        "weapon": "favoniuslance",
+        "refine": 5,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "atk%",
+          "electro%",
+          "cr"
+        ],
+        "rolls": {
+          "cr": 8,
+          "cd": 16,
+          "atk%": 8
+        }
+      },
+      {
+        "name": "xingqiu",
+        "cons": 6,
+        "weapon": "favoniussword",
+        "refine": 5,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "atk%",
+          "hydro%",
+          "cr"
+        ],
+        "rolls": {
+          "cr": 8,
+          "cd": 16,
+          "atk%": 8
+        }
+      },
+      {
+        "name": "bennett",
+        "cons": 6,
+        "weapon": "favoniussword",
+        "refine": 5,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "atk%",
+          "pyro%",
+          "cr"
+        ],
+        "rolls": {
+          "cr": 8,
+          "cd": 16,
+          "atk%": 8
+        }
+      },
+      {
+        "name": "xiangling",
+        "cons": 6,
+        "weapon": "favoniuslance",
+        "refine": 5,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "atk%",
+          "pyro%",
+          "cr"
+        ],
+        "rolls": {
+          "cr": 8,
+          "cd": 16,
+          "atk%": 8
+        }
+      }
+    ],
+    "rotation": "bennett-xingqiu-xiangling-raidenshogun/burst-window/QA-EA/QA-EA/QA-EA",
+    "means": [
+      54075.423117459686,
+      54483.15700114019
+    ]
+  }
+]

@@ -255,6 +255,10 @@ func (c *CharWrapper) ExtendStatus(key string, ext int) bool { return c.extendMo
 // Amount.
 
 func (c *CharWrapper) ApplyAttackMods(a *info.AttackEvent, t info.Target) []any {
+	// An impact must never append to the backing array shared by later hits.
+	if mods := a.Snapshot.Modifiers; mods != nil {
+		a.Snapshot.Modifiers = mods[:len(mods):len(mods)]
+	}
 	// skip if this is normal reaction damage
 	// we still apply attack mods for direct lunar reaction damage
 	if a.Info.AttackTag.IsReaction() && !a.Info.AttackTag.IsDirect() {
@@ -284,6 +288,11 @@ func (c *CharWrapper) ApplyAttackMods(a *info.AttackEvent, t info.Target) []any 
 		reject := amt == nil
 		for k, v := range amt {
 			a.Snapshot.Stats[k] += v
+			if v != 0 && a.Snapshot.Modifiers != nil {
+				a.Snapshot.Modifiers = append(a.Snapshot.Modifiers, info.AppliedStat{
+					Source: m.Key(), Stat: attributes.Stat(k).String(), Value: v, Impact: true,
+				})
+			}
 		}
 		c.mods[n] = v
 		n++

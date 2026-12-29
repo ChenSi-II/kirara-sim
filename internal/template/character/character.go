@@ -106,7 +106,7 @@ func (c *Character) Snapshot(a *info.AttackInfo) info.Snapshot {
 	}
 
 	// snapshot the stats
-	s.Stats, debug = c.Stats()
+	s.Stats, debug = c.SnapshotStats(&s)
 
 	// check infusion
 	var inf attributes.Element

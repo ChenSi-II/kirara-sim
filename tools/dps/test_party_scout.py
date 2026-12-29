@@ -27,6 +27,8 @@ class TestPartyScout(unittest.TestCase):
         self.assertEqual(math.comb(len(self.ids),3),95284)
         self.assertEqual(self.data['yanfei']['cost'],80)
         self.assertEqual(self.data['qingping']['polarity'],2)
+        self.assertEqual(self.data['shenhe']['polarity'],2)
+        self.assertEqual(self.data['chongyun']['polarity'],1)
         self.assertNotIn('xiao',self.ids)
         self.assertIn('ganyu',self.ids)
         self.assertIn('xingqiu',self.ids)
@@ -40,6 +42,8 @@ class TestPartyScout(unittest.TestCase):
         mixed=features('chevreuse','fischl','yelan')
         self.assertNotIn('减抗',mixed['buff'])
         self.assertTrue(mixed['rite'])
+        self.assertTrue(features('shenhe','xingqiu','bennett')['rite'])
+        self.assertFalse(features('chongyun','xingqiu','bennett')['rite'])
         self.assertIn('水冰混合',features('pingmo','qingping','xingqiu')['paths'])
         self.assertNotIn('平伤',features('yunjin','xianyun','xingqiu')['buff'])
         m={k:i for i,k in enumerate(self.ids)}

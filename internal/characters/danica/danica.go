@@ -23,6 +23,7 @@ const (
 type char struct {
 	*character.Character
 	mode                                                                   form
+	guardBuff                                                              float64
 	anchorUntil, guardReady, resolve, sweeps                               int
 	burstUntil, coordReady, resolveReady, energyReady, orderUntil, c4Ready int
 	openingGuard, burstResolveGranted                                      bool
@@ -59,7 +60,7 @@ func (c *char) Init() error {
 		}
 		if to == c.Index() && c.canGuard() {
 			c.Core.Events.Emit(event.OnSkill)
-			c.specialGuard()
+			c.LockSwapSkill(c.specialGuard(nil))
 		}
 	}, "danica-swap")
 	c.Core.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
@@ -73,7 +74,7 @@ func (c *char) Init() error {
 		}
 		if c.Core.F >= c.coordReady {
 			c.coordReady = c.Core.F + 90
-			c.anchorHit("Anchor coordinated attack", skill[c.TalentLvlSkill()][3], 1)
+			c.anchorHit("Anchor coordinated attack", skill[c.TalentLvlSkill()][3], coordHit)
 		}
 	}, "danica-anchor")
 	return nil
@@ -131,19 +132,28 @@ func (c *char) specialEnergy() {
 		c.energyReady = c.Core.F + 840
 	}
 }
-func (c *char) specialGuard() {
+func (c *char) specialGuard(params map[string]int) action.Info {
 	c.mode = guard
 	c.resolve = 0
 	c.sweeps = 0
 	c.resetAnchor()
 	c.giveShield()
 	c.specialEnergy()
-	c.guardReady = c.Core.F + int(skill[c.TalentLvlSkill()][11]*60)
+	c.guardReady = c.Core.F + int(skill[c.TalentLvlSkill()][11]*60) + skillCDDelay
 	if c.openingGuard {
 		c.orderUntil = c.Core.F + 360
 		c.openingGuard = false
 	}
-	c.stellarHit("Guardian's Resolve", skill[c.TalentLvlSkill()][1], 0)
+	c.stellarHit("Guardian's Resolve", skill[c.TalentLvlSkill()][1], guardHit, c.SkillParticleCBWithICD(params, 5, 16*60))
+	a := animation(guardLength, action.SkillState)
+	a.CanQueueAfter = guardToBurst
+	a.Frames = func(next action.Action) int {
+		if next == action.ActionBurst {
+			return guardToBurst
+		}
+		return guardLength
+	}
+	return a
 }
 func (c *char) specialSweep(factor float64) {
 	if c.mode == guard {

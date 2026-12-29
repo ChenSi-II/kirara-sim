@@ -36,7 +36,9 @@ func (c *char) Attack(map[string]int) (action.Info, error) {
 	}
 	lastHit := hitmarks[len(hitmarks)-1]
 	if armed {
-		c.queueFeather(lastHit + armedNormalFeatherDelay)
+		for n := range armedNormalFeathers[stage] {
+			c.queueFeather(hitmarks[min(n, len(hitmarks)-1)], armedNormalFeatherDelay)
+		}
 	}
 	c.AdvanceNormalIndex()
 	// Unmeasured non-normal cancel points retain the hitmark approximation.

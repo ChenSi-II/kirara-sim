@@ -103,8 +103,8 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 			ap := combat.NewBoxHitOnTarget(
 				c.Core.Combat.Player(),
 				info.Point{Y: attackOffsets[skillIndex]},
-				attackHitboxes[skillIndex][c.NormalCounter][0],
-				attackHitboxes[skillIndex][c.NormalCounter][1],
+				attackHitboxes[skillIndex][n][0],
+				attackHitboxes[skillIndex][n][1],
 			)
 
 			snap = c.Snapshot(&ai)

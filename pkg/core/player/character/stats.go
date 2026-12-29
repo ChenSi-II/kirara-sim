@@ -6,9 +6,17 @@ import (
 	"strings"
 
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
 func (c *CharWrapper) Stats() ([attributes.EndStatType]float64, []any) {
+	return c.SnapshotStats(nil)
+}
+
+func (c *CharWrapper) SnapshotStats(snap *info.Snapshot) ([attributes.EndStatType]float64, []any) {
+	if snap != nil && c.TraceModifiers {
+		snap.Modifiers = []info.AppliedStat{}
+	}
 	var sb strings.Builder
 	var debugDetails []any
 
@@ -37,6 +45,11 @@ func (c *CharWrapper) Stats() ([attributes.EndStatType]float64, []any) {
 		reject := amt == nil
 		for k, v := range amt {
 			stats[k] += v
+			if v != 0 && snap != nil && snap.Modifiers != nil {
+				snap.Modifiers = append(snap.Modifiers, info.AppliedStat{
+					Source: m.Key(), Stat: attributes.Stat(k).String(), Value: v,
+				})
+			}
 		}
 		c.mods[n] = m
 		n++

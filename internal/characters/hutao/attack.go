@@ -30,6 +30,7 @@ var (
 )
 
 const normalHitNum = 6
+const maxShadows = 3
 
 func init() {
 	attackFrames = make([][]int, normalHitNum)
@@ -125,7 +126,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 
 func (c *char) ppAttack() action.Info {
 	if c.MinorRite && c.Base.Cons >= 1 && c.charges < 3 {
-		c.shadows = min(4, c.shadows+1)
+		c.shadows = min(maxShadows, c.shadows+1)
 	}
 	var blossom info.AttackCBFunc
 	if c.MinorRite && c.Base.Cons >= 2 {

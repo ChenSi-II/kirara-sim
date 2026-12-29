@@ -1,0 +1,520 @@
+{
+  "default": {
+    "team": [
+      "anastasya",
+      "odette",
+      "alyosha",
+      "diona"
+    ],
+    "engine": "bf8e49b2530e943d6dcece7e1d225717e55bfb464454c196a362979383afc1da",
+    "bench": {
+      "binary": "629b5bce511c8c0ed4b9b59eb412e028bb6ce3cbcb8b2981ef6a178fae297c5e",
+      "seed": 20261206,
+      "client": "45624dd7d96c1c123430e7a7f6802047dea06f8f1ac71e1f3506f7637b85e9db"
+    },
+    "search": {
+      "screen": 32,
+      "select": 600,
+      "verify": 3000,
+      "width": 3,
+      "rounds": 3,
+      "finalists": 4,
+      "near": 5,
+      "investment_limit": 512,
+      "seed": 20261206
+    },
+    "screened": 6949,
+    "simulations": 537136,
+    "invalid": 0,
+    "goldMeans": {
+      "4": 304080.84,
+      "2": 192645.66,
+      "3": 233929.51
+    },
+    "winner": {
+      "gold": 4,
+      "rotation": "odette-alyosha-diona-anastasya/glory-9-3-3/EE/EQ-N1/hold-Q",
+      "means": [
+        299077.44389355107,
+        309084.241163482
+      ],
+      "policy": {
+        "order": "odette-alyosha-diona-anastasya",
+        "anastasya": "glory-9-3-3",
+        "odette": "EE",
+        "alyosha": "EQ-N1",
+        "diona": "hold-Q"
+      },
+      "members": [
+        {
+          "name": "anastasya",
+          "cons": 2,
+          "weapon": "skywardharp",
+          "refine": 1,
+          "set": "epochaladvent",
+          "mains": [
+            "er",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 5,
+            "cd": 16,
+            "atk%": 11
+          }
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "heartofthefurnace",
+          "mains": [
+            "atk%",
+            "cryo%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 12,
+            "cd": 12,
+            "atk%": 8
+          }
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "songofthevigil",
+          "refine": 5,
+          "set": "emblemofseveredfate",
+          "mains": [
+            "er",
+            "electro%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "er": 8
+          }
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "set": "noblesseoblige",
+          "mains": [
+            "er",
+            "cryo%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 10,
+            "cd": 10,
+            "er": 10,
+            "em": 2
+          }
+        }
+      ],
+      "mean": 304080.84252851654,
+      "gapDps": 0.0,
+      "gapPct": 0.0,
+      "scenarioGaps": [
+        0,
+        0
+      ],
+      "meanSE": 123.0407580510074,
+      "gap95HalfWidth": 0
+    }
+  },
+  "example": {
+    "team": [
+      "anastasya",
+      "odette",
+      "alyosha",
+      "diona"
+    ],
+    "engine": "bf8e49b2530e943d6dcece7e1d225717e55bfb464454c196a362979383afc1da",
+    "bench": {
+      "binary": "629b5bce511c8c0ed4b9b59eb412e028bb6ce3cbcb8b2981ef6a178fae297c5e",
+      "seed": 96421,
+      "client": "45624dd7d96c1c123430e7a7f6802047dea06f8f1ac71e1f3506f7637b85e9db"
+    },
+    "search": {
+      "screen": 12,
+      "select": 192,
+      "verify": 1200,
+      "width": 3,
+      "rounds": 4,
+      "finalists": 4,
+      "near": 5,
+      "investment_limit": 96,
+      "seed": 96421
+    },
+    "screened": 2723,
+    "simulations": 100200,
+    "invalid": 0,
+    "goldMeans": {
+      "4": 296153.9,
+      "2": 193570.02,
+      "3": 224053.45
+    },
+    "winner": {
+      "gold": 4,
+      "rotation": "alyosha-odette-diona-anastasya/glory-9-4-1/EE/EQ/hold-Q",
+      "means": [
+        296716.2384102262,
+        295591.56964721606
+      ],
+      "policy": {
+        "order": "alyosha-odette-diona-anastasya",
+        "anastasya": "glory-9-4-1",
+        "odette": "EE",
+        "alyosha": "EQ",
+        "diona": "hold-Q"
+      },
+      "members": [
+        {
+          "name": "anastasya",
+          "cons": 2,
+          "weapon": "skywardharp",
+          "refine": 1,
+          "set": "epochaladvent",
+          "mains": [
+            "atk%",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 7,
+            "cd": 16,
+            "atk%": 8,
+            "em": 1
+          }
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": 5,
+          "set": "heartofthefurnace",
+          "mains": [
+            "atk%",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 12,
+            "atk%": 8,
+            "hp%": 4
+          }
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 5,
+          "set": "emblemofseveredfate",
+          "mains": [
+            "er",
+            "electro%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "er": 6,
+            "atk%": 2
+          }
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "set": "noblesseoblige",
+          "mains": [
+            "er",
+            "cryo%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "er": 6,
+            "atk%": 2
+          }
+        }
+      ],
+      "mean": 296153.90402872115,
+      "gapDps": 0.0,
+      "gapPct": 0.0,
+      "scenarioGaps": [
+        0,
+        0
+      ],
+      "meanSE": 518.0663554086041,
+      "gap95HalfWidth": 0
+    }
+  },
+  "alternate": {
+    "team": [
+      "anastasya",
+      "odette",
+      "alyosha",
+      "diona"
+    ],
+    "engine": "bf8e49b2530e943d6dcece7e1d225717e55bfb464454c196a362979383afc1da",
+    "bench": {
+      "binary": "629b5bce511c8c0ed4b9b59eb412e028bb6ce3cbcb8b2981ef6a178fae297c5e",
+      "seed": 96422,
+      "client": "45624dd7d96c1c123430e7a7f6802047dea06f8f1ac71e1f3506f7637b85e9db"
+    },
+    "search": {
+      "screen": 12,
+      "select": 192,
+      "verify": 1200,
+      "width": 3,
+      "rounds": 4,
+      "finalists": 4,
+      "near": 5,
+      "investment_limit": 96,
+      "seed": 96422
+    },
+    "screened": 3047,
+    "simulations": 107976,
+    "invalid": 0,
+    "goldMeans": {
+      "4": 293158.64,
+      "2": 186988.46,
+      "3": 224082.2
+    },
+    "winner": {
+      "gold": 4,
+      "rotation": "alyosha-odette-diona-anastasya/glory-8-3-4/EE/EQ/hold-Q",
+      "means": [
+        287954.4012228036,
+        298362.8757853307
+      ],
+      "policy": {
+        "order": "alyosha-odette-diona-anastasya",
+        "anastasya": "glory-8-3-4",
+        "odette": "EE",
+        "alyosha": "EQ",
+        "diona": "hold-Q"
+      },
+      "members": [
+        {
+          "name": "anastasya",
+          "cons": 2,
+          "weapon": "jadevista",
+          "refine": 5,
+          "set": "epochaladvent",
+          "mains": [
+            "er",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 4,
+            "cd": 20,
+            "atk%": 8
+          }
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "hereticsmoltenblade",
+          "refine": 5,
+          "set": "heartofthefurnace",
+          "mains": [
+            "atk%",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 11,
+            "cd": 12,
+            "atk%": 8,
+            "def%": 1
+          }
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "songofthevigil",
+          "refine": 5,
+          "set": "emblemofseveredfate",
+          "mains": [
+            "er",
+            "electro%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "er": 8
+          }
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "set": "emblemofseveredfate",
+          "mains": [
+            "er",
+            "cryo%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 14,
+            "cd": 7,
+            "er": 10,
+            "def%": 1
+          }
+        }
+      ],
+      "mean": 293158.63850406714,
+      "gapDps": 0.0,
+      "gapPct": 0.0,
+      "scenarioGaps": [
+        0,
+        0
+      ],
+      "meanSE": 189.5216454618458,
+      "gap95HalfWidth": 0
+    }
+  },
+  "roster": {
+    "team": [
+      "anastasya",
+      "alyosha",
+      "diona",
+      "odette"
+    ],
+    "engine": "bf8e49b2530e943d6dcece7e1d225717e55bfb464454c196a362979383afc1da",
+    "bench": {
+      "binary": "629b5bce511c8c0ed4b9b59eb412e028bb6ce3cbcb8b2981ef6a178fae297c5e",
+      "seed": 20261206,
+      "client": "45624dd7d96c1c123430e7a7f6802047dea06f8f1ac71e1f3506f7637b85e9db"
+    },
+    "search": {
+      "screen": 32,
+      "select": 600,
+      "verify": 3000,
+      "width": 3,
+      "rounds": 3,
+      "finalists": 4,
+      "near": 5,
+      "investment_limit": 512,
+      "seed": 20261206
+    },
+    "screened": 7295,
+    "simulations": 559280,
+    "invalid": 0,
+    "goldMeans": {
+      "4": 313932.66,
+      "2": 192025.94,
+      "3": 238995.63
+    },
+    "winner": {
+      "gold": 4,
+      "rotation": "alyosha-diona-odette-anastasya/glory-8-2-6/EQ/hold-Q/EE",
+      "means": [
+        316015.5416339615,
+        311849.77593012527
+      ],
+      "policy": {
+        "order": "alyosha-diona-odette-anastasya",
+        "anastasya": "glory-8-2-6",
+        "alyosha": "EQ",
+        "diona": "hold-Q",
+        "odette": "EE"
+      },
+      "members": [
+        {
+          "name": "anastasya",
+          "cons": 0,
+          "weapon": "skywardharp",
+          "refine": 1,
+          "set": "epochaladvent",
+          "mains": [
+            "er",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 5,
+            "cd": 19,
+            "atk%": 8
+          }
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "rightfulreward",
+          "refine": 5,
+          "set": "heartofthefurnace",
+          "mains": [
+            "er",
+            "electro%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 4,
+            "er": 9,
+            "atk%": 1
+          }
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "set": "noblesseoblige",
+          "mains": [
+            "er",
+            "cryo%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 2,
+            "er": 10,
+            "hp%": 4
+          }
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "newbough",
+          "refine": 5,
+          "set": "epochaladvent",
+          "mains": [
+            "atk%",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 12,
+            "cd": 12,
+            "atk%": 4,
+            "em": 4
+          }
+        }
+      ],
+      "mean": 313932.6587820434,
+      "gapDps": 0.0,
+      "gapPct": 0.0,
+      "scenarioGaps": [
+        0,
+        0
+      ],
+      "meanSE": 271.26333606088394,
+      "gap95HalfWidth": 0
+    }
+  }
+}

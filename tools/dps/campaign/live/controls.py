@@ -151,7 +151,7 @@ def metrics(raw):
                       charges=sum(sum(x['seals']) for x in y['groups'].values()))
     if 'hutao' in tr:
         h = tr['hutao']
-        result.update(enabled=h['enabled'], shadows=[r[4] for r in h['shadows']],
+        result.update(enabled=h['enabled'], shadows=[r[-1] for r in h['shadows']],
                       first=[sum(r) for r in h['shadows']], follow=h['hits'][3],
                       fullVapes=sum(h['fullVapes']))
     return result

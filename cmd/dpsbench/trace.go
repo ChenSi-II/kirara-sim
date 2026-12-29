@@ -19,7 +19,7 @@ type hutaoTrace struct {
 	Windows   int        `json:"windows"`
 	Charges   int        `json:"charges"`
 	OffWindow int        `json:"offWindow"`
-	Shadows   [3][5]int  `json:"shadows"`
+	Shadows   [3][4]int  `json:"shadows"`
 	Hits      [4]int     `json:"hits"`
 	Vaped     [4]int     `json:"vaped"`
 	FullVapes [3]int     `json:"fullVapes"`
@@ -220,7 +220,7 @@ func (r *trace) observe(c *core.Core, first bool) {
 				h.Damage[slotIndex] += amount
 				if rx == "vape" {
 					h.Vaped[slotIndex]++
-					if slotIndex < 3 && shadows == 4 {
+					if slotIndex < 3 && shadows == len(h.Shadows[slotIndex])-1 {
 						h.FullVapes[slotIndex]++
 					}
 				}

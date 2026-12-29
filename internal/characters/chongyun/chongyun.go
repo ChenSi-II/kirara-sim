@@ -32,6 +32,9 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 
 func (c *char) Init() error {
 	c.onSwapHook()
+	if c.MinorRite {
+		c.initQixuan()
+	}
 	if c.Base.Cons >= 6 && c.Core.Combat.DamageMode {
 		c.c6()
 	}

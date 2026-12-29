@@ -225,7 +225,7 @@ class Campaign:
         if not set(self.selected) <= set(BY_KEY) or len(set(self.selected)) != len(self.selected):
             raise ValueError('Unknown or duplicate teams')
         digest = hashlib.sha256(args.binary.read_bytes()).hexdigest()
-        self.meta = dict(schema=4, freeC1=sorted(FIRST_FREE), engine=digest, version='7.3.50', particles=4, levels=[8,12,16],
+        self.meta = dict(schema=4, freeC1=sorted(FIRST_FREE), engine=digest, version='7.3.52', particles=4, levels=[8,12,16],
                          duration=120, dropFrames=360, dropCount=1,
                          seedSpace=SEED_SPACE,
                          phases=[s._asdict() for s in STAGES])

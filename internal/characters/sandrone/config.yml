@@ -9,6 +9,17 @@ override:
     icd_group:
         SandroneSweepingFire:
             name: Avatar_Marionette_MachineGun
+        # BV1txKd6sEig at 00:20. Only the community footage uses these groups.
+        SandroneSweepRecorded:
+            name: SandroneSweepRecorded
+            timer: 9
+            durability: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]
+            damage: [1]
+        SandroneOverdriveRecorded:
+            name: SandroneOverdriveRecorded
+            timer: 9
+            durability: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0]
+            damage: [1]
 
 combat:
     icd_tags:
@@ -17,6 +28,8 @@ combat:
         - SandroneBeam
     icd_groups:
         - SandroneSweepingFire
+        - SandroneSweepRecorded
+        - SandroneOverdriveRecorded
 
 abilities:
     - name: default

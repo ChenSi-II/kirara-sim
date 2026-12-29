@@ -19,11 +19,11 @@ func (c *char) Skill(map[string]int) (action.Info, error) {
 		return c.coda()
 	}
 	lvl := c.TalentLvlSkill()
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Phantom Night Dancers", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: skillParam[0][lvl]}
+	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Phantom Night Dancers", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: skillParam[0][lvl]}
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 4), 28, 28, c.skillParticle)
 	c.summonDouble(int(skillParam[10][lvl]*60), false)
 	c.AddStatus(codaKey, 6*60, true)
-	c.SetCD(action.ActionSkill, int(skillParam[11][lvl]*60))
+	c.SetCD(action.ActionSkill, int(skillParam[11][lvl]*60)+24)
 	// Image 5 E1: hit 0.466s, end 0.766s; see PLACEHOLDER_FRAMES.md.
 	f := frames.InitAbilSlice(46)
 	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 46, CanQueueAfter: 28, State: action.SkillState}, nil
@@ -33,38 +33,51 @@ func (c *char) coda() (action.Info, error) {
 	// Coda is available only during the six-second window created by E or Q.
 	// The source table also gives Coda its own 15s cooldown; a new E/Q window
 	// cannot bypass that cooldown.
-	c.codaCooldownUntil = c.Core.F + int(skillParam[12][c.TalentLvlSkill()]*60)
+	c.codaCooldownUntil = c.Core.F + int(skillParam[12][c.TalentLvlSkill()]*60) + 8
 	c.DeleteStatus(codaKey)
-	c.AddStatus("odette-double-enhanced", c.StatusDuration(doubleKey), true)
 	lvl := c.TalentLvlSkill()
-	// Image 5's immediate EE column has its own double timeline. Replace
-	// pending E-only attacks, without resummoning or granting Splendor again.
-	// A one-frame scheduler delay shifts the recorded EE trace by one frame.
+	// BV1hUuo6uE3i 01:30, all times relative to E1 or Q. Only use
+	// the measured variants when the action spacing agrees within 1f.
 	elapsed := c.Core.F - c.doubleSrc
-	if !c.doubleFromBurst && elapsed >= 46 && elapsed <= 47 {
-		origin := c.Core.F - 46
-		c.doubleTimeline++
-		c.scheduleDoubleHits(origin, []int{161, 397, 631, 865, 1098}, []int{271, 507, 742, 976, 1207})
-		// EE double disappearance: 21.516s from the initial E.
-		c.AddStatus(doubleKey, origin+1291-c.Core.F, true)
+	duration := 82
+	switch {
+	case !c.doubleFromBurst && elapsed >= 46 && elapsed <= 47:
+		c.replaceDouble(46, 1291, []int{161, 397, 631, 865, 1098}, []int{271, 507, 742, 976, 1207})
+	case !c.doubleFromBurst && elapsed >= 132 && elapsed <= 134:
+		duration = 84
+		c.replaceDouble(133, 1297, []int{224, 414, 631, 863, 1098}, []int{307, 505, 736, 975, 1207})
+	case c.doubleFromBurst && elapsed >= 109 && elapsed <= 110:
+		c.replaceDouble(109, 1270, []int{201, 391, 610, 844, 1077}, []int{284, 485, 720, 953, 1188})
 	}
+	c.AddStatus("odette-double-enhanced", c.StatusDuration(doubleKey), false)
 	// Image 5 E2 offsets are relative to E2 start, not the preceding E/Q.
 	for _, hitmark := range []int{16, 26, 33} {
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Coda at Dawn's Tolling", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: skillParam[1][lvl]}
-		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4), hitmark, hitmark)
+		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Coda at Dawn's Tolling", AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagOdetteDanceDuo, ICDGroup: attacks.ICDGroupOdetteDanceDuo, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: skillParam[1][lvl]}
+		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4), hitmark, hitmark, c.skillParticle)
 	}
 	final := c.stellarAttack("Coda Finale", skillParam[2][lvl], skillParam[3][lvl], attacks.AttackTagReactionStarSuperconduct)
-	c.Core.QueueAttack(final, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 66, 66)
+	c.Core.QueueAttack(final, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 66, 66, c.skillParticle)
 	if c.Base.Cons >= 1 {
 		extra := c.stellarAttack("Coda Finale (C1)", 3, 4.5, attacks.AttackTagReactionStarSuperconduct)
-		c.Core.QueueAttack(extra, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 66, 66)
+		c.Core.QueueAttack(extra, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 66, 66, c.skillParticle)
 	}
-	f := frames.InitAbilSlice(82)
-	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 82, CanQueueAfter: 70, State: action.SkillState}, nil
+	f := frames.InitAbilSlice(duration)
+	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: duration, CanQueueAfter: 70, State: action.SkillState}, nil
+}
+
+func (c *char) replaceDouble(offset, end int, plume, wing []int) {
+	origin := c.Core.F - offset
+	c.doubleTimeline++
+	c.scheduleDoubleHits(origin, plume, wing)
+	c.AddStatus(doubleKey, origin+end-c.Core.F, false)
 }
 
 func (c *char) summonDouble(dur int, fromBurst bool) {
-	c.DeleteStatus("odette-double-enhanced")
+	refresh := fromBurst && c.StatusIsActive(doubleKey)
+	upgraded := refresh && c.StatusIsActive("odette-double-enhanced")
+	if !refresh {
+		c.DeleteStatus("odette-double-enhanced")
+	}
 	c.doubleSrc = c.Core.F
 	c.doubleTimeline++
 	c.doubleFromBurst = fromBurst
@@ -81,18 +94,20 @@ func (c *char) summonDouble(dur int, fromBurst bool) {
 		plume = []int{257, 490, 723, 958, 1191}
 		wing = []int{363, 598, 831, 1068}
 		startup = 72 // Q double disappears at 21.200s.
-		if !c.StatusIsActive(doubleKey) {
+		if !refresh {
 			spawnDelay = 48 // Image 5: standalone Q brings out the double at 0.800s.
 		}
 	}
-	// Immediate EE replaces this schedule in coda(). Delayed E2 and QE
-	// remain distinct recordings, not interchangeable with immediate EE.
+	// A recast can replace this schedule, but never summons a second double.
 	c.QueueCharTask(func() {
 		if c.doubleTimeline != timeline {
 			return
 		}
-		c.AddStatus(doubleKey, dur+startup-spawnDelay, true)
-		c.grantSplendor(src)
+		c.AddStatus(doubleKey, dur+startup-spawnDelay, false)
+		if upgraded {
+			c.AddStatus("odette-double-enhanced", c.StatusDuration(doubleKey), false)
+		}
+		c.grantSplendor(src, refresh)
 	}, spawnDelay)
 	c.scheduleDoubleHits(c.Core.F, plume, wing)
 }
@@ -120,7 +135,7 @@ func (c *char) doubleTick(src, timeline int, plume bool) func() {
 		if plume {
 			name, normal, conduct, swirl = "Plume", skillParam[4][lvl], skillParam[5][lvl], skillParam[6][lvl]
 		}
-		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Dance Double " + name, AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagElementalArt, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: normal}
+		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Dance Double " + name, AttackTag: attacks.AttackTagElementalArt, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Durability: 25, Mult: normal}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), 0, 0)
 		if c.StatusIsActive("odette-double-enhanced") && (c.SuperconductRadiance() || c.DiffusionRadiance()) {
 			star := c.stellarAttack("Dance Double "+name+" Stellar", conduct, swirl, attacks.AttackTagElementalArt)
@@ -135,14 +150,14 @@ func (c *char) stellarAttack(name string, conduct, swirl float64, fallback attac
 		ai.AttackTag = attacks.AttackTagReactionStarSuperconduct
 	}
 	if !c.SuperconductRadiance() && c.DiffusionRadiance() {
-		ai.AttackTag, ai.Mult = attacks.AttackTagReactionStarDiffusionCryo, swirl
+		ai.AttackTag, ai.Mult = attacks.AttackTagDirectStellarSwirl, swirl
 	}
 	return ai
 }
 
 func (c *char) skillParticle(a info.AttackCB) {
-	if a.Target.Type() == info.TargettableEnemy && !c.StatusIsActive("odette-particle-icd") {
-		c.AddStatus("odette-particle-icd", 5*60, true)
-		c.Core.QueueParticle(c.Base.Key.String(), 4, attributes.Cryo, c.ParticleDelay)
+	if a.Target.Type() == info.TargettableEnemy && c.StatusDuration("odette-particle-icd") == 0 {
+		c.AddStatus("odette-particle-icd", 12*60, false)
+		c.Core.QueueParticle(c.Base.Key.String(), 5, attributes.Cryo, c.ParticleDelay)
 	}
 }

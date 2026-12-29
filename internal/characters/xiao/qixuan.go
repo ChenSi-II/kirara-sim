@@ -22,9 +22,33 @@ func (c *char) initQixuan() {
 			c.hitReady = c.Core.F + 6
 		}
 	}, "xiao-a1-hit")
+	// Simulated combat lasts while at least one enemy is alive. Idling
+	// between attacks or swapping out does not reset the energy refund.
+	inCombat := func() bool {
+		for _, target := range c.Core.Combat.Enemies() {
+			if target.IsAlive() {
+				return true
+			}
+		}
+		return false
+	}
 	used, pending := false, false
+	leftCombat := -1
+	c.Core.Events.Subscribe(event.OnTargetDied, func(...any) {
+		if leftCombat < 0 && !inCombat() {
+			leftCombat = c.Core.F
+		}
+	}, "xiao-major-exit")
+	c.Core.Events.Subscribe(event.OnEnemyAdded, func(...any) {
+		if leftCombat >= 0 && inCombat() {
+			if c.Core.F-leftCombat >= 5*60 {
+				used = false
+			}
+			leftCombat = -1
+		}
+	}, "xiao-major-enter")
 	c.Core.Events.Subscribe(event.OnMajorRite, func(args ...any) {
-		if used {
+		if used || !inCombat() {
 			return
 		}
 		used = true
@@ -46,14 +70,14 @@ func (c *char) initQixuan() {
 		stacks := 0
 		c.Core.Events.Subscribe(event.OnPlayerHPDrain, func(args ...any) {
 			d := args[0].(*info.DrainInfo)
-			if d.ActorIndex != c.Index() || c.Core.Player.Active() != c.Index() || !d.External || d.Amount <= 0 {
+			if d.ActorIndex != c.Index() || c.Core.Player.Active() != c.Index() || d.Amount <= 0 {
 				return
 			}
-			if !c.StatModIsActive("xiao-c2-cd") {
+			if c.StatusDuration("xiao-c2-cd") == 0 {
 				stacks = 0
 			}
 			stacks = min(stacks+1, 3)
-			c.AddStatBonus("xiao-c2-cd", attributes.CD, .25*float64(stacks), 900)
+			c.AddStatBonus("xiao-c2-cd", attributes.CD, .40*float64(stacks), 900)
 		}, "xiao-c2-cd")
 	}
 	if c.Base.Cons >= 4 {
@@ -78,6 +102,9 @@ func (c *char) gainFeather() {
 	}
 	c.feathers = min(c.feathers+1, 3)
 	c.AddStatus("xiao-feather", 720, false)
+	if c.Base.Cons >= 1 {
+		c.AddStatBonus("xiao-c1-atk", attributes.ATKP, .50, 600)
+	}
 }
 
 func (c *char) featherCB() info.AttackCBFunc {
@@ -92,7 +119,7 @@ func (c *char) featherCB() info.AttackCBFunc {
 		done = true
 		n, mult := 1, 4.5
 		if c.Base.Cons >= 6 {
-			n, mult = c.feathers, 1.8
+			n, mult = c.feathers, 2.5
 			if c.StatusIsActive(burstBuffKey) && !c.StatusIsActive(c6BuffKey) {
 				c.ResetActionCooldown(action.ActionSkill)
 				c.AddStatus(c6BuffKey, 60, true)

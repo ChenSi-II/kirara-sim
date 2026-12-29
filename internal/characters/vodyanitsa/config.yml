@@ -1,6 +1,7 @@
 use: pipeline
 kind: character
 name: vodyanitsa
+# Frame table by 大白才不胖呢 https://www.bilibili.com/video/BV1iVhv6uEqd?t=35
 source: community
 version: origin_data
 override:

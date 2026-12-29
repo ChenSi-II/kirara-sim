@@ -1,19 +1,21 @@
 package valeriy
 
 import (
-	"github.com/genshinsim/gcsim/pkg/core/attacks"
-	"github.com/genshinsim/gcsim/pkg/core/player/shield"
 	"math"
+	"slices"
 	"testing"
 
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
 
 	"github.com/genshinsim/gcsim/pkg/avatar"
 	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/action"
+	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/keys"
+	"github.com/genshinsim/gcsim/pkg/core/player/shield"
 	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/testhelper"
 )
@@ -73,6 +75,77 @@ func advanceTo(t *testing.T, c *core.Core, frame int) {
 	}
 }
 
+func TestMortarTiming(t *testing.T) {
+	for _, tc := range []struct {
+		start            action.Action
+		hit, cancel, end int
+	}{
+		{action.ActionSkill, 79, 38, 106},
+		{action.ActionBurst, 102, 61, 133},
+		{action.ActionAttack, 72, 31, 98},
+	} {
+		c, ch, hits := setupTiming(t, 0)
+		ch.Weapon.Class = info.WeaponClassSword
+		ch.potential = 40
+		if err := c.Player.Exec(tc.start, keys.Valeriy, nil); err != nil {
+			t.Fatal(err)
+		}
+		advanceTo(t, c, tc.cancel-1)
+		if !c.Player.IsAnimationLocked(action.ActionCharge) {
+			t.Fatalf("early charge after %v", tc.start)
+		}
+		advanceTo(t, c, tc.cancel)
+		if c.Player.IsAnimationLocked(action.ActionCharge) || ch.NextQueueItemIsValid(keys.Valeriy, action.ActionCharge, nil) != nil {
+			t.Fatalf("can't chain charge after %v", tc.start)
+		}
+		if err := c.Player.Exec(action.ActionCharge, keys.Valeriy, nil); err != nil {
+			t.Fatal(err)
+		}
+		advanceTo(t, c, tc.hit+1)
+		if ch.orders != 15 {
+			t.Fatal("orders missing after mortar hit")
+		}
+		advanceTo(t, c, tc.end-1)
+		if !c.Player.IsAnimationLocked(action.ActionSwap) {
+			t.Fatalf("early swap after %v Z", tc.start)
+		}
+		advanceTo(t, c, tc.end)
+		if c.Player.IsAnimationLocked(action.ActionSwap) || !slices.Equal(hits["Point-Blank Mortar"], []int{tc.hit}) {
+			t.Fatalf("bad %v Z timing at %d: %v", tc.start, c.F, hits)
+		}
+	}
+}
+
+func TestMortarRequiresPotentialAndTapWindow(t *testing.T) {
+	c, ch, hits := setupTiming(t, 0)
+	ch.Weapon.Class = info.WeaponClassSword
+	ch.Burst(nil)
+	advanceTo(t, c, 61)
+	if ch.NextQueueItemIsValid(keys.Valeriy, action.ActionCharge, nil) == nil {
+		t.Fatal("Q alone must not allow a mortar without potential")
+	}
+	ch.potential = 40
+	advanceTo(t, c, 99)
+	if ch.NextQueueItemIsValid(keys.Valeriy, action.ActionCharge, nil) == nil {
+		t.Fatal("after the window a sword charge still requires a normal")
+	}
+	ch.Attack(nil)
+	advanceTo(t, c, 160)
+	if !slices.Equal(hits["Normal 1"], []int{115}) || ch.potential != 40 {
+		t.Fatal("late tap should stay a normal")
+	}
+}
+
+func TestSingleTargetBarrage(t *testing.T) {
+	c, ch, hits := setupTiming(t, 0)
+	ch.Burst(nil)
+	advanceTo(t, c, 913)
+	want := []int{133, 199, 277, 367, 444, 521, 604, 680, 755, 834, 912}
+	if !slices.Equal(hits["Thunder Shrapnel"], want) || !slices.Equal(hits["Thunder Barrage"], []int{51}) {
+		t.Fatalf("single-target timings: %v", hits)
+	}
+}
+
 func TestSkillPotentialShieldAndC1(t *testing.T) {
 	for _, cons := range []int{0, 1, 4} {
 		c, ch, _ := setupTiming(t, cons)
@@ -88,7 +161,7 @@ func TestSkillPotentialShieldAndC1(t *testing.T) {
 			t.Fatalf("C%d potential %v want %v", cons, ch.potential, want)
 		}
 		ch.ChargeAttack(nil)
-		advanceTo(t, c, 31)
+		advanceTo(t, c, mortarHit+1)
 		if ch.orders != 15 || ch.potential != 0 {
 			t.Fatal("special charge must spend all potential and grant orders")
 		}
@@ -130,7 +203,7 @@ func TestOrdersFilterAndPerEnemyConsumption(t *testing.T) {
 	c, ch, _ := setupTiming(t, 0)
 	ch.Skill(nil)
 	ch.ChargeAttack(nil)
-	advanceTo(t, c, 31)
+	advanceTo(t, c, mortarHit+1)
 	c.Player.SetActive(1)
 	hit := func(actor int, ele attributes.Element, tag attacks.AttackTag) *info.AttackEvent {
 		a := &info.AttackEvent{Info: info.AttackInfo{ActorIndex: actor, Element: ele, AttackTag: tag}}

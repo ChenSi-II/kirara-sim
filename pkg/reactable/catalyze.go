@@ -21,6 +21,7 @@ func (r *Reactable) TryAggravate(a *info.AttackEvent) bool {
 	em := r.core.Player.ByIndex(a.Info.ActorIndex).Stat(attributes.EM)
 	a.Info.Catalyzed = true
 	a.Info.CatalyzedType = info.ReactionTypeAggravate
+	a.CatalyzeEM = em
 	a.Info.FlatDmg += 1.15 * r.calcCatalyzeDmg(a.Info, em)
 	return true
 }
@@ -40,6 +41,7 @@ func (r *Reactable) TrySpread(a *info.AttackEvent) bool {
 	em := r.core.Player.ByIndex(a.Info.ActorIndex).Stat(attributes.EM)
 	a.Info.Catalyzed = true
 	a.Info.CatalyzedType = info.ReactionTypeSpread
+	a.CatalyzeEM = em
 	a.Info.FlatDmg += 1.25 * r.calcCatalyzeDmg(a.Info, em)
 	return true
 }

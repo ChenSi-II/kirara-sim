@@ -1,0 +1,541 @@
+{
+  "profile": "top1-profile.json",
+  "slots": {
+    "order": {
+      "E0-odette-diona-alyosha": [
+        "mitya skill[hold=1];",
+        "@odette",
+        "@diona",
+        "@alyosha",
+        "@mitya"
+      ],
+      "E0-odette-alyosha-diona": [
+        "mitya skill[hold=1];",
+        "@odette",
+        "@alyosha",
+        "@diona",
+        "@mitya"
+      ],
+      "E0-alyosha-odette-diona": [
+        "mitya skill[hold=1];",
+        "@alyosha",
+        "@odette",
+        "@diona",
+        "@mitya"
+      ],
+      "E0-alyosha-diona-odette": [
+        "mitya skill[hold=1];",
+        "@alyosha",
+        "@diona",
+        "@odette",
+        "@mitya"
+      ],
+      "E0-diona-odette-alyosha": [
+        "mitya skill[hold=1];",
+        "@diona",
+        "@odette",
+        "@alyosha",
+        "@mitya"
+      ],
+      "E0-diona-alyosha-odette": [
+        "mitya skill[hold=1];",
+        "@diona",
+        "@alyosha",
+        "@odette",
+        "@mitya"
+      ],
+      "E1-odette-alyosha-diona": [
+        "@odette",
+        "mitya skill[hold=1];",
+        "@alyosha",
+        "@diona",
+        "@mitya"
+      ],
+      "E1-odette-diona-alyosha": [
+        "@odette",
+        "mitya skill[hold=1];",
+        "@diona",
+        "@alyosha",
+        "@mitya"
+      ],
+      "E1-alyosha-odette-diona": [
+        "@alyosha",
+        "mitya skill[hold=1];",
+        "@odette",
+        "@diona",
+        "@mitya"
+      ],
+      "E1-alyosha-diona-odette": [
+        "@alyosha",
+        "mitya skill[hold=1];",
+        "@diona",
+        "@odette",
+        "@mitya"
+      ],
+      "E1-diona-odette-alyosha": [
+        "@diona",
+        "mitya skill[hold=1];",
+        "@odette",
+        "@alyosha",
+        "@mitya"
+      ],
+      "E1-diona-alyosha-odette": [
+        "@diona",
+        "mitya skill[hold=1];",
+        "@alyosha",
+        "@odette",
+        "@mitya"
+      ],
+      "E2-odette-alyosha-diona": [
+        "@odette",
+        "@alyosha",
+        "mitya skill[hold=1];",
+        "@diona",
+        "@mitya"
+      ],
+      "E2-odette-diona-alyosha": [
+        "@odette",
+        "@diona",
+        "mitya skill[hold=1];",
+        "@alyosha",
+        "@mitya"
+      ],
+      "E2-alyosha-odette-diona": [
+        "@alyosha",
+        "@odette",
+        "mitya skill[hold=1];",
+        "@diona",
+        "@mitya"
+      ],
+      "E2-alyosha-diona-odette": [
+        "@alyosha",
+        "@diona",
+        "mitya skill[hold=1];",
+        "@odette",
+        "@mitya"
+      ],
+      "E2-diona-odette-alyosha": [
+        "@diona",
+        "@odette",
+        "mitya skill[hold=1];",
+        "@alyosha",
+        "@mitya"
+      ],
+      "E2-diona-alyosha-odette": [
+        "@diona",
+        "@alyosha",
+        "mitya skill[hold=1];",
+        "@odette",
+        "@mitya"
+      ],
+      "E3-odette-alyosha-diona": [
+        "@odette",
+        "@alyosha",
+        "@diona",
+        "mitya skill[hold=1];",
+        "@mitya"
+      ],
+      "E3-odette-diona-alyosha": [
+        "@odette",
+        "@diona",
+        "@alyosha",
+        "mitya skill[hold=1];",
+        "@mitya"
+      ],
+      "E3-alyosha-odette-diona": [
+        "@alyosha",
+        "@odette",
+        "@diona",
+        "mitya skill[hold=1];",
+        "@mitya"
+      ],
+      "E3-alyosha-diona-odette": [
+        "@alyosha",
+        "@diona",
+        "@odette",
+        "mitya skill[hold=1];",
+        "@mitya"
+      ],
+      "E3-diona-odette-alyosha": [
+        "@diona",
+        "@odette",
+        "@alyosha",
+        "mitya skill[hold=1];",
+        "@mitya"
+      ],
+      "E3-diona-alyosha-odette": [
+        "@diona",
+        "@alyosha",
+        "@odette",
+        "mitya skill[hold=1];",
+        "@mitya"
+      ]
+    },
+    "mitya": {
+      "Z1QZ5": [
+        "mitya charge:1;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:5;"
+      ],
+      "Z1QZ4": [
+        "mitya charge:1;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:4;"
+      ],
+      "Z2QZ4": [
+        "mitya charge:2;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:4;"
+      ],
+      "Z1QZ6": [
+        "mitya charge:1;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:6;"
+      ],
+      "Z2QZ3": [
+        "mitya charge:2;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:3;"
+      ],
+      "Z0QZ6": [
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:6;"
+      ],
+      "Z1QZ3": [
+        "mitya charge:1;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:3;"
+      ],
+      "Z2QZ5": [
+        "mitya charge:2;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:5;"
+      ],
+      "Z3QZ3": [
+        "mitya charge:3;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:3;"
+      ],
+      "Z3QZ4": [
+        "mitya charge:3;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:4;"
+      ],
+      "Z0QZ5": [
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:5;"
+      ],
+      "Z1QZ2": [
+        "mitya charge:1;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:2;"
+      ],
+      "Z0QZ4": [
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:4;"
+      ],
+      "Z1QZ7": [
+        "mitya charge:1;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:7;"
+      ],
+      "Z4QZ2": [
+        "mitya charge:4;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:2;"
+      ],
+      "Z5QZ1": [
+        "mitya charge:5;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:1;"
+      ],
+      "Z2QZ6": [
+        "mitya charge:2;",
+        "if .mitya.burst.ready { mitya burst; }",
+        "mitya charge:6;"
+      ]
+    },
+    "odette": {
+      "EE": [
+        "if .odette.skill.ready { odette skill, skill; }"
+      ],
+      "EQ": [
+        "if .odette.skill.ready { odette skill; }",
+        "if .odette.burst.ready { odette burst; }"
+      ],
+      "duet": [
+        "if .odette.skill.ready { odette skill, skill; }",
+        "if .odette.burst.ready { odette burst; }"
+      ],
+      "QE": [
+        "if .odette.burst.ready { odette burst; }",
+        "if .odette.skill.ready { odette skill; }"
+      ],
+      "E": [
+        "if .odette.skill.ready { odette skill; }"
+      ]
+    },
+    "alyosha": {
+      "EQ-N2": [
+        "if .alyosha.skill.ready { alyosha skill; }",
+        "if .alyosha.burst.ready { alyosha burst, attack:2; }"
+      ],
+      "EQ": [
+        "if .alyosha.skill.ready { alyosha skill; }",
+        "if .alyosha.burst.ready { alyosha burst; }"
+      ],
+      "QE": [
+        "if .alyosha.burst.ready { alyosha burst; }",
+        "if .alyosha.skill.ready { alyosha skill; }"
+      ],
+      "E": [
+        "if .alyosha.skill.ready { alyosha skill; }"
+      ],
+      "EQ-N1": [
+        "if .alyosha.skill.ready { alyosha skill; }",
+        "if .alyosha.burst.ready { alyosha burst, attack:1; }"
+      ],
+      "EQ-N3": [
+        "if .alyosha.skill.ready { alyosha skill; }",
+        "if .alyosha.burst.ready { alyosha burst, attack:3; }"
+      ],
+      "hold": [
+        "if .alyosha.skill.ready { alyosha skill[hold=1]; }"
+      ]
+    },
+    "diona": {
+      "hold-Q": [
+        "if .diona.skill.ready { diona skill[hold=1]; }",
+        "if .diona.burst.ready { diona burst; }"
+      ],
+      "EQ": [
+        "if .diona.skill.ready { diona skill; }",
+        "if .diona.burst.ready { diona burst; }"
+      ],
+      "QE": [
+        "if .diona.burst.ready { diona burst; }",
+        "if .diona.skill.ready { diona skill; }"
+      ],
+      "E": [
+        "if .diona.skill.ready { diona skill; }"
+      ],
+      "hold": [
+        "if .diona.skill.ready { diona skill[hold=1]; }"
+      ],
+      "hold-Q-N1": [
+        "if .diona.skill.ready { diona skill[hold=1]; }",
+        "if .diona.burst.ready { diona burst, attack:1; }"
+      ],
+      "hold-Q-N2": [
+        "if .diona.skill.ready { diona skill[hold=1]; }",
+        "if .diona.burst.ready { diona burst, attack:2; }"
+      ],
+      "hold-Q-N3": [
+        "if .diona.skill.ready { diona skill[hold=1]; }",
+        "if .diona.burst.ready { diona burst, attack:3; }"
+      ],
+      "Q-hold": [
+        "if .diona.burst.ready { diona burst; }",
+        "if .diona.skill.ready { diona skill[hold=1]; }"
+      ]
+    }
+  },
+  "layout": [
+    "@order"
+  ],
+  "anchors": [
+    {
+      "order": "E0-odette-diona-alyosha",
+      "mitya": "Z1QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-odette-alyosha-diona",
+      "mitya": "Z1QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-alyosha-odette-diona",
+      "mitya": "Z1QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-alyosha-diona-odette",
+      "mitya": "Z1QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-diona-odette-alyosha",
+      "mitya": "Z1QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-diona-alyosha-odette",
+      "mitya": "Z1QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-odette-diona-alyosha",
+      "mitya": "Z1QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-odette-alyosha-diona",
+      "mitya": "Z1QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-alyosha-odette-diona",
+      "mitya": "Z1QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-alyosha-diona-odette",
+      "mitya": "Z1QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-diona-odette-alyosha",
+      "mitya": "Z1QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-diona-alyosha-odette",
+      "mitya": "Z1QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-odette-diona-alyosha",
+      "mitya": "Z2QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-odette-alyosha-diona",
+      "mitya": "Z2QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-alyosha-odette-diona",
+      "mitya": "Z2QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-alyosha-diona-odette",
+      "mitya": "Z2QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-diona-odette-alyosha",
+      "mitya": "Z2QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-diona-alyosha-odette",
+      "mitya": "Z2QZ4",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-odette-diona-alyosha",
+      "mitya": "Z0QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-odette-alyosha-diona",
+      "mitya": "Z0QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-alyosha-odette-diona",
+      "mitya": "Z0QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-alyosha-diona-odette",
+      "mitya": "Z0QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-diona-odette-alyosha",
+      "mitya": "Z0QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    },
+    {
+      "order": "E0-diona-alyosha-odette",
+      "mitya": "Z0QZ5",
+      "odette": "EE",
+      "alyosha": "EQ-N2",
+      "diona": "hold-Q"
+    }
+  ],
+  "drivers": {
+    "mitya": [
+      "Z1QZ5",
+      "Z1QZ4",
+      "Z2QZ4",
+      "Z1QZ6",
+      "Z2QZ3",
+      "Z0QZ6",
+      "Z1QZ3",
+      "Z2QZ5",
+      "Z3QZ3",
+      "Z3QZ4",
+      "Z0QZ5",
+      "Z1QZ2",
+      "Z0QZ4",
+      "Z1QZ7",
+      "Z4QZ2",
+      "Z5QZ1",
+      "Z2QZ6"
+    ]
+  },
+  "caps": [
+    4
+  ],
+  "add": {}
+}

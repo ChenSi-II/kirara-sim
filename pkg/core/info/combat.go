@@ -6,6 +6,8 @@ import (
 )
 
 type AttackEvent struct {
+	// Factors is present for traced hits using the standard damage formula.
+	Factors *HitFactors `json:"-"`
 	Info    AttackInfo
 	Pattern AttackPattern
 	// Timing        AttackTiming
@@ -15,6 +17,8 @@ type AttackEvent struct {
 	Reacted     bool           // true if a reaction already took place - for purpose of attach/refill
 	// Preserve the per-hit rate for diagnostics. Damage and callbacks still use the clamped snapshot.
 	CritBeforeClamp float64 `json:"-"`
+	// Quicken reads mastery at impact even if the skill itself was snapshotted.
+	CatalyzeEM float64 `json:"-"`
 }
 
 type AttackCB struct {
@@ -27,6 +31,8 @@ type AttackCB struct {
 type AttackCBFunc func(AttackCB)
 
 type AttackInfo struct {
+	// Coefficient of the mastery term already included in FlatDmg.
+	FlatEMRatio      float64   `json:"-"`
 	ActorIndex       int       // character this attack belongs to
 	DamageSrc        TargetKey // source of this attack; should be a unique key identifying the target
 	Abil             string    // name of ability triggering the damage
@@ -77,11 +83,30 @@ func (a AttackInfo) IsDirectStarDamage() bool {
 }
 
 type Snapshot struct {
-	Stats   attributes.Stats // total character stats including from artifact, bonuses, etc...
-	CharLvl int
+	// Nonzero for standard transformative reactions, after EM and reaction bonuses.
+	ReactionFactor float64 `json:"-"`
+	// A nil slice disables collection. Queued attacks may share a snapshot.
+	Modifiers []AppliedStat    `json:"-"`
+	Stats     attributes.Stats // total character stats including from artifact, bonuses, etc...
+	CharLvl   int
 
 	SourceFrame int   // frame snapshot was generated at
 	Logs        []any // logs for the snapshot
+}
+
+type AppliedStat struct {
+	Source string  `json:"source"`
+	Stat   string  `json:"stat"`
+	Value  float64 `json:"value"`
+	Impact bool    `json:"impact,omitempty"`
+}
+
+// HitFactors captures the enemy and reaction terms after their one real evaluation.
+type HitFactors struct {
+	Defense       float64 `json:"defense"`
+	Resistance    float64 `json:"resistance"`
+	Other         float64 `json:"other"`
+	ReactionBonus float64 `json:"reactionBonus"`
 }
 
 type Target interface {

@@ -196,6 +196,20 @@ class Space:
                     if self.cost(other) <= max(self.caps):
                         yield other
 
+    def register_sheet(self, slot, sheet):
+        """Append a legal build and its five-piece allocation together, at most once."""
+        pos = 4 * slot + 3
+        sheets = self.axes[pos]
+        try:
+            return sheets.index(sheet)
+        except ValueError:
+            pass
+        pieces = witness(sheet["mains"], sheet["rolls"])
+        sheets.append(sheet)
+        self.proofs[slot].append(pieces)
+        self.prices[pos].append(0)
+        return len(sheets) - 1
+
     def redistribute(self, candidate, step):
         """Move real rolls between relevant stats on one character, keeping their mains and set."""
         for slot, char in enumerate(self.team):
@@ -215,15 +229,11 @@ class Space:
                     if rolls.get("cr", 0) + rolls.get("cd", 0) > 24:
                         continue
                     sheet = {"mains": current["mains"], "rolls": {s: n for s, n in rolls.items() if n}}
-                    if sheet not in sheets:
-                        try:
-                            pieces = witness(sheet["mains"], sheet["rolls"])
-                        except InfeasibleArtifact:
-                            continue
-                        sheets.append(sheet)
-                        self.proofs[slot].append(pieces)
-                        self.prices[pos].append(0)
-                    yield candidate[:pos] + (sheets.index(sheet),) + candidate[pos+1:]
+                    try:
+                        index = self.register_sheet(slot, sheet)
+                    except InfeasibleArtifact:
+                        continue
+                    yield candidate[:pos] + (index,) + candidate[pos+1:]
 
     def build(self, candidate):
         members = []

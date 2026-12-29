@@ -21,7 +21,7 @@ albedo char lvl=90/90 cons=0 talent=1,1,1;
 albedo add weapon="dullblade" refine=1 lvl=90/90;
 active anna;
 anna skill[hold=1], burst;
-wait(850);
+anna attack:5;
 ` + release + `
 anna attack;
 `

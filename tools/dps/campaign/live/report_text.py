@@ -143,10 +143,10 @@ def comparisons(out, tables, metrics):
         h = metrics['hutao']
         out.extend(['### 胡桃一命的前三发与后续重击', '',
                     '先为前三发重击分别选择普攻与冲刺的分组，再独立搜索后段普重、跳跃、冲刺、下落与收尾 Q。'
-                    '每组 2A 闪 2AZ 都会在重击前输入四次普攻。只在最前面加 2A 闪、再连续三次 2AZ 时，三次重击的目标叠层是 4、2、2。'
+                    '每组 2A 闪 2AZ 都会在重击前输入四次普攻。只在最前面加 2A 闪、再连续三次 2AZ 时，首发消耗满层，后两发各消耗两层。'
                     '体力与冲刺冷却不足时，脚本会改用可执行的取消方式。', '',
                     f"在 {h['points']} 个启用一命叠影的档位里，前三次重击共有 {fmt(h['total'])} 次实际输入，"
-                    f"其中 {pct(h['full'],h['total'])} 消耗了四层。", ''])
+                    f"其中 {pct(h['full'],h['total'])} 消耗了满层蝶影。", ''])
         matched_inputs(out, series, 'hutao', [
             ('2AZ ×3 → 4AZ ×3', '2AZ ×3', '4AZ ×3'),
             ('4AZ ×3 → (2A闪2AZ) ×3', '4AZ ×3', '(2A闪2AZ) ×3'),
@@ -294,7 +294,7 @@ def report(tables, info):
     out = [
         '# Kirara Sim 逐金 DPS 实测'+(' · 烟绯与尼可' if all('nicole' in BY_KEY[k].names
                        and BY_KEY[k].names[0]=='yanfei' for k in tables.points_by_team) else ''), '',
-        f"7.3.50 预览 · 单目标 120 秒 · {stage.label} · 截至北京时间 {date(info['latest'])}", '',
+        f"{info['meta']['version']} 预览 · 单目标 120 秒 · {stage.label} · 截至北京时间 {date(info['latest'])}", '',
         '[实时看板](https://caomao.wiki/) · [更新速览](https://caomao.wiki/#view=changes) · '
         '[逐金排行](https://caomao.wiki/#view=rank) · [计算记录](https://caomao.wiki/#view=runs)', '',
         f"**{info['teams']} 队，{fmt(info['points'])} 个逐金档。** 从各队的最低可行投入逐金计算到全部限定角色满命、四把限定武器精五。"

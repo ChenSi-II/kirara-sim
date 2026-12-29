@@ -1,0 +1,314 @@
+{
+  "driver": "anastasya",
+  "budget": 4,
+  "seed": 96421,
+  "allies": 132,
+  "passes": 5,
+  "rounds": 2,
+  "width": 2,
+  "shortlist": 12,
+  "stages": [
+    {
+      "triples": 657,
+      "valid": 657,
+      "trials": 2782,
+      "invalid": 0,
+      "leader": [
+        "alyosha",
+        "valeriy",
+        "yaoyao"
+      ],
+      "mean": 81325.1067092059
+    },
+    {
+      "triples": 769,
+      "valid": 769,
+      "trials": 2292,
+      "invalid": 0,
+      "leader": [
+        "alyosha",
+        "beidou",
+        "odette"
+      ],
+      "mean": 138931.45448588676
+    },
+    {
+      "triples": 380,
+      "valid": 380,
+      "trials": 1890,
+      "invalid": 0,
+      "leader": [
+        "alyosha",
+        "diona",
+        "odette"
+      ],
+      "mean": 164228.37425632332
+    },
+    {
+      "triples": 12,
+      "valid": 12,
+      "trials": 144,
+      "invalid": 0,
+      "leader": [
+        "alyosha",
+        "odette",
+        "prune"
+      ],
+      "mean": 168427.38727184405
+    }
+  ],
+  "finalists": [
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "odette",
+        "prune"
+      ],
+      "means": [
+        169422.13041939557,
+        167432.64412429254
+      ],
+      "mean": 168427.38727184405,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        2,
+        6
+      ],
+      "rotation": "odette-prune-alyosha-anastasya/glory-8-3-3/EQ/duet/EQ"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "diona",
+        "odette"
+      ],
+      "means": [
+        166096.76713047238,
+        168761.4503475721
+      ],
+      "mean": 167429.10873902222,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        6,
+        2
+      ],
+      "rotation": "diona-odette-alyosha-anastasya/glory-8-3-3/EQ/hold-Q/duet"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "bennett",
+        "odette"
+      ],
+      "means": [
+        158179.45417526676,
+        161395.8090706474
+      ],
+      "mean": 159787.63162295707,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        6,
+        2
+      ],
+      "rotation": "alyosha-bennett-odette-anastasya/glory/EQ/EQ/duet"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "iansan",
+        "odette"
+      ],
+      "means": [
+        155730.00863619885,
+        150760.19373347698
+      ],
+      "mean": 153245.10118483793,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        6,
+        2
+      ],
+      "rotation": "alyosha-iansan-odette-anastasya/glory/EQ/swift/duet"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "odette",
+        "qiqi"
+      ],
+      "means": [
+        149519.9117127085,
+        156431.06726786142
+      ],
+      "mean": 152975.48949028496,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        2,
+        0
+      ],
+      "rotation": "odette-alyosha-qiqi-anastasya/glory-8-1-0/EQ/duet/EQ"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "odette",
+        "sucrose"
+      ],
+      "means": [
+        147405.72111330795,
+        155012.85003547155
+      ],
+      "mean": 151209.28557438974,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        2,
+        6
+      ],
+      "rotation": "odette-sucrose-alyosha-anastasya/glory-8-3-3/EQ/duet/E"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "beidou",
+        "odette"
+      ],
+      "means": [
+        145683.72962647126,
+        151282.54805158032
+      ],
+      "mean": 148483.1388390258,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        6,
+        2
+      ],
+      "rotation": "alyosha-odette-beidou-anastasya/glory-7-2-5/EQ/EQ/duet"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "faruzan",
+        "odette"
+      ],
+      "means": [
+        140026.0755301649,
+        145598.11041225478
+      ],
+      "mean": 142812.09297120984,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        6,
+        2
+      ],
+      "rotation": "alyosha-odette-faruzan-anastasya/glory-7-2-5/EQ/EQ/duet"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "odette",
+        "rosaria"
+      ],
+      "means": [
+        140173.1622158469,
+        141062.12321609037
+      ],
+      "mean": 140617.64271596866,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        2,
+        6
+      ],
+      "rotation": "alyosha-odette-rosaria-anastasya/glory/EQ/duet/EQ"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "lynette",
+        "odette"
+      ],
+      "means": [
+        138670.47967561564,
+        141298.58942480787
+      ],
+      "mean": 139984.53455021174,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        6,
+        2
+      ],
+      "rotation": "alyosha-odette-lynette-anastasya/glory-7-2-5/EQ/EQ/duet"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "odette",
+        "qingping"
+      ],
+      "means": [
+        134012.47212586307,
+        138074.0758118701
+      ],
+      "mean": 136043.2739688666,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        2,
+        6
+      ],
+      "rotation": "odette-qingping-alyosha-anastasya/glory-8-3-3/EQ/duet/EQ"
+    },
+    {
+      "team": [
+        "anastasya",
+        "alyosha",
+        "odette",
+        "xingqiu"
+      ],
+      "means": [
+        132291.88659813773,
+        133000.50579821903
+      ],
+      "mean": 132646.1961981784,
+      "gold": 4,
+      "cons": [
+        0,
+        6,
+        2,
+        6
+      ],
+      "rotation": "odette-xingqiu-alyosha-anastasya/glory-8-3-3/EQ/duet/EQ"
+    }
+  ]
+}

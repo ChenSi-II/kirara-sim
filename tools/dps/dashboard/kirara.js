@@ -60,10 +60,15 @@ const jointMemory=(now,old)=>typeof partyFrontier==='undefined'?{}:partyFrontier
 const tempoLink=(key='')=>typeof tempoStudy==='undefined'?'':tempoStudy.link(key);
 const gearStudyLink=(k='',mini=false)=>typeof partyStudy==='undefined'?'':partyStudy.link(k,mini);
 const portraitLink=(mini=false)=>typeof partyProfile==='undefined'?'':partyProfile.link(mini);
-const enabled=key=>classic?key==='research':published[key];
-const classic=typeof location!=='undefined'&&new URLSearchParams(location.search).get('edition')==='classic';
-const dataPrefix=classic?'kirara-120-':'kirara-120-c1-';
-const home=()=>location.origin+'/'+(classic?'?edition=classic':'');
+const enabled=key=>fieldEdition?false:classic?key==='research':published[key];
+const edition=typeof location!=='undefined'&&new URLSearchParams(location.search).get('edition');
+const classic=edition==='classic';
+const liyueEdition=edition==='liyue';
+const fieldEdition=edition==='field'||liyueEdition;
+const leadRole=liyueEdition?'站场角色':'主 C';
+const scoutPage=!fieldEdition&&typeof location!=='undefined'&&new URLSearchParams(location.search).has('scout');
+const dataPrefix=fieldEdition?'kirara-120-'+edition+'-':classic?'kirara-120-':'kirara-120-c1-';
+const home=()=>location.origin+'/'+(fieldEdition||classic?'?edition='+edition:'');
 const S = {role:'ganyu',alt:0,altAt:0,view:'board',phase:null,fromPhase:null,toPhase:null,team:'frost',gold:12,metric:1,mode:'exact',compare:[],q:'',family:'all',tab:'gear',rankBy:'score',rankQuery:'',runFilter:'all',picks:[]};
 let index, pulse, teams={}, catalog, clockOffset=0, activeDoc=null, jobNum=0, revision, busy=false, offline=false, timer, notifyTimer;
 const memory = new Map();
@@ -86,15 +91,28 @@ const nameOf = k => catalog.characters[k]?.name || k;
 const firstGold=()=>Math.min(...index.teams.map(t=>t.min));
 const lastGold=()=>Math.max(...index.teams.map(t=>t.max));
 const maxGold=t=>S.mode==='cap'?lastGold():t.max;
-const refGold = (t,g)=>Math.max(t.min,Math.min(maxGold(t),Math.round(g||t.min)));
-function point(t,g=S.gold,mode=S.mode) {
+function refGold(t,g) {
+  const value=Math.max(t.min,Math.min(maxGold(t),Math.round(Number.isFinite(g)?g:t.min)));
+  if(!t.milestones||S.mode==='cap')return value;
+  return t.points.reduce((best,p)=>Math.abs(p[0]-value)<Math.abs(best-value)?p[0]:best,t.min);
+}
+function stepGold(direction){
+  const t=chosen();
+  if(S.view!=='board'||!t.milestones||S.mode==='cap')return S.gold+direction;
+  const p=direction>0?t.points.find(p=>p[0]>S.gold):t.points.findLast(p=>p[0]<S.gold);
+  return p?.[0]??S.gold;
+}
+function point(t,g=S.gold,mode=S.mode,metric=S.metric) {
   if (!t || g<t.min || mode==='exact'&&g>t.max) return null;
   const match=t.points.find(p=>p[0]===g);
   if (mode==='exact') return match||null;
-  return t.points.filter(p=>p[0]<=g).reduce((a,p)=>!a||a[S.metric]<p[S.metric]?p:a,null);
+  return t.points.filter(p=>p[0]<=g&&Number.isFinite(p[metric])).reduce((a,p)=>
+    !a||a[metric]<p[metric]||a[metric]===p[metric]&&p[0]<a[0]?p:a,null);
 }
+const aliases={vesna:'薇丝纳 薇丝娜 薇斯纳',anastasya:'安娜 安娜丝塔夏',wriothesley:'莱欧 莱欧斯利',
+  kamisatoayaka:'绫华 神里 神里绫华 白鹭',pingmo:'萍末 莲花',qingping:'青枰 棋子',vodyanitsa:'沃雅妮莎 沃雅'};
 function matches(t,q) {
-  const str=[t.id,t.title,t.family,...t.names,...t.names.map(nameOf)].join(' ').toLowerCase();
+  const str=[t.id,t.title,t.family,...t.names,...t.names.map(nameOf),...t.names.map(k=>aliases[k]||'')].join(' ').toLowerCase();
   return q.trim().toLowerCase().split(/[\s,，、]+/).every(k=>str.includes(k));
 }
 function clearPlan(){
@@ -105,7 +123,7 @@ function nextTeam(key,role=S.role) {
   const prev=S.team;
   clearPlan();S.phase=null;S.fromPhase=null;S.toPhase=null;
   S.team=key;
-  S.role=chosen().names?.includes(role)?role:chosen().names?.[0];
+  S.role=chosen().names?.includes(role)&&!(fieldEdition&&index.meta.drivers?.includes(role))?role:chosen().names?.[0];
   if(S.compare.includes(key)) S.compare=S.compare.map(k=>k===key?prev:k);
   S.gold=refGold(chosen(),S.gold);
   S.tab='gear';
@@ -123,18 +141,31 @@ function readHash() {
     changeKind=['all','gain',phaseWindow(changeRange)?'down':'new','other'].includes(p.get('result'))?p.get('result'):'all';
     changeSort=['gain','percent','recent','count'].includes(p.get('order'))?p.get('order'):'gain';
   }
-  const batch=pulse?.batch||[];
-  const showNicole=openRoster==='yanfei'||openWork==='nicole'||batch.length&&batch.every(k=>
-    teams[k]?.names[0]==='yanfei'&&teams[k]?.names.includes('nicole'));
+  const showNicole=scoutPage||openRoster==='yanfei'||openWork==='nicole';
   const fallback=!classic&&showNicole&&teams.oracle?.points.length?'oracle':index.teams[0].id;
   S.team=Object.hasOwn(teams,p.get('team'))?p.get('team'):fallback;
   S.role=chosen().names?.includes(p.get('role'))?p.get('role'):chosen().names?.[0];
-  S.alt=S.view==='board'&&/^[1-3]$/.test(p.get('alt'))?+p.get('alt'):0;
+  const variantPattern=fieldEdition?/^[1-9]\d?$/:/^[1-9]$/;
+  S.alt=S.view==='board'&&variantPattern.test(p.get('alt'))?+p.get('alt'):0;
+  if(fieldEdition){
+    S.rankDriver=index.meta.drivers.includes(p.get('driver'))?p.get('driver'):'';
+    S.rankRite=['yes','no'].includes(p.get('rite'))?p.get('rite'):'';
+    S.rankExtent=['full','milestones'].includes(p.get('coverage'))?p.get('coverage'):'';
+    S.rankBy=['personal','delta'].includes(p.get('sort'))?p.get('sort'):'score';
+  }
   S.altAt=S.alt&&/^\d{10}$/.test(p.get('at'))?+p.get('at'):0;
   S.mode=p.get('mode')==='cap'?'cap':'exact';
-  const startPrice=!classic&&showNicole&&S.view==='board'&&enabled('four')&&teams[S.team].names?.includes('nicole')?4:12;
+  S.leadBy=fieldEdition&&index.specialists&&p.get('by')==='focus'?'focus':p.get('by')==='personal'?13:1;
+  const startPrice=fieldEdition||!classic&&showNicole&&S.view==='board'&&enabled('four')&&teams[S.team].names?.includes('nicole')?4:12;
   const price=p.has('g') && p.get('g')!==''?Number(p.get('g')):startPrice;
   S.gold=Math.max(firstGold(),Math.min(lastGold(),Math.round(Number.isFinite(price)?price:12)));
+  if(fieldEdition&&S.view==='board'&&!Object.hasOwn(teams,p.get('team'))){
+    const target=index.meta.drivers?.includes(p.get('driver'))?p.get('driver'):index.meta.drivers[0];
+    const range=index.meta.ranges?.[target];
+    if(range&&p.has('driver'))S.gold=Math.max(range[0],Math.min(S.gold,S.mode==='cap'?lastGold():range[1]));
+    S.team=driverBest(target,S.gold)?.team.id||index.teams.find(t=>point(t,S.gold))?.id||fallback;
+    S.role=chosen().names[0];
+  }
   if (S.view==='board') S.gold=refGold(chosen(),S.gold);
   S.metric=1;
   if(!p.has('g')&&S.view==='board'&&!point(chosen())&&chosen().points.length)
@@ -156,6 +187,13 @@ function storeHash(push=false) {
   }
   if(S.metric!==1)p.set('m',S.metric);
   if(S.mode==='cap')p.set('mode',S.mode);
+  if(fieldEdition&&S.view==='changes'&&(S.leadBy===13||S.leadBy==='focus'))p.set('by',S.leadBy==='focus'?'focus':'personal');
+  if(fieldEdition&&S.view==='rank'){
+    if(S.rankDriver)p.set('driver',S.rankDriver);
+    if(S.rankRite)p.set('rite',S.rankRite);
+    if(S.rankExtent)p.set('coverage',S.rankExtent);
+    if(S.rankBy!=='score')p.set('sort',S.rankBy);
+  }
   if(S.compare.length)p.set('vs',S.compare.join(','));
   if(S.tab!=='gear')p.set('tab',S.tab);
   if(S.duo&&S.tab==='combat'&&S.view==='board')p.set('duo',S.duo);
@@ -176,6 +214,11 @@ function storeHash(push=false) {
 }
 
 const previewMarks={
+  sandrone:'<path fill="#596886" d="m23 4 10 0 2 7 7-2 6 7-3 7 7 2v8l-7 2 3 7-7 6-7-3-2 7h-9l-2-7-7 3-6-7 3-7-7-2v-9l7-2-3-7 7-6 7 3z"/><circle cx="28" cy="28" r="16" fill="#e9fdff" stroke="#e1b566" stroke-width="3"/><path fill="#4889ae" d="M28 13 39 28 28 43 17 28z"/><path fill="#ffe8a4" d="M28 19 32 27 28 36 24 27z"/>',
+  odette:'<path fill="#4589a9" d="M34 9C20 5 12 15 21 24q7 7 5 10Q15 24 6 24q5 20 24 20 16-1 20-20-8-1-18 8c5-13-16-13-7-18q5-2 9 6l7-5z"/><path fill="#f7ffff" d="M12 27q9 3 16 11 5-7 16-10-4 13-17 13-11-1-15-14"/><path fill="#dd9d3a" d="m31 18 12-3-9 7zm5-14-1 7-6-4 6-1z"/><path d="M12 47q15 3 31 0" stroke="#4589a9" fill="none" stroke-width="2.4" stroke-linecap="round"/>',
+  vesna:'<path fill="#25857d" d="M12 44c3-27 4-29 35-37-7 30-13 33-35 37"/><path fill="none" d="m9 49 33-36m-20 23 13-2m-7-5V16" stroke="#f3ffec" stroke-width="3" stroke-linecap="round"/><path fill="#e3a051" d="m12 5 3 7 7 3-7 3-3 7-3-7-7-3 7-3zm30 28 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  cyno:'<path fill="#513973" stroke="#c49541" stroke-width="2" d="M10 5 24 19h8L46 5l-4 30-14 15-14-15z"/><path fill="#d9c5ff" d="M14 14 24 25h8l10-11-4 15-10 13-10-13z"/><path fill="#392849" d="m16 25 10 5-6 2zm24 0-10 5 6 2zM28 14l5 9-5 5-5-5z"/><circle cx="28" cy="21" r="3" fill="#f1c666"/>',
+  wriothesley:'<path d="M10 30V16q4-5 8-1V9q4-4 9 0v3q4-6 9-1v5q6-4 9 2v14l-8 10H18z" fill="#52627a" stroke="#344057" stroke-width="2"/><path d="M18 14v12m9-14v14m9-10v11M13 29h30" stroke="#d4e9ed" stroke-width="3"/><path fill="#a44653" d="m13 36 30-2-3 13-22 1z"/><path fill="#c2efff" d="m28 33 6 7-6 7-6-7z"/>',
   nicole:'<circle cx="28" cy="28" r="19" fill="#492e52" stroke="#d99156" stroke-width="2"/><path d="M11 34Q22 28 25 13L29 8Q30 21 41 28L46 33Q29 43 11 34Z" fill="#a75c75" stroke="#ffe1ae" stroke-width="1.7"/><path d="M8 33Q25 29 47 25L50 29Q37 35 13 37Z" fill="#f2b650" stroke="#64405f" stroke-width="1.2"/><path d="M29 14L32 24L41 27L32 30L29 41L26 30L17 27L26 24Z" fill="#fffae6"/><path d="M29 22L32 27L29 32L26 27Z" fill="#eb9272"/><path d="M14 11L16 16L21 18L16 20L14 25L12 20L7 18L12 16Z" fill="#fff7d3"/>',
   anastasya:'<path fill="#277293" d="M10 17l11 8 7-15 7 15 11-8-5 21H15z"/><path fill="#effdff" d="M10 17l16 18-11-4zm36 0L30 35l11-4zM28 10l6 14-6 11-6-11z"/><path fill="#f4bd57" d="M28 18l4 7-4 6-4-6zM14 39h28l-1 4H15z"/><path d="M18 45q10-3 20 0" fill="none" stroke="#29789e" stroke-width="2.6" stroke-linecap="round"/><circle cx="10" cy="16" r="2.4" fill="#bf8842"/><circle cx="46" cy="16" r="2.4" fill="#bf8842"/>',
   mitya:'<path d="M28 7l7 9 11 2-3 11 2 11-11 2-6 7-7-8-10-1 2-11-3-11 11-2z" fill="#5a487c"/><circle cx="28" cy="28" r="13" fill="#c2aff4" stroke="#f8eeff" stroke-width="2.4"/><path d="M32 10L18 30h8l-2 15 14-20h-8z" fill="#fff6c8" stroke="#65499d" stroke-width="1.6"/>',
@@ -284,7 +327,7 @@ function bannerProgress(){
   }
   const four=type==='done'&&group?.key==='nicole'&&typeof fourStudy!=='undefined'&&fourStudy.live();
   if(four)return four;
-  const focus=typeof fourStudy==='undefined'?null:fourStudy.current();
+  const focus=typeof fourStudy==='undefined'||!scoutPage&&S.view!=='runs'?null:fourStudy.current();
   if(type==='done'&&focus&&typeof localStudy!=='undefined'&&localStudy.live())return localStudy.live();
   if(type==='done'&&focus&&typeof localStudy!=='undefined'&&localStudy.completed()&&!group?.active.length){
     return {type,count:2,total:2,workers:[],background:false,isActive:false,label:'4 金同预算对照',fourDate:localStudy.completed()};
@@ -301,10 +344,18 @@ function bannerProgress(){
   return {type,count,total,workers,background:!!background,isActive,label:background?'手法搜索':stageName(pulse.phase)};
 }
 function drawHero() {
+  $(`[data-edition="${fieldEdition?edition:scoutPage?'scout':classic?'classic':'c1'}"]`)?.setAttribute('aria-current','page');
+  if(fieldEdition){
+    $('.hero h1').textContent=liyueEdition?'璃月与联动队 DPS 看板':'主 C 队伍 DPS 看板';
+    document.title=(liyueEdition?'璃月与联动队':'七位主 C')+' · Kirara Sim 队伍 DPS 看板';
+    $('[data-view="board"][type="button"]').innerHTML=icon('activity')+'队伍看板';
+    $('[data-view="changes"]').innerHTML=icon('rise')+'逐金总览';
+  }
   const {type,count,total,workers,background,isActive,label,fourDate}=bannerProgress();
   const progress=Math.min(100,100*count/Math.max(1,total));
   const available=index.teams.reduce((sum,t)=>sum+t.points.length,0);
-  $('#metrics').innerHTML=`<span><b>${index.teams.filter(t=>t.points.length).length}</b> 队上榜</span><span><b>${fmt(available)}</b> 个档位</span><span><b>${fmt(liveSampleCount(pulse,workload?.charge)+(typeof fourStudy==='undefined'?0:fourStudy.addCount(fourStudy.current())))}</b> 场模拟</span>`;
+  const samples=scoutPage?liveSampleCount(pulse,workload?.charge)+(typeof fourStudy==='undefined'?0:fourStudy.addCount(fourStudy.current())):pulse.samples;
+  $('#metrics').innerHTML=`<span><b>${index.teams.filter(t=>t.points.length).length}</b> 队上榜</span><span><b>${fmt(available)}</b> 个档位</span><span><b>${fmt(samples)}</b> 场模拟</span>`;
   $('#ver').textContent=index.meta.version;
   $('#edition').textContent=classic?'旧榜 · 一命计费':'六人一命免费';
   $('#heartbeat').innerHTML=`<span class="livehead"><span class="pulse-status"></span><span class="age"></span>${icon('right',14)}</span>
@@ -332,6 +383,7 @@ function controls() {
   </div>`;
 }
 function focusedScore(t,g=S.gold){
+  if(fieldEdition)return null;
   return typeof fourStudy!=='undefined'&&S.metric===1?fourStudy.score(t.id,g):null;
 }
 function teamList(refreshOnly=false) {
@@ -342,7 +394,7 @@ function teamList(refreshOnly=false) {
     const special=focusedScore(t);
     if(special)return fmt(special);
     const p=point(t);
-    return p?fmt(p[S.metric]):S.gold<t.min||S.gold>maxGold(t)?`${t.min}–${t.max} 金`:'待计算';
+    return p?fmt(p[S.metric]):S.gold<t.min||S.gold>maxGold(t)?`${t.min}–${t.max} 金`:t.milestones?'本档未测':'待计算';
   };
   if(refreshOnly && current.length && items.length===current.length && items.every((t,i)=>t.id===current[i].dataset.team)) {
     for(let i=0;i<items.length;i++){
@@ -356,7 +408,7 @@ function teamList(refreshOnly=false) {
   }
   $('#teamList').innerHTML=items.length?items.map(t=>{
     return `<button class="teamline" data-team="${t.id}" aria-pressed="${S.team===t.id}">
-      <span class="lineHead"><b>${safe(t.title)}</b><span class="family">${safe(t.family)}</span></span>
+      <span class="lineHead"><b>${safe(t.title)}</b><span class="family">${t.milestones?'重点档':safe(t.family)}</span></span>
       <span class="lineBody">${faceRow(t,34)}<span class="lineDps${focusedScore(t)?' focusedScore':''}" title="${focusedScore(t)?'4 金专场 · 独立复测':S.gold+' 金 · '+metrics[S.metric]}">${score(t)}</span></span>
     </button>`;
   }).join(''):`<div class="empty">没有匹配的队伍<button class="textbtn" data-act="reset">清空筛选</button></div>`;
@@ -577,7 +629,7 @@ function roleTeams(k){return priorityTeams(k)}
 function rosterRows(q=''){
   const roles=[...new Set([...index.teams.map(t=>t.names[0]),...index.teams.flatMap(t=>t.names.slice(1))])];
   const first=new Set(index.teams.map(t=>t.names[0]));
-  const found=roles.filter(k=>(nameOf(k)+' '+k).toLowerCase().includes(q.toLowerCase().trim()));
+  const found=roles.filter(k=>(nameOf(k)+' '+k+' '+(aliases[k]||'')).toLowerCase().includes(q.toLowerCase().trim()));
   return [true,false].map(lead=>{
     const keys=found.filter(k=>first.has(k)===lead);
     if(!keys.length)return '';
@@ -591,6 +643,8 @@ function chooseRole(){
   dialog('选择角色',`${findBar('','roleQuery','搜索角色')}<div id="roles">${rosterRows()}</div>`);
 }
 function priorityTeams(role){
+  if(fieldEdition&&index.meta.drivers.includes(role))
+    return index.teams.filter(t=>t.names[0]===role).sort((a,b)=>(point(b)?.[1]||0)-(point(a)?.[1]||0));
   const rows=index.teams.filter(t=>t.names.includes(role));
   const score=t=>t.names[0]!==role?2:role==='yanfei'&&t.names.includes('nicole')?0:1;
   return rows.sort((a,b)=>score(a)-score(b));
@@ -606,6 +660,7 @@ function pickerScore(t){
   return `<span><small>${t.min}–${t.max} 金</small><em>${label}</em></span>`;
 }
 function teamNote(t){
+  if(fieldEdition)return (t.milestones?'重点档 · ':'')+(t.rite?'小合仪 · ':'')+t.family;
   const focus=t.names[0]==='yanfei'&&t.names.includes('nicole');
   return focus?t.names.includes('sucrose')?'双魔导':t.names.includes('qingping')?'冰水':'双水':t.family;
 }
@@ -678,6 +733,7 @@ function chooseBudget(t=chosen(),role=S.role){
   const n=maxGold(t)-t.min+1;
   const buttons=Array.from({length:n},(_,i)=>{
     const g=i+t.min,p=point(t,g),special=focusedScore(t,g);
+    if(t.milestones&&!p)return '';
     return `<button data-budget="${g}" data-choice="${t.id}" data-anchor="${role}" aria-pressed="${S.gold===g}" class="${[8,12,16].includes(g)?'boundary':''}${p?'':' waiting'}"><b>${special?'4 金专场':g+' 金'}</b><span>${special?fmt(special):p?fmt(p[1]):'待计算'}</span></button>`;
   });
   dialog(t.title+' · 选择金数',`<div class="partyBack"><button data-act="backParty" data-anchor="${role}" class="textbtn">${icon('left',14)}切换队伍</button><span class="small">${S.mode==='cap'?'预算内最高':'恰好花完'} · 主案 DPS</span></div>
@@ -720,17 +776,17 @@ function pickList() {
   }).join('')||'<div class="empty">没有匹配的队伍</div>';
   if(compare)$('#confirmPicks').textContent=S.picks.length?`对比 ${S.picks.length+1} 支队伍`:'确定';
 }
-function changeText(t,p,g) {
-  const prev=point(t,g-1);
+function changeText(t,p,g,metric=S.metric) {
+  const prev=point(t,g-1,S.mode,metric);
   if(!prev||!p) return '<small>起始预算</small>';
-  const delta=p[S.metric]-prev[S.metric];
-  return `<span class="${delta<0?'loss':delta>0?'gain':'flat'}">${sign(delta)}${pct(delta/prev[S.metric])}</span>`;
+  const delta=p[metric]-prev[metric];
+  return `<span class="${delta<0?'loss':delta>0?'gain':'flat'}">${sign(delta)}${pct(delta/prev[metric])}</span>`;
 }
 
 let plotObserver;
 function preview(t,p) {
   return `<button class="headlineTitle" data-act="choose" aria-label="更换当前队伍"><h2>${safe(t.title)}</h2>${icon('down',16)}</button>
-    <span class="tag">${safe(t.family)}</span>
+    <span class="tag">${t.milestones?'重点档 · ':''}${safe(t.family)}</span>
     ${p?`<span class="accepted">${icon('ok',14)}${p[6]} 场复测</span>`:''}`;
 }
 function priceBand(t,p) {
@@ -760,6 +816,7 @@ function chartCard() {
     <div id="currentPlan"></div>
     <div id="plot" role="slider" tabindex="0" aria-label="按左右键切换逐金 DPS" aria-valuemin="${t.min}" aria-valuemax="${maxGold(t)}" aria-valuenow="${S.gold}"></div>
     <div class="underplot"><div id="legend">${legend()}</div><div id="pricebox"><button class="textbtn" data-act="budget">逐金选择 ${icon('grid',15)}</button></div></div>
+    ${fieldEdition?fieldEndpoints(t):''}
     ${squadEntry(t)}
   </article>`;
 }
@@ -824,7 +881,7 @@ function chart() {
     dots+=data.map(({g,p},j)=>{
       const active=g===S.gold, end=j===data.length-1;
       const cx=x(g),cy=y(p[S.metric]);
-      if(!active&&!end&&(i!==0||mobile&&j%3!==0))return '';
+      if(!active&&!end&&!rows[i].milestones&&(i!==0||mobile&&j%3!==0))return '';
       return (active?`<circle cx="${cx}" cy="${cy}" r="10" fill="${color}" opacity=".13"/>`:'')+
        `<circle cx="${cx}" cy="${cy}" r="${active?5.3:end?3.4:2.35}" fill="${active||end?color:'#fff'}" stroke="${active?'#fff':color}" stroke-width="${active?2.4:1.55}"/>`;
     }).join('');
@@ -865,7 +922,7 @@ function chart() {
   root.onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
     e.preventDefault();
-    setGold(e.key==='Home'?t.min:e.key==='End'?maxGold(t):S.gold+(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1));
+    setGold(e.key==='Home'?t.min:e.key==='End'?maxGold(t):stepGold(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1));
   };
 }
 
@@ -912,7 +969,7 @@ function showPiece(i) {
   const keys=[...new Set(scenes.flatMap(s=>Object.keys(s.sources)))].sort((a,b)=>
     scenes.reduce((v,s)=>v+(s.sources[b]||0)-(s.sources[a]||0),0));
   dialog(`${nameOf(m.name)} · ${m.cons} 命 / Lv.${m.level}`,`
-    <div class="buildTitle">${avatar(m.name,56)}<div><b>${safe(weaponName(m))} · 精 ${m.refine}</b><p>${safe(catalog.sets[m.set])} 4 件 · 该角色共 ${memberCost(m)} 金</p>${['carpio','jiegui'].includes(m.weapon)?`<p>7.3.50 预览编号 · 脚本名 ${safe(m.weapon)}</p>`:''}</div></div>
+    <div class="buildTitle">${avatar(m.name,56)}<div><b>${safe(weaponName(m))} · 精 ${m.refine}</b><p>${safe(catalog.sets[m.set])} 4 件 · 该角色共 ${memberCost(m)} 金</p>${['carpio','jiegui'].includes(m.weapon)?`<p>预览长柄 · 脚本名 ${safe(m.weapon)}</p>`:''}</div></div>
     <h3>圣遗物分配</h3>
     <p>${total} 条有效副词条，双暴共 ${(m.rolls.cr||0)+(m.rolls.cd||0)} 条。灰色词条用于验证五件分配可行性，不计入模拟面板。</p>
     <div class="pieces">${m.pieces.map((piece,j)=>`<div><b>${parts[j]}<small>${stats[piece.main]}</small></b><span class="rolls">${Object.entries(piece.substats).map(([k,n])=>`<span class="${m.rolls[k]?'effective':'filler'}">${stats[k]} <b>${n}</b></span>`).join('')}</span></div>`).join('')}</div>
@@ -948,20 +1005,21 @@ function mechanicsView(d){
     <p class="note">共 ${fmt(y.bursts)} 次 Q。其中 ${fmt(y.doubleCast)} 次在 Q 内施放两次 E，${fmt(y.doubleHit)} 次两发都命中。第二次 E 后有 ${fmt(y.followUp)} 发重击在 Q 内命中，${fmt(y.followVape)} 发蒸发。计时结束时未打完的 Q 也计入分母。</p>`;
   }
   if(h){
-    const valid=sum(h.shadows.map(sum)), full=sum(h.shadows.map(r=>r[4]));
+    const valid=sum(h.shadows.map(sum)), full=sum(h.shadows.map(r=>r.at(-1)));
     return `<h3>胡桃 · 彼岸蝶舞</h3>
     <div class="proofGroup"><span><b>${(h.windows/d.n).toFixed(2)}</b>场均开 E</span>
     <span><b>${(sum(h.hits)/d.n).toFixed(2)}</b>场均火重击</span>
-    <span><b>${h.enabled?ratioText(full,valid):'未开启'}</b>前三发四层</span></div>
-    ${rows([...h.shadows.map((hist,i)=>[('一二三'[i])+'重',h.enabled?ratioText(hist[4],sum(hist)):'—',(h.hits[i]/d.n).toFixed(2),ratioText(h.vaped[i],h.hits[i]),fmt(h.damage[i]/d.n/120)]),
-      ['后续','—',(h.hits[3]/d.n).toFixed(2),ratioText(h.vaped[3],h.hits[3]),fmt(h.damage[3]/d.n/120)]],['E 内','四层','命中/场','蒸发','重击 DPS'])}
-    <p class="note">${h.enabled?`小合仪下一命起，E 的前三发重击各自积攒至多四层。层数按重击起手前读取，累计 ${fmt(full)} 次四层起手，${fmt(sum(h.fullVapes))} 次四层命中且蒸发。`:'当前配置未开启小合仪一命叠层，前三次重击没有四层增幅。'}窗口外重击共 ${fmt(h.offWindow)} 次。</p>`;
+    <span><b>${h.enabled?ratioText(full,valid):'未开启'}</b>前三发满影</span></div>
+    ${rows([...h.shadows.map((hist,i)=>[('一二三'[i])+'重',h.enabled?ratioText(hist.at(-1),sum(hist)):'—',(h.hits[i]/d.n).toFixed(2),ratioText(h.vaped[i],h.hits[i]),fmt(h.damage[i]/d.n/120)]),
+      ['后续','—',(h.hits[3]/d.n).toFixed(2),ratioText(h.vaped[3],h.hits[3]),fmt(h.damage[3]/d.n/120)]],['E 内','满影','命中/场','蒸发','重击 DPS'])}
+    <p class="note">${h.enabled?`小合仪下一命起，E 的前三发重击各自积攒至多 ${h.shadows[0].length-1} 层蝶影。层数按重击起手前读取，累计 ${fmt(full)} 次满影起手，${fmt(sum(h.fullVapes))} 次满影命中且蒸发。`:'当前配置未开启小合仪一命叠层，前三次重击没有满层增幅。'}窗口外重击共 ${fmt(h.offWindow)} 次。</p>`;
   }
   return '';
 }
 function timeline(d){
   const actions={attack:'A',charge:'Z',skill:'E',hold:'长E',burst:'Q',jump:'跳',high_plunge:'高落',low_plunge:'低落',dash:'闪',aim:'蓄力',hitA:'普攻命中',hitE:'E 命中',hitZ:'重击命中',hitQ:'Q 命中'};
   if(!d.trace?.events)return '';
+  if(fieldEdition)return fieldTimeline(d,actions);
   const marks=d.trace.events;
   const groups=[];
   for(const [frame,slot,act,n,q] of marks){
@@ -983,6 +1041,32 @@ function timeline(d){
     <details class="how"><summary>查看动作帧与命中明细</summary>
     <p>60 帧为 1 秒。列出全队输入，烟绯额外列出普攻、主动重击及战技、爆发命中，胡桃额外列出重击命中。数字为本场实际伤害。</p>
     <div class="scroll"><table><thead><tr><th>帧</th><th>角色</th><th>事件</th><th>状态 / 伤害</th></tr></thead><tbody>${events}</tbody></table></div></details>`;
+}
+
+function fieldTimeline(d,labels){
+  const extra=d.trace.replay;
+  const marks=[...d.trace.events,...(extra?.actions||[])];
+  const end=extra?120:35;
+  const groups=[];
+  const actionName=a=>safe(labels[a]||a);
+  for(const [frame,slot,act] of marks){
+    if(groups.at(-1)?.slot!==slot)groups.push({slot,frame,tokens:[]});
+    const tokens=groups.at(-1).tokens;
+    if(act==='attack'&&tokens.at(-1)?.act==='attack')tokens.at(-1).n++;
+    else tokens.push({act,n:1});
+  }
+  const visits=groups.map(({slot,frame,tokens})=>`<div><time>${(frame/60).toFixed(1)}s</time>${avatar(d.members[slot].name,25)}<b>${safe(nameOf(d.members[slot].name))}</b><span>${tokens.map(({act,n})=>(n>1?n:'')+actionName(act)).join(' ')}</span></div>`).join('');
+  const blocks=extra?.blocked||[];
+  const reasons={skill_cd:'等战技冷却',burst_cd:'等爆发冷却',dash_cd:'等冲刺冷却',swap_cd:'等切人冷却',insufficient_energy:'等能量',insufficient_stamina:'等体力'};
+  const moments=[...marks.map(([f,i,a])=>[f,i,actionName(a),'']),...blocks.map(([f,i,a,to])=>[f,i,safe(reasons[a]||a),(to-f)+' 帧'])];
+  moments.sort((a,b)=>a[0]-b[0]);
+  const rows=moments.map(([f,i,a,n])=>`<tr><td>${f}</td><td>${(f/60).toFixed(2)} 秒</td><td>${safe(nameOf(d.members[i].name))}</td><td>${a}</td><td>${n}</td></tr>`).join('');
+  return `<h3>首场动作 · ${end} 秒</h3>
+    <p class="note">A 为普攻，Z 为重击，E 为战技，Q 为爆发。按本场真实输入分组，时间为每组首次输入。${extra?'35 秒后短按与长按统一显示 E。':''}</p>
+    <div class="timeRows fieldTime">${visits}</div>
+    <details class="how"><summary>逐帧输入${extra?'与等待记录':''} · ${marks.length} 次动作</summary>
+    <p>60 帧为 1 秒。这里只记录动作输入${extra?'和引擎报告的等待。脚本主动延迟不计为冷却等待。':'。'}</p>
+    <div class="scroll"><table><thead><tr><th>帧</th><th>时刻</th><th>角色</th><th>动作</th><th>等待</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
 }
 
 // Only action events prove an E was issued. Damage tagged as plunge can
@@ -1078,7 +1162,7 @@ function actualInputs(d){
     return `<div class="actual"><span>${two}</span><span>${last}</span></div>`;
   }
   if(h&&h.enabled){
-    const counts=h.shadows.map(hist=>ratioText(hist[4],sum(hist)));
+    const counts=h.shadows.map(hist=>ratioText(hist.at(-1),sum(hist)));
     return `<div class="actual"><span>前三发满影率 <b>${counts.join(' / ')}</b></span>
       <span>后续火重击 <b>${(h.hits[3]/d.n).toFixed(1)}</b> 次 / 场</span>${actual}</div>`;
   }
@@ -1143,8 +1227,8 @@ function controlPanel(d,base=0){
     if(yf)detail.push(['满印重击',ratioText(s.full,s.charges)],
       ['Q 内两次 E 命中',fmt(s.doubleHit)+' / '+fmt(s.q)],
       ['第二 E 后重击蒸发',fmt(s.vaped)+' / '+fmt(s.follow)]);
-    if(hu)detail.push(['前三发四层率',s.enabled?s.first.map((n,i)=>ratioText(s.shadows[i],n)).join(' / '):'未开启'],
-      ['四层且蒸发',fmt(s.fullVapes)+' 次'],['前三发后火重击', (s.follow/lab.n).toFixed(2)+' 次 / 场']);
+    if(hu)detail.push(['前三发满影率',s.enabled?s.first.map((n,i)=>ratioText(s.shadows[i],n)).join(' / '):'未开启'],
+      ['满影且蒸发',fmt(s.fullVapes)+' 次'],['前三发后火重击', (s.follow/lab.n).toFixed(2)+' 次 / 场']);
     return detail.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
   }
   return `<section class="lab"><div class="split"><h3>固定配装 · 手法对照</h3>
@@ -1163,13 +1247,16 @@ function controlPanel(d,base=0){
     <p class="note">各行减去${lab.pairs?'所选基准「'+safe(options[base])+'」':'入选手法'}。± 后为逐场配对差值的约 95% 区间半宽。手法对照在选定方案后进行，不据此改写主榜成绩。</p></section>`;
 }
 
-const hasQuest=new Set('xiao yanfei hutao keqing ganyu xianyun yelan qingping pingmo zhongli'.split(' '));
+const questActors=new Set('xiao yanfei hutao keqing ganyu xianyun yelan qingping pingmo zhongli'.split(' '));
+function hasQuest(name){
+  return questActors.has(name)||(index?.meta?.version!=='7.3.50'&&['chongyun','shenhe'].includes(name));
+}
 function nicoleStudy(d,kind){
   const t=teams[d.team];
   return enabled(kind)&&!d.variant&&d.phase===3&&t?.names?.[0]==='yanfei'&&t.names.includes('nicole');
 }
 function questFold(d){
-  if(d.phase!==3||!d.members.some(m=>hasQuest.has(m.name)))return '';
+  if(d.phase!==3||!d.members.some(m=>hasQuest(m.name)))return '';
   return `<details class="how quest"><summary>启玄开关 · 同配装能差多少</summary><div class="questBody"></div></details>`;
 }
 async function checkQuest(doc,d){
@@ -1179,7 +1266,7 @@ async function checkQuest(doc,d){
      row.point?.[0]!==d.phase||row.point[1]!==d.at||row.point[2]!==await digestBody(d)||
      row.point[3]!==d.mean||row.seed!==d.scenes[0].seed||row.all?.rite!==0)
     throw new Error('启玄对照数据与配装不符');
-  const ids=d.members.map(m=>m.name).filter(name=>hasQuest.has(name));
+  const ids=d.members.map(m=>m.name).filter(hasQuest);
   if(!!row.driver!==(ids.length>1&&ids[0]===d.members[0].name))throw new Error('启玄对照缺失');
   for(const key of row.driver?['driver','all']:['all']){
     const values=row[key];
@@ -1312,8 +1399,8 @@ function handView(d,labels,row,a,b){
   const hint=hu?`以本档队友和装备为底，扣掉胡桃的付费命座，再单独比较 0 命与 1 命。`:
     '都以 QZ、EAZ 起手，只改变中间的普重段和是否尝试再打 EAZ。无 Q 时动作相同。';
   const count=(c,i)=>hu&&!i?'—':ratioText(c[1],c[2]);
-  const head=hu?'前三发四层率':'双 E 命中 / Q';
-  const tail=hu?'四层且蒸发 / 场':'第二 E 后蒸发率';
+  const head=hu?'前三发满影率':'双 E 命中 / Q';
+  const tail=hu?'满影且蒸发 / 场':'第二 E 后蒸发率';
   const metric=(c,i)=>hu?(i?(c[3]/row.n).toFixed(2):'—'):ratioText(c[3],c[4]);
   const value=delta[0];
   const outcome=Math.abs(value)<=delta[1]?'两种条件下的手法收益接近':
@@ -1338,7 +1425,7 @@ function handView(d,labels,row,a,b){
       ${bars(tail,'A','B')}
       ${row.cells.map((r,i)=>bars(state[i],metric(r[a],i),metric(r[b],i))).join('')}
     </div>
-    <p>${hu?'起手后继续普重，带闲云时尝试普重下落。体力保护随命座切换。四层率按 E 内前三次重击的实际起手统计。':'追加 EAZ 受冷却和 Q 剩余时间限制，可能穿插 AZ 过渡。双 E 按 Q 内两发均命中统计。第二 E 后蒸发率只看紧接的那次重击。'}</p>
+    <p>${hu?'起手后继续普重，带闲云时尝试普重下落。体力保护随命座切换。满影率按 E 内前三次重击的实际起手统计。':'追加 EAZ 受冷却和 Q 剩余时间限制，可能穿插 AZ 过渡。双 E 按 Q 内两发均命中统计。第二 E 后蒸发率只看紧接的那次重击。'}</p>
     <p>四组使用同一组 ${row.n} 个种子。逐场计算差值后给出均值和约 95% 半宽。只作对照，不替换本档成绩。</p>
     <button class="textbtn" data-share-hand>${icon('share',15)}复制本组对照链接</button>`;
 }
@@ -1404,6 +1491,7 @@ function combat(d) {
     <h3>${metrics[S.metric]} · 队员贡献</h3>
     <div class="contrib">${values.sort((a,b)=>b.v-a.v).map(({m,i,v})=>`<button data-piece="${i}">${avatar(m.name,31)}<b>${safe(nameOf(m.name))}</b>
       <span class="track"><i style="background:${palette[i]};width:${pct(v/total)}"></i></span><strong>${fmt(v)}</strong><small>${pct(v/total)}</small></button>`).join('')}</div>
+    ${leadCombat(d)}
     ${atlasLink(d)}
     ${d.team==='oracle'&&d.gold===12&&d.phase===2&&!d.variant?portraitLink():''}
     ${nicoleStudy(d,'quest')?questFold(d):''}
@@ -1456,7 +1544,7 @@ function supportInfo(d){
 function scriptTab(d) {
   return `<div class="pad"><p class="strategy">${safe(chosen().why)}</p>
     <div class="sequence">${d.rotation.order.map(i=>`<span>${avatar(d.members[i].name,30)} ${safe(nameOf(d.members[i].name))}</span>`).join(icon('arrow',13))}</div>
-    <p class="note">${safe(driverLegend(d))}${d.rotation.wave?' · 协同爆发期间辅助穿插普攻':''}。技能按实际冷却和能量状态执行，出场顺序可能变化。</p>
+    <p class="note">${safe(driverLegend(d))}${weaveLegend(d)}。技能按实际冷却和能量状态执行，出场顺序可能变化。</p>
     ${actualInputs(d)}
     ${supportInfo(d)}
     ${timeline(d)}
@@ -1471,10 +1559,11 @@ function tableTab() {
   let rows='';
   for(let g=t.min;g<=maxGold(t);g++){
     const p=point(t,g);
-    rows+=`<tr class="${g===S.gold?'current':''}"><td><button class="textbtn" data-go="${g}">${g} 金 ${icon('right',13)}</button></td><td>${p?p[0]+' 金':'—'}</td><td>${fmt(p?.[1])}</td><td>${p?'±'+fmt(p[4]):'—'}</td><td>${changeText(t,p,g)}</td><td>${p?p[6]+' 场':'—'}</td></tr>`;
+    if(t.milestones&&!p)continue;
+    rows+=`<tr class="${g===S.gold?'current':''}"><td><button class="textbtn" data-go="${g}">${g} 金 ${icon('right',13)}</button></td><td>${p?p[0]+' 金':'—'}</td><td>${fmt(p?.[1])}</td>${fieldEdition?`<td>${fmt(p?.[13])}</td><td>${p?pct(p[13]/p[1]):'—'}</td><td>${p?p[14].toFixed(1)+' 秒':'—'}</td>`:''}<td>${p?'±'+fmt(p[4]):'—'}</td><td>${changeText(t,p,g)}</td><td>${p?p[6]+' 场':'—'}</td></tr>`;
   }
   return `<div class="pad"><div class="split"><p class="small">增幅按${metrics[S.metric]}计算，点击金数打开该档配装。</p><button class="btn" data-act="export">${icon('download',14)} CSV</button></div>
-    <div class="scroll tableBox"><table><thead><tr><th>预算</th><th>实投</th><th>120 秒 DPS</th><th>95% 半宽</th><th>较上一金</th><th>复测</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    <div class="scroll tableBox"><table><thead><tr><th>预算</th><th>实投</th><th>120 秒 DPS</th>${fieldEdition?'<th>个人 DPS</th><th>占比</th><th>站场</th>':''}<th>全队 95% 半宽</th><th>较上一金</th><th>复测</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 async function getJSON(name, key) {
   const req={cache:'no-store'};
@@ -1489,7 +1578,7 @@ async function getJSON(name, key) {
   if(!Array.isArray(data)||!data[0])throw new Error('读取数据失败');
   return data[0];
 }
-const phaseTitle=['首轮','分段组合','多轮进化','交叉复核'];
+const phaseTitle=fieldEdition?['独立复测']:['首轮','分段组合','多轮进化','交叉复核'];
 function archiveVersions(){
   // The first public site supported only the first-phase bundle.
   const stored=index.archives??[0];
@@ -1815,13 +1904,46 @@ function optionDoc(d,i){
     variant:i,reference:d.mean,samples:v.n,candidates:1};
 }
 function planTitle(d){
+  if(fieldEdition&&d.personalPick)return d.variant?'个人优先':'主案兼个人优先';
+  if(fieldEdition&&d.supplement)return '分配 '+d.variant;
   return d.variant?'备选 '+d.variant:'主案';
+}
+function extraSpend(m){
+  const c=Math.max(characterCost(m)-1,0),w=weaponCost(m);
+  return [c?'命+'+c:'',w?'武+'+w:''].filter(Boolean).join(' ')||'—';
+}
+function goldChoices(d,selected,compare=false){
+  const options=[d,...d.alternatives],u=d.allocations;
+  const price=d.members.reduce((v,m)=>v+Number(characterCost(m)>0),0);
+  const attr=compare?'data-ledger':'data-option';
+  const title=m=>`${safe(nameOf(m.name))} · ${m.cons} 命 · ${safe(weaponName(m))} 精${m.refine} · ${memberCost(m)} 金`;
+  const rows=options.map((v,i)=>({v,i})).filter(({i})=>!compare||i);
+  rows.sort((a,b)=>(a.i===0?-1:b.i===0?1:b.v.mean-a.v.mean)||a.i-b.i);
+  return `<div class="goldChoices">
+    <div class="goldMeta"><b>4 金分配</b><span>起步 ${price} 金 · 追加 ${4-price} 金</span>
+      <span>合格 ${u.published} / ${u.possible} 种</span></div>
+    <div class="goldHead"><span>方案</span>${d.members.map(m=>`<span title="${safe(nameOf(m.name))}">${safe(nameOf(m.name))}</span>`).join('')}<span>团队 DPS</span></div>
+    <div class="goldList" role="group" aria-label="${compare?'选择同金对照':'同金方案'}">${rows.map(({v,i})=>{
+      const current=i===selected,kind=v.personalPick?'个人':v.supplement?'分配':i?'备选':'主案';
+      return `<button ${attr}="${i}" aria-pressed="${current}"><span>${i?kind+' '+i:'主案'}</span>${
+        v.members.map(m=>`<span title="${title(m)}" aria-label="${title(m)}">${extraSpend(m)}</span>`).join('')}
+        <strong>${fmt(v.mean)}<small>${i&&compare?compactDelta(v.paired.delta,v.ref):v.n+' 场'}</small></strong></button>`;
+    }).join('')}</div>
+    <div class="goldTips">命、武分别表示在命座、武器上追加的金数。横线表示不追加。标为“分配”的方案搜索较短。</div>
+  </div>`;
+}
+function positionChoice(panel){
+  const row=panel?.querySelector?.('.goldList [aria-pressed=true]');
+  if(!row)return;
+  const list=row.parentElement;
+  list.scrollTop=Math.max(0,row.offsetTop-(list.clientHeight-row.offsetHeight)/2);
 }
 function planSelector(d,selected){
   if(!d.alternatives?.length)return '';
+  if(d.allocations&&d.alternatives.length>=6)return goldChoices(d,selected);
   return `<div class="optionsBar" role="group" aria-label="同金方案">${[d,...d.alternatives].map((v,i)=>{
     const diff=i?compactDelta(v.mean-d.mean,d.mean):'';
-    return `<button data-option="${i}" aria-pressed="${selected===i}"><b>${i?'备选 '+i:'主案'}</b><strong>${fmt(v.mean)}</strong><small>${i?diff:v.n+' 场'}</small></button>`;
+    return `<button data-option="${i}" aria-pressed="${selected===i}"><b>${v.personalPick?(i?'个人优先':'主案兼个人优先'):i?'备选 '+i:'主案'}</b><strong>${fmt(v.mean)}</strong><small>${i?diff:v.n+' 场'}</small></button>`;
   }).join('')}</div>`;
 }
 let activePrimary=null;
@@ -1844,8 +1966,10 @@ function ledgerBody(base,i){
     <span class="${m.cons!==a.cons?'changedCell':''}"><b>${m.cons} 命</b> · Lv.${m.level}</span>
     <span class="${m.weapon!==a.weapon||m.refine!==a.refine?'changedCell':''}">${safe(weaponName(m))} <b>精${m.refine}</b></span>
     ${amount(m)}</div>`;
-  return `<div class="ledgerNav" role="group" aria-label="选择同金对照">${base.alternatives.map((v,j)=>
-        `<button data-ledger="${j+1}" aria-pressed="${i===j+1}">备选 ${j+1}<small>${compactDelta(v.paired.delta,v.ref)}</small></button>`).join('')}</div>
+  const nav=base.allocations&&base.alternatives.length>=6?goldChoices(base,i,true):
+    `<div class="ledgerNav" role="group" aria-label="选择同金对照">${base.alternatives.map((v,j)=>
+        `<button data-ledger="${j+1}" aria-pressed="${i===j+1}">${v.personalPick?'个人优先':'备选 '+(j+1)}<small>${compactDelta(v.paired.delta,v.ref)}</small></button>`).join('')}</div>`;
+  return `${nav}
     <div class="investment"><span>${phaseTitle[base.phase]} · 每案 ${base.gold} 金</span>${movement(base,alt)}</div>
     <div class="ledgerTable">
       <div class="ledgerBase"><span>同种子<br>${alt.n} 场</span>
@@ -1863,7 +1987,8 @@ function ledgerBody(base,i){
 function showLedger(i){
   if(!activePrimary?.alternatives?.length)return;
   ledger=activePrimary;
-  dialog(chosen().title+' · 同金对照',ledgerBody(ledger,i));
+  dialog(ledger.allocations?nameOf(ledger.members[0].name)+'队 · 4 金对照':chosen().title+' · 同金对照',ledgerBody(ledger,i));
+  positionChoice($('#dialogbody'));
 }
 function optionRows(base){
   const header=['队伍','金数','轮次','方案','120秒DPS','复测场数','95%半宽','主案同种子均值','配对差值','差值95%半宽','角色','命座','角色金数','武器','精炼','武器金数','等级','套装','站场动作','链接'];
@@ -1896,9 +2021,72 @@ function allocationNote(base,d){
     return parts.length?`<span><b>${safe(nameOf(m.name))}</b> ${parts.join('，')}</span>`:'';
   }).join('');
   return `<details class="optionDetail"><summary>
-    ${d.different?'重分配':'换武器'} · 同种子 ${d.n} 场 <b>${signed(delta)} ± ${fmt(d.paired.half)}</b> DPS ${icon('down',14)}
+    ${d.different?'重分配':changes?'换武器':'配装或操作'} · 同种子 ${d.n} 场 <b>${signed(delta)} ± ${fmt(d.paired.half)}</b> DPS ${icon('down',14)}
     </summary><div class="optionChanges">${changes}</div>
     <p>同种子 ${d.n} 场，主案 ${fmt(d.ref)}，备选 ${fmt(d.mean)}，差值 ${compactDelta(delta,d.ref)}。${Math.abs(delta)<=d.paired.half?'这次差距在约 95% 抽样误差范围内。':''}主案和备选在复测前选定。曲线与排行保留主案。${!d.different?'本档入围方案中的金数分配有限。':''}</p></details>`;
+}
+function purchaseRows(base){
+  const step=base.increment;
+  if(!step||base.gold!==4||!Number.isInteger(step.n)||step.n<2||!Number.isFinite(step.team)||step.team<=0)return [];
+  const seen=new Set(),rows=[];
+  for(const row of step.checks){
+    const x=row.axis,i=Math.floor(x/2),m=base.members[i];
+    if(!Number.isInteger(x)||!m||seen.has(x)||!row.script||
+        ['team','own'].some(k=>!Number.isFinite(row[k]?.mean)||!Number.isFinite(row[k].delta)||
+          !Number.isFinite(row[k].half)||row[k].half<0||Math.abs(row[k].mean-step[k]-row[k].delta)>.002))return [];
+    seen.add(x);
+    const next={...m,cons:row.cons,weapon:row.weapon,refine:row.refine};
+    if(memberCost(next)!==memberCost(m)+1)return [];
+    let change;
+    if(x%2===0){
+      if(m.weapon!==next.weapon||m.refine!==next.refine)return [];
+      change=m.cons+' 命 → '+next.cons+' 命';
+    }else{
+      if(m.cons!==next.cons||weaponCost(m)&&m.weapon!==next.weapon)return [];
+      change=weaponName(m)+'精'+m.refine+' → '+(m.weapon===next.weapon?'':weaponName(next))+'精'+next.refine;
+    }
+    rows.push({...row,key:m.name,change});
+  }
+  return rows.sort((a,b)=>Number(b.valid)-Number(a.valid)||b.team.delta-a.team.delta||a.axis-b.axis);
+}
+function purchaseCSV(base,rows){
+  const d=base.increment;
+  return [['队伍','改动角色','只加 1 金','4 金队伍','5 金队伍','队伍差值','差值 95% 半宽','4 金个人','5 金个人',
+    '个人差值','个人差值 95% 半宽','两个方案均达标','配对场数','起始种子','4 金原方案'],
+    ...rows.map(v=>[teams[base.team].title,nameOf(v.key),v.change,d.team,v.team.mean,v.team.delta,v.team.half,
+      d.own,v.own.mean,v.own.delta,v.own.half,v.valid?'是':'否',d.n,d.seed,home()+'#view=board&team='+base.team+'&g=4'])];
+}
+function purchaseView(base,rows){
+  const d=base.increment;
+  function show(v){
+    const direction=Math.abs(v.team.delta)<=v.team.half?'flat':v.team.delta>0?'gain':'loss';
+    return `<div class="purchaseItem">
+      <div>${avatar(v.key,30)}<span><b>${safe(nameOf(v.key))}</b><small>${safe(v.change)}</small></span></div>
+      <span><b>${fmt(v.team.mean)}</b><small>个人 ${fmt(v.own.mean)}</small></span>
+      <span class="${v.valid?direction:'flat'}"><b>${signed(v.team.delta)} ± ${fmt(v.team.half)}</b>
+        <small>${v.valid?direction==='flat'?'差异不明确':sign(v.team.delta)+pct(v.team.delta/d.team):'未同时达标'}</small></span>
+      <button class="textbtn" data-purchase="${v.axis}" aria-label="下载${safe(nameOf(v.key)+v.change)}的 5 金脚本">${icon('download',15)} 脚本</button></div>`;
+  }
+  return `<section class="purchaseList">
+    <div class="purchaseBase"><span>4 金主案 · 同种子 ${fmt(d.n)} 场</span><b>队伍 ${fmt(d.team)}</b><span>个人 ${fmt(d.own)}</span></div>
+    <div class="purchaseHead"><span>仅改一处</span><span>5 金 DPS</span><span>队伍增量 ± 95% 半宽</span></div>
+    ${rows.map(show).join('')}
+    <p class="note">固定 4 金主案的阵容、圣遗物和条件动作。每人分别试命座和武器。免费武器可换限定精一，已有限定武器只升精炼。个人一栏为${safe(nameOf(base.members[0].name))}的 DPS。</p>
+    <p class="note">共考察 ${fmt(d.tally.options)} 种加法。先筛选各人的武器，再用另一批种子复测，起始种子 ${d.seed}。4 金对照均值会与主榜略有差异。相近的增量不宜据此分高低。这些结果单独展示，不进入 5 金排行。</p>
+    <div class="dialogfoot"><button class="btn" id="purchaseBase">${icon('download',15)} 4 金对照脚本</button>
+    <button class="btn primary" id="purchaseCSV">${icon('download',15)} 配对差值 CSV</button></div></section>`;
+}
+function showPurchases(base){
+  if(!base?.increment)return;
+  const rows=purchaseRows(base);
+  if(!rows.length){msg('加金对照数据不完整');return}
+  dialog('第 5 金投给谁 · '+teams[base.team].title,purchaseView(base,rows),true);
+  $('#purchaseCSV').onclick=()=>downloadRows(base.team+'-4-to-5.csv',purchaseCSV(base,rows));
+  $('#purchaseBase').onclick=()=>saveFile(base.team+'-4-base.gcsim',base.script.replace(/iteration=\d+/, 'iteration='+base.increment.n));
+  $$('#dialogbody [data-purchase]').forEach(button=>button.onclick=()=>{
+    const row=rows.find(v=>v.axis===Number(button.dataset.purchase));
+    if(row)saveFile(base.team+'-5-'+row.axis+'.gcsim',row.script);
+  });
 }
 function memberStrip(d,base){
   return `<div class="lineup" aria-label="队员命座与武器">${d.members.map((m,i)=>{
@@ -1916,19 +2104,22 @@ function activeBand(base,doc,p){
   const mark=past?phaseTitle[doc.phase]+' · ':'';
   const label=mark+planTitle(doc);
   if(doc.variant||past){
-    $('#band').innerHTML=`<div class="focusStats"><div><div class="small">${doc.gold} 金 · ${label} DPS</div>
+    $('#band').innerHTML=`<div class="focusStats"><div><div class="small">${doc.gold} 金 · ${label}${doc.personalPick?' · 团队':''} DPS</div>
       <div class="bigNum">${fmt(doc.mean)}</div></div>
       <div class="statDelta"><span class="small">${doc.variant?'较主案均值':'最新主案'}</span>
       <div>${doc.variant?compactDelta(doc.mean-base.mean,base.mean):fmt(p[1])}</div></div>${controls()}</div>`;
   }else $('#band').innerHTML=priceBand(t,p);
   $('.teamTitle').innerHTML=preview(t,[...p.slice(0,6),doc.n]);
-  $('#currentPlan').innerHTML=`${planSelector(base,doc.variant||0)}
+  $('#currentPlan').innerHTML=`${leadSummary(doc)}${planSelector(base,doc.variant||0)}
     ${allocationNote(base,doc)}
     ${memberStrip(doc,base)}
     ${typeof fourStudy==='undefined'?'':fourStudy.activeLink(doc)}
     ${typeof partyFrontier==='undefined'?'':partyFrontier.inline(doc)}
     ${doc.team==='oracle'&&doc.gold===12&&doc.phase===2&&!doc.variant?portraitLink(true):atlasLink(doc,true)}
-    ${base.alternatives?.length?`<div class="ledgerOpen"><small>${base.alternatives.some(x=>x.different)?'命座与武器可重新分配':'同分配下更换装备'}</small><button data-act="ledger" class="textbtn">同金对照 ${icon('compare',15)}</button></div>`:''}
+    ${base.alternatives?.length||base.increment?`<div class="ledgerOpen">
+      ${base.increment?`<button data-act="spendOne" class="textbtn">第 5 金投给谁${doc.variant?' · 主案':''} ${icon('right',14)}</button>`:
+      `<small>${base.alternatives.some(x=>x.different)?'命座与武器可重新分配':'同分配下更换装备'}</small>`}
+      ${base.alternatives?.length?`<button data-act="ledger" class="textbtn">同金对照 ${icon('compare',15)}</button>`:''}</div>`:''}
     ${doc.variant||past?'<div class="chartRef">下方曲线为最新主案</div>':''}`;
 }
 function detailNav(base,doc,current){
@@ -1962,7 +2153,7 @@ async function details() {
       t.points.length?'已出 '+t.points.length+' 档':'等待首档复测';
     strip.innerHTML=`<div class="pendingParty"><div class="party">${t.names.map(k=>`<span>${avatar(k,28)}${safe(nameOf(k))}</span>`).join('')}</div>
       <div class="split"><span>${safe(status)}</span>${ready?`<button data-go="${ready[0]}" class="textbtn">查看 ${ready[0]} 金 · ${fmt(ready[1])} ${icon('right',13)}</button>`:''}</div></div>`;
-    if(!table)target.innerHTML=`<div class="empty">${S.gold} 金尚未发布，出分后会自动更新。</div>`;
+    if(!table)target.innerHTML=t.milestones?'<div class="empty">这支队伍在该实投没有复测数据。</div>':`<div class="empty">${S.gold} 金尚未发布，出分后会自动更新。</div>`;
     return;
   }
   const key=t.id+'-'+p[0], id=key+'-'+p[8];
@@ -1989,6 +2180,7 @@ async function details() {
     const d=alt||base;
     activeDoc=d;activePrimary=base;
     activeBand(base,d,p);
+    if(base.allocations)positionChoice($('#currentPlan'));
     if(table)return;
     target.innerHTML=detailNav(base,d,current)+(S.tab==='gear'?cards(d):S.tab==='combat'?combat(d):scriptTab(d))+
       `<div class="sourceLine">${safe(stageName(d.phase))} · ${stamp(d.at)} 更新 <span>120 秒 DPS ${fmt(d.mean)} ± ${fmt(d.half)} <button data-act="rules" aria-label="了解置信区间">${icon('info',13)}</button></span></div>`;
@@ -2007,46 +2199,359 @@ async function details() {
   }
 }
 
+function weaveLegend(d){
+  if(!d.rotation.wave)return '';
+  if(d.rotation.weaveSlots?.length){
+    const names=d.rotation.weaveSlots.map(i=>nameOf(d.members[i].name)).join('、');
+    return ' · 行秋或夜兰爆发期间，'+safe(names)+'出手后若仍在场则穿插普攻';
+  }
+  return fieldEdition?' · 辅助出手后若仍在场则补一次普攻':' · 协同爆发期间辅助穿插普攻';
+}
+function costedBuilds(doc,expected) {
+  const gold=doc.gold;
+  if(gold!==expected||doc.rev!==index.rev)throw Error('配装索引已更新');
+  const options=[];
+  const entered=index.teams.map(t=>({t,p:point(t,gold,'exact')})).filter(r=>r.p);
+  if(Object.keys(doc.teams).length!==entered.length)throw Error('配装队伍数不一致');
+  for(const {t,p} of entered){
+    const row=doc.teams[t.id];
+    if(!row?.length||row[0][0]!==p[1]||row[0][2]!==p[6])throw Error('主案已更新');
+    row.forEach(([mean,half,n,own,personalPick,members],variant)=>{
+      const party=members.map(([cons,weapon,refine,set,level],i)=>
+        ({name:t.names[i],cons,weapon,refine,set,level}));
+      if(party.length!==4||!party.every(m=>catalog.characters[m.name]&&catalog.weapons[m.weapon]&&catalog.sets[m.set])
+          ||party.reduce((a,m)=>a+memberCost(m),0)!==gold)throw Error('投入校验失败');
+      options.push({t,gold,at:p[8],mean,half,n,own,personalPick,party,variant,primary:p[1]});
+    });
+  }
+  if(options.length!==index.meta.configurations[gold])throw Error('配装数量不一致');
+  return options;
+}
+function spendingFits(party,rule){
+  const base=m=>characterCost(m)<=1;
+  const start=m=>base(m)&&!weaponCost(m);
+  switch(rule){
+    case 'minimum':return party.every(base);
+    case 'entry':return start(party[0]);
+    case 'one':return base(party[0])&&weaponCost(party[0])===1;
+    case 'carry':return party.slice(1).every(start);
+    default:return true;
+  }
+}
+function fitsRoster(party,conditions){
+  return conditions.every(c=>{
+    const m=party.find(p=>p.name===c.unit);
+    if(c.mode==='exclude')return !m;
+    if(!m)return c.mode==='optional';
+    return m.cons<=c.cons&&weaponCost(m)<=c.weapon;
+  });
+}
+function chooseBuilds(all,unit,cons,scope,rule='',sort='',conditions=[],unique=false){
+  const filtered=[];
+  for(const item of all){
+    const {t,party}=item;
+    const selected=unit?party.find(m=>m.name===unit):party[0];
+    if(!selected||selected.cons>cons||!spendingFits(party,rule)||!fitsRoster(party,conditions))continue;
+    if((scope==='unit'&&weaponCost(selected)>0)||(scope==='party'&&party.some(weaponCost))||
+       (scope==='four'&&party.some(m=>catalog.weapons[m.weapon].rarity!==4)))continue;
+    filtered.push({...item,selected});
+  }
+  // Browsing a filtered result in another order never changes the locked team pick.
+  const metric=sort==='own'?'own':sort==='team'?'mean':'primary';
+  filtered.sort((a,b)=>b[metric]-a[metric]||b.primary-a.primary||
+    a.t.id.localeCompare(b.t.id)||a.variant-b.variant);
+  if(!unique)return filtered;
+  const seen=new Set();
+  return filtered.filter(r=>{
+    if(seen.has(r.t.id))return false;
+    seen.add(r.t.id);
+    return true;
+  });
+}
+function buildCSV(rows){
+  const fields=['角色','命座','武器','精炼','圣遗物','等级','实投'];
+  return [['队伍','金数','方案','队伍 DPS','95% 半宽',leadRole+' 个人 DPS','复测数',
+    ...[1,2,3,4].flatMap(j=>fields.map(s=>j+'号位'+s)),'链接'],
+    ...rows.map(r=>[r.t.title,r.gold,planTitle(r),r.mean,r.half,r.own,r.n,
+      ...r.party.flatMap(m=>[nameOf(m.name),m.cons,weaponName(m),m.refine,catalog.sets[m.set],m.level,memberCost(m)]),
+      home()+'#view=board&team='+r.t.id+'&g='+r.gold+(r.variant?'&alt='+r.variant+'&at='+r.at:'')])];
+}
+async function showBuilds(){
+  const gold=S.gold;
+  dialog('同金配装 · 实投 '+gold+' 金','<div id="buildPanel" class="buildPanel"><div class="loading">正在核对同金方案…</div></div>',true);
+  const host=$('#buildPanel');
+  try {
+    const doc=await getJSON('builds-'+gold,index.rev);
+    if(!host.isConnected||!$('#modal').open)return;
+    const all=costedBuilds(doc,gold).filter(o=>inRanking(o.t));
+    const units=[...new Set(all.flatMap(o=>o.t.names))].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'zh'));
+    const pick=(id,label,options)=>`<label class="mode"><select id="${id}" aria-label="${label}">${options.map(([v,k])=>`<option value="${safe(v)}">${safe(k)}</option>`).join('')}</select>${icon('down',14)}</label>`;
+    const unitsList=units.map(k=>[k,nameOf(k)]);
+    const consList=[['6','不限命座'],...Array.from({length:6},(_,i)=>[String(i),'至多 '+i+' 命'])];
+    host.innerHTML=`<div class="fieldFilters">
+      ${pick('costUnit','筛选队员',[['','各队的'+leadRole],...unitsList])}
+      ${pick('costCons','该角色命座上限',consList)}
+      ${pick('costArms','武器限制',[['','不限武器'],['unit','该角色不用限定武器'],['party','全队不用限定武器'],['four','全队只用四星武器']])}
+      ${pick('costRule','金数分配',[['','不限金数分配'],['minimum','全队起步命座'],['entry','站场者仅起步投入'],['one','站场起步命座＋1 金武器'],['carry','队友仅起步投入']])}
+      ${pick('costSort','配置排序',[['','按各队主案分组'],['team','按队伍 DPS'],['own','按站场个人 DPS']])}
+      <button class="btn" id="buildCSV">${icon('download',15)} 导出所选</button></div>
+      <div class="costExtras">
+        <button class="textbtn" id="costAdd" aria-expanded="false" aria-controls="costEditor">＋ 多人条件</button>
+        <label><input id="costUnique" type="checkbox"> 每队只看排序第一套</label>
+      </div>
+      <div id="costEditor" hidden>
+        <div class="fieldFilters">
+          ${pick('extraUnit','添加队员条件',unitsList)}
+          ${pick('extraMode','在队要求',[['require','必须在队'],['exclude','排除'],['optional','仅在队时限制']])}
+          ${pick('extraCons','队员命座上限',consList)}
+          ${pick('extraArms','限定武器上限',[['5','不限武器'],['0','不用限定武器'],...[1,2,3,4].map(v=>[v,'限定武器至多精 '+v])])}
+          <button class="btn" id="costApply">添加条件</button>
+        </div>
+        <small>只在本次筛选生效。再次添加同一角色会更新条件。</small>
+      </div>
+      <div id="costTags"></div>
+      <p class="note">沿用排行筛选，只看恰好 ${gold} 金。起步命座含免费命座，起步投入还要求不用限定武器。备选复测场数可能更少，按 DPS 排序时请留意误差。</p>
+      <div class="split buildCount"><b id="buildCount"></b><div id="buildPage"></div></div>
+      <div id="buildTable"></div>`;
+    const conditions=new Map();
+    let rows=[],start=0;
+    const size=30;
+    function draw(){
+      const end=Math.min(start+size,rows.length);
+      $('#buildCSV').disabled=!rows.length;
+      $('#buildCount').textContent=new Set(rows.map(r=>r.t.id)).size+' 队 · '+rows.length+' 套配置';
+      $('#buildPage').innerHTML=rows.length<=size?'':`<button class="textbtn" data-prev ${start?'':'disabled'}>上一页</button>
+        <span>${start+1}–${end}</span><button class="textbtn" data-next ${end<rows.length?'':'disabled'}>下一页</button>`;
+      $('#buildTable').innerHTML=rows.length?`<div class="scroll"><table><thead><tr>
+        <th>队伍与方案</th><th>队伍 DPS</th><th>所选队员</th><th>武器与套装</th><th>${leadRole}个人 DPS</th></tr></thead>
+        <tbody>${rows.slice(start,end).map(r=>{
+          const m=r.selected;
+          return `<tr><td><button class="buildJump" data-lead="${r.t.id}" data-cost="${gold}" data-plan="${r.variant}" data-at="${r.at}" data-build="1">
+            <b>${safe(planTitle(r))} ${icon('right',13)}</b><small>${r.t.names.map(k=>safe(nameOf(k))).join(' / ')}</small></button></td>
+            <td><b>${fmt(r.mean)}</b><small>± ${fmt(r.half)} · ${r.n} 场</small></td>
+            <td>${safe(nameOf(m.name))} ${m.cons} 命<small>Lv.${m.level} · ${memberCost(m)} 金</small></td>
+            <td>${safe(weaponName(m))} 精${m.refine}<small>${safe(catalog.sets[m.set])}</small></td>
+            <td>${fmt(r.own)}</td></tr>`;
+        }).join('')}</tbody></table></div>`:'<div class="empty">没有符合条件的已复测配置，可放宽限制或更换实投。</div>';
+    }
+    function filter(){
+      rows=chooseBuilds(all,$('#costUnit').value,+$('#costCons').value,$('#costArms').value,
+        $('#costRule').value,$('#costSort').value,[...conditions.values()],$('#costUnique').checked);
+      start=0;draw();
+    }
+    function update(){
+      $('#costTags').innerHTML=[...conditions.values()].map(c=>
+        `<button data-remove-unit="${safe(c.unit)}" aria-label="移除${safe(c.caption)}">${safe(c.caption)} ${icon('x',13)}</button>`).join('');
+      $('#costApply').textContent=conditions.has($('#extraUnit').value)?'更新条件':'添加条件';
+      filter();
+    }
+    $('#costAdd').onclick=()=>{
+      const box=$('#costEditor');
+      box.hidden=!box.hidden;
+      $('#costAdd').setAttribute('aria-expanded',String(!box.hidden));
+      $('#costAdd').textContent=box.hidden?'＋ 多人条件':'收起多人条件';
+      if(!box.hidden)$('#extraUnit').focus();
+    };
+    $('#costApply').disabled=!units.length;
+    $('#costApply').onclick=()=>{
+      const unit=$('#extraUnit').value,mode=$('#extraMode').value;
+      const cons=+$('#extraCons').value,weapon=+$('#extraArms').value;
+      const tags=[nameOf(unit),$('#extraMode').selectedOptions[0].textContent];
+      if(mode!=='exclude'&&cons<6)tags.push('至多 '+cons+' 命');
+      if(mode!=='exclude'&&weapon<5)tags.push($('#extraArms').selectedOptions[0].textContent);
+      conditions.set(unit,{unit,mode,cons,weapon,caption:tags.join(' · ')});
+      update();
+    };
+    $('#costTags').onclick=e=>{
+      const btn=e.target.closest('[data-remove-unit]');
+      if(btn){conditions.delete(btn.dataset.removeUnit);update()}
+    };
+    host.onchange=e=>{
+      if(!e.target.closest('#costEditor'))return filter();
+      if(e.target.id==='extraUnit'){
+        const c=conditions.get(e.target.value);
+        $('#extraMode').value=c?.mode??'require';
+        $('#extraCons').value=c?.cons??6;
+        $('#extraArms').value=c?.weapon??5;
+        $('#costApply').textContent=c?'更新条件':'添加条件';
+      }
+      $('#extraCons').disabled=$('#extraArms').disabled=$('#extraMode').value==='exclude';
+    };
+    $('#buildPage').onclick=e=>{
+      if(e.target.hasAttribute('data-prev')&&start)start-=size;
+      else if(e.target.hasAttribute('data-next')&&start+size<rows.length)start+=size;
+      else return;
+      draw();
+    };
+    $('#buildCSV').onclick=()=>downloadRows('kirara-'+edition+'-builds-'+gold+'.csv',buildCSV(rows));
+    filter();
+  } catch(e) {
+    host.textContent='无法读取这档配装，请刷新数据后重试。';
+    console.warn('Kirara: build directory',e);
+  }
+}
+function fieldFilters(){
+  if(!fieldEdition)return '';
+  const option=(id,label,picked)=>`<option value="${id}" ${picked===id?'selected':''}>${safe(label)}</option>`;
+  return `<div class="fieldFilters">
+    <label class="mode"><select id="rankDriver" aria-label="筛选站场角色">
+    <option value="">全部站场角色</option>${index.meta.drivers.map(k=>option(k,displayLead(k)+'站场',S.rankDriver)).join('')}</select>${icon('down',14)}</label>
+    <label class="mode"><select id="rankRite" aria-label="筛选小合仪组队条件">
+    <option value="">全部阵容</option>${option('yes','满足小合仪',S.rankRite)}${option('no','未满足小合仪',S.rankRite)}</select>${icon('down',14)}</label>
+    ${index.meta.milestones?`<label class="mode"><select id="rankExtent" aria-label="筛选复测档位">
+    <option value="">全部复测队伍</option>${option('full','只看逐金队',S.rankExtent)}${option('milestones','只看重点档队',S.rankExtent)}</select>${icon('down',14)}</label>`:''}
+    ${index.meta.configurations?`<button class="btn" data-act="builds">${icon('layers',15)} 同金配装</button>`:''}
+    ${index.meta.revisions?`<button class="btn" data-act="versions">${icon('compare',15)} 4 金改版对照</button>`:''}
+    <span class="small">搜索框匹配全队成员，可用空格指定多名队友。</span></div>`;
+}
+function inRanking(t){
+  return matches(t,S.rankQuery)&&(!fieldEdition||((!S.rankDriver||t.names[0]===S.rankDriver)&&
+    (!S.rankRite||!!t.rite===(S.rankRite==='yes'))&&(!S.rankExtent||!!t.milestones===(S.rankExtent==='milestones'))));
+}
+function revisionStatus(r,personal=false){
+  if(r.unavailable)return '旧版未能执行';
+  if(personal?r.ownIdentical:r.identical)return '逐场相同';
+  const d=personal?r.own:r.delta;
+  return d.delta>d.half?'提高':-d.delta>d.half?'降低':'区间含零';
+}
+function moduleEffects(d,r){
+  const rows=d.ablation;
+  if(!rows?.length||index.meta.ablation?.n!==r.n||rows.some(x=>x.team!==r.team||x.gold!==4||
+      x.seed!==r.seed||x.n!==r.n||x.id!==r.id||x.mean!==r.mean||x.personal!==r.personal))return '';
+  function output(e){
+    return e?`<b>${signed(e.delta)}</b><small>± ${fmt(e.half)}</small>`:'—';
+  }
+  return `<div class="moduleEffects">
+    <h4>哪项调整影响了这支队</h4>
+    <div class="moduleLine"><span>单独回退</span><span>团队差值</span><span>${safe(displayLead(d.members[0].name))}个人差值</span></div>
+    ${rows.map(x=>`<div class="moduleLine"><span>${safe(x.label)}
+      <small>${x.unavailable?'原动作未能执行':revisionStatus(x)}${!x.unavailable&&!x.qualified?' · 回退后站场未达标':''}</small></span>
+      <span>${output(x.delta)}</span><span>${output(x.own)}</span></div>`).join('')}
+    <p>每次只回退一项。正数表示这项改动使新版 DPS 更高。角色技能与启玄组队规则分开测试，差值不能直接相加。</p></div>`;
+}
+function versionSummary(d){
+  if(d.gold!==4||d.variant||!index.meta?.revisions)return '';
+  const r=teams[d.team]?.revision;
+  if(!r||r.team!==d.team||r.gold!==4||r.seed!==d.scenes?.[0]?.seed||r.n!==index.meta.revisions.n||r.n>d.n)return '';
+  const single=moduleEffects(d,r);
+  if(r.unavailable)return '<p class="note">旧版未能执行这套操作，暂缺整体改版对照。</p>'+
+    (single?`<details class="versionSummary"><summary>启玄单项调整 · 4 金主案${icon('down',14)}</summary>${single}</details>`:'');
+  return `<details class="versionSummary"><summary>启玄调整前后 · 4 金主案
+    <b>${compactDelta(r.delta.delta,r.old)}</b>${icon('down',14)}</summary>
+    <div>团队 DPS　${fmt(r.old)} → ${fmt(r.mean)}　<b>${signed(r.delta.delta)} ± ${fmt(r.delta.half)}</b></div>
+    <div>${safe(displayLead(d.members[0].name))}个人　${fmt(r.earlier)} → ${fmt(r.personal)}　<b>${signed(r.own.delta)} ± ${fmt(r.own.half)}</b></div>
+    <p>固定本队装备和操作脚本，比较 7.3.50 与 7.3.52 启玄机制。沿用主案前 ${r.n} 场种子，差值为新版减旧版，± 为配对 95% 半宽。${r.qualified?'':'旧版未满足站场条件。'}实际出手可能变化。</p>${single}</details>`;
+}
+function revisionTeams(sort='gain',personal=false){
+  const rows=index.teams.filter(t=>t.revision&&inRanking(t));
+  function score(r){
+    if(sort==='new')return personal?r.personal:r.mean;
+    if(r.unavailable)return -Infinity;
+    if(sort==='old')return personal?r.earlier:r.old;
+    const change=personal?r.ownChange:r.change;
+    return change==null?-Infinity:sort==='loss'?-change:change;
+  }
+  return rows.sort((a,b)=>score(b.revision)-score(a.revision)||a.id.localeCompare(b.id));
+}
+function revisionCSV(rows){
+  return [['阵容',leadRole,'小合仪条件','旧版团队DPS','新版团队DPS','变化%','差值','差值95%半宽','团队判定','旧版个人DPS','新版个人DPS','个人变化%','个人差值','个人差95%半宽','个人判定','旧版站场达标','计划场数','起始种子','新版4金主案'],
+    ...rows.map(t=>{
+      const r=t.revision;
+      return [t.names.map(nameOf).join(' / '),nameOf(t.names[0]),t.rite?'是':'否',r.old??'',r.mean,r.change??'',
+        r.delta?.delta??'',r.delta?.half??'',revisionStatus(r),r.earlier??'',r.personal,r.ownChange??'',r.own?.delta??'',r.own?.half??'',
+        revisionStatus(r,true),r.unavailable?'':r.qualified?'是':'否',r.n,r.seed,home()+'#view=board&team='+t.id+'&g=4'];
+    })];
+}
+function openVersions(){
+  if(!fieldEdition||!index.meta.revisions)return;
+  dialog('4 金主案 · 启玄调整前后',`<div class="versionPanel">
+    <p class="note">沿用新版 4 金主案前 ${index.meta.revisions.n} 场的种子、配装和脚本，复跑旧版启玄。实际出手可能不同。</p>
+    <div class="split"><label class="mode"><select id="versionMetric" aria-label="对照指标">
+    <option value="team">团队 DPS</option><option value="own">站场者个人 DPS</option></select>${icon('down',14)}</label>
+    <label class="mode"><select id="versionSort" aria-label="改版对照排序">
+    <option value="gain">涨幅最大</option><option value="loss">跌幅最大</option>
+    <option value="new">新版最高</option><option value="old">旧版最高</option></select>${icon('down',14)}</label></div>
+    <div class="small" id="versionCount" aria-live="polite"></div><div id="versionList"></div>
+    <p class="note">变化为新版减旧版，± 为配对差的约 95% 半宽。旧版未重新优化。点击队伍查看主案。</p>
+    <div class="dialogfoot"><button class="btn" id="versionCSV">${icon('download',15)} 改版对照 CSV</button></div>
+    </div>`,true);
+  function show(){
+    const personal=$('#versionMetric').value==='own';
+    const rows=revisionTeams($('#versionSort').value,personal);
+    const count=label=>rows.reduce((n,t)=>n+Number(revisionStatus(t.revision,personal)===label),0);
+    $('#versionCount').textContent=[rows.length+' 队',...['提高','降低','逐场相同','区间含零','旧版未能执行']
+      .filter(s=>count(s)>0).map(s=>count(s)+' '+s)].join(' · ');
+    const box=$('#versionList');
+    box.innerHTML=rows.length?`<div class="verRow verHead"><span>队伍</span><span>7.3.50</span><span>7.3.52</span><span>${personal?'个人':'团队'}变化</span></div>`+
+      rows.map(t=>{
+        const r=t.revision;
+        const [old,now,d]=personal?[r.earlier,r.personal,r.own]:[r.old,r.mean,r.delta];
+        return `<button class="verRow" data-lead="${t.id}" data-cost="4" data-build="1" data-plan="0">
+          <span>${t.names.map(k=>'<span>'+safe(nameOf(k))+'</span>').join(' / ')}<small>${revisionStatus(r,personal)}${!r.unavailable&&!r.qualified?' · 旧版站场未达标':''}</small></span>
+          <span>${r.unavailable?'—':fmt(old)}</span><span>${fmt(now)}</span>
+          <span><b>${r.unavailable?'—':compactDelta(d.delta,old)}</b><small>${r.unavailable?'':signed(d.delta)+' ± '+fmt(d.half)}</small></span></button>`;
+      }).join(''):'<p class="empty">当前筛选没有对应的 4 金阵容。</p>';
+    box.scrollTop=0;
+    $('#versionCSV').disabled=!rows.length;
+    $('#versionCSV').onclick=()=>downloadRows('kirara-'+edition+'-revisions.csv',revisionCSV(rows));
+  }
+  $('#versionSort').onchange=show;
+  $('#versionMetric').onchange=show;
+  show();
+}
 function ranking() {
   return `<article class="panel pagePanel"><div class="split pagetop"><div class="teamTitle"><h2>逐金排行</h2>${priceControl(firstGold(),lastGold())}</div>${controls()}</div>
     <div class="split rankTools">${findBar(S.rankQuery,'rankQuery')}<div class="actions"><button class="btn" data-act="rankExport">${icon('download',15)}全部 CSV</button><button data-act="compareRank" class="btn primary" id="compareRank">${icon('compare',16)}对比所选</button></div></div>
-    <div id="fourUpdates" hidden></div><div class="small" id="rankNote"></div><div id="rankRows"></div></article>`;
+    ${fieldFilters()}<div id="fourUpdates" hidden></div><div class="small" id="rankNote"></div><div id="rankRows"></div></article>`;
+}
+function rankMetric(){
+  return fieldEdition&&(S.view==='changes'?S.leadBy===13||S.leadBy==='focus':S.view==='rank'&&S.rankBy==='personal')?13:S.metric;
 }
 function rankRows() {
   if(typeof fourStudy!=='undefined')fourStudy.syncFeed();
   const box=$('#rankRows');
   if(!box)return;
-  const sorted=index.teams.filter(t=>matches(t,S.rankQuery)&&point(t)).map(t=>{
-    const p=point(t),prev=point(t,S.gold-1);
-    return {t,p,v:p[S.metric],change:prev?p[S.metric]/prev[S.metric]-1:null};
+  const metric=rankMetric(),personal=metric===13;
+  const link=p=>personal?' data-g="'+p[0]+'" data-actual="1"':'';
+  const sorted=index.teams.filter(t=>inRanking(t)&&point(t)).map(t=>{
+    const p=point(t,S.gold,S.mode,metric),prev=point(t,S.gold-1,S.mode,metric);
+    return {t,p,v:p[S.metric],change:prev?p[metric]/prev[metric]-1:null};
   });
   const peak=Math.max(1,...sorted.map(row=>row.v));
-  sorted.sort((a,b)=>S.rankBy==='delta'?(b.change??-Infinity)-(a.change??-Infinity):b.v-a.v);
+  sorted.sort((a,b)=>S.rankBy==='delta'?(b.change??-Infinity)-(a.change??-Infinity):S.rankBy==='personal'?b.p[13]-a.p[13]:b.v-a.v);
   $('#compareRank').textContent=S.picks.length>0?`对比所选 (${S.picks.length})`:'对比所选';
-  $('#rankNote').textContent=`逐金主榜 ${S.gold} 金有 ${sorted.length} 支符合条件的队伍。仅列出预算范围内已有结果的队伍，选 2–4 支可叠加曲线。`;
+  $('#rankNote').textContent=`逐金主榜 ${S.gold} 金有 ${sorted.length} 支符合条件的队伍。选 2–4 支可叠加曲线。${liyueEdition?'首位角色站场最久，伤害最高者可能是队友。':''}${personal?'当前按'+leadRole+'个人 DPS 选档、排序并计算涨幅，点击队伍可查看对应实投。':''}`;
   box.innerHTML=sorted.length?`<div class="scroll"><table class="rankTable"><thead><tr><th>对比</th><th>排名</th><th>队伍</th><th>实投</th>
     <th class="valuecol"><button data-sort="score">${metrics[S.metric]} ${S.rankBy==='score'?'↓':''}</button></th>
+    ${fieldEdition?`<th><button data-sort="personal">个人 DPS ${S.rankBy==='personal'?'↓':''}</button></th>`:''}
     <th><button data-sort="delta">较上一金 ${S.rankBy==='delta'?'↓':''}</button></th><th>复测场次</th><th>查看</th></tr></thead>
     <tbody>${sorted.map(({t,p,v},i)=>`<tr>
       <td><input class="check" type="checkbox" aria-label="对比${safe(t.title)}" data-rank-pick="${t.id}" ${S.picks.includes(t.id)?'checked':''}></td>
       <td><b class="rankNo ${i<3?'high':''}">${pad(i+1)}</b></td>
-      <td><button class="rankTeam" data-team="${t.id}">${faceRow(t,34)}<span><b><span class="mobileNo">${pad(i+1)} </span>${safe(t.title)}</b><small>${t.names.map(nameOf).join(' · ')}</small></span></button></td>
+      <td><button class="rankTeam" data-team="${t.id}"${link(p)}>${faceRow(t,34)}<span><b><span class="mobileNo">${pad(i+1)} </span>${safe(t.title)}</b><small>${t.milestones?'重点档 · ':''}${t.names.map(nameOf).join(' · ')}</small></span></button></td>
       <td>${p[0]} 金</td><td class="valuecol"><div class="rankValue"><span class="track"><i style="width:${pct(v/peak)}"></i></span><b>${fmt(v)}</b></div></td>
-      <td>${changeText(t,p,S.gold)}</td><td>${p[6]} 场</td>
-      <td><button class="iconbtn" title="查看配装" aria-label="查看${safe(t.title)}配装" data-team="${t.id}">${icon('right',15)}</button></td></tr>`).join('')}</tbody></table></div>`:
+      ${fieldEdition?`<td><b>${fmt(p[13])}</b></td>`:''}
+      <td>${changeText(t,p,S.gold,metric)}</td><td>${p[6]} 场</td>
+      <td><button class="iconbtn" title="查看配装" aria-label="查看${safe(t.title)}配装" data-team="${t.id}"${link(p)}>${icon('right',15)}</button></td></tr>`).join('')}</tbody></table></div>`:
     '<div class="empty">当前没有可比较的队伍，请更换金数或搜索词。<button class="textbtn" data-act="rankReset">重置为 12 金</button></div>';
 }
 function exportCSV(all=false) {
   const lines=[['队伍','成员','类型','预算','实投','口径','时长','120 秒 DPS','前次公布 DPS','与前次同种子差值','95% 半宽','独立复测数','检查项','检查比例','阶段','更新时间（北京时间）']];
+  if(fieldEdition)lines[0].push(leadRole+' 个人 DPS','站场秒数','个人 95% 半宽','伤害第一场次占比','站场第一场次占比','链接');
   for(const t of all?index.teams:allSelected()){
     for(let g=t.min;g<=maxGold(t);g++) {
-      const p=point(t,g);
+      const metric=all?rankMetric():S.metric;
+      const p=point(t,g,S.mode,metric);
       if(!p)continue;
-      lines.push([t.title,t.names.map(nameOf).join('/'),t.family,g,p[0],S.mode==='cap'?'预算内最高':'恰好花完','120 s',...p.slice(1,5).map(x=>x??''),p[6],labels[t.goal]||'',p[7]??'',stageName(p[5]),stamp(p[8])]);
+      lines.push([t.title,t.names.map(nameOf).join('/'),t.family,g,p[0],S.mode==='cap'?(metric===13?'预算内个人最高':'预算内最高'):'恰好花完','120 s',...p.slice(1,5).map(x=>x??''),p[6],labels[t.goal]||'',p[7]??'',stageName(p[5]),stamp(p[8])]);
+      if(fieldEdition)lines.at(-1).push(...p.slice(13,18),home()+'#view=board&team='+t.id+'&g='+p[0]);
     }
   }
+  downloadRows('kirara-'+(all?'all':S.team)+'-'+S.mode+'.csv',lines);
+}
+function downloadRows(filename,lines){
   const csv=lines.map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\r\n');
-  saveFile('kirara-'+(all?'all':S.team)+'-'+S.mode+'.csv','\uFEFF'+csv,'text/csv');
+  saveFile(filename,'\uFEFF'+csv,'text/csv');
 }
 // Matched inputs are summaries of a separate, fixed-build experiment.
 // Each gold counts once, even when the same build also wins other budgets.
@@ -2137,7 +2642,7 @@ function renderExperiment(focus){
   target.innerHTML=`
     <div class="expPick">${choose('站场角色','driver',drivers,doc.driver)}${choose('队伍','team',lineup,q.team)}</div>
     <div class="expExtra">
-      ${stages.length>1?choose('配装来自','phase',stages.map(s=>[s.phase,phaseTitle[s.phase]]),doc.phase):'<span>首轮配装</span>'}
+      ${stages.length>1?choose('配装来自','phase',stages.map(s=>[s.phase,phaseTitle[s.phase]]),doc.phase):'<span>'+phaseTitle[0]+'配装</span>'}
       ${doc.driver==='hutao'?`<label class="expCheck"><input type="checkbox" data-experiment="enabled" ${q.enabled?'checked':''}>只看一命叠影生效</label>`:''}
     </div>
     <div class="expPair${[q.a,q.b].some(i=>(doc.labels[i]?.replace(/[^\x00-\x7f]/g,'xx').length||0)>14)?' longLabel':''}">${choose('原手法','a',cases,q.a)}
@@ -3751,7 +4256,7 @@ function openQueue(scope){
 function refreshWork(force=false){
   if(typeof fourStudy!=='undefined')fourStudy.syncFeed();
   const state=workState(), top=$('#workbar'), card=$('#workAside');
-  if(top)top.hidden=!state||!['runs','board'].includes(S.view);
+  if(top)top.hidden=!state||!(S.view==='runs'||scoutPage&&S.view==='board');
   if(!state)return;
   if(top&&!top.hidden&&!top.matches(':active')&&(!top.contains(document.activeElement)||!document.activeElement?.matches(':focus-visible'))){
     top.innerHTML=workOverview(state);
@@ -3784,7 +4289,7 @@ function refreshWork(force=false){
   }
 }
 async function readWork(force=false){
-  if(classic||workBusy||!force&&Date.now()-workStamp<15500)return;
+  if(fieldEdition||classic||workBusy||!force&&Date.now()-workStamp<15500)return;
   workBusy=true;
   workStamp=Date.now();
   try {
@@ -3826,6 +4331,7 @@ function recentResults(rows){
   }).join('')||'<div class="empty">等待首个结果…</div>';
 }
 function runs() {
+  if(fieldEdition)return fieldRuns();
   const [type]=status(), count=pulse.counts[pulse.phase], actual=type==='ok';
   const recent=pulse.recent||[];
   const exploring=!workload&&actual?pulse.exploring||[]:[];
@@ -3867,7 +4373,7 @@ function rules() {
     <p>限定五星角色入队算 1 金，每增加一命加 1 金。${index.meta.freeC1?.length?`<b>闲云、申鹤、神里绫华、甘雨、魈、胡桃的一命免费。</b>这六人零命和一命均算 1 金，二命 2 金，满命 6 金。`:''}限定五星武器精几算几金。四星与常驻五星角色均免费满命，四星武器精五、常驻五星武器精一免费。武器 90 级，基础天赋均为 10 / 10 / 10。</p>
     <p>每队从可行最低投入逐金算到限定角色满命、四把限定武器精五。各档可以重配，未要求按上档购买。恰好花完时，换走西风武器或改变循环都可能令 DPS 降低。预算内最高则沿用不超过预算、在所选场景中表现最好的实测点，并标出实际投入。</p>
     ${!classic?'<h3>同金方案</h3><p>每档在复选后锁定主案和备选，优先保留金数分配不同的组合。最低、最高等分配受限的档位也会比较换武器的方案。方案按钮上的百分比直接比较各自全部复测的均值。展开备选下方的同种子对照，可查看相同样本数的差值与约 95% 区间半宽。两者可能因抽样波动而方向相反。备选偶尔会领先，仍然保留复选时锁定的主案。曲线、排行和回访记录统一使用主案成绩。</p>':''}
-    <p><a class="textbtn" href="${classic?'/':'/?edition=classic'}">${classic?'返回一命免费榜':'查阅原计费榜（42 队）'} ${icon('right',14)}</a>　两个榜单各自保存回访记录。</p>
+    <p><a class="textbtn" href="${classic||fieldEdition?'/':'/?edition=classic'}">${classic||fieldEdition?'返回各队伍看板':'查阅原计费榜（42 队）'} ${icon('right',14)}</a>　各榜单独立计算和保存回访记录。</p>
     <h3>等级与圣遗物</h3>
     <div class="milestones"><span><b>8 金起</b>1 人可升 100 级</span><span><b>12 金起</b>词条上限放宽</span><span><b>16 金起</b>全队可升 100 级</span></div>
     <div class="scroll"><table><thead><tr><th>有效属性数</th><th>12 金前</th><th>12 金起</th></tr></thead><tbody>
@@ -3880,16 +4386,27 @@ function rules() {
     <p>四种、五种有效属性时，任意三种仍遵守三种上限，任意四种仍遵守四种上限。只统计实际分配的有效副词条，按平均档位计算。逐件校验每件 4 种副属性、共 9 条、单项最多 6 条并排除与主属性重叠。</p>
     <h3>战斗与取样</h3>
     <p>同一单目标持续 120 秒。满能量开局，开启命中停顿，换人延迟 12 帧。敌人每 6 秒掉 1 颗无元素微粒，前台获得 2 点基础能量，后台各 1.2 点，再乘各自的充能效率。计时结束前共收到 19 次。无额外伤害阈值掉球。</p>
-    <p>计算器在候选武器、命座、等级、套装、词条和动作之间搜索，粗筛后重新选拔，再用独立种子复测。所有曲线点都来自实际模拟。相近时优先稳定触发关键反应。区间采用均值 ± 1.96 倍标准误，仅衡量抽样波动，无法保证全局最优。</p>
+    <p>计算器在候选武器、命座、等级、套装、词条和动作之间搜索，粗筛后重新选拔，再用独立种子复测。所有曲线点都来自实际模拟。${fieldEdition?'':'相近时优先稳定触发关键反应。'}区间采用均值 ± 1.96 倍标准误，仅衡量抽样波动，无法保证全局最优。</p>
+    ${fieldEdition?`<h3>${liyueEdition?'站场角色判定':'主 C 判定'}</h3>
+    <p>队伍第一人在 120 秒内平均站场至少 32.4 秒，且比每位队友长。${liyueEdition?'平均每场至少执行 4 次普攻、重击、瞄准或下落输入，允许队友的个人伤害更高。':'平均每场至少执行 4 次普攻或重击，个人伤害全队最高。'}每位成员平均至少使用 2 次战技或爆发。个人 DPS 按该角色名下伤害除以全程 120 秒计算，含离场伤害。</p>
+    <p>${fieldCoverage(index.meta)} 排除没有统一计费的旅行者和埃洛伊。手选阵容、旧榜配装和分段循环进入复选，全部在当前引擎重算。队伍类型按 4 金反应记录标注。${index.specialists?'“主案个人 DPS”在团队优先的主案里比较个人伤害。“个人优先配装”另按本人输出搜索，在复测前每人每金选一套。':''}</p>
+    ${liyueEdition?`<h3>启玄与联动队</h3>
+    <p>本榜包含 12 名启玄角色和两名配队对照角色神里绫华、达妮卡。小合仪要求至少两名启玄角色且同时具备洞阴、显阳。大合仪还要两名不同角色在 8 秒内用战技或爆发，持续 30 秒，触发间隔 18 秒。详见“伤害与反应”中的实际覆盖率。</p>
+    <p>本轮按 7.3.52 预览计算。重云、申鹤加入启玄，申鹤小合仪下的冰翎也可由启玄水伤触发。钟离的天星随璃月队友人数提高生命倍率。胡桃一命前三次重击改为三层蝶影满层，魈二命可由在场损失生命触发。旧榜保留原版本。</p>
+    <p>重云重击帧参考诺艾尔。钟离二命的两根岩脊按同一帧、同一陨落点生成。甘雨巨大冰棱间隔、萍末与青枰的部分动作帧和产球仍含估算。</p>
+    <p>刻晴、烟绯、重云、青枰站场可覆盖 0 至 41 金。享有一命减免的限定站场角色最多 47 金，其余限定站场角色最多 48 金。每个固定阵容有自己的起步价和满配价。</p>`:''}
+    <h3>录帧与假设</h3>
+    <p>启玄开启。参考<a class="textbtn" href="https://www.bilibili.com/video/BV1txKd6sEig" target="_blank" rel="noopener">桑多涅录帧</a>与<a class="textbtn" href="https://www.bilibili.com/video/BV1hUuo6uE3i" target="_blank" rel="noopener">奥黛塔录帧</a>。这两人使用 community_frames 路径。桑多涅长重击后段、过载附着计时、奥黛塔延后接 E 和薇丝纳未武装动作仍有估算。赛诺不使用步行取消。莱欧斯利部分增益快照时点仍待实测。</p>
+    <p>米提亚开炉、安娜和达妮卡的战技各产 5 球，瓦列里战技产 3 球，按各自技能的产球冷却计算。萍末与青枰采用 4 球，延迟 100 帧。薇丝纳只转换冰扩散。米提亚的信标优先于常规棱晶。新榜修订了动作帧数和星反应，与历史榜存在版本差异。</p>`:`
     <h3>预览假设</h3>
-    <p>启玄默认开启。萍末、青枰以及 7.2.54 的安娜丝塔夏、米提亚、达妮卡和瓦列里按普通战技首次命中产 4 球、延迟 100 帧拾取估算。特殊战技不额外产球。交叉复核以相同种子测试 5 球和多组站场手法，见“伤害与反应”。甘雨单冰巨大冰棱间隔按 108 帧估计。新角色帧数、附着规则和未实测倍率仍有不确定性。莲花、棋子分别代指萍末、青枰。预览长柄武器沿用引擎编号，13518 为 Carpio，13519 为 Jiegui。</p>
-    <p class="note">引擎 SHA-256 <code>${safe(index.meta.engine)}</code></p>`,true);
+    <p>启玄默认开启。萍末、青枰、安娜丝塔夏和达妮卡按普通战技首次命中产 4 球、延迟 100 帧拾取估算。米提亚开炉和瓦列里战技按模块默认的 5 球和 3 球计算。特殊战技按各自模块处理。交叉复核以相同种子测试 5 球和多组站场手法，见“伤害与反应”。甘雨单冰巨大冰棱间隔按 108 帧估计。新角色帧数、附着规则和未实测倍率仍有不确定性。莲花、棋子分别代指萍末、青枰。预览长柄 13518 的脚本名为 carpio，金滕之镗（13519）的脚本名为 jiegui。</p>
+    `}<p class="note">引擎 SHA-256 <code>${safe(index.meta.engine)}</code></p>`,true);
 }
 
 
 // Visit snapshots stay on this browser. A page keeps its opening baseline
 // while live updates arrive. A background tab never marks unseen data read.
-const VISIT_KEY='kirara.visit.120s.drop6.'+(classic?'v1':'c1.v2');
+const VISIT_KEY='kirara.visit.120s.drop6.'+(fieldEdition?edition+'.v1':classic?'v1':'c1.v2');
 let previousVisit=null, cachedVisit=null, visitReady=false, localBlocked=false, awayAt=0;
 let changeLog=null, fetchingLog=false, logError=false, logReadAt=0, logTimer;
 let changeRange='visit', changeKind='all', changeSort='gain', changeQuery='', changeGold='all';
@@ -4175,7 +4692,7 @@ function changes(range='visit',filter=false,scope=null){
 }
 function drawDigest(){
   const panel=$('#digest');
-  panel.hidden=hiddenDigest||S.view!=='board';
+  panel.hidden=fieldEdition||hiddenDigest||S.view!=='board'||!previousVisit&&!scoutPage;
   if(panel.hidden)return;
   const active=previousVisit?null:currentFocus(workState());
   const scoped=active?.key==='nicole';
@@ -4347,6 +4864,179 @@ async function readLog(){
   }finally{fetchingLog=false}
 }
 
+function driverBest(driver,g,mode=S.mode,metric=1){
+  let best;
+  for(const team of index.teams){
+    if(team.names[0]!==driver)continue;
+    const p=point(team,g,mode,metric);
+    if(!p||!Number.isFinite(p[metric]))continue;
+    if(!best||p[metric]>best.p[metric]||p[metric]===best.p[metric]&&p[0]<best.p[0])best={team,p};
+  }
+  return best;
+}
+const displayLead=k=>({anastasya:'安娜',vesna:'薇丝纳',wriothesley:'莱欧斯利'})[k]||nameOf(k);
+function fieldCoverage(m){
+  const c=m.coverage||{};
+  if(c.exhaustive)return `4 金初筛逐一尝试每位${leadRole}的 ${fmt(c.possible)} 种队友组合，共 ${fmt(c.four)} 队，其中 ${fmt(c.acceptedFour)} 队跑通至少一套配置。`+
+    (c.qualifiedFour?`初筛有 ${fmt(c.firstFour)} 队达到${leadRole}条件。计入后续复选记录，累计 ${fmt(c.qualifiedFour)} 队至少一次达标。正式上榜需再通过独立复测。`:'');
+  if(c.teams)return `当前版本尝试了 ${fmt(c.teams)} 种含站场标识的阵容，4 金跑通 ${fmt(c.acceptedFour)} 种。`;
+  return '本批结果来自有限的阵容、投入和操作搜索。';
+}
+function specialistBest(driver,g,mode) {
+  let choice;
+  for(const {team,alt,point:p} of index.specialists?.[driver]||[]){
+    if(!teams[team]||teams[team].names[0]!==driver||!Number.isFinite(p[13])||
+      (mode==='cap'?p[0]>g:p[0]!==g))continue;
+    if(!choice||p[13]>choice.p[13]||p[13]===choice.p[13]&&p[0]<choice.p[0])
+      choice={team:teams[team],alt,p};
+  }
+  return choice;
+}
+function leadCells(g,drivers,mode,metric,tiles=false,focus=false){
+  return drivers.map(k=>{
+    const selected=focus?specialistBest(k,g,mode):driverBest(k,g,mode,metric);
+    if(!selected){
+      const range=index.meta.ranges?.[k];
+      const text=range?(g<range[0]?`${range[0]} 金起步`:`最高 ${range[1]} 金`):'暂无';
+      return tiles?`<button disabled>${safe(displayLead(k))}<small>${text}</small></button>`:`<td title="${text}">—</td>`;
+    }
+    const {team:t,p}=selected;
+    const name=safe(displayLead(k)),active=chosen()?.names[0]===k;
+    const info=`${p[0]} 金 · ${t.names.map(nameOf).join('、')} · 全队 ${fmt(p[1])} · 个人 ${fmt(p[13])}`;
+    const attrs=`data-lead="${t.id}" data-driver="${k}" data-g="${g}" data-cost="${p[0]}" data-plan="${selected.alt||0}" data-at="${p[8]}" aria-label="${safe(info)}" title="${safe(info)}"`;
+    if(!tiles)return `<td><button ${attrs}><strong>${fmt(p[metric])}</strong>
+      <small>${fmt(p[metric===1?13:1])}${p[0]===g?'':' · '+p[0]+'金'}</small></button></td>`;
+    return `<button ${attrs} aria-pressed="${active&&t.id===S.team}">
+      <span>${avatar(k,24)}<b>${name}</b></span><strong>${fmt(p[1])}</strong>
+      <small>个人 ${fmt(p[13])}${g!==p[0]?' · '+p[0]+'金':''}</small></button>`;
+  }).join('');
+}
+function drawLeaders(){
+  const host=$('#fieldLeads');
+  if(!host||!fieldEdition)return;
+  host.hidden=S.view!=='board'&&S.view!=='rank';
+  if(host.hidden)return;
+  host.innerHTML=`<div class="split"><b>${S.gold} 金 · ${liyueEdition?'各角色站场':'各主 C'}的最高队伍 DPS</b>
+    <button data-view="changes" class="textbtn">逐金总览 ${icon('right',14)}</button></div>
+    <div class="leadCards${liyueEdition?' expanded':''}">${leadCells(S.gold,index.meta.drivers,S.mode,1,true)}</div>
+    ${liyueEdition?'<p class="note">上排数字为队伍 DPS，下排为站场角色的个人 DPS。队友可能贡献更多伤害。</p>':''}`;
+  const row=host.querySelector('.leadCards');
+  const focus=row.querySelector(`[data-driver="${chosen().names[0]}"]`);
+  if(focus&&row.scrollWidth>row.clientWidth){
+    const pos=focus.getBoundingClientRect().left-row.getBoundingClientRect().left;
+    row.scrollLeft+=pos+(focus.offsetWidth-row.clientWidth)/2;
+  }
+}
+function fieldEndpoints(team) {
+  const start=point(team,team.min,'exact',1),full=point(team,team.max,'exact',1);
+  if(!start||!full)return '';
+  const peak=point(team,team.max,'cap',1);
+  const endpoint=(label,p)=>`<button data-endpoint="${p[0]}" aria-label="${label} ${p[0]} 金，队伍 ${fmt(p[1])}，个人 ${fmt(p[13])}">
+    <span>${label} · ${p[0]} 金</span><b>${fmt(p[1])}</b><small>个人 ${fmt(p[13])}</small>
+  </button>`;
+  return `<div class="leadEnds">${endpoint('本队起步',start)}${endpoint('本队满配',full)}${endpoint('本队峰值',peak)}</div>
+    ${team.milestones?'<p class="note">重点档队伍只复测了 '+team.points.map(p=>p[0]).join('、')+' 金。图中空档未测，峰值取自已测主案。</p>':''}`;
+}
+function leadSummary(doc){
+  if(!fieldEdition)return '';
+  const members=doc.scenes[0].members,m=members[0];
+  const highest=members.reduce((i,x,j)=>x.dps>members[i].dps?j:i,0);
+  return `<div class="leadStats">
+    <div>${avatar(doc.members[0].name,28)}<span>${safe(displayLead(doc.members[0].name))}个人 DPS</span><b>${fmt(m.dps)}</b>
+    <small title="95% 区间半宽">± ${fmt(m.half)}</small></div>
+    <div><span>伤害占比</span><b>${pct(m.dps/doc.mean)}</b></div>
+    <div><span>站场</span><b>${m.field.toFixed(1)} 秒</b></div>
+    <button class="textbtn" data-tab="combat">队员贡献 ${icon('right',14)}</button>
+  </div>${highest?`<p class="note leadContributor">本队个人伤害最高的是${safe(nameOf(doc.members[highest].name))}，DPS ${fmt(members[highest].dps)}，占全队 ${pct(members[highest].dps/doc.mean)}。</p>`:''}
+  ${versionSummary(doc)}
+  ${doc.personalDelta?`<div class="note">个人优先方案与本队主案同种子对照，个人 DPS ${signed(doc.personalDelta.delta)} ± ${fmt(doc.personalDelta.half)}，全队 ${signed(doc.paired.delta)} ± ${fmt(doc.paired.half)}。</div>`:''}`;
+}
+function leadCombat(doc){
+  if(!fieldEdition)return '';
+  const team=doc.scenes[0].members;
+  return `<h3>实际站场与动作</h3><div class="scroll"><table>
+    <thead><tr><th>队员</th><th>平均秒数</th><th>普攻</th><th>重击</th><th>瞄准</th><th>下落</th><th>战技</th><th>爆发</th><th>个人 DPS ± 95% 半宽</th></tr></thead>
+    <tbody>${team.map((m,i)=>`<tr><td>${safe(nameOf(doc.members[i].name))}</td>
+    <td>${m.field.toFixed(2)}</td><td>${m.normal}</td><td>${m.charge}</td><td>${m.aim??0}</td><td>${m.plungeInput??0}</td><td>${m.skill}</td><td>${m.burst}</td>
+    <td>${fmt(m.dps)} ± ${fmt(m.half)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">${fmt(doc.n)} 场中，${safe(nameOf(doc.members[0].name))}有 ${fmt(doc.first)} 场伤害最高（${pct(doc.first/doc.n)}），有 ${fmt(doc.longest)} 场站场最久（${pct(doc.longest/doc.n)}）。站场按实际切人时间累计，包含等待。动作按输入次数计，多段伤害只记一次输入。</p>`;
+}
+function leaderRows(){
+  const focus=S.leadBy==='focus',metric=focus||S.leadBy===13?13:1;
+  const lines=[[leadRole,'选择依据','口径','预算','实投','队伍','队伍 DPS','队伍 95% 半宽',
+    leadRole+' 个人 DPS','个人 95% 半宽','个人伤害占比','站场秒数','独立复测数','伤害第一场次占比','站场第一场次占比','满配金数','链接']];
+  for(let g=firstGold();g<=lastGold();g++){
+    for(const k of index.meta.drivers){
+      const selected=focus?specialistBest(k,g,S.mode):driverBest(k,g,S.mode,metric);
+      if(!selected)continue;
+      const {team:t,p}=selected;
+      lines.push([displayLead(k),focus?'个人优先':metric===13?'个人 DPS':'队伍 DPS',S.mode==='cap'?'预算内最高':'恰好花完',
+        g,p[0],t.names.map(nameOf).join('/'),p[1],p[4],p[13],p[15],p[13]/p[1],p[14],p[6],p[16],p[17],t.max,
+        home()+'#view=board&team='+t.id+'&g='+p[0]+(selected.alt?'&alt='+selected.alt+'&at='+p[8]:'')]);
+    }
+  }
+  return lines;
+}
+function leadOverview(){
+  const focus=S.leadBy==='focus',drivers=index.meta.drivers,by=focus||S.leadBy===13?13:1;
+  const mode=S.mode;
+  let lines='';
+  for(let g=firstGold();g<=lastGold();g++){
+    lines+=`<tr class="${S.gold===g?'current':''}"><th>${g} 金</th>${leadCells(g,drivers,mode,by,false,focus)}</tr>`;
+  }
+  return `<article class="panel pagePanel">
+    <div class="split leadTop"><h2>逐金总览</h2><div class="actions">
+      <label class="mode"><select id="leadBy" aria-label="总览比较指标">
+      <option value="1" ${by===1?'selected':''}>按队伍 DPS</option><option value="13" ${by===13&&!focus?'selected':''}>主案个人 DPS</option>${index.specialists?`<option value="focus" ${focus?'selected':''}>个人优先配装</option>`:''}</select>${icon('down',14)}</label>
+      <label class="mode"><select id="mode" aria-label="预算口径"><option value="exact" ${mode==='exact'?'selected':''}>恰好花完</option><option value="cap" ${mode==='cap'?'selected':''}>预算内最高</option></select>${icon('down',14)}</label>
+      <button class="btn" data-act="leadExport">${icon('download',15)} 总览 CSV</button></div></div>
+    <p class="note">${focus?'每格展示按本人输出单独调优的方案。复测前已选定，可能低于主案。':`每格取该角色已上榜主案中${by===1?'全队':'个人'} DPS 最高的一队。${by===1?'':'配装和循环以全队输出为优化目标。'}`}上行为${by===1?'全队':'个人'} DPS，下行为${by===1?'个人':'全队'} DPS。点击数字查看当档实投与脚本。各档可换队。${liyueEdition?'横线表示该角色在此档没有合法实投。青枰、刻晴、烟绯、重云可从 0 金起步。':''}</p>
+    <div class="scroll leadTable"><table><thead><tr><th>预算</th>${drivers.map(k=>`<th>${safe(displayLead(k))}</th>`).join('')}</tr></thead><tbody>${lines}</tbody></table></div>
+  </article>`;
+}
+function screenReview(drivers) {
+  const leaders=drivers.map(k=>driverBest(k,4,'exact',1));
+  if(!leaders.length||!leaders.every(v=>v?.team.screen))return '';
+  const top=leaders.filter(v=>v.team.screen.rank>0&&v.team.screen.rank<=10).length;
+  const kept=leaders.filter(v=>v.team.screen.lists.includes('全池提名')).length;
+  return `<details class="how"><summary>只取初筛前十，能找到几支 4 金榜首队？</summary>
+    <p class="note">${leaders.length} 支 4 金榜首队中，首轮各自排进前十的有 ${top} 支。按起步花费分组，兼顾队伍、个人和队友多样性的全池提名选中 ${kept} 支。其他队可经定向复选、保留或替换队友入围。</p>
+    <div class="scroll"><table><thead><tr><th>${leadRole}</th><th>初筛名次</th><th>达标队数</th><th>全池提名</th><th>单场 DPS</th><th>4 金主案</th></tr></thead>
+    <tbody>${leaders.map(({team:t,p})=>{
+      const r=t.screen;
+      return `<tr><td>${safe(displayLead(t.names[0]))}</td><td>${r.passed?fmt(r.rank):r.score?'未达标':'未跑通'}</td>
+        <td>${fmt(r.qualified)}</td><td>${r.lists.includes('全池提名')?'是':'否'}</td>
+        <td>${fmt(r.score||null)}</td><td><button class="textbtn" data-lead="${t.id}" data-g="4" data-actual="1">${fmt(p[1])} ${icon('right',13)}</button></td></tr>`;
+    }).join('')}</tbody></table></div>
+    <p class="note">名次只在各自初筛达标的单场结果中计算。初筛只有一套预设，正式复测前可同时更换配装与循环。此处比较入围队的起点，未入围队伍的优化上限仍未知。</p>
+    </details>`;
+}
+function fieldRuns(){
+  const m=index.meta;
+  return `<div class="runLayout"><article class="panel pad">
+    <div class="split"><h2>${liyueEdition?'站场角色搜索与验证':'主 C 搜索与验证'}</h2><span class="pulse-status"></span></div>
+    <div class="runKPI"><span><small>队伍</small><b>${index.teams.length}</b></span>
+    <span><small>逐金档位</small><b>${fmt(index.total)}</b></span>
+    <span><small>模拟场次</small><b>${fmt(pulse.samples)}</b></span>
+    <span><small>完成时间</small><b>${stamp(pulse.ts).slice(0,11)}</b></span></div>
+    <div class="scroll"><table><thead><tr><th>阶段</th><th>模拟场次</th><th>评估次数</th></tr></thead>
+    <tbody>${m.stages.map(s=>`<tr><td>${safe(s.label)}</td><td>${fmt(s.samples)}</td><td>${fmt(s.trials)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">${fieldCoverage(m)} 自动筛选与手选阵容共同参加复选。仅入围队逐金优化，单场初筛不会进入实测曲线。</p>
+    ${screenReview(m.drivers)}
+    ${m.revisions?`<p class="note">固定 4 金主案，${m.revisions.supported} 队可在旧版启玄中复跑。每队取新版主案前 ${m.revisions.n} 场的种子配对，另计旧版模拟。逐金排行可查看改版对照。</p>`:''}
+    ${m.allocations?`<p class="note">4 金共 ${fmt(m.allocations.possible)} 种合法花费分配，${fmt(m.allocations.published)} 种有合格配装，${m.allocations.complete} 队覆盖了全部分配。追加分配每案另测 ${m.allocations.n} 场。</p>`:''}
+    ${m.configurations?`<p class="note">共发布 ${fmt(Object.values(m.configurations).reduce((a,b)=>a+b,0))} 套复测配置，其中 4 金 ${fmt(m.configurations[4])} 套。同一装备配不同操作分开计数。可在逐金排行中按命座和武器筛选。</p>`:''}
+    ${m.milestones?`<p class="note">${index.teams.length-m.milestones} 队逐金复测，另有 ${m.milestones} 队只复测起步、4、8、12、24 金和满配中的可用档位。</p>`:''}
+    ${m.increment?`<p class="note">“第 5 金投给谁”另计 ${fmt(m.increment.samples)} 场。固定 4 金主案试了 ${fmt(m.increment.options)} 种加法，配对复测 ${fmt(m.increment.pairs)} 项，其中 ${fmt(m.increment.valid)} 项两组都达标。</p>`:''}
+    ${m.coverage?.byDriver?`<details class="how"><summary>查看各角色的候选阵容与入围数</summary>
+    <div class="scroll"><table><thead><tr><th>${leadRole}</th><th>4 金跑通</th><th>初筛达标</th><th>累计达标</th><th>可组成小合仪</th><th>逐金</th><th>重点档</th></tr></thead>
+    <tbody>${m.drivers.map(k=>{const r=m.coverage.byDriver[k],teams=index.teams.filter(t=>t.names[0]===k);return `<tr><td>${safe(displayLead(k))}</td><td>${fmt(r.acceptedFour)}</td><td>${fmt(r.firstFour)}</td><td>${fmt(r.qualifiedFour)}</td><td>${fmt(r.rite)}</td><td>${teams.filter(t=>!t.milestones).length}</td><td>${teams.filter(t=>t.milestones).length}</td></tr>`}).join('')}</tbody></table></div></details>`:''}
+    <p class="note">同档复选使用共同种子，确定方案后再换种子独立复测。每个主案复测 ${m.samples.join(' 或 ')} 场，备选采用主案的同种子前缀。备选均值更高也不替换主案。</p>
+    <button class="textbtn" data-act="rules">计算规则 ${icon('right',14)}</button>
+    <details class="how"><summary>结果标识</summary><div class="note">引擎 SHA-256 <code>${safe(m.engine)}</code></div>
+    <div class="note">锁定方案 SHA-256 <code>${safe(m.lock)}</code></div></details></article>
+    <article class="panel pad recent"><div class="split"><h2>最近核验的档位</h2><span class="small">北京时间</span></div>${recentResults(pulse.recent)}</article></div>`;
+}
 function board() {
   return `<div class="layout">${side()}<div class="mainCol">${chartCard()}${detailShell()}</div></div>`;
 }
@@ -4358,7 +5048,8 @@ function rebuild(push=false,resetScroll=false) {
   storeHash(push);
   $$('#mainnav button').forEach(el=>{if(el.dataset.view===S.view)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
   plotObserver?.disconnect();
-  $('#content').innerHTML=S.view==='board'?board():S.view==='rank'?ranking():S.view==='changes'?activity():runs();
+  $('#content').innerHTML=S.view==='board'?board():S.view==='rank'?ranking():S.view==='changes'?(fieldEdition?leadOverview():activity()):runs();
+  drawLeaders();
   drawDigest();refreshWork();
   if(S.view==='board'){
     teamList();
@@ -4376,8 +5067,8 @@ function rebuild(push=false,resetScroll=false) {
     if(S.swap&&squadChoices(chosen().names[0]).some(f=>f.id===S.swap))openSquad(S.swap);
     S.swap=null;
   } else if(S.view==='rank')rankRows();
-  else if(S.view==='changes')updateChanges();
-  else {updateAge();fillResearch()}
+  else if(S.view==='changes'){if(!fieldEdition)updateChanges()}
+  else {updateAge();if(!fieldEdition)fillResearch()}
   if(resetScroll)window.scrollTo({top:0,behavior:'instant'});
   return loaded;
 }
@@ -4386,6 +5077,7 @@ function setGold(g) {
   if(+g!==S.gold){clearPlan();S.phase=null;S.fromPhase=null;S.toPhase=null}
   S.gold=rank?Math.max(firstGold(),Math.min(lastGold(),Math.round(+g||firstGold()))):refGold(chosen(),+g);
   storeHash();
+  drawLeaders();
   if(rank){
     S.picks=S.picks.filter(k=>point(teams[k]));
     $('.price').outerHTML=priceControl(firstGold(),lastGold());
@@ -4471,7 +5163,7 @@ async function sync(force=false) {
         for(const k of ['buffs','budget','round'])useEntry(k);
         buffStudy.open(entry.get('budget')||12,entry.get('buffs'),entry.get('round')||2);
       }
-      if(entry.has('rollStudy')&&!$('#modal').open&&typeof rollStudy!=='undefined'){
+      if(!fieldEdition&&entry.has('rollStudy')&&!$('#modal').open&&typeof rollStudy!=='undefined'){
         const names=['rollStudy','unit','budget','trial','slot','fromRolls'];
         for(const k of names)useEntry(k);
         rollStudy.open(...names.map(k=>entry.get(k)||undefined));
@@ -4506,7 +5198,7 @@ async function sync(force=false) {
         useEntry('profile');useEntry('panel');useEntry('rolls');useEntry('kit');
         partyProfile.open(who,tab,rolls,entry.has('kit')?Number(entry.get('kit')):15);
       }
-      if(!classic&&entry.has('second')&&!$('#modal').open){
+      if(!fieldEdition&&!classic&&entry.has('second')&&!$('#modal').open){
         const k=entry.get('second'),g=Number(entry.get('budget')),j=entry.has('base')?+entry.get('base'):-1,pilot=entry.get('sample')==='pilot';
         useEntry('second');useEntry('budget');useEntry('sample');useEntry('base');
         followView(k,g,pilot,j);
@@ -4527,7 +5219,7 @@ async function sync(force=false) {
         const k=entry.get('trial'),unit=entry.get('unit');
         if(enabled(k)){useEntry('trial');useEntry('unit');openComparison(k,unit)}
       }
-      if(!classic&&entry.has('catalyst')&&!$('#modal').open){
+      if(!fieldEdition&&!classic&&entry.has('catalyst')&&!$('#modal').open){
         const k=entry.get('catalyst'),g=Number(entry.get('budget'));
         useEntry('catalyst');useEntry('budget');useEntry('sample');useEntry('against');useEntry('gear');
         weaponTest(k,Number.isInteger(g)&&g>0?g:S.gold,entry.get('sample')==='pilot',entry.get('against'),entry.get('gear'));
@@ -4539,9 +5231,11 @@ async function sync(force=false) {
     else if(S.view==='runs'){
       const focused=document.activeElement?.dataset;
       const stay=focused?.team;
-      $('#content').innerHTML=runs();updateAge();fillResearch();
+      $('#content').innerHTML=runs();updateAge();if(!fieldEdition)fillResearch();
       if(stay)$$('#content [data-team]').find(b=>b.dataset.team===stay&&b.dataset.g===focused.g)?.focus({preventScroll:true});
-    } else if(S.view==='changes'&&changed)updateChanges(true);
+    } else if(S.view==='changes'&&changed){
+      if(fieldEdition)$('#content').innerHTML=leadOverview();else updateChanges(true);
+    }
     else if(S.view==='rank'&&changed)rankRows();
     else if(S.view==='board'&&changed){
       const changedTeam=prev!==JSON.stringify(allSelected().map(t=>t.points));
@@ -4610,6 +5304,8 @@ function handleAction(a) {
       break;
     }
     case 'ledger':showLedger(S.alt||1);break;
+    case 'versions':openVersions();break;
+    case 'spendOne':showPurchases(activePrimary);break;
     case 'ledgerCSV':exportOptions();break;
     case 'toPlan':$('#currentPlan').scrollIntoView({block:'center'});break;
     case 'roles':chooseRole();break;
@@ -4626,6 +5322,10 @@ function handleAction(a) {
     case 'strategy':dialog(chosen().title,`<div class="party">${chosen().names.map(k=>`<span>${avatar(k,36)}${nameOf(k)}</span>`).join('')}</div><p>${safe(chosen().why)}</p><p>${chosen().min} 至 ${chosen().max} 金，共 ${chosen().points.length} 个已测点。</p>`);break;
     case 'export':exportCSV();break;
     case 'rankExport':exportCSV(true);break;
+    case 'builds':if(fieldEdition&&index.meta.configurations)showBuilds();break;
+    case 'leadExport':
+      if(fieldEdition)downloadRows('kirara-'+edition+'-'+(S.leadBy==='focus'?'focus':S.leadBy===13?'personal':'team')+'-'+S.mode+'.csv',leaderRows());
+      break;
     case 'changeExport':exportChanges();break;
     case 'openPeriod':openPeriod();break;
     case 'applyPeriod':applyPeriod();break;
@@ -4633,7 +5333,7 @@ function handleAction(a) {
     case 'saveCode':if(activeDoc)saveFile(`${S.team}-${activeDoc.gold}${S.alt?'-alt'+S.alt:''}-${scriptDuration}.gcsim`,sourceText(activeDoc));break;
     case 'json':if(activeDoc)saveFile(`${S.team}-${activeDoc.gold}${S.alt?'-alt'+S.alt:''}.json`,JSON.stringify(activeDoc,null,2),'application/json');break;
     case 'retry':details();break;
-    case 'rankReset':S.rankQuery='';S.gold=12;rebuild();break;
+    case 'rankReset':S.rankQuery='';S.rankRite='';S.rankDriver='';S.rankExtent='';S.gold=12;rebuild();break;
     case 'compareRank':
       if(S.picks.length<2){msg('请勾选 2–4 支队伍');return}
       nextTeam(S.picks[0]);S.compare=S.picks.slice(1);view('board');break;
@@ -4683,6 +5383,7 @@ document.addEventListener('click',e=>{
   else if(d.ledger){
     $('#dialogbody').innerHTML=ledgerBody(ledger,+d.ledger);
     $('#dialogbody').scrollTop=0;
+    positionChoice($('#dialogbody'));
     $(`[data-ledger="${d.ledger}"]`)?.focus({preventScroll:true});
   }
   else if(d.adopt){
@@ -4691,6 +5392,17 @@ document.addEventListener('click',e=>{
       msg('这一档已更新，请重新打开对照。');return;
     }
     setOption(+d.adopt);$('#currentPlan').scrollIntoView({block:'start'});
+  }
+  else if(fieldEdition&&d.lead&&teams[d.lead]){
+    S.q='';S.family='all';S.showAll=false;S.compare=[];
+    nextTeam(d.lead,teams[d.lead].names[0]);
+    if(d.build){$('#modal').close();S.tab='gear'}
+    const individual=d.build||S.view==='changes'&&(S.leadBy===13||S.leadBy==='focus');
+    S.gold=individual?Number(d.cost):Number(d.g);
+    if(individual||d.actual)S.mode='exact';
+    if(individual&&+d.plan){S.alt=+d.plan;S.altAt=+d.at}
+    S.view='board';rebuild(true);
+    if($('.chartPanel').getBoundingClientRect().top<0)$('.chartPanel').scrollIntoView({block:'start'});
   }
   else if(d.option!=null)setOption(+d.option);
   else if(d.role)chooseParty(d.role);
@@ -4704,6 +5416,7 @@ document.addEventListener('click',e=>{
     const from=S.view;
     if($('#modal').open)$('#modal').close();
     nextTeam(d.team,from==='board'?S.role:teams[d.team].names[0]);if(d.g)S.gold=+d.g;
+    if(fieldEdition&&d.actual)S.mode='exact';
     if(from==='runs'&&d.released!=null&&+d.released<point(chosen(),S.gold,'exact')?.[5])S.phase=+d.released;
     if(from==='changes'&&d.from!=null&&/^[012]$/.test(d.from))S.fromPhase=+d.from;
     if(from==='changes'&&S.fromPhase===null&&/^[012]$/.test(d.to))S.phase=+d.to;
@@ -4747,11 +5460,15 @@ document.addEventListener('click',e=>{
   }
   else if(d.remove){S.compare=S.compare.filter(k=>k!==d.remove);rebuild(true)}
   else if(d.tab)changeTab(d.tab);
+  else if(fieldEdition&&d.endpoint){
+    S.mode='exact';clearPlan();setGold(+d.endpoint);
+    $('.chartPanel').scrollIntoView({block:'start'});
+  }
   else if(d.go){S.tab='gear';setGold(+d.go);$('#detail').scrollIntoView({block:'start'})}
   else if(d.metric){S.metric=+d.metric;rebuild()}
-  else if(d.inc){setGold(S.gold+Number(d.inc));$(`[data-inc="${d.inc}"]`)?.focus({preventScroll:true})}
+  else if(d.inc){setGold(stepGold(Number(d.inc)));$(`[data-inc="${d.inc}"]`)?.focus({preventScroll:true})}
   else if(d.piece)showPiece(+d.piece);
-  else if(d.sort){S.rankBy=d.sort;rankRows()}
+  else if(d.sort){S.rankBy=d.sort;rankRows();if(fieldEdition)storeHash()}
   else handleAction(d.act);
 });
 $('#modal').addEventListener('click',e=>{
@@ -4769,6 +5486,8 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const el=e.target;
+  if(el.id==='leadBy'){S.leadBy=el.value==='focus'&&index.specialists?'focus':el.value==='13'?13:1;rebuild()}
+  if(fieldEdition&&['rankDriver','rankRite','rankExtent'].includes(el.id)){S[el.id]=el.value;rankRows();storeHash()}
   if(el.id==='mode'){clearPlan();S.mode=el.value;S.fromPhase=null;S.toPhase=null;S.phase=null;rebuild()}
   if(el.dataset.experiment&&experiment){changeExperiment(el);return}
   if(el.id==='labAgainst')switchReference(+el.value);

@@ -49,7 +49,7 @@ EXTRA = {
     'charlotte': (RECEIVE,),
     'mitya': (RECEIVE,),
     'danica': (RECEIVE,),
-    'valeriy': (('E 普重 · 接球再 Q', 'command receive'),),
+    'valeriy': (('E 特殊重击 · 接球再 Q', 'command receive'),),
 }
 
 
@@ -75,8 +75,7 @@ def extra_block(name, build, index, particles, cast, skill):
         elif action == 'arrow':
             blocks.append(skill(n, particles, 'skill, aim'))
         elif action == 'command':
-            blocks.append(cast(n, f'skill[particles={particles},particle_delay=100], attack, charge',
-                               f'.{n}.skill.ready'))
+            blocks.append(skill(n, particles, 'skill, charge'))
         elif action == 'Q':
             blocks.append(cast(n, 'burst', f'.{n}.burst.ready'))
         elif action == 'A':
@@ -138,7 +137,7 @@ def original_labels(n, c):
         'mona': ('E Q', 'Q E', 'E 2A Q'),
         'ningguang': ('E Q E', 'E Q Z', 'Q E'),
         'ganyu': ('E Q', 'Q E 蓄', 'E Q 蓄 E'),
-        'valeriy': ('E A Z Q', 'Q E A Z', 'E Q A Z'),
+        'valeriy': ('E Z Q', 'Q E Z', 'E Z'),
         'anastasya': ('未封存 E Q', '未封存 E', '未封存 E Q A'),
         'albedo': ('E', 'Q E', 'E Q'),
     }.get(n, ('E Q', 'Q E', 'E'))

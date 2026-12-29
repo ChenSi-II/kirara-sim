@@ -1,13 +1,24 @@
 use: pipeline
 kind: character
 name: danica
+# Frame table by 大白才不胖呢 https://www.bilibili.com/video/BV1q9C4zAEY4?t=120
 override:
   id: 10000147
+  icd_group:
+    DanicaBurst:
+      name: DanicaBurst
+      timer: 2.5
+      durability: [1, 0, 1, 0, 1]
+      damage: [1]
+combat:
+  icd_groups:
+    - DanicaBurst
 shortcuts:
   - 达妮卡
 docs:
   issues:
-    - Burst hits 1, 3 and 5 apply Electro using Lunaris 7.2.54 preview data. Shared ICDs, action timing, hitboxes, secondary ascension stat and particle generation are unverified.
+    - Guard and Burst timings use BV1q9C4zAEY4. Cleaner attacks, hitboxes and the secondary ascension stat remain unverified.
+    - During Radiance, Burst hits 1 and 5 use the Stellar packets and hits 2 to 4 share a two-hit ICD. The non-Radiance sequence uses Lunaris 7.2.54.
 abilities:
   - name: attack
   - name: charge
@@ -21,6 +32,6 @@ abilities:
       collision: 1 to include plunge collision damage. Defaults to zero.
   - name: skill
     params:
-      particles: Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero.
+      particles: Particles on the first enemy hit of the opener or Guard. Defaults to 5 with a shared 16s cooldown.
       particle_delay: Frames from hit to collection. Defaults to the character particle delay.
   - name: burst

@@ -32,7 +32,8 @@ func TestPreview7254Rotations(t *testing.T) {
 		{"danica", "blazinglionfang", "empyreansojourn", "skill, charge, attack, burst", "Guardian's Resolve", 2},
 		{"anastasya", "silverdawn", "epochaladvent", "skill[particles=3,particle_delay=1], burst", "Polestar Judgment", 0},
 		{"mitya", "starsealededict", "epochaladvent", "skill[particles=3,particle_delay=1], skill", "Variable Detection", 0},
-		{"valeriy", "dullblade", "empyreansojourn", "skill[particles=3,particle_delay=1]", "Bastion Advance", 0},
+		{"valeriy", "dullblade", "empyreansojourn", "skill[particle_delay=1], charge", "Point-Blank Mortar", 0},
+		{"valeriy", "dullblade", "empyreansojourn", "skill[particles=3,particle_delay=1], attack", "Point-Blank Mortar", 6},
 	} {
 		t.Run(tc.name+tc.weapon, func(t *testing.T) {
 			input := fmt.Sprintf("options duration=10;\ntarget lvl=90 resist=.1 pos=0,1;\ntarget lvl=90 resist=.1 pos=1,0;\n%s char lvl=90/90 cons=%d talent=10,10,10;\n%s add weapon=%q refine=5 lvl=90/90;\n%s add set=%q count=4;\nactive %s;\n%s %s;\n", tc.name, tc.cons, tc.name, tc.weapon, tc.name, tc.set, tc.name, tc.name, tc.rotation)
@@ -71,7 +72,7 @@ func TestPreview7254Rotations(t *testing.T) {
 			if hits == 0 {
 				t.Fatalf("rotation never hit with %s", tc.hit)
 			}
-			if strings.Contains(tc.rotation, "particles=") && particles != 3 {
+			if (tc.name == "valeriy" || strings.Contains(tc.rotation, "particles=")) && particles != 3 {
 				t.Fatalf("received %v particles across two targets; want 3", particles)
 			}
 		})

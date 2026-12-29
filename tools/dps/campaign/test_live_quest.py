@@ -10,7 +10,8 @@ from tools.dps.campaign.live.rules import render
 class PreviewSwitchTests(unittest.TestCase):
     def test_does_not_modify_support_inputs_or_party_builds(self):
         catalog = read_catalog()
-        self.assertEqual(len(AFFECTED),54)
+        self.assertEqual(len(AFFECTED),55)
+        self.assertEqual(list(groups(BY_KEY['whiteheron'])), [('all', ['shenhe'])])
         for t in AFFECTED:
             s=render(Pool(t,catalog).seed(8),t,120,128)
             for _,off in groups(t):

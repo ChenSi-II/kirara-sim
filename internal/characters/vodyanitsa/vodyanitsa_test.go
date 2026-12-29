@@ -18,9 +18,10 @@ import (
 func init() {
 	testhelper.RegisterTestCharacter()
 	testhelper.RegisterTestWeapon()
+	core.RegisterCharFunc(keys.Albedo, testhelper.NewChar)
 }
 
-func setupVodyanitsa(t *testing.T, cons int) (*core.Core, *char, *enemy.Enemy) {
+func setupVodyanitsa(t *testing.T, cons int, extra ...keys.Char) (*core.Core, *char, *enemy.Enemy) {
 	t.Helper()
 	c, err := core.New(core.Opt{Seed: 1})
 	if err != nil {
@@ -39,6 +40,11 @@ func setupVodyanitsa(t *testing.T, cons int) (*core.Core, *char, *enemy.Enemy) {
 	}
 	if _, err := c.AddChar(testhelper.DefaultProfile(testhelper.TestCharKey, testhelper.TestWeaponKey)); err != nil {
 		t.Fatal(err)
+	}
+	for _, key := range extra {
+		if _, err := c.AddChar(testhelper.DefaultProfile(key, testhelper.TestWeaponKey)); err != nil {
+			t.Fatal(err)
+		}
 	}
 	c.Player.SetActive(0)
 	if err := c.Init(); err != nil {
@@ -69,6 +75,9 @@ func TestUpdatedSkillAndSongResources(t *testing.T) {
 	}
 	if !target.ResistModIsActive("vodyanitsa-microphone-hydro-res") || !target.ResistModIsActive("vodyanitsa-microphone-cryo-res") {
 		t.Fatal("initial skill hit did not shred both resistances")
+	}
+	if ch.soloStacks != 25 {
+		t.Fatal("E1 consumed a solo stack")
 	}
 	// At level 10 the new shred is 30%, formerly 26%.
 	vodyanitsaNear(t, skillResist[ch.TalentLvlSkill()], .30)
@@ -136,4 +145,55 @@ func TestFlowingVortexConversionAndC2FollowsActiveCharacter(t *testing.T) {
 	atk.Info.AttackTag = attacks.AttackTagNormal
 	c.Player.ByIndex(1).ApplyAttackMods(atk, target)
 	vodyanitsaNear(t, atk.Snapshot.Stats[attributes.CD], .50)
+}
+
+func TestReactionContributorsShareOneConcertStack(t *testing.T) {
+	c, ch, target := setupVodyanitsa(t, 0, keys.Albedo)
+	ch.Skill(nil)
+	c.Events.Emit(event.OnStarDiffusion, target, &info.AttackEvent{})
+	ch.concertStacks = 1
+	contributors := [info.MaxChars]bool{true, true, true}
+	for i := range 3 {
+		atk := &info.AttackEvent{Info: info.AttackInfo{ActorIndex: i, AttackTag: attacks.AttackTagReactionStellarSwirl, IsStarDiffusionReaction: true}}
+		c.Events.Emit(event.OnStarReactionAttack, target, atk, contributors)
+		if atk.Info.FlatDmg <= 0 {
+			t.Errorf("contributor %d did not benefit from song", i)
+		}
+	}
+	aggregate := &info.AttackEvent{Info: info.AttackInfo{ActorIndex: 0, AttackTag: attacks.AttackTagReactionStellarSwirl, IsStarDiffusionReaction: true}}
+	c.Events.Emit(event.OnEnemyHit, target, aggregate)
+	if ch.soloStacks != 24 || ch.concertStacks != 0 || aggregate.Info.FlatDmg != 0 {
+		t.Fatalf("after reaction, solo %d, concert %d, extra flat %v", ch.soloStacks, ch.concertStacks, aggregate.Info.FlatDmg)
+	}
+}
+
+func TestSongBurstLevelTenAndOpenerShred(t *testing.T) {
+	c, ch, target := setupVodyanitsa(t, 0)
+	ch.Talents.Burst = 10
+	initial, burstHit := false, false
+	c.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
+		a := args[1].(*info.AttackEvent).Info
+		switch a.Abil {
+		case "Water Nymph Overture":
+			initial = target.ResistModIsActive("vodyanitsa-microphone-hydro-res")
+		case "Water Nymph Aria":
+			burstHit = true
+			if math.Abs(a.Mult-.822182*1.864) > 1e-6 {
+				t.Errorf("song Q multiplier %v", a.Mult)
+			}
+		}
+	}, "song-level-ten")
+	ch.Skill(nil)
+	for range 63 {
+		c.F++
+		c.Tick()
+	}
+	ch.Burst(nil)
+	for range 102 {
+		c.F++
+		c.Tick()
+	}
+	if !initial || !burstHit {
+		t.Fatalf("shred on opener %v, Q hit %v", initial, burstHit)
+	}
 }

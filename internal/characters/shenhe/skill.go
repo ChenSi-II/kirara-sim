@@ -71,7 +71,7 @@ func (c *char) skillPress() action.Info {
 
 	c.Core.Tasks.Add(func() {
 		snap := c.Snapshot(&ai)
-		snap.Stats[attributes.DmgP] += c.c4()
+		c.c4(&snap)
 		c.Core.QueueAttackWithSnap(
 			ai,
 			snap,
@@ -87,11 +87,7 @@ func (c *char) skillPress() action.Info {
 	}, skillPressHitmark)
 
 	c.Core.Tasks.Add(func() {
-		for _, other := range c.Core.Player.Chars() {
-			other.AddStatus(quillKey, 10*60, true) // 10 sec duration
-			other.SetTag(quillKey, 5)              // 5 quill on press
-		}
-		c.a4PressBuff()
+		c.applyQuills(false)
 	}, skillPressCDStart+1)
 
 	c.SetCDWithDelay(action.ActionSkill, 10*60, skillPressCDStart)
@@ -133,7 +129,7 @@ func (c *char) skillHold() action.Info {
 
 	c.Core.Tasks.Add(func() {
 		snap := c.Snapshot(&ai)
-		snap.Stats[attributes.DmgP] += c.c4()
+		c.c4(&snap)
 		c.Core.QueueAttackWithSnap(
 			ai,
 			snap,
@@ -144,11 +140,7 @@ func (c *char) skillHold() action.Info {
 	}, skillHoldHitmark)
 
 	c.Core.Tasks.Add(func() {
-		for _, other := range c.Core.Player.Chars() {
-			other.AddStatus(quillKey, 15*60, true) // 15 sec duration
-			other.SetTag(quillKey, 7)              // 7 quill on hold
-		}
-		c.a4HoldBuff()
+		c.applyQuills(true)
 	}, skillHoldCDStart+1)
 
 	c.SetCDWithDelay(action.ActionSkill, 15*60, skillHoldCDStart+1)
@@ -176,34 +168,25 @@ func (c *char) holdParticleCB(a info.AttackCB) {
 func (c *char) quillDamageMod() {
 	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
-		consumeStack := true
-		if atk.Info.Element != attributes.Cryo {
+		tag := atk.Info.AttackTag
+		if atk.Info.SourceIsSim || atk.Info.ActorIndex < 0 || (!tag.IsNormalChargedPlunge() && !tag.IsSkillOrBurst()) {
 			return
 		}
-
-		switch atk.Info.AttackTag {
-		case attacks.AttackTagElementalBurst:
-		case attacks.AttackTagElementalArt:
-		case attacks.AttackTagElementalArtHold:
-		case attacks.AttackTagNormal:
-			consumeStack = c.Base.Cons < 6
-		case attacks.AttackTagExtra:
-			consumeStack = c.Base.Cons < 6
-		case attacks.AttackTagPlunge:
-		default:
-			return
-		}
-
 		char := c.Core.Player.ByIndex(atk.Info.ActorIndex)
-
-		if !char.StatusIsActive(quillKey) {
+		if atk.Info.Element != attributes.Cryo && !(c.MinorRite && char.IsQixuan() && atk.Info.Element == attributes.Hydro) {
 			return
 		}
-
-		if char.Tags[quillKey] > 0 {
+		if char.StatusDuration(quillKey) == 0 {
+			return
+		}
+		free := c.Base.Cons >= 6 && (tag == attacks.AttackTagNormal || tag == attacks.AttackTagExtra)
+		if char.Tags[quillKey] > 0 || (free && c.IsQixuan()) {
 			amt := skillpp[c.TalentLvlSkill()] * c.TotalAtk()
-			if consumeStack { // c6
+			if !free {
 				char.Tags[quillKey]--
+			}
+			if c.MinorRite && c.Base.Cons >= 6 {
+				atk.Snapshot.Stats[attributes.CD] += .80
 			}
 
 			if c.Core.Flags.LogDebug {

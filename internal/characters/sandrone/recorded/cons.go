@@ -37,20 +37,13 @@ func (c *char) initC1() {
 		if atk.Info.ActorIndex != c.Index() {
 			return
 		}
-		switch atk.Info.AttackTag {
-		case attacks.AttackTagReactionStarSuperconduct, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
-			atk.Info.Elevation += .20
-		}
+		atk.Info.Elevation += .20
 	})
 }
 
 func (c *char) c1ReactBonus(ai info.AttackInfo) float64 {
-	if c.StatusIsActive("sandrone-resolution") {
-		switch ai.AttackTag {
-		case attacks.AttackTagReactionStarSuperconduct, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
-			return .30
-		}
-		return 0
+	if c.StatusIsActive("sandrone-resolution") && ai.AttackTag.IsStellar() {
+		return .30
 	}
 	return 0
 }
@@ -79,7 +72,7 @@ func (c *char) initC4() {
 		last = c.Core.F
 		mult, tag := 1.25, attacks.AttackTagReactionStarSuperconduct
 		if atk.Info.AttackTag != attacks.AttackTagReactionStarSuperconduct {
-			mult, tag = 1.875, attacks.AttackTagReactionStarDiffusionCryo
+			mult, tag = 1.875, attacks.AttackTagDirectStellarSwirl
 		}
 		ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Prismatic Resonance Cannon (C4)", AttackTag: tag, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Cryo, Mult: mult}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(args[0].(info.Target), nil, 3), 0, 0)

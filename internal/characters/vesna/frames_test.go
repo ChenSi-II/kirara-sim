@@ -10,6 +10,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/keys"
+	"github.com/genshinsim/gcsim/pkg/core/player/character"
 )
 
 func advanceVesnaFrames(c *core.Core, count int) {
@@ -77,6 +78,9 @@ func TestArmedNormalStringMatchesImageTimeline(t *testing.T) {
 	if want := []int{20, 45, 77, 93, 123, 153, 208}; !reflect.DeepEqual(hits, want) || c.F != 227 {
 		t.Fatalf("normal hits %v, end %d; expected %v, end 227", hits, c.F, want)
 	}
+	if ch.magic != 1 || ch.feathers != 3 {
+		t.Fatalf("N1-N6 generated %d charges and %d spare feathers", ch.magic, ch.feathers)
+	}
 }
 
 func TestArmedN1ChargePreservesDelayedFeathers(t *testing.T) {
@@ -100,10 +104,14 @@ func TestArmedN1ChargePreservesDelayedFeathers(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if ca.Frames(action.ActionSkill) != 38 || ca.Frames(action.ActionDash) != 38 {
+		t.Fatal("missing Z recovery cancel at hit")
+	}
 	advanceVesnaFrames(c, ca.AnimationLength)
 	if c.F != 78 {
 		t.Fatalf("N1+CA ends at %d, expected 78", c.F)
 	}
+	ch.endSpiritbladeArmament()
 	advanceVesnaFrames(c, 115-c.F)
 	if !reflect.DeepEqual(hits, []int{20, 58}) || !reflect.DeepEqual(feathers, []int{73, 115, 115}) {
 		t.Fatalf("direct hits %v, feathers %v", hits, feathers)
@@ -118,12 +126,16 @@ func TestSpecialSkillChainAndC6CancelFrames(t *testing.T) {
 	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		hits = append(hits, c.F)
 	}, "timing-special-chain")
-	for range 3 {
+	for stage := range 3 {
 		ai, err := ch.Skill(nil)
 		if err != nil {
 			t.Fatal(err)
 		}
-		advanceVesnaFrames(c, ai.Frames(action.ActionSkill))
+		next := action.ActionSkill
+		if stage == 2 {
+			next = action.ActionSwap
+		}
+		advanceVesnaFrames(c, ai.Frames(next))
 	}
 	if want := []int{13, 35, 66, 94, 103, 112, 121, 141}; !reflect.DeepEqual(hits, want) || c.F != 142 {
 		t.Fatalf("EE123 hits %v, end %d; expected %v, end 142", hits, c.F, want)
@@ -216,5 +228,115 @@ func TestBurstSkillCancelFollowsActualSkillBranch(t *testing.T) {
 				t.Fatalf("actual skill branch %q hit at %v; expected [%d]", tc.ability, hits, tc.cancel+tc.hitmark)
 			}
 		})
+	}
+}
+
+func TestVesnaDanceChains(t *testing.T) {
+	for _, q := range []bool{false, true} {
+		c, ch := setupVesna(t, 0)
+		ch.AddStatus(spiritbladeArmedKey, 1000, false)
+		ch.specialStage = 2
+		ch.magic = 3
+		var hits []int
+		c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
+			if args[1].(*info.AttackEvent).Info.Abil == "Spiritblade: Dance Blade Finale" {
+				hits = append(hits, c.F)
+			}
+		}, "dance-end")
+		cast := func(a action.Action) {
+			t.Helper()
+			if err := c.Player.Exec(a, keys.Vesna, nil); err != nil {
+				t.Fatal(err)
+			}
+		}
+		wait := func(a action.Action, frame int) {
+			t.Helper()
+			advanceVesnaFrames(c, frame-c.F-1)
+			if !c.Player.IsAnimationLocked(a) {
+				t.Fatalf("%v available before %d", a, frame)
+			}
+			advanceVesnaFrames(c, 1)
+			if c.Player.IsAnimationLocked(a) {
+				t.Fatalf("%v unavailable at %d", a, frame)
+			}
+		}
+		if q {
+			cast(action.ActionBurst)
+			wait(action.ActionSkill, 131)
+			cast(action.ActionSkill)
+			wait(action.ActionSwap, 205)
+			advanceVesnaFrames(c, 1)
+			if !reflect.DeepEqual(hits, []int{206}) {
+				t.Fatalf("Q-EE3 finale at %v", hits)
+			}
+		} else {
+			cast(action.ActionSkill)
+			wait(action.ActionSkill, 80)
+			cast(action.ActionSkill)
+			wait(action.ActionSkill, 159)
+			cast(action.ActionSkill)
+			wait(action.ActionSwap, 235)
+			if !reflect.DeepEqual(hits, []int{75, 155, 234}) {
+				t.Fatalf("EE333 finales at %v", hits)
+			}
+		}
+	}
+}
+
+func TestVesnaPlungeFromJump(t *testing.T) {
+	c, ch := setupVesna(t, 0)
+	ch.AddStatus(spiritbladeArmedKey, 1000, false)
+	var hits, applied []int
+	c.Events.Subscribe(event.OnElementApplied, func(args ...any) {
+		switch args[1].(*info.AttackEvent).Info.Abil {
+		case "Plunge Collision", "Low Plunge":
+			applied = append(applied, c.F)
+		}
+	}, "plunge-application")
+	c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
+		if args[1].(*info.AttackEvent).Info.Abil != "Spirit Feather" {
+			hits = append(hits, c.F)
+		}
+	}, "plunge-timing")
+	if err := c.Player.Exec(action.ActionJump, keys.Vesna, nil); err != nil {
+		t.Fatal(err)
+	}
+	for c.Player.IsAnimationLocked(action.ActionLowPlunge) && c.F < 46 {
+		advanceVesnaFrames(c, 1)
+	}
+	if err := c.Player.Exec(action.ActionLowPlunge, keys.Vesna, map[string]int{"collision": 1}); err != nil {
+		t.Fatal(err)
+	}
+	advanceVesnaFrames(c, 61-c.F)
+	if !c.Player.IsAnimationLocked(action.ActionAttack) {
+		t.Fatal("plunge ended too early")
+	}
+	advanceVesnaFrames(c, 1)
+	if c.Player.IsAnimationLocked(action.ActionAttack) || !reflect.DeepEqual(hits, []int{46, 57}) || ch.feathers != 2 {
+		t.Fatalf("plunge hits %v, feathers %d at %d", hits, ch.feathers, c.F)
+	}
+	if !reflect.DeepEqual(applied, []int{57}) {
+		t.Fatalf("plunge applied Anemo at %v, expected only landing at 57", applied)
+	}
+}
+
+func TestVesnaParticleAndApplicationTimers(t *testing.T) {
+	c, ch := setupVesna(t, 0)
+	ch.ParticleDelay = 0
+	var particles, applied []int
+	c.Events.Subscribe(event.OnParticleReceived, func(args ...any) {
+		if args[0].(character.Particle).Num != 1 {
+			t.Error("expected one particle per trigger")
+		}
+		particles = append(particles, c.F)
+	}, "blade-particles")
+	c.Events.Subscribe(event.OnElementApplied, func(...any) { applied = append(applied, c.F) }, "blade-applications")
+	ch.Skill(nil)
+	for _, f := range []int{40, 50, 90, 159, 160, 182, 183} {
+		ch.queueVesnaSkillAttack("test blade", 1, f)
+	}
+	advanceVesnaFrames(c, 190)
+	if !reflect.DeepEqual(applied, []int{33, 40, 160}) || !reflect.DeepEqual(particles, []int{33, 183}) {
+		t.Fatalf("skill applications %v, particles %v", applied, particles)
 	}
 }

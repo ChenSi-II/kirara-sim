@@ -7,11 +7,11 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
 type char struct {
 	*tmpl.Character
-	skillBuff []float64
 	burstBuff []float64
 	c2buff    []float64
 	c4count   int
@@ -38,8 +38,15 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 }
 
 func (c *char) Init() error {
-	c.skillBuff = make([]float64, attributes.EndStatType)
-	c.skillBuff[attributes.DmgP] = 0.15
+	if c.MinorRite {
+		bonus := attributes.Stats{attributes.ATKP: .50}
+		c.AddStatMod(character.StatMod{Base: modifier.NewBase("shenhe-major", -1), AffectedStat: attributes.ATKP, Amount: func() []float64 {
+			if c.MajorRite() {
+				return bonus[:]
+			}
+			return nil
+		}})
+	}
 	c.quillDamageMod()
 
 	c.burstBuff = make([]float64, attributes.EndStatType)

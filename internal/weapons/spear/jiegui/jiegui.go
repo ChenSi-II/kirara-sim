@@ -1,4 +1,4 @@
-// Package jiegui implements preview polearm 13519.
+// Package jiegui implements 金滕之镗 (13519), passive 定风波.
 package jiegui
 
 import (
@@ -17,11 +17,19 @@ func (w *Weapon) SetIndex(i int) { w.Index = i }
 func (w *Weapon) Init() error    { return nil }
 
 func NewWeapon(c *core.Core, ch *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
-	scale := 1 + .25*float64(p.Refine-1)
-	ch.AddStatBonus("jiegui-hp", attributes.HPP, .16*scale, -1)
+	rank := float64(p.Refine - 1)
+	ch.AddStatBonus("jiegui-hp", attributes.HPP, .16+.04*rank, -1)
 	c.Events.Subscribe(event.OnShielded, func(args ...any) {
 		if args[0].(shield.Shield).ShieldOwner() != ch.Index() {
 			return
+		}
+		perThousand := .007 + .002*rank
+		if ch.IsLiyue() {
+			perThousand *= 1.5
+			if ch.StatusDuration("jiegui-energy-icd") == 0 {
+				ch.AddStatus("jiegui-energy-icd", 18*60, false)
+				ch.AddEnergy("jiegui", 14+rank)
+			}
 		}
 		for _, m := range c.Player.Chars() {
 			var bonus attributes.Stats
@@ -30,10 +38,7 @@ func NewWeapon(c *core.Core, ch *character.CharWrapper, p info.WeaponProfile) (i
 					if m != ch && c.Player.Active() != m.Index() {
 						return nil
 					}
-					bonus[attributes.DmgP] = min(.28, .007*ch.MaxHP()/1000) * scale
-					if ch.IsLiyue() {
-						bonus[attributes.DmgP] *= 1.5
-					}
+					bonus[attributes.DmgP] = perThousand * min(40, ch.MaxHP()/1000)
 					return bonus[:]
 				}})
 		}

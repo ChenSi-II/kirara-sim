@@ -7,11 +7,11 @@ shortcuts:
   - 青枰
 docs:
   issues:
-    - 7.3.50 preview. Action frames are estimates based on similar characters. Hitboxes, elemental application and particle generation still need measurements.
+    - 7.3.52 preview. Action frames are estimates based on similar characters. Hitboxes, elemental application and particle generation still need measurements.
 abilities:
   - name: default
     params:
-      qixuan: Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1.
+      qixuan: Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1.
   - name: attack
     params:
       travel: Estimated catalyst projectile travel time. Default 10 frames.

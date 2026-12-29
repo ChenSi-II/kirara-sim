@@ -1,0 +1,533 @@
+{
+  "binary": "d4f8ad143b5124ab7317b95e40b48aaeead2c23f74503020e8835fe7863a9b41",
+  "source": "raiden-seed.json",
+  "build": {
+    "gold": 1,
+    "members": [
+      {
+        "name": "raidenshogun",
+        "cons": 0,
+        "weapon": "frostbreath",
+        "refine": 5,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "er",
+          "electro%",
+          "cd"
+        ],
+        "rolls": {
+          "cr": 16,
+          "cd": 8,
+          "er": 8
+        },
+        "pieces": [
+          {
+            "slot": "flower",
+            "main": "hp",
+            "substats": {
+              "cr": 6,
+              "cd": 1,
+              "er": 1,
+              "atk": 1
+            }
+          },
+          {
+            "slot": "plume",
+            "main": "atk",
+            "substats": {
+              "cr": 6,
+              "cd": 1,
+              "er": 1,
+              "hp": 1
+            }
+          },
+          {
+            "slot": "sands",
+            "main": "er",
+            "substats": {
+              "cr": 4,
+              "cd": 3,
+              "hp": 1,
+              "atk": 1
+            }
+          },
+          {
+            "slot": "goblet",
+            "main": "electro%",
+            "substats": {
+              "cd": 3,
+              "er": 4,
+              "hp": 1,
+              "atk": 1
+            }
+          },
+          {
+            "slot": "circlet",
+            "main": "cd",
+            "substats": {
+              "er": 2,
+              "hp": 5,
+              "atk": 1,
+              "def": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "xingqiu",
+        "cons": 6,
+        "weapon": "skywardblade",
+        "refine": 1,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "atk%",
+          "hydro%",
+          "cr"
+        ],
+        "rolls": {
+          "cr": 8,
+          "cd": 16,
+          "atk%": 8
+        },
+        "pieces": [
+          {
+            "slot": "flower",
+            "main": "hp",
+            "substats": {
+              "cr": 6,
+              "cd": 1,
+              "atk%": 1,
+              "atk": 1
+            }
+          },
+          {
+            "slot": "plume",
+            "main": "atk",
+            "substats": {
+              "cr": 2,
+              "cd": 5,
+              "atk%": 1,
+              "hp": 1
+            }
+          },
+          {
+            "slot": "sands",
+            "main": "atk%",
+            "substats": {
+              "cd": 6,
+              "hp": 1,
+              "atk": 1,
+              "def": 1
+            }
+          },
+          {
+            "slot": "goblet",
+            "main": "hydro%",
+            "substats": {
+              "cd": 4,
+              "atk%": 3,
+              "hp": 1,
+              "atk": 1
+            }
+          },
+          {
+            "slot": "circlet",
+            "main": "cr",
+            "substats": {
+              "atk%": 3,
+              "hp": 4,
+              "atk": 1,
+              "def": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "bennett",
+        "cons": 6,
+        "weapon": "aquilafavonia",
+        "refine": 1,
+        "set": "noblesseoblige",
+        "mains": [
+          "em",
+          "pyro%",
+          "cr"
+        ],
+        "rolls": {
+          "cr": 8,
+          "cd": 16,
+          "atk%": 4,
+          "em": 4
+        },
+        "pieces": [
+          {
+            "slot": "flower",
+            "main": "hp",
+            "substats": {
+              "cr": 6,
+              "cd": 1,
+              "atk%": 1,
+              "em": 1
+            }
+          },
+          {
+            "slot": "plume",
+            "main": "atk",
+            "substats": {
+              "cr": 2,
+              "cd": 5,
+              "atk%": 1,
+              "em": 1
+            }
+          },
+          {
+            "slot": "sands",
+            "main": "em",
+            "substats": {
+              "cd": 6,
+              "atk%": 1,
+              "hp": 1,
+              "atk": 1
+            }
+          },
+          {
+            "slot": "goblet",
+            "main": "pyro%",
+            "substats": {
+              "cd": 4,
+              "atk%": 1,
+              "em": 2,
+              "hp": 2
+            }
+          },
+          {
+            "slot": "circlet",
+            "main": "cr",
+            "substats": {
+              "hp": 6,
+              "atk": 1,
+              "def": 1,
+              "hp%": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "xiangling",
+        "cons": 6,
+        "weapon": "balladofthefjords",
+        "refine": 5,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "em",
+          "pyro%",
+          "cd"
+        ],
+        "rolls": {
+          "cr": 16,
+          "cd": 8,
+          "er": 8
+        },
+        "pieces": [
+          {
+            "slot": "flower",
+            "main": "hp",
+            "substats": {
+              "cr": 6,
+              "cd": 1,
+              "er": 1,
+              "atk": 1
+            }
+          },
+          {
+            "slot": "plume",
+            "main": "atk",
+            "substats": {
+              "cr": 6,
+              "cd": 1,
+              "er": 1,
+              "hp": 1
+            }
+          },
+          {
+            "slot": "sands",
+            "main": "em",
+            "substats": {
+              "cr": 4,
+              "cd": 3,
+              "er": 1,
+              "hp": 1
+            }
+          },
+          {
+            "slot": "goblet",
+            "main": "pyro%",
+            "substats": {
+              "cd": 3,
+              "er": 4,
+              "hp": 1,
+              "atk": 1
+            }
+          },
+          {
+            "slot": "circlet",
+            "main": "cd",
+            "substats": {
+              "er": 1,
+              "hp": 6,
+              "atk": 1,
+              "def": 1
+            }
+          }
+        ]
+      }
+    ],
+    "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA"
+  },
+  "meanDps": 75328.52224998485,
+  "meanSE": 16.335764613028125,
+  "passes": true,
+  "scenarios": [
+    {
+      "mean": 75688.34239862571,
+      "sd": 1633.8696851239652,
+      "iterations": 5000,
+      "seconds": 90,
+      "warnings": {},
+      "reactions": {
+        "seconds": 90,
+        "iterations": 5000,
+        "passFraction": 0.9704,
+        "checks": [
+          {
+            "goal": {
+              "kind": "vaporize",
+              "actor": "xiangling",
+              "element": "pyro",
+              "source": "Pyronado",
+              "minimum": 0.8,
+              "minCount90": 3
+            },
+            "applications": 239771,
+            "successes": 203879,
+            "rate": 0.8503071680895521,
+            "minimumApplicationsPerRun": 3,
+            "tooFewRuns": 0,
+            "passFraction": 0.9704,
+            "outcomes": {
+              "success": 203879,
+              "otherAura": 20722,
+              "noAura": 15115,
+              "ownAura": 55
+            },
+            "longestMisses": 8,
+            "example": {
+              "seed": "15328158174970105412",
+              "firstMiss": {
+                "frame": 644,
+                "target": 1,
+                "actor": "xiangling",
+                "source": "Pyronado",
+                "element": "pyro",
+                "before": [
+                  "electro",
+                  "hydro"
+                ]
+              },
+              "oppositeBetween": [
+                {
+                  "frame": 2035,
+                  "target": 1,
+                  "actor": "xiangling",
+                  "source": "Pyronado",
+                  "element": "pyro"
+                },
+                {
+                  "frame": 2052,
+                  "target": 1,
+                  "actor": "xingqiu",
+                  "source": "Guhua Sword: Raincutter",
+                  "element": "hydro",
+                  "before": [
+                    "pyro"
+                  ],
+                  "amp": "vaporize"
+                },
+                {
+                  "frame": 2108,
+                  "target": 1,
+                  "actor": "xiangling",
+                  "source": "Pyronado",
+                  "element": "pyro",
+                  "before": [
+                    "hydro"
+                  ],
+                  "amp": "vaporize",
+                  "onField": true
+                }
+              ],
+              "successToOwnAura": [
+                {
+                  "frame": 2400,
+                  "target": 1,
+                  "actor": "xiangling",
+                  "source": "Pyronado",
+                  "element": "pyro",
+                  "before": [
+                    "hydro"
+                  ],
+                  "amp": "vaporize"
+                },
+                {
+                  "frame": 2473,
+                  "target": 1,
+                  "actor": "xiangling",
+                  "source": "Pyronado",
+                  "element": "pyro",
+                  "before": [
+                    "pyro"
+                  ]
+                }
+              ]
+            },
+            "hits": 239771,
+            "hitRate": 0.8503071680895521,
+            "amplifiedDamageShare": 0.9336281451043499,
+            "oppositeBetweenByActor": {
+              "xingqiu": 482
+            },
+            "nextAfterOpposite": {
+              "success": 350,
+              "ownAura": 21,
+              "noAura": 56,
+              "otherAura": 33
+            },
+            "successToOwnAura": 30
+          }
+        ]
+      }
+    },
+    {
+      "mean": 74968.70210134397,
+      "sd": 1633.2831848391004,
+      "iterations": 5000,
+      "seconds": 180,
+      "warnings": {},
+      "reactions": {
+        "seconds": 180,
+        "iterations": 5000,
+        "passFraction": 0.9758,
+        "checks": [
+          {
+            "goal": {
+              "kind": "vaporize",
+              "actor": "xiangling",
+              "element": "pyro",
+              "source": "Pyronado",
+              "minimum": 0.8,
+              "minCount90": 3
+            },
+            "applications": 478345,
+            "successes": 400700,
+            "rate": 0.8376799172145627,
+            "minimumApplicationsPerRun": 6,
+            "tooFewRuns": 0,
+            "passFraction": 0.9758,
+            "outcomes": {
+              "success": 400700,
+              "otherAura": 42184,
+              "noAura": 35084,
+              "ownAura": 377
+            },
+            "longestMisses": 12,
+            "example": {
+              "seed": "10172081815204840514",
+              "firstMiss": {
+                "frame": 644,
+                "target": 1,
+                "actor": "xiangling",
+                "source": "Pyronado",
+                "element": "pyro",
+                "before": [
+                  "electro",
+                  "hydro"
+                ]
+              },
+              "oppositeBetween": [
+                {
+                  "frame": 4318,
+                  "target": 1,
+                  "actor": "xiangling",
+                  "source": "Pyronado",
+                  "element": "pyro",
+                  "before": [
+                    "pyro"
+                  ]
+                },
+                {
+                  "frame": 4337,
+                  "target": 1,
+                  "actor": "xingqiu",
+                  "source": "Guhua Sword: Raincutter",
+                  "element": "hydro",
+                  "before": [
+                    "pyro"
+                  ],
+                  "amp": "vaporize"
+                },
+                {
+                  "frame": 4391,
+                  "target": 1,
+                  "actor": "xiangling",
+                  "source": "Pyronado",
+                  "element": "pyro",
+                  "before": [
+                    "hydro"
+                  ],
+                  "amp": "vaporize"
+                }
+              ],
+              "successToOwnAura": [
+                {
+                  "frame": 4245,
+                  "target": 1,
+                  "actor": "xiangling",
+                  "source": "Pyronado",
+                  "element": "pyro",
+                  "before": [
+                    "pyro",
+                    "hydro"
+                  ],
+                  "amp": "vaporize"
+                },
+                {
+                  "frame": 4318,
+                  "target": 1,
+                  "actor": "xiangling",
+                  "source": "Pyronado",
+                  "element": "pyro",
+                  "before": [
+                    "pyro"
+                  ]
+                }
+              ]
+            },
+            "hits": 478345,
+            "hitRate": 0.8376799172145627,
+            "amplifiedDamageShare": 0.9271912369528684,
+            "oppositeBetweenByActor": {
+              "xingqiu": 2004
+            },
+            "nextAfterOpposite": {
+              "success": 1407,
+              "noAura": 261,
+              "otherAura": 110,
+              "ownAura": 101
+            },
+            "successToOwnAura": 174
+          }
+        ]
+      }
+    }
+  ]
+}

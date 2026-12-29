@@ -40,9 +40,9 @@ def choose_mains(role, weapon, name, aset):
     return other if other in role.mains else main
 
 
-def template(team, slot, catalog, gold, weapon, aset, code=None, bias=0):
+def template(team, slot, catalog, gold, weapon, aset, code=None, bias=0, *, role=None):
     name = team.names[slot]
-    role = get_role(team, slot)
+    role = role or get_role(team, slot)
     code = code or choose_mains(role, weapon, name, aset)
     mains = main_stats(code, catalog['characters'][name]['element'])
     if role.stats.endswith('!'):
@@ -123,22 +123,23 @@ def boundary_rolls(mains, original, boosted):
 
 
 class Pool:
-    def __init__(self, team, catalog):
+    def __init__(self, team, catalog, *, roles=None, dims=None):
         self.team = team
         self.catalog = catalog
-        self.roles = [get_role(team, i) for i in range(4)]
+        self.roles = roles if roles is not None else [get_role(team, i) for i in range(4)]
         self.paid = [[key for key in r.weapons if weapon_cost(key, catalog)] for r in self.roles]
         self.free = [[key for key in r.weapons if not weapon_cost(key, catalog)] for r in self.roles]
         self.chars = [limited(n, catalog) for n in team.names]
         self.free_c1 = [int(n in FIRST_FREE) for n in team.names]
         self.low, self.high = gold_range(team.names, catalog)
-        self.dims = dimensions(team)
+        self.dims = dims if dims is not None else dimensions(team)
         self.templates = {}
 
     def gear(self, i, gold, weapon, aset, code=None, bias=0):
         key = (i, gold >= 12, weapon, aset, code, bias)
         if key not in self.templates:
-            self.templates[key] = template(self.team, i, self.catalog, gold, weapon, aset, code, bias)
+            self.templates[key] = template(self.team, i, self.catalog, gold, weapon, aset, code, bias,
+                                           role=self.roles[i])
         return self.templates[key]
 
     def select(self, slot, gold, w, refine, cons, level, artifact=None):

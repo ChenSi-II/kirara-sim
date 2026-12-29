@@ -1,0 +1,39 @@
+options iteration=1024 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+
+vesna char lvl=90/90 cons=1 talent=10,10,10;
+vesna add weapon="newbough" refine=5 lvl=90/90;
+vesna add set="scarletproof" count=4;
+vesna add stats atk=311.000000 atk%=1.031180 cd=1.349100 cr=0.429650 em=79.254000 er=0.330480 hp=4780.000000;
+
+anastasya char lvl=90/90 cons=0 talent=10,10,10;
+anastasya add weapon="breezebornerefrain" refine=5 lvl=90/90;
+anastasya add set="epochaladvent" count=4;
+anastasya add stats atk=311.000000 atk%=1.031180 cd=1.877900 cr=0.165250 em=158.508000 er=0.110160 hp=4780.000000;
+
+odette char lvl=90/90 cons=0 talent=10,10,10;
+odette add weapon="newbough" refine=5 lvl=90/90;
+odette add set="heartofthefurnace" count=4;
+odette add stats atk=311.000000 atk%=1.229540 cd=0.594900 cr=0.806750 em=79.254000 er=0.110160 hp=4780.000000;
+
+faruzan char lvl=90/90 cons=6 talent=10,10,10;
+faruzan add weapon="favoniuswarbow" refine=5 lvl=90/90;
+faruzan add set="tenacityofthemillelith" count=4;
+faruzan add stats anemo%=0.466000 atk=311.000000 atk%=0.247950 cd=0.793200 cr=0.707600 em=39.627000 er=0.793400 hp=4780.000000;
+
+active anastasya;
+
+while 1 {
+  anastasya skill;
+  if .anastasya.burst.ready { anastasya burst; }
+  odette skill, skill;
+  faruzan skill;
+  if .faruzan.burst.ready { faruzan burst; }
+  vesna skill, attack, charge, skill, attack, charge, skill;
+  if .vesna.burst.ready {
+    vesna burst, skill, skill, attack, charge, skill, attack, charge, skill;
+  } else {
+    vesna attack, charge, skill, skill, attack, charge, skill, attack, charge, attack, charge, skill;
+  }
+}

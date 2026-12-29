@@ -15,7 +15,7 @@ from tools.dps.campaign.live.catalog import build_catalog
 from tools.dps.campaign.live.composer import Sequence, attach, guard_release, mixed_digits
 from tools.dps.campaign.live.controls import alternatives
 from tools.dps.campaign.live.engine import Bench, InvalidRotation
-from tools.dps.campaign.live.evolve import c1_routes, random_child
+from tools.dps.campaign.live.evolve import c1_routes, opening_trials, random_child
 from tools.dps.campaign.live.feedback import reaction_moves
 from tools.dps.campaign.live.prescreen import draft_point
 from tools.dps.campaign.live.support_moves import EXTRA, explanations, variations
@@ -190,6 +190,17 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(short.replace('particles=4', 'particles=5'), render(plan, t, 120, 128, 5))
         self.assertNotIn('ignore_burst_energy', short)
 
+    def test_beacon_presets_use_measured_particle_counts(self):
+        team = BY_KEY['beacon']
+        plan = Pool(team, self.catalog).seed(4)
+        for index in (6, 7):
+            script = render(plan._replace(rotation=(0, index, 0, 0, 0, 0)), team, 120, 1)
+            self.assertIn('mitya skill[hold=1];', script)
+            self.assertIn('valeriy skill, charge;', script)
+            self.assertLess(script.index('mitya charge;'), script.index('mitya burst;'))
+            self.assertNotIn('valeriy skill[particles=', script)
+            self.assertNotIn('mitya skill[hold=1,particles=', script)
+
     def test_actions_use_live_axes_and_comparisons_preserve_team(self):
         rng = random.Random(7350)
         for team in TEAMS:
@@ -234,6 +245,12 @@ class BudgetTests(unittest.TestCase):
                     self.assertEqual(text.count('energy every interval=360,361 amount=1;'), 1)
                     self.assertNotIn('ignore_burst_energy', text)
         self.assertEqual(seen, set(EXTRA))
+
+    def test_hutao_search_seeds_three_shadow_opener(self):
+        pool = Pool(BY_KEY['butterfly'], self.catalog)
+        trial = next(opening_trials(pool, 7, pool.seed(7), random.Random(17)))
+        self.assertEqual(mixed_digits(trial.rotation[6]), (6, 6, 6))
+        self.assertIn('hutao attack:3, charge;', render(trial, pool.team, 120, 128))
 
     def test_free_first_investment_route(self):
         t = BY_KEY['butterfly']
@@ -331,8 +348,8 @@ class LiveIntegrationTests(unittest.TestCase):
         self.assertEqual(base.members[0].cons, 1)
         b = Bench(BINARY)
         self.addCleanup(b.close)
-        for start, parts, counts in [(0, (0, 0, 0), (4, 4, 4)), (57, (1, 1, 1), (4, 4, 4)),
-                                     (225, (1, 4, 4), (4, 2, 2))]:
+        for start, parts, counts in [(0, (0, 0, 0), (3, 3, 3)), (57, (1, 1, 1), (3, 3, 3)),
+                                     (225, (1, 4, 4), (3, 2, 2)), (342, (6, 6, 6), (3, 3, 3))]:
             self.assertEqual(mixed_digits(start), parts)
             p = attach(base, Sequence(start, 2, 0, 0, 5, 0))
             r = b.run(render(p, team, 120, 3), 3, 1111, team.goal, True)

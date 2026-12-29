@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const script = fs.readFileSync(path.join(__dirname, 'dashboard', 'kirara.js'), 'utf8');
 
-function mount() {
+function mount(search) {
   const storage = new Map();
   const document = {
     querySelectorAll: () => [],
@@ -17,6 +17,7 @@ function mount() {
   };
   const page = vm.createContext({
     document, window: document, setInterval() {}, clearTimeout() {},
+    ...(search===undefined?{}:{URLSearchParams,location:{search,hash:'',origin:'https://example.org'}}),
     fetch: () => new Promise(() => {}), AbortSignal: {timeout() {}},
     localStorage: {getItem: k => storage.get(k) || null, setItem: (k, v) => storage.set(k, v)},
   });
@@ -26,6 +27,364 @@ function mount() {
       'pulse={ts:1100}; revision=index.rev; visitReady=true;');
   return {page, run, storage};
 }
+
+test('Hu Tao reads the full shadow count and quest roster for each preview', () => {
+  const {run, page} = mount();
+  for (const [version, cap] of [['7.3.50', 4], ['7.3.52', 3]]) {
+    const full = [...Array(cap).fill(0), 1];
+    page.data = {n: 1, trace: {hutao: {
+      enabled: true, windows: 1, shadows: [full, full, full],
+      hits: [1,1,1,0], damage: [1,1,1,0], vaped: [1,1,1,0],
+      fullVapes: [1,1,1], offWindow: 0,
+    }}};
+    page.version = version;
+    const html = run('index.meta.version=version; mechanicsView(data)');
+    assert.match(html, /100\.0%<\/b>前三发满影/);
+    assert.ok(html.includes('至多 ' + cap + ' 层蝶影'));
+    assert.ok(html.includes('累计 3 次满影起手'));
+    for (const name of ['shenhe', 'chongyun']) {
+      assert.equal(run("hasQuest('" + name + "')"), version === '7.3.52');
+    }
+    assert.equal(run("hasQuest('hutao')"), true);
+  }
+});
+
+function fieldPage() {
+  const panel=mount('?edition=field&scout=value');
+  const row=(g,team,lead)=>[g,team,null,null,1,0,128,0,1750000000,null,null,10,'abc',lead,63,1,.95,1];
+  panel.page.list=[
+    {id:'a',title:'站场一',names:['sandrone','vesna','x','y'],min:1,max:5,
+      points:[row(1,50,45),row(4,75,61),row(5,95,58)]},
+    {id:'b',title:'站场二',names:['sandrone','c','x','y'],min:2,max:5,
+      points:[row(2,95,62),row(4,100,55),row(5,90,64)]},
+    {id:'c',title:'站场三',names:['vesna','mitya','x','y'],min:1,max:5,
+      points:[row(1,110,91),row(4,200,112),row(5,212,121)]}
+  ];
+  panel.run("index.teams=list;index.meta.drivers=['sandrone','vesna'];catalog={characters:{}};"+
+    "teams=Object.fromEntries(list.map(t=>[t.id,t]));readHash()");
+  return panel;
+}
+
+test('field edition has its own routes, no scout override, and picks the requested on-field carry',()=>{
+  const {run,page}=fieldPage();
+  assert.equal(run("dataPrefix"),'kirara-120-field-');
+  assert.equal(run("home()"),'https://example.org/?edition=field');
+  assert.equal(run("scoutPage"),false);
+  assert.equal(run("S.team"),'b');
+  assert.equal(run("S.gold"),4);
+  page.location.hash='#driver=vesna&g=4';
+  assert.equal(run("readHash(); S.team"),'c');
+  assert.equal(run("priorityTeams('vesna').map(t=>t.id).join(',')"),'c');
+  assert.equal(run("matches(teams.c,'薇丝娜')"),true);
+  page.location.hash='#driver=vesna&team=a&g=5';
+  assert.equal(run("readHash(); S.team"),'a');
+});
+
+test('screen recall uses exact four-gold leaders even in budget mode',()=>{
+  const {run,page}=fieldPage();
+  page.list[1].points[0][1]=2000;
+  page.list[1].screen={score:44,rank:7,qualified:340,passed:true,lists:['全池提名','定向复选']};
+  page.list[2].screen={score:30,rank:null,qualified:330,passed:false,lists:[]};
+  const html=run("S.mode='cap'; screenReview(index.meta.drivers)");
+  assert.match(html,/前十的有 1 支/);
+  assert.match(html,/全池提名选中 1 支/);
+  assert.match(html,/未达标/);
+  assert.match(html,/data-g="4" data-actual="1">100 /);
+});
+
+test('one additional gold displays paired differences and keeps the five-gold board unchanged',()=>{
+  const {run,page}=fieldPage();
+  run("catalog={characters:{sandrone:{name:'桑多涅',rarity:5}},weapons:{zero:{name:'初始武器',rarity:4},limited:{name:'限定武器',rarity:5}}}");
+  page.base={team:'b',gold:4,members:[{name:'sandrone',cons:0,weapon:'zero',refine:5}],
+    increment:{n:96,team:104,own:54,seed:332,tally:{options:9},checks:[
+      {axis:0,cons:1,weapon:'zero',refine:5,valid:true,team:{mean:105,delta:1,half:2},own:{mean:54,delta:0,half:1},script:'a'},
+      {axis:1,cons:0,weapon:'limited',refine:1,valid:true,team:{mean:121,delta:17,half:1},own:{mean:65,delta:11,half:1},script:'b'}
+    ]}};
+  const html=run('purchaseView(base,purchaseRows(base))');
+  assert.ok(html.indexOf('限定武器精1')<html.indexOf('0 命 → 1 命'));
+  assert.match(html,/差异不明确/);
+  assert.equal(run("purchaseCSV(base,purchaseRows(base))[1][5]"),17);
+  assert.equal(run("point(teams.b,5,'exact',1)[1]"),90);
+  page.base.increment.checks[1].cons=1;
+  assert.equal(run('purchaseRows(base).length'),0);
+  page.base.increment.checks[1].cons=0;
+  page.base.increment.checks[1].own.mean=800;
+  assert.equal(run('purchaseRows(base).length'),0);
+});
+
+test('field caps honor the selected metric, skip future prices and can spend less for a tie',()=>{
+  const {run}=fieldPage();
+  assert.equal(run("driverBest('sandrone',3,'exact')"),undefined);
+  assert.equal(run("driverBest('sandrone',3,'cap').p[0]"),2);
+  assert.equal(run("driverBest('sandrone',4,'cap',13).p[0]"),2);
+  assert.equal(run("driverBest('sandrone',4,'exact',13).team.id"),'a');
+  assert.equal(run("driverBest('sandrone',5,'exact').team.id"),'a');
+  assert.equal(run("driverBest('sandrone',5,'cap').p[0]"),4);
+  assert.equal(run("driverBest('sandrone',5,'cap',13).p[0]"),5);
+  assert.equal(run("teams.b.points[1][1]=95;driverBest('sandrone',5,'cap').p[0]"),2);
+  assert.equal(run("S.view='rank';S.rankBy='personal';point(teams.a,5,'cap',rankMetric())[0]"),4);
+  assert.equal(run("S.view='board';point(teams.a,5,'cap',rankMetric())[0]"),5);
+  assert.equal(run("location.hash='#view=changes&mode=cap&by=personal';readHash();rankMetric()"),13);
+  assert.match(run("leadCells(4,['sandrone'],'cap',13)"),/data-lead="b" data-driver="sandrone" data-g="4" data-cost="2"/);
+});
+
+test('fixed-team endpoints distinguish the full investment from the highest damage',()=>{
+  const {run}=fieldPage();
+  const html=run("S.mode='cap';fieldEndpoints(teams.b)");
+  assert.match(html,/本队满配 · 5 金[\s\S]*?<b>90<\/b>/);
+  assert.match(html,/本队峰值 · 4 金[\s\S]*?<b>100<\/b>/);
+  assert.match(html,/本队起步 · 2 金[\s\S]*?<b>95<\/b>/);
+  assert.equal(run('teams.b.points.pop();fieldEndpoints(teams.b)'),"");
+});
+
+test('overview exports one leader per price and driver and links to the actual spend',()=>{
+  const {run}=fieldPage();
+  run("catalog.characters.sandrone={name:'桑多涅'};S.mode='cap';S.leadBy=13");
+  assert.equal(run("leaderRows().length"),11);
+  assert.ok(run("leaderRows().every(row=>row.length===17)"));
+  assert.equal(run("leaderRows()[7].slice(0,5).join('|')"),'桑多涅|个人 DPS|预算内最高|4|2');
+  assert.equal(run("leaderRows()[7][8]"),62);
+  assert.equal(run("leaderRows()[7].at(-1)"),'https://example.org/?edition=field#view=board&team=b&g=2');
+  assert.equal(run("S.leadBy=1;leaderRows()[7][4]"),4);
+  assert.equal(run("S.mode='exact';leaderRows().length"),8);
+  assert.ok(run('leaderRows().slice(1).every(r=>r[3]===r[4])'));
+});
+
+test('the personal objective has its own verified script and spend without changing the main curve',()=>{
+  const {run}=fieldPage();
+  run("catalog.characters.sandrone={name:'桑多涅'};index.specialists={sandrone:[{team:'a',alt:0,point:list[0].points[0]},"
+    +"{team:'b',alt:2,point:list[1].points[0].map((v,i)=>i===13?81:v)},"
+    +"{team:'a',alt:1,point:list[0].points[1].map((v,i)=>i===13?80:v)}]};"
+    +"location.hash='#view=changes&by=focus&mode=cap';readHash()");
+  assert.equal(run("S.leadBy"),'focus');
+  assert.equal(run("specialistBest('sandrone',3,'exact')"),undefined);
+  assert.equal(run("specialistBest('sandrone',4,'cap').alt"),2);
+  assert.equal(run("specialistBest('sandrone',4,'exact').p[13]"),80);
+  assert.equal(run("driverBest('sandrone',4,'cap',13).p[13]"),62);
+  assert.equal(run("leaderRows()[4][1]"),'个人优先');
+  assert.equal(run("leaderRows()[4][8]"),81);
+  assert.match(run("leaderRows()[4].at(-1)"),/team=b&g=2&alt=2&at=1750000000$/);
+  assert.match(run("leadOverview()"),/data-cost="2" data-plan="2"/);
+  assert.match(run("leadOverview()"),/value="focus" selected/);
+  assert.equal(run('planTitle({personalPick:true,variant:2})'),'个人优先');
+  assert.equal(run("delete index.specialists;readHash();S.leadBy"),1);
+});
+
+function expandedPage(){
+  const panel=mount('?edition=liyue&scout=value');
+  const row=(g,team,lead)=>[g,team,null,null,2,0,320,0,1750000000,null,null,10,'abc',lead,45,1,.4,1];
+  panel.page.list=[
+    {id:'a',title:'刻晴站场',names:['keqing','qingping','fischl','kirara'],min:0,max:20,rite:true,
+      points:[row(0,95,58),row(4,110,62),row(20,225,65)]},
+    {id:'b',title:'刻晴双雷',names:['keqing','fischl','furina','nahida'],min:2,max:34,rite:false,
+      points:[row(2,120,59),row(4,130,60),row(34,195,77)]},
+    {id:'c',title:'魈站场',names:['xiao','shenhe','chongyun','pingmo'],min:3,max:39,rite:true,
+      points:[row(3,80,40),row(4,117,43),row(39,350,112)]},
+    {id:'d',title:'魈站场',names:['xiao','xianyun','furina','pingmo'],min:4,max:46,rite:true,
+      points:[row(4,160,50),row(46,390,110)]},
+  ];
+  panel.run("index.teams=list;index.meta.drivers=['xiao','keqing'];index.meta.ranges={xiao:[3,46],keqing:[0,34]};"+
+    "catalog={characters:{keqing:{name:'刻晴',element:'electro'},xiao:{name:'魈',element:'anemo'},qingping:{name:'青枰'},fischl:{name:'菲谢尔'}}};"+
+    "teams=Object.fromEntries(list.map(t=>[t.id,t]));readHash()");
+  return panel;
+}
+
+test('expanded edition keeps zero-gold links and clamps an unsupported exact budget to its driver range',()=>{
+  const {run,page}=expandedPage();
+  assert.equal(run("dataPrefix"),'kirara-120-liyue-');
+  assert.equal(run("home()"),'https://example.org/?edition=liyue');
+  assert.equal(run('scoutPage'),false);
+  assert.equal(run('S.team'),'d');
+  assert.equal(run('firstGold()'),0);
+  page.location.hash='#driver=keqing&g=0';
+  assert.equal(run("readHash();S.team+':'+S.gold"),'a:0');
+  assert.equal(run("leaderRows().find(r=>r[0]==='刻晴'&&r[3]===0).at(-1)"),
+    'https://example.org/?edition=liyue#view=board&team=a&g=0');
+  page.location.hash='#driver=keqing&g=46';
+  assert.equal(run("readHash();S.team+':'+S.gold"),'b:34');
+  page.location.hash='#driver=keqing&g=46&mode=cap';
+  assert.equal(run("readHash();S.team+':'+S.gold"),'a:46');
+  page.location.hash='#team=a&g=0&alt=4&at=1750000000';
+  assert.equal(run("readHash();S.team+':'+S.gold+':'+S.alt"),'a:0:4');
+  page.location.hash='#team=a&g=4&alt=12&at=1750000000';
+  assert.equal(run("readHash();S.team+':'+S.gold+':'+S.alt"),'a:4:12');
+  page.location.hash='#team=a&g=4&alt=012&at=1750000000';
+  assert.equal(run("readHash();S.alt"),0);
+  assert.match(run("leadCells(0,index.meta.drivers,'exact',1,true)"),/3 金起步/);
+  assert.match(run("leadCells(46,index.meta.drivers,'exact',1,true)"),/最高 34 金/);
+  assert.match(run('fieldEndpoints(teams.a)'),/本队起步 · 0 金/);
+});
+
+test('checkpoint rosters leave gaps blank and exact navigation visits measured points only',()=>{
+  const {run,page}=expandedPage();
+  run("teams.a.milestones=true;index.meta.milestones=1");
+  page.location.hash='#view=board&team=a&g=9';
+  assert.equal(run("readHash();S.gold"),4);
+  assert.equal(run('point(teams.a,9)'),null);
+  assert.equal(run("point(teams.a,9,'cap')[0]"),4);
+  assert.equal(run("stepGold(1)"),20);
+  assert.equal(run("stepGold(-1)"),0);
+  assert.match(run('fieldEndpoints(teams.a)'),/0、4、20 金/);
+  assert.match(run('tableTab()'),/data-go="20"/);
+  assert.doesNotMatch(run('tableTab()'),/data-go="19"/);
+  page.location.hash='#view=rank&coverage=milestones&g=4';
+  assert.equal(run("readHash();list.filter(inRanking).map(x=>x.id).join()"),'a');
+  assert.equal(run('stepGold(1)'),5);
+  assert.equal(run("S.rankExtent='full';list.filter(inRanking).length"),3);
+  page.location.hash='#view=board&team=a&g=9&mode=cap';
+  assert.equal(run("readHash();S.gold"),9);
+  assert.equal(run('stepGold(-1)'),8);
+});
+
+test('build directory verifies spend, preserves option order and carries actual budget to CSV',()=>{
+  const {run,page}=expandedPage();
+  run("catalog.characters.kirara={name:'绮良良',rarity:4};catalog.weapons={fav:{rarity:4,name:'西风'},limited:{rarity:5,name:'限定'},amosbow:{rarity:5,name:'阿莫斯'}};catalog.sets={test:'测试'};index.meta.configurations={0:2}");
+  const row=()=>[[6,'fav',5,'test',90],[6,'fav',5,'test',90],[6,'fav',5,'test',90],[6,'fav',5,'test',90]];
+  const second=row();second[1]=[6,'amosbow',1,'test',90];
+  page.bundle={rev:11,gold:0,teams:{a:[[95,2,320,58,false,row()],[98,1,96,59,false,second]]}};
+  assert.equal(run("const options0=costedBuilds(bundle,0);options0.length"),2);
+  assert.equal(run("chooseBuilds(options0,'qingping',6,'party')[0].variant"),0);
+  assert.equal(run("chooseBuilds(options0,'qingping',6,'party').length"),2);
+  assert.equal(run("chooseBuilds(options0,'qingping',6,'four').length"),1);
+  assert.equal(run("chooseBuilds(options0,'keqing',2,'').length"),0);
+  assert.equal(run("chooseBuilds(options0,'xiao',6,'').length"),0);
+  assert.equal(run("chooseBuilds(options0,'',6,'','minimum','team')[0].variant"),1);
+  assert.equal(run("chooseBuilds(options0,'',6,'','entry','own')[0].variant"),1);
+  assert.equal(run("chooseBuilds(options0,'',6,'','one').length"),0);
+  assert.equal(run("buildCSV(options0)[2].at(-1)"),'https://example.org/?edition=liyue#view=board&team=a&g=0&alt=1&at=1750000000');
+  assert.ok(run("buildCSV(options0).every(r=>r.length===36)"));
+  assert.throws(()=>run("costedBuilds(bundle,4)"),/更新/);
+  second[1][1]='limited';
+  assert.throws(()=>run("costedBuilds(bundle,0)"),/校验/);
+});
+
+test('multi-character equipment caps combine exclusions, optional and required allies before grouping by team',()=>{
+  const {run}=expandedPage();
+  run(`catalog.weapons={limited:{rarity:5},skywardharp:{rarity:5},free:{rarity:4}};
+    const yes={unit:'keqing',mode:'require',cons:6,weapon:0},no={unit:'furina',mode:'exclude'};
+    const limit={unit:'fischl',mode:'optional',cons:6,weapon:1};
+    function makeTest(id,variant,mean,own,refine) {
+      return {t:teams[id],party:teams[id].names.map(name=>({name,cons:6,
+        weapon:name==='fischl'?'limited':'skywardharp',refine})),gold:4,variant,primary:120,mean,own};
+    }
+    const trialPlans=[makeTest('a',0,120,88,2),makeTest('a',1,122,80,1),
+      makeTest('a',2,117,95,1),makeTest('b',0,125,94,1),makeTest('d',0,150,99,1)];`);
+  assert.equal(run("chooseBuilds(trialPlans,'',6,'','','team',[yes,no,limit]).length"),2);
+  assert.equal(run("chooseBuilds(trialPlans,'',6,'','','team',[yes,no,limit],true)[0].variant"),1);
+  assert.equal(run("chooseBuilds(trialPlans,'',6,'','','own',[yes,no,limit],true)[0].variant"),2);
+  assert.equal(run("chooseBuilds(trialPlans,'',6,'','','team',[limit],true).length"),3);
+  assert.equal(run("chooseBuilds(trialPlans,'',6,'','','team',[{...limit,mode:'require'}],true).length"),2);
+  assert.equal(run("chooseBuilds(trialPlans,'',6,'','','team',[{...yes,cons:5}]).length"),0);
+});
+
+test('budget filters distinguish paid copies from free constellations and standard weapons',()=>{
+  const {run}=expandedPage();
+  run("index.meta.freeC1=['xiao'];catalog.characters.xiao.rarity=5;catalog.characters.keqing.rarity=5;"+
+      "catalog.weapons={limited:{rarity:5},skywardharp:{rarity:5},free:{rarity:4}};"+
+      "const party=[{name:'xiao',weapon:'limited',refine:1,cons:1},{name:'keqing',weapon:'skywardharp',refine:1,cons:6},"+
+      "{name:'fischl',weapon:'free',refine:5,cons:6},{name:'qingping',weapon:'free',refine:5,cons:6}]");
+  assert.ok(run("spendingFits(party,'minimum')&&spendingFits(party,'one')&&spendingFits(party,'carry')"));
+  assert.equal(run("spendingFits(party,'entry')"),false);
+  assert.equal(run("party[0].cons=2;spendingFits(party,'one')||spendingFits(party,'minimum')"),false);
+  assert.equal(run("party[0].cons=1;party[0].weapon='free';party[1].weapon='limited';spendingFits(party,'carry')"),false);
+  assert.ok(run("spendingFits(party,'entry')"));
+});
+
+test('Rite and driver filters are independent of multi-ally search and support personal ranking',()=>{
+  const {run,page}=expandedPage();
+  page.location.hash='#view=rank&driver=keqing&rite=yes&sort=personal';
+  assert.equal(run("readHash();S.rankQuery='菲谢尔 青枰';list.filter(inRanking).map(t=>t.id).join()"),'a');
+  assert.equal(run("rankMetric()"),13);
+  assert.match(run("fieldFilters()"),/刻晴站场/);
+  assert.equal(run("S.rankQuery='';S.rankRite='no';list.filter(inRanking).map(t=>t.id).join()"),'b');
+  assert.equal(run("S.rankRite='';list.filter(inRanking).length"),2);
+  assert.equal(run("S.rankDriver='';S.rankRite='yes';list.filter(inRanking).length"),3);
+  assert.match(run("weaveLegend({rotation:{wave:true,weaveSlots:[1]},members:[{}, {name:'qingping'}]})"),/青枰/);
+  assert.match(run('fieldCoverage({coverage:{teams:402,acceptedFour:390}})'),/390 种/);
+  assert.match(run('fieldCoverage({coverage:{four:1000,possible:500,acceptedFour:992,exhaustive:true}})'),/992 队/);
+});
+
+test('four-gold version comparison matches the plan, seed and sample count',()=>{
+  const {run,page}=expandedPage();
+  page.task={team:'a',gold:4,scenes:[{seed:751}],n:192,members:[{name:'keqing'}]};
+  page.effect={team:'a',gold:4,n:96,seed:751,old:100,mean:110,change:10,earlier:60,personal:54,
+    ownChange:-10,qualified:false,own:{delta:-6,half:2},delta:{delta:10,half:3}};
+  run('teams.a.revision=effect;index.meta.revisions={n:96}');
+  const summary=run('versionSummary(task)');
+  for(const s of ['+10.00%','刻晴个人','旧版未满足','96 场'])assert.ok(summary.includes(s),s);
+  for(const d of [{gold:5},{variant:1},{n:95},{scenes:[]},{scenes:[{seed:750}]}]){
+    page.invalid={...page.task,...d};
+    assert.equal(run('versionSummary(invalid)'),'');
+  }
+  assert.equal(run('effect.n=32;versionSummary(task)'),'');
+  assert.match(run('effect.n=96;effect.unavailable=true;versionSummary(task)'),/未能执行/);
+});
+
+test('single changes share the exact four-gold parent, remain separate and have no fabricated missing values',()=>{
+  const {run}=expandedPage();
+  run(`index.meta.ablation={n:96};
+      const fourParent={team:'a',gold:4,n:96,seed:5,id:'frame',mean:123,personal:100};
+      const mDoc={members:[{name:'keqing'}],ablation:[
+        {...fourParent,label:'刻晴',qualified:true,delta:{delta:42,half:5},own:{delta:-25,half:6}},
+        {...fourParent,label:'启玄归属与组队条件',unavailable:true}]}`);
+  const html=run('moduleEffects(mDoc,fourParent)');
+  assert.match(html,/刻晴个人差值/);
+  assert.match(html,/原动作未能执行/);
+  assert.match(html,/不能直接相加/);
+  assert.doesNotMatch(html,/undefined|NaN/);
+  for(const part of ['seed','id','n','team','mean','personal']){
+    assert.equal(run(`moduleEffects(mDoc,{...fourParent,${part}:null})`),'');
+  }
+});
+
+test('version rankings keep team and driver effects separate, including unavailable and identical controls',()=>{
+  const {run}=expandedPage();
+  run(`teams.a.revision={team:'a',old:100,mean:110,earlier:80,personal:60,change:10,ownChange:-25,
+    delta:{delta:10,half:2},own:{delta:-20,half:4},n:48,seed:1};
+    teams.b.revision={team:'b',old:120,mean:120,earlier:60,personal:66,change:0,ownChange:10,
+    identical:true,delta:{delta:0,half:0},own:{delta:6,half:6},n:48,seed:4};
+    teams.c.revision={team:'c',unavailable:true,mean:180,personal:84,n:48,seed:8};
+    function orderRev(...args){return revisionTeams(...args).map(t=>t.id).join('')}`);
+  assert.equal(run('orderRev()'),'abc');
+  assert.equal(run("orderRev('gain',true)"),'bac');
+  assert.equal(run("orderRev('loss',true)"),'abc');
+  assert.equal(run("orderRev('old')"),'bac');
+  assert.equal(run("orderRev('new')"),'cba');
+  const [header,a,b,c]=run('revisionCSV(revisionTeams())');
+  assert.equal(a[header.indexOf('团队判定')],'提高');
+  assert.equal(a[header.indexOf('个人判定')],'降低');
+  assert.equal(b[header.indexOf('团队判定')],'逐场相同');
+  assert.equal(b[header.indexOf('个人判定')],'区间含零');
+  assert.equal(c[header.indexOf('个人判定')],'旧版未能执行');
+  assert.equal(c[header.indexOf('旧版团队DPS')],'');
+  assert.equal(c.length,header.length);
+  assert.match(a.at(-1),/liyue#view=board&team=a&g=4$/);
+  assert.equal(run("S.rankDriver='keqing';S.rankRite='yes';orderRev()"),'a');
+  assert.equal(run("teams.a.revision.ownIdentical=true;revisionStatus(teams.a.revision,true)"),'逐场相同');
+});
+
+test('the default historical board and the classic board retain their published data prefixes',()=>{
+  assert.equal(mount('').run("dataPrefix"),'kirara-120-c1-');
+  assert.equal(mount('?edition=classic').run("dataPrefix"),'kirara-120-');
+  assert.equal(mount('?scout=value').run("scoutPage"),true);
+  assert.equal(mount('').run("scoutPage"),false);
+});
+
+test('field timeline joins a verified first-sample replay and distinguishes blocked inputs',()=>{
+  const {run,page}=fieldPage();
+  run("catalog.characters={sandrone:{name:'桑多涅',element:'cryo'},vesna:{name:'薇丝纳',element:'anemo'}}");
+  page.doc={members:[{name:'sandrone'},{name:'vesna'}],
+    trace:{events:[[1,0,'hold',-1,false],[54,0,'attack',-1,false],[90,0,'attack',-1,false]]}};
+  const short=run('timeline(doc)');
+  assert.match(short,/35 秒/);
+  assert.doesNotMatch(short,/120 秒/);
+  page.doc.trace.replay={actions:[[2100,1,'attack'],[5500,0,'charge']],blocked:[[5220,0,'skill_cd',5244]]};
+  const html=run('timeline(doc)');
+  for(const word of ['120 秒','长E','2A','5500','等战技冷却','24 帧','5 次动作'])
+    assert.ok(html.includes(word),word);
+  assert.ok(html.indexOf('5220')<html.indexOf('5500'));
+  assert.doesNotMatch(html,/烟绯|胡桃|undefined/);
+});
 
 const at0 = (g, mean=100000) => [g, mean, null, null, 120, 0, 128, .99, 1100, null, null, 72, 'plan0'];
 const at1 = (g, mean, delta, err, same=false) =>
@@ -502,6 +861,28 @@ test('variant data remains separate from the main score, with matching seeds and
   alt.scenes[0].seed=33;
   page.base.gold=5;
   assert.equal(run('optionDoc(base,1)'),null);
+});
+test('four-gold choices keep all cost splits, free copies, selection and stable IDs',()=>{
+  const {page,run}=mount('?edition=liyue');
+  const members=['hutao','xianyun','mona','ganyu'].map(name=>({name,cons:1,weapon:'thecatch',refine:5}));
+  const seed={members,mean:110,n:64,ref:100,paired:{delta:10,half:1},supplement:true};
+  const alternatives=Array.from({length:35},(_,i)=>({...seed,mean:80+i}));
+  alternatives[25]={...seed,members:[{...members[0],cons:2},...members.slice(1)]};
+  page.base={...seed,supplement:false,n:1024,alternatives,allocations:{published:35,possible:35}};
+  run('index.meta.freeC1=base.members.map(m=>m.name);catalog={characters:Object.fromEntries(index.meta.freeC1.map(k=>[k,{rarity:5,name:k}])),weapons:{thecatch:{rarity:4},staffofhoma:{rarity:5}}}');
+  assert.equal(run('extraSpend({...base.members[0],cons:1})'),'—');
+  assert.equal(run('extraSpend({...base.members[0],cons:3,weapon:"staffofhoma",refine:1})'),'命+2 武+1');
+  const html=run('planSelector(base,26)');
+  assert.match(html,/起步 3 金 · 追加 1 金/);
+  assert.match(html,/合格 35 \/ 35 种/);
+  assert.match(html,/data-option="26" aria-pressed="true"/);
+  assert.equal((html.match(/data-option=/g)||[]).length,36);
+  assert.ok(html.indexOf('data-option="0"')<html.indexOf('data-option="35"'));
+  const dialog=run('goldChoices(base,26,true)');
+  assert.doesNotMatch(dialog,/data-ledger="0"/);
+  assert.equal((dialog.match(/data-ledger=/g)||[]).length,35);
+  assert.match(dialog,/data-ledger="26" aria-pressed="true"/);
+  assert.equal(run('base.alternatives[0].mean'),80);
 });
 test('Hu Tao C0 and C1 trials at the same legal price, even for a C6 input',async()=>{
   const {page,run}=mount();

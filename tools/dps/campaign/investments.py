@@ -5,7 +5,7 @@ import math
 import random
 from collections import Counter
 
-from model import require, witness
+from model import require
 
 
 POSITIONS = (0, 1, 4, 5, 8, 9, 12, 13)
@@ -69,14 +69,12 @@ def load_seeds(space, data, width, include_target=False):
                     c[p+2] = space.axes[p+2].index(m["set"])
             if "mains" in m or "rolls" in m:
                 sheet = {k:m[k] for k in ("mains", "rolls")}
-                if sheet not in space.axes[p+3]:
-                    space.proofs[i].append(witness(sheet["mains"], sheet["rolls"]))
-                    space.axes[p+3].append(sheet)
-                    space.prices[p+3].append(0)
-                c[p+3] = space.axes[p+3].index(sheet)
+                c[p+3] = space.register_sheet(i, sheet)
         choices = {} if foreign else row.get("policy", row.get("rotation", {}))
         if isinstance(choices, str):
             parts = choices.split("/")
+            if space.slots[-1:] == ["beacon-return"] and len(parts) == len(space.slots)-1:
+                parts.append("direct")  # Mitya plans predating return timing
             require(len(parts) == len(space.slots), "Seed rotation differs from policy slots")
             choices = dict(zip(space.slots, parts))
         require(isinstance(choices, dict) and choices.keys() <= set(space.slots), "Unknown seed rotation slot")

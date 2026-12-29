@@ -59,21 +59,24 @@ func (c *char) c2Init() {
 // - When Shenhe uses Spring Spirit Summoning, she will consume all stacks of Skyfrost Mantra, increasing the DMG of that Spring Spirit Summoning by 5% for each stack consumed.
 //
 // - Max 50 stacks. Stacks last for 60s.
-func (c *char) c4() float64 {
+func (c *char) c4(snap *info.Snapshot) {
 	if c.Base.Cons < 4 {
-		return 0
+		return
 	}
 	if !c.StatusIsActive(c4BuffKey) {
 		c.c4count = 0
-		return 0
+		return
 	}
 	dmgBonus := 0.05 * float64(c.c4count)
+	snap.Stats[attributes.DmgP] += dmgBonus
+	if c.IsQixuan() && c.c4count >= 10 {
+		snap.Stats[attributes.CR] += 1
+	}
 	c.Core.Log.NewEvent("shenhe-c4 adding dmg bonus", glog.LogCharacterEvent, c.Index()).
 		Write("stacks", c.c4count).
 		Write("dmg_bonus", dmgBonus)
 	c.c4count = 0
 	c.DeleteStatus(c4BuffKey)
-	return dmgBonus
 }
 
 // C4 stacks are gained after the damage has been dealt and not before

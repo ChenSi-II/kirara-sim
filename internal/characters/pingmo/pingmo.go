@@ -49,7 +49,7 @@ func (c *char) Init() error {
 		if m.Index() != c.Index() && m.IsLiyue() && c.Base.Ascension >= 1 {
 			c.reduction = min(48, c.reduction+24)
 		}
-		if c.IsQixuan() && m.IsQixuan() {
+		if c.IsQixuan() && (m.IsQixuan() || c.Base.Cons >= 2) {
 			bonus := attributes.Stats{attributes.ATKP: .30}
 			m.AddStatMod(character.StatMod{Base: modifier.NewBase("pingmo-major", -1), AffectedStat: attributes.ATKP, Amount: func() []float64 {
 				if c.MajorRite() {
@@ -89,7 +89,7 @@ func (c *char) spendDust(args ...any) {
 	}
 	tag := a.Info.AttackTag
 	if i == c.Index() && tag == attacks.AttackTagNormal && c.c6Hits > 0 && c.StatusDuration(infusion) > 0 {
-		a.Info.FlatDmg += 3.60 * c.TotalAtk()
+		a.Info.FlatDmg += 5 * c.TotalAtk()
 		c.c6Hits--
 		if c.c6Hits == 0 {
 			c.DeleteStatus(infusion)
@@ -112,7 +112,7 @@ func (c *char) spendDust(args ...any) {
 		capATK = 3000
 	}
 	if c.Base.Cons >= 2 {
-		mult *= 1.5
+		mult *= 1.6
 	}
 	a.Info.FlatDmg += mult * min(capATK, c.TotalAtk())
 	m.SetTag(dust, m.Tag(dust)-1)

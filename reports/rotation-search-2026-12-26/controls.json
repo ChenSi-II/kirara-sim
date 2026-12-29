@@ -1,0 +1,958 @@
+{
+  "maxCandidates": 700,
+  "select": 192,
+  "verify": 1200,
+  "goals": [
+    {
+      "kind": "vaporize",
+      "actor": "xiangling",
+      "element": "pyro",
+      "source": "Pyronado",
+      "minimum": 0.8,
+      "minCount90": 3
+    }
+  ],
+  "comparisons": [
+    {
+      "seed": 96421,
+      "candidates": 700,
+      "winners": {
+        "before": {
+          "index": 639,
+          "score": 66828.19784196414,
+          "finalists": [
+            639,
+            638
+          ]
+        },
+        "after": {
+          "index": 696,
+          "score": 75410.12692896946,
+          "finalists": [
+            696,
+            698
+          ]
+        }
+      },
+      "tests": [
+        {
+          "gear": "before",
+          "rotation": "before",
+          "dps": [
+            66723.77481960654,
+            67065.57391321921
+          ],
+          "mean": 66894.67436641287,
+          "passed": false,
+          "rates": [
+            0.7748927523142921,
+            0.7686960933536277
+          ],
+          "passFractions": [
+            0.07916666666666666,
+            0.0016666666666666668
+          ],
+          "scripts": [
+            "36e2301d61a7b9d8235b368954d20b803349d98fc301f05bcd23ce899e96e417",
+            "5553581bd16281f6d4a82e6ca98d2f924ab76b8965e8d55ec4d3d8951abf7b23"
+          ]
+        },
+        {
+          "gear": "before",
+          "rotation": "after",
+          "dps": [
+            71736.09005920355,
+            71332.82697800355
+          ],
+          "mean": 71534.45851860355,
+          "passed": true,
+          "rates": [
+            0.8495988608342305,
+            0.8379366333538825
+          ],
+          "passFractions": [
+            0.9633333333333334,
+            0.9916666666666667
+          ],
+          "scripts": [
+            "8c821d3585e1674208a97316a70e69674a01c9d9e518470ae3513dbe5506c9c2",
+            "ba796d4d3ec9f4a449c5514f5785cdbc4f0928b2cbbf754e7aa7c4e108960a49"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "before",
+          "dps": [
+            63714.87368859346,
+            61484.49221028615
+          ],
+          "mean": 62599.68294943981,
+          "passed": false,
+          "rates": [
+            0.6797378505486849,
+            0.5746228780467755
+          ],
+          "passFractions": [
+            0.04583333333333333,
+            0.0008333333333333334
+          ],
+          "scripts": [
+            "408e5a20c43928e4d941fef742a02d833d8ddb9c8a567f61d53e827f3ccf56fd",
+            "c4c95ef7aeb6b807fe1c30744a75270287554c4761e6374c39636bd0b7017f3c"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "after",
+          "dps": [
+            75625.43089953595,
+            74957.459366971
+          ],
+          "mean": 75291.44513325347,
+          "passed": true,
+          "rates": [
+            0.8503578625529845,
+            0.8373464587507623
+          ],
+          "passFractions": [
+            0.9741666666666666,
+            0.9741666666666666
+          ],
+          "scripts": [
+            "fbd06cd5ba9654cb0165545d2bd5d8dc022bec15b3c6571c7d6a9bd74d8af59e",
+            "3ac81284596dabc163cdc422468f94a679750a431b166c225a0a5c98abb0efd8"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 96422,
+      "candidates": 700,
+      "winners": {
+        "before": {
+          "index": 679,
+          "score": 64502.3712383129,
+          "finalists": [
+            679,
+            632
+          ]
+        },
+        "after": {
+          "index": 697,
+          "score": 75351.33601765874,
+          "finalists": [
+            697,
+            695
+          ]
+        }
+      },
+      "tests": [
+        {
+          "gear": "before",
+          "rotation": "before",
+          "dps": [
+            65228.62287847402,
+            63969.01024900239
+          ],
+          "mean": 64598.816563738204,
+          "passed": false,
+          "rates": [
+            0.7975579975579976,
+            0.7774822695035462
+          ],
+          "passFractions": [
+            0.4075,
+            0.20833333333333334
+          ],
+          "scripts": [
+            "3a7f2336d396c24dccb043c7c1f93835e686acca27d30146137aab09f329a579",
+            "6403f16ecb7fc46e88a40d11438653b9824405fc49fbe081effa9bdb80ebfedf"
+          ]
+        },
+        {
+          "gear": "before",
+          "rotation": "after",
+          "dps": [
+            67955.27338079207,
+            65852.10348747583
+          ],
+          "mean": 66903.68843413395,
+          "passed": false,
+          "rates": [
+            0.8109197315624398,
+            0.778712659266926
+          ],
+          "passFractions": [
+            0.6483333333333333,
+            0.4691666666666667
+          ],
+          "scripts": [
+            "9049cc3a269bc3a83c832d77c3a05abe176ede61a970db49c5f973bf30627faa",
+            "ce6a7002c61f64cdbcff4108212b991472f06616f7c0ebc6cec525ef88fb651b"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "before",
+          "dps": [
+            63603.219251374794,
+            61622.031433819444
+          ],
+          "mean": 62612.62534259712,
+          "passed": false,
+          "rates": [
+            0.6766928756561322,
+            0.577140511978659
+          ],
+          "passFractions": [
+            0.034166666666666665,
+            0.0
+          ],
+          "scripts": [
+            "408e5a20c43928e4d941fef742a02d833d8ddb9c8a567f61d53e827f3ccf56fd",
+            "c4c95ef7aeb6b807fe1c30744a75270287554c4761e6374c39636bd0b7017f3c"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "after",
+          "dps": [
+            75695.08875594386,
+            75045.14992077622
+          ],
+          "mean": 75370.11933836003,
+          "passed": true,
+          "rates": [
+            0.850480777590374,
+            0.8381041070138641
+          ],
+          "passFractions": [
+            0.97,
+            0.9775
+          ],
+          "scripts": [
+            "fbd06cd5ba9654cb0165545d2bd5d8dc022bec15b3c6571c7d6a9bd74d8af59e",
+            "3ac81284596dabc163cdc422468f94a679750a431b166c225a0a5c98abb0efd8"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 96423,
+      "candidates": 700,
+      "winners": {
+        "before": {
+          "index": 681,
+          "score": 59970.304148975636,
+          "finalists": [
+            681,
+            537
+          ]
+        },
+        "after": {
+          "index": 697,
+          "score": 75132.46718749724,
+          "finalists": [
+            697,
+            695
+          ]
+        }
+      },
+      "tests": [
+        {
+          "gear": "before",
+          "rotation": "before",
+          "dps": [
+            61187.99958558206,
+            58250.64674388135
+          ],
+          "mean": 59719.3231647317,
+          "passed": false,
+          "rates": [
+            0.7548055024141387,
+            0.6882167212460533
+          ],
+          "passFractions": [
+            0.255,
+            0.04416666666666667
+          ],
+          "scripts": [
+            "624f74df7ca94a0c2c21e2aa5c1a1ce5626a0a49d76a449d2b6800c318acd3c1",
+            "ff0fba46e45015f3e8e2a83000e8292015bf2d77396dbdc8bff1c717e4216eb3"
+          ]
+        },
+        {
+          "gear": "before",
+          "rotation": "after",
+          "dps": [
+            61432.595741794474,
+            56640.713593896595
+          ],
+          "mean": 59036.654667845534,
+          "passed": false,
+          "rates": [
+            0.7381453107005157,
+            0.6641580173400047
+          ],
+          "passFractions": [
+            0.2833333333333333,
+            0.024166666666666666
+          ],
+          "scripts": [
+            "20e95a18bbbb579f693a634ebc1a959f13e7a8a0101987679f2e3d70c21d403f",
+            "e65c5ba602fff0c58ddcc66b359748822239c3459a9b43a65d4c0b92cc469f82"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "before",
+          "dps": [
+            63153.70727587672,
+            61400.15474642191
+          ],
+          "mean": 62276.93101114931,
+          "passed": false,
+          "rates": [
+            0.6657313072008288,
+            0.5778404561898338
+          ],
+          "passFractions": [
+            0.04,
+            0.0
+          ],
+          "scripts": [
+            "9ed49b7a5121dbcdc6e7892fed93acdaa000c82ce67126a36b6dd0a6d76fdb95",
+            "51650f7570f5661876db85fbcef73b4faabb3c1c5cd11d6785ab08e6aefde449"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "after",
+          "dps": [
+            75338.11120130209,
+            74666.3492615548
+          ],
+          "mean": 75002.23023142845,
+          "passed": true,
+          "rates": [
+            0.8519303242388983,
+            0.8387621441555844
+          ],
+          "passFractions": [
+            0.9883333333333333,
+            0.9808333333333333
+          ],
+          "scripts": [
+            "1aa4d8d798ca72063728f1de799f5c27965aca75a93d62fe6d87b387459ae5af",
+            "33b3cd63122ed8946f7080aff3cec606813359e2e99c1b57d8ceebc0e8afee13"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 96424,
+      "candidates": 700,
+      "winners": {
+        "before": {
+          "index": 635,
+          "score": 60971.37513638796,
+          "finalists": [
+            635,
+            660
+          ]
+        },
+        "after": {
+          "index": 697,
+          "score": 75384.33692837541,
+          "finalists": [
+            697,
+            695
+          ]
+        }
+      },
+      "tests": [
+        {
+          "gear": "before",
+          "rotation": "before",
+          "dps": [
+            62336.77601966017,
+            59879.97168552411
+          ],
+          "mean": 61108.373852592136,
+          "passed": false,
+          "rates": [
+            0.7416510449211969,
+            0.7004066713466147
+          ],
+          "passFractions": [
+            0.18166666666666667,
+            0.051666666666666666
+          ],
+          "scripts": [
+            "3b10dee5dfaf801a7867340560de276ce6123664e83c0e5b5730523cecad6d2e",
+            "7119473e470bd6da6e039a5ef740ad9aa2658d160c1123cb2078e5516a86672b"
+          ]
+        },
+        {
+          "gear": "before",
+          "rotation": "after",
+          "dps": [
+            62012.235311468234,
+            59197.751859269236
+          ],
+          "mean": 60604.993585368735,
+          "passed": false,
+          "rates": [
+            0.7433658873433955,
+            0.6976905405956475
+          ],
+          "passFractions": [
+            0.245,
+            0.034166666666666665
+          ],
+          "scripts": [
+            "8148c085834ac29d306ba5c53cc118838697b25621d42a6180d8f28472c966a5",
+            "26ba6d16a3e871b84d1c7e482220fd7fa7ed21756ea5ec3487ccd092ae04489e"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "before",
+          "dps": [
+            63536.94350524433,
+            61622.92102459396
+          ],
+          "mean": 62579.932264919145,
+          "passed": false,
+          "rates": [
+            0.6756963407973785,
+            0.5767513013480631
+          ],
+          "passFractions": [
+            0.05,
+            0.0016666666666666668
+          ],
+          "scripts": [
+            "408e5a20c43928e4d941fef742a02d833d8ddb9c8a567f61d53e827f3ccf56fd",
+            "c4c95ef7aeb6b807fe1c30744a75270287554c4761e6374c39636bd0b7017f3c"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "after",
+          "dps": [
+            75633.79320934688,
+            75002.29683768417
+          ],
+          "mean": 75318.04502351553,
+          "passed": true,
+          "rates": [
+            0.8494533952065627,
+            0.8380451533699599
+          ],
+          "passFractions": [
+            0.9616666666666667,
+            0.9791666666666666
+          ],
+          "scripts": [
+            "fbd06cd5ba9654cb0165545d2bd5d8dc022bec15b3c6571c7d6a9bd74d8af59e",
+            "3ac81284596dabc163cdc422468f94a679750a431b166c225a0a5c98abb0efd8"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 96425,
+      "candidates": 700,
+      "winners": {
+        "before": {
+          "index": 655,
+          "score": 64602.37024527928,
+          "finalists": [
+            655,
+            659
+          ]
+        },
+        "after": {
+          "index": 695,
+          "score": 75244.77161198226,
+          "finalists": [
+            695,
+            693
+          ]
+        }
+      },
+      "tests": [
+        {
+          "gear": "before",
+          "rotation": "before",
+          "dps": [
+            64613.1626199772,
+            64575.84830718796
+          ],
+          "mean": 64594.50546358258,
+          "passed": false,
+          "rates": [
+            0.8063009083172684,
+            0.7851078515962037
+          ],
+          "passFractions": [
+            0.48833333333333334,
+            0.2175
+          ],
+          "scripts": [
+            "4c0c7f1c6232c5e0bf0d16b0a7917f3e97f977c262d55e4835435726fd43260e",
+            "48df30da71adac18004f8d543d1b50043b5f74e51681f19ac916c63c42e8f27e"
+          ]
+        },
+        {
+          "gear": "before",
+          "rotation": "after",
+          "dps": [
+            64068.11256739579,
+            61734.883330789526
+          ],
+          "mean": 62901.497949092656,
+          "passed": false,
+          "rates": [
+            0.8119618750664351,
+            0.7186096430310792
+          ],
+          "passFractions": [
+            0.6591666666666667,
+            0.1075
+          ],
+          "scripts": [
+            "5d7f132414412de3e75089bcddb0241264fbf609f1457c1f94ad544051b98909",
+            "c9ad73003815509d4e3b949c62988516f3b7a3a9329ffe479a4c6981894c1a51"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "before",
+          "dps": [
+            63625.05922424507,
+            61518.77033141658
+          ],
+          "mean": 62571.914777830825,
+          "passed": false,
+          "rates": [
+            0.6811897141115248,
+            0.5734546950529672
+          ],
+          "passFractions": [
+            0.05583333333333333,
+            0.0025
+          ],
+          "scripts": [
+            "408e5a20c43928e4d941fef742a02d833d8ddb9c8a567f61d53e827f3ccf56fd",
+            "c4c95ef7aeb6b807fe1c30744a75270287554c4761e6374c39636bd0b7017f3c"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "after",
+          "dps": [
+            75668.84391368378,
+            74880.343643017
+          ],
+          "mean": 75274.59377835039,
+          "passed": true,
+          "rates": [
+            0.8509130079747034,
+            0.8369358690536371
+          ],
+          "passFractions": [
+            0.98,
+            0.9658333333333333
+          ],
+          "scripts": [
+            "fbd06cd5ba9654cb0165545d2bd5d8dc022bec15b3c6571c7d6a9bd74d8af59e",
+            "3ac81284596dabc163cdc422468f94a679750a431b166c225a0a5c98abb0efd8"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 96426,
+      "candidates": 700,
+      "winners": {
+        "before": {
+          "index": 608,
+          "score": 65032.809928661096,
+          "finalists": [
+            608,
+            638
+          ]
+        },
+        "after": {
+          "index": 696,
+          "score": 75287.74768949134,
+          "finalists": [
+            696,
+            698
+          ]
+        }
+      },
+      "tests": [
+        {
+          "gear": "before",
+          "rotation": "before",
+          "dps": [
+            64801.05449310234,
+            65446.909545215756
+          ],
+          "mean": 65123.98201915905,
+          "passed": false,
+          "rates": [
+            0.8009141784559769,
+            0.7795342440167421
+          ],
+          "passFractions": [
+            0.26416666666666666,
+            0.07583333333333334
+          ],
+          "scripts": [
+            "3877b933e6077f21283ffbde9f1f18d8b69181c576a843f629005ae3a4bd0d54",
+            "d4959c7c0f4e1c4aa892c4179ade5a7e1c9d88e9c2f2feb392272ad8536f0743"
+          ]
+        },
+        {
+          "gear": "before",
+          "rotation": "after",
+          "dps": [
+            62241.18635402994,
+            61291.26455572171
+          ],
+          "mean": 61766.22545487582,
+          "passed": false,
+          "rates": [
+            0.8294433809453688,
+            0.7333290622540316
+          ],
+          "passFractions": [
+            0.7916666666666666,
+            0.13583333333333333
+          ],
+          "scripts": [
+            "dcf704e0f3520968c9c26fd80c8b33ffc1e53cf921d4bc1de17730140574ffa7",
+            "4db266beaf588a52624bfec6b63cad5425889dd75f9459fe1c6f2525674d3253"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "before",
+          "dps": [
+            63669.38516811655,
+            61741.8500237735
+          ],
+          "mean": 62705.61759594502,
+          "passed": false,
+          "rates": [
+            0.6824585544852892,
+            0.5798000512689054
+          ],
+          "passFractions": [
+            0.0525,
+            0.0
+          ],
+          "scripts": [
+            "6dc8c5214b5f106efca3513f0ee031cbaa073ccf520b9fd40bab38f6ca354819",
+            "46a81b92d3d7c70e5fd9510f7b03e933271c6464150a374a282c135692aa68dc"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "after",
+          "dps": [
+            75638.68715875609,
+            74948.58748924741
+          ],
+          "mean": 75293.63732400176,
+          "passed": true,
+          "rates": [
+            0.8492617006104667,
+            0.8365999389419513
+          ],
+          "passFractions": [
+            0.9658333333333333,
+            0.9683333333333334
+          ],
+          "scripts": [
+            "459143a769cf6466b3ec175ae1146ef82b4bdd83ca612349fe2c2a0a1a2b331b",
+            "759ea0584267a04c89743cdb718916fc01f9c952f62fc80d39a1afb3fb33cba3"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 96427,
+      "candidates": 700,
+      "winners": {
+        "before": {
+          "index": 651,
+          "score": 60233.70297808635,
+          "finalists": [
+            651,
+            617
+          ]
+        },
+        "after": {
+          "index": 698,
+          "score": 75456.06001704269,
+          "finalists": [
+            698,
+            672
+          ]
+        }
+      },
+      "tests": [
+        {
+          "gear": "before",
+          "rotation": "before",
+          "dps": [
+            61611.853133336306,
+            59040.070390904715
+          ],
+          "mean": 60325.96176212051,
+          "passed": false,
+          "rates": [
+            0.7571159240354991,
+            0.7030755071060589
+          ],
+          "passFractions": [
+            0.25416666666666665,
+            0.06333333333333334
+          ],
+          "scripts": [
+            "db6d172f0890528a80c1fcaa553e691827e128c50ea8bf96311080676fa1cc4a",
+            "10a761cf4ea5c0b005918ceb87210a77f2bb734cea5c6218bb9d0a7d850a9c13"
+          ]
+        },
+        {
+          "gear": "before",
+          "rotation": "after",
+          "dps": [
+            62296.405308691865,
+            58109.89168614356
+          ],
+          "mean": 60203.148497417715,
+          "passed": false,
+          "rates": [
+            0.746373432169068,
+            0.6875469123166155
+          ],
+          "passFractions": [
+            0.285,
+            0.04
+          ],
+          "scripts": [
+            "94bef00529262beda244b3d7bf0cf90d85de605ab2e3ee1c23a965b2bcaed719",
+            "12fee7b1ca00913c4b4f2a4bd9b665759fc0d96703b1c5ddaf30fb1fc94f86dc"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "before",
+          "dps": [
+            63723.775824911216,
+            61746.557884083806
+          ],
+          "mean": 62735.16685449751,
+          "passed": false,
+          "rates": [
+            0.6789394566567177,
+            0.5772310095684436
+          ],
+          "passFractions": [
+            0.050833333333333335,
+            0.0008333333333333334
+          ],
+          "scripts": [
+            "38e5a2e1874b18cc62692d3ef47b5da78de76996926b5ded5fc2e9bc02175f4e",
+            "f2b7847831b9e36eeffe652c1d488441e197969759d0e094524322f30584507e"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "after",
+          "dps": [
+            75722.56094203918,
+            75029.6964983608
+          ],
+          "mean": 75376.1287202,
+          "passed": true,
+          "rates": [
+            0.8498453088608475,
+            0.8367726229636934
+          ],
+          "passFractions": [
+            0.9708333333333333,
+            0.975
+          ],
+          "scripts": [
+            "632840cd0da6a73ac9cb0b116ca6f2e5136b244561b494422292f2567cca2c60",
+            "b74213b3f90bf441a3212bfcecd96d155e1dd98128ab9ed2d10ff7ef7e25b0a8"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 96428,
+      "candidates": 700,
+      "winners": {
+        "before": {
+          "index": 685,
+          "score": 60362.61089132214,
+          "finalists": [
+            685,
+            655
+          ]
+        },
+        "after": {
+          "index": 694,
+          "score": 75460.6343831303,
+          "finalists": [
+            694,
+            692
+          ]
+        }
+      },
+      "tests": [
+        {
+          "gear": "before",
+          "rotation": "before",
+          "dps": [
+            61840.99544109336,
+            59129.797434711974
+          ],
+          "mean": 60485.396437902666,
+          "passed": false,
+          "rates": [
+            0.7428637466774529,
+            0.6983776169427308
+          ],
+          "passFractions": [
+            0.185,
+            0.03833333333333333
+          ],
+          "scripts": [
+            "f02bcbe99e6a7a37a1688b62068d9ea077d986913fc2e3c7f1f4c3685abdb86d",
+            "a0adf076a5804a9e0d31a9b9d249b39b2e08d0023885948a7941fb1f1c7470fe"
+          ]
+        },
+        {
+          "gear": "before",
+          "rotation": "after",
+          "dps": [
+            61214.98435726581,
+            58063.3915776573
+          ],
+          "mean": 59639.18796746155,
+          "passed": false,
+          "rates": [
+            0.7452440642973013,
+            0.6982979589068963
+          ],
+          "passFractions": [
+            0.22333333333333333,
+            0.0325
+          ],
+          "scripts": [
+            "2d8514625d463d8ba0a0be3ee4dfca3cb31d9ecc9948799b4316c06d3075f9b4",
+            "5cbd763039a764c85947da909e4bce77758223247c23097f524f7a0a477df245"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "before",
+          "dps": [
+            63821.34941253864,
+            61732.71712029543
+          ],
+          "mean": 62777.033266417035,
+          "passed": false,
+          "rates": [
+            0.6791608452672022,
+            0.5742094963435987
+          ],
+          "passFractions": [
+            0.055,
+            0.0008333333333333334
+          ],
+          "scripts": [
+            "a4c4e1f5d0c65c13266eaf7cef3eca76d797dae3aaf072436ea0926f712dd919",
+            "0462ce999d1b2aff35d6d30100f877cc168eda014f9184da84ad0f19f8169667"
+          ]
+        },
+        {
+          "gear": "after",
+          "rotation": "after",
+          "dps": [
+            75898.03590981192,
+            75239.93288077095
+          ],
+          "mean": 75568.98439529144,
+          "passed": true,
+          "rates": [
+            0.8492838767989989,
+            0.8379228062841816
+          ],
+          "passFractions": [
+            0.9608333333333333,
+            0.975
+          ],
+          "scripts": [
+            "3026b2163c2a9a5d23aee0f2fc20542d97bf2bfaa724b8da0aadec367f8b6015",
+            "1d7bc0859e35e04fee8df8a01a92ce11b6bf3fe704a25264c258b40ddd55b77b"
+          ]
+        }
+      ]
+    }
+  ],
+  "sustain": {
+    "iterations": 1000,
+    "seconds": 180,
+    "seed": 225952405202238,
+    "team": [
+      "raidenshogun",
+      "xingqiu",
+      "bennett",
+      "xiangling"
+    ],
+    "before": {
+      "bursts": [
+        8.884,
+        8.981,
+        9.002,
+        8.96
+      ],
+      "memberDps": [
+        16244.7784198656,
+        15588.967303961283,
+        4026.170599945927,
+        31204.440371705645
+      ],
+      "waitSeconds": {
+        "swap_cd": 2.8299166666666666
+      }
+    },
+    "after": {
+      "bursts": [
+        8.001,
+        8.97,
+        8.005,
+        7.994
+      ],
+      "memberDps": [
+        20280.305005960912,
+        15490.992455527952,
+        4770.744671737197,
+        34543.660013935194
+      ],
+      "waitSeconds": {
+        "swap_cd": 0.39603333333333335
+      }
+    }
+  }
+}

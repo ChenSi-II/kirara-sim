@@ -1,10 +1,12 @@
 // Command dpsbench runs a stream of independent GCSL trials over stdin/stdout.
 // It uses the same core, parser and evaluator as the regular simulation worker.
-// The protocol is local JSON Lines only: no network listener or shell access.
+// The default protocol is local JSON Lines. The separate dashboard modes
+// accept fixed team presets on stdin or via a loopback HTTP listener.
 package main
 
 import (
 	"bufio"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -27,29 +29,40 @@ import (
 )
 
 type request struct {
-	Config   string `json:"config"`
-	N        int    `json:"n"`
-	Seed     int64  `json:"seed"`
-	Goal     string `json:"goal"`
-	Focus    int    `json:"focus"`
-	Detail   bool   `json:"detail"`
-	Profile  bool   `json:"profile"`
-	Timing   bool   `json:"timing"`
-	Schedule bool   `json:"schedule"`
-	Supply   bool   `json:"supply"`
+	board     *observation
+	ctx       context.Context
+	Config    string `json:"config"`
+	N         int    `json:"n"`
+	Seed      int64  `json:"seed"`
+	Goal      string `json:"goal"`
+	Focus     int    `json:"focus"`
+	Detail    bool   `json:"detail"`
+	PerMember bool   `json:"perMember"`
+	Profile   bool   `json:"profile"`
+	Timing    bool   `json:"timing"`
+	Schedule  bool   `json:"schedule"`
+	Cycles    string `json:"cycles"`
+	Supply    bool   `json:"supply"`
 }
 
 type member struct {
-	Damage   float64            `json:"damage"`
-	Excess   float64            `json:"overflow"`
-	Rate     float64            `json:"rate"`
-	CritDMG  float64            `json:"critDamage"`
-	Critable float64            `json:"critable"`
-	Bursts   int                `json:"bursts"`
-	Early    int                `json:"early"`
-	Skills   int                `json:"skills"`
-	Plunges  int                `json:"plunges"`
-	Sources  map[string]float64 `json:"sources,omitempty"`
+	Damage       float64            `json:"damage"`
+	Excess       float64            `json:"overflow"`
+	Rate         float64            `json:"rate"`
+	CritDMG      float64            `json:"critDamage"`
+	Critable     float64            `json:"critable"`
+	Bursts       int                `json:"bursts"`
+	Early        int                `json:"early"`
+	Skills       int                `json:"skills"`
+	Normals      int                `json:"normals"`
+	Charges      int                `json:"charges"`
+	Aims         int                `json:"aims"`
+	PlungeInputs int                `json:"plungeInputs"`
+	Field        int                `json:"fieldFrames"`
+	DPSValues    []float64          `json:"dpsValues,omitempty"`
+	FieldValues  []int              `json:"fieldValues,omitempty"`
+	Plunges      int                `json:"plunges"`
+	Sources      map[string]float64 `json:"sources,omitempty"`
 }
 
 // Executed inputs are read from the existing action collector after each
@@ -61,6 +74,7 @@ type schedule struct {
 }
 
 type result struct {
+	Cycles        []rotation     `json:"cycles,omitempty"`
 	Supply        []*supplyRow   `json:"supply,omitempty"`
 	Schedule      [][4]schedule  `json:"schedule,omitempty"`
 	N             int            `json:"n"`
@@ -105,7 +119,25 @@ func (q request) matches(a *info.AttackEvent) bool {
 // simultaneous attacks may share both but have different application ICDs.
 func (r *result) observe(c *core.Core, q request, frames int) {
 	const key = "dpsbench"
+	// Credit the active character until the next swap (or the time limit).
+	// This also works for opening setups and for rotations ending mid-action.
+	r.Members[c.Player.Active()].Field += frames
+	c.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
+		remaining := frames - min(frames, max(0, c.F))
+		r.Members[args[0].(int)].Field -= remaining
+		r.Members[args[1].(int)].Field += remaining
+	}, key)
 	c.Events.Subscribe(event.OnActionExec, func(args ...any) {
+		switch args[1].(action.Action) {
+		case action.ActionAttack:
+			r.Members[args[0].(int)].Normals++
+		case action.ActionCharge:
+			r.Members[args[0].(int)].Charges++
+		case action.ActionAim:
+			r.Members[args[0].(int)].Aims++
+		case action.ActionHighPlunge, action.ActionLowPlunge:
+			r.Members[args[0].(int)].PlungeInputs++
+		}
 		if c.F < frames/2 && args[1].(action.Action) == action.ActionBurst {
 			r.Members[args[0].(int)].Early++
 		}
@@ -233,6 +265,9 @@ func trial(q request) (out *result, err error) {
 	}
 	var m2 float64
 	for i := range q.N {
+		if q.ctx != nil && q.ctx.Err() != nil {
+			return nil, q.ctx.Err()
+		}
 		cfg := conf.Copy()
 		c, err := simulation.NewCore(q.Seed+int64(i), false, cfg)
 		if err != nil {
@@ -246,7 +281,21 @@ func trial(q request) (out *result, err error) {
 		if err != nil {
 			return nil, err
 		}
+		var beforeDamage [4]float64
+		var beforeField [4]int
+		if q.PerMember {
+			for j := range out.Members {
+				beforeDamage[j] = out.Members[j].Damage
+				beforeField[j] = out.Members[j].Field
+			}
+		}
 		out.observe(c, q, int(conf.Settings.Duration*60))
+		if q.Cycles != "" {
+			out.observeCycles(c, evaluator, i, q.Cycles)
+		}
+		if q.board != nil {
+			q.board.observe(c, i)
+		}
 		if q.Detail {
 			out.Trace.observe(c, i == 0)
 		}
@@ -284,6 +333,11 @@ func trial(q request) (out *result, err error) {
 			out.Schedule = append(out.Schedule, row)
 		}
 		for j, ch := range sample.Characters {
+			if q.PerMember {
+				m := &out.Members[j]
+				m.DPSValues = append(m.DPSValues, (m.Damage-beforeDamage[j])*60/float64(sample.Duration))
+				m.FieldValues = append(m.FieldValues, m.Field-beforeField[j])
+			}
 			for _, a := range ch.ActionEvents {
 				switch a.Action {
 				case "burst":
@@ -304,6 +358,9 @@ func trial(q request) (out *result, err error) {
 }
 
 func main() {
+	if len(os.Args) > 1 && boardMain(os.Args[1]) {
+		return
+	}
 	sc := bufio.NewScanner(os.Stdin)
 	sc.Buffer(make([]byte, 65536), 1024*1024)
 	enc := json.NewEncoder(os.Stdout)

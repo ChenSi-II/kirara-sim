@@ -14,11 +14,12 @@ import (
 func (c *char) Burst(map[string]int) (action.Info, error) {
 	mult := burst[c.TalentLvlBurst()]
 	if c.StatusIsActive(microphoneKey) {
-		mult *= 1.48
+		// The song bonus scales with Q level (48% at Lv1, 86.4% at Lv10).
+		mult *= 1 + .48*mult/burst[0]
 	}
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Water Nymph Aria", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagElementalBurst, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Hydro, Durability: 25, UseHP: true, Mult: mult}
+	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: "Water Nymph Aria", AttackTag: attacks.AttackTagElementalBurst, ICDTag: attacks.ICDTagNone, ICDGroup: attacks.ICDGroupDefault, StrikeType: attacks.StrikeTypeDefault, Element: attributes.Hydro, Durability: 50, UseHP: true, Mult: mult}
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), burstHitmark, burstHitmark)
-	c.SetCD(action.ActionBurst, 15*60)
+	c.SetCDWithDelay(action.ActionBurst, 15*60, burstCDDelay)
 	c.ConsumeEnergy(60)
 	f := frames.InitAbilSlice(burstLength)
 	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: burstLength, CanQueueAfter: burstLength, State: action.BurstState}, nil

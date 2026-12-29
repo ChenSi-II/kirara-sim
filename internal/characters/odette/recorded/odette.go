@@ -18,6 +18,25 @@ type char struct {
 	splendor          [info.MaxChars]int
 }
 
+// Queries and execution must see the same button. A reset can affect
+// the base skill only. It can never clear the independent Coda cooldown.
+func (c *char) Cooldown(a action.Action) int {
+	if a == action.ActionSkill && c.StatusIsActive(codaKey) && c.StatusIsActive(doubleKey) {
+		return max(0, c.codaCooldownUntil-c.Core.F)
+	}
+	return c.Character.Cooldown(a)
+}
+
+func (c *char) Charges(a action.Action) int {
+	if a == action.ActionSkill && c.StatusIsActive(codaKey) && c.StatusIsActive(doubleKey) {
+		if c.Cooldown(a) == 0 {
+			return 1
+		}
+		return 0
+	}
+	return c.Character.Charges(a)
+}
+
 func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Failure) {
 	if a == action.ActionSkill && c.StatusIsActive(codaKey) && c.StatusIsActive(doubleKey) {
 		if c.Core.F < c.codaCooldownUntil {

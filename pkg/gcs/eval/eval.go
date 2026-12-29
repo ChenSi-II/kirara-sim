@@ -18,6 +18,9 @@ type Eval struct {
 	Log  *log.Logger
 	file *ast.File
 
+	// OnWhileEnd observes a completed pass without queuing a marker action.
+	OnWhileEnd func(*ast.WhileStmt)
+
 	next chan bool         // wait on this before continuing
 	work chan *action.Eval // send work to this chan
 	// set to non-nil by the first error encountered

@@ -17,14 +17,8 @@ func (c *char) initBuffs() {
 			if !c.anchored() || c.mode != guard || c.Core.F >= c.burstUntil || !c.radiance() {
 				return nil
 			}
-			p := burst[c.TalentLvlBurst()]
-			atk := c.SelectStat(true, attributes.BaseATK, attributes.ATKP, attributes.ATK).TotalATK()
-			amount := min(p[6], atk*p[5])
-			if c.Base.Cons >= 1 {
-				amount *= 2
-			}
 			out := make([]float64, attributes.EndStatType)
-			out[attributes.ATK] = amount
+			out[attributes.ATK] = c.guardBuff
 			return out
 		}})
 		if c.Base.Cons >= 6 {
@@ -91,12 +85,12 @@ func (c *char) initBuffs() {
 		c.Core.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 			a := args[1].(*info.AttackEvent)
 			i := a.Info.ActorIndex
-			if a.Info.AttackTag != attacks.AttackTagDirectStellarConduct || i != c.Core.Player.Active() || i == c.Index() || c.Core.F < c.c4Ready || c.Core.Player.Shields.Get(shield.DanicaGuard) == nil {
+			if a.Info.AttackTag != attacks.AttackTagDirectStellarConduct || i != c.Core.Player.Active() || c.Core.F < c.c4Ready || c.Core.Player.Shields.Get(shield.DanicaGuard) == nil {
 				return
 			}
 			c.c4Ready = c.Core.F + 210
 			for _, ally := range c.Core.Player.Chars() {
-				if ally.Index() != i {
+				if ally.Index() != c.Index() {
 					ally.AddEnergy("danica-c4", 3)
 				}
 			}

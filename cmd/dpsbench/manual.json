@@ -1,0 +1,194 @@
+[
+  {
+    "id": "rational-1",
+    "keys": [
+      "RaidenShogun",
+      "Xingqiu",
+      "Bennett",
+      "Xiangling"
+    ],
+    "rotation": "raidenshogun skill;\nxingqiu burst, attack, skill, attack;\nbennett burst, attack, skill;\nxiangling burst, attack, skill;\nraidenshogun burst, attack:3, charge, attack:3, charge, attack:3, charge, attack:3;\nbennett skill;\nxiangling attack;",
+    "planned": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 12,
+        "burst": 1,
+        "charge": 3,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 2
+      },
+      {
+        "attack": 2,
+        "burst": 1,
+        "skill": 1
+      }
+    ]
+  },
+  {
+    "id": "double-hydro-1",
+    "keys": [
+      "Zhongli",
+      "Yelan",
+      "Xingqiu",
+      "HuTao"
+    ],
+    "rotation": "zhongli skill[hold=1];\nyelan skill, burst;\nxingqiu burst, attack, skill, attack;\nhutao skill, attack, charge, jump, attack, charge, jump, attack, charge, jump, attack, charge, jump, attack, charge, jump, attack, charge, jump, attack, charge, jump, attack, charge;\nyelan skill;",
+    "planned": [
+      0,
+      5,
+      5,
+      0
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 2
+      },
+      {
+        "attack": 2,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 8,
+        "burst": 0,
+        "charge": 8,
+        "skill": 1
+      }
+    ]
+  },
+  {
+    "id": "hyperbloom-1",
+    "keys": [
+      "Nahida",
+      "Xingqiu",
+      "Yelan",
+      "KukiShinobu"
+    ],
+    "rotation": "nahida skill, burst;\nxingqiu burst, attack, skill, attack;\nyelan skill, burst, attack;\nkukishinobu skill, attack;\nnahida attack:4, dash, attack:4, dash, attack:4;\nyelan skill, attack;\nnahida attack:4;",
+    "planned": [
+      5,
+      5,
+      5,
+      0
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 16,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 1,
+        "skill": 2
+      },
+      {
+        "attack": 1,
+        "burst": 0,
+        "skill": 1
+      }
+    ]
+  },
+  {
+    "id": "hydro-1",
+    "keys": [
+      "Neuvillette",
+      "Furina",
+      "KaedeharaKazuha",
+      "Baizhu"
+    ],
+    "rotation": "neuvillette skill;\nfurina skill, burst;\nkaedeharakazuha skill, high_plunge, burst;\nbaizhu skill, burst;\nneuvillette charge, burst, charge, skill, charge;\nkaedeharakazuha skill, high_plunge;\nneuvillette charge;",
+    "planned": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "charge": 4,
+        "skill": 2
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 2,
+        "skill": 2
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ]
+  },
+  {
+    "id": "freeze-1",
+    "keys": [
+      "Shenhe",
+      "KaedeharaKazuha",
+      "SangonomiyaKokomi",
+      "KamisatoAyaka"
+    ],
+    "rotation": "shenhe skill, burst;\nkaedeharakazuha skill, high_plunge, burst;\nsangonomiyakokomi skill;\nkamisatoayaka dash, attack, skill, burst, attack:2, charge;\nshenhe skill;\nkaedeharakazuha skill, high_plunge;\nkamisatoayaka dash, attack:2, charge, attack:2, charge, skill;",
+    "planned": [
+      5,
+      5,
+      0,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 2
+      },
+      {
+        "burst": 1,
+        "plunge": 2,
+        "skill": 2
+      },
+      {
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "attack": 7,
+        "burst": 1,
+        "charge": 3,
+        "skill": 2
+      }
+    ]
+  }
+]

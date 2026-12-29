@@ -12,6 +12,7 @@ import (
 )
 
 const (
+	a4Key      = "wriothesley-a4"
 	a1Status   = "wriothesley-a1"
 	a1ICD      = 5 * 60
 	a1ICDKey   = "wriothesley-a1-icd"
@@ -124,7 +125,7 @@ func (c *char) applyA4(dur int) {
 	}
 	m := make([]float64, attributes.EndStatType)
 	c.AddStatMod(character.StatMod{
-		Base:         modifier.NewBaseWithHitlag("wriothesley-a4", dur),
+		Base:         modifier.NewBaseWithHitlag(a4Key, dur),
 		AffectedStat: attributes.ATKP,
 		Amount: func() []float64 {
 			m[attributes.ATKP] = float64(c.a4Stack) * 0.06

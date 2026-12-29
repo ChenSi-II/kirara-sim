@@ -363,7 +363,7 @@ class Tables:
             self.cap_falls.append((prev, d, diff, half))
         driver, control = s['members'][0], d.get('particles', {})
         y, hu = d['trace'].get('yanfei',{}), d['trace'].get('hutao',{})
-        full = sum(row[4] for row in hu.get('shadows', []))
+        full = sum(row[-1] for row in hu.get('shadows', []))
         all_h = sum(map(sum, hu.get('shadows', [])))
         self.points.append(row_header(team,g)+[
             team.family, ' / '.join(fmt_name(self.c,k) for k in team.names), d['mean'], d['half'], d['n'],
@@ -462,7 +462,7 @@ def summarize(tables, totals, manifest, phase):
         yanfei=dict(points=len(charged), doubles=sum(a['doubleHit'] for a in charged),
                     bursts=sum(a['bursts'] for a in charged), vapes=sum(a['followVape'] for a in charged),
                     follow=sum(a['followUp'] for a in charged)),
-        hutao=dict(points=len(hu), full=sum(r[4] for a in hu for r in a['shadows']),
+        hutao=dict(points=len(hu), full=sum(r[-1] for a in hu for r in a['shadows']),
                    total=sum(sum(r) for a in hu for r in a['shadows'])),
     )
 

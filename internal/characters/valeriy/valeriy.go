@@ -14,6 +14,7 @@ type char struct {
 	potential, burstGained, shieldOverflow float64
 	firstSkill                             bool
 	burstUntil, burstSrc                   int
+	mortarUntil                            int
 	orders, ordersUntil                    int
 	spent                                  float64
 }

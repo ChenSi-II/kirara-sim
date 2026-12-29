@@ -335,6 +335,9 @@ func TestAnastasyaImmediateSettlementKeepsOnePeriodicLoop(t *testing.T) {
 	c.StarReactions.Enabled = true
 	c.StarReactions.PrismImmediateSettlement = true
 	trg[0].activateStarSuperconductDomain()
+	if !floatApproxEqual(c.StarReactions.SuperconductCoefficient, 1.45) {
+		t.Fatal("creation must grant the first prism stack")
+	}
 	c.StarReactions.SuperconductStacks = 12
 	trg[0].settleStarSuperconductNow()
 	if c.StarReactions.SuperconductCoefficient != 2 {
@@ -342,7 +345,7 @@ func TestAnastasyaImmediateSettlementKeepsOnePeriodicLoop(t *testing.T) {
 	}
 	c.StarReactions.SuperconductStacks = 8
 	advanceCoreFrameMultiple(c, 240)
-	if !floatApproxEqual(c.StarReactions.SuperconductCoefficient, 1.8) {
+	if !floatApproxEqual(c.StarReactions.SuperconductCoefficient, 1.85) {
 		t.Fatalf("duplicate periodic settlement consumed stacks twice: %v", c.StarReactions.SuperconductCoefficient)
 	}
 }

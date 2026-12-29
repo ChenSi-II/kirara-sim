@@ -1,0 +1,43 @@
+options iteration=1024 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+danica char lvl=90/90 cons=0 talent=10,10,10;
+danica add weapon="serpentspine" refine=5 lvl=90/90;
+danica add set="epochaladvent" count=4;
+danica add stats atk=311.000000 atk%=1.130360 cd=0.952500 cr=0.561850 em=59.440500 er=0.385560 hp=4780.000000;
+anastasya char lvl=90/90 cons=0 talent=10,10,10;
+anastasya add weapon="skywardharp" refine=1 lvl=90/90;
+anastasya add set="epochaladvent" count=4;
+anastasya add stats atk=311.000000 atk%=1.130360 cd=1.481300 cr=0.330500 em=138.694500 er=0.110160 hp=4780.000000;
+mitya char lvl=90/90 cons=1 talent=10,10,10;
+mitya add weapon="wanderingevenstar" refine=5 lvl=90/90;
+mitya add set="gildeddreams" count=4;
+mitya add stats atk=311.000000 atk%=0.099180 cd=0.793200 cr=0.542350 em=630.575500 er=0.110160 hp=4780.000000;
+valeriy char lvl=90/90 cons=6 talent=10,10,10;
+valeriy add weapon="thealleyflash" refine=5 lvl=90/90;
+valeriy add set="noblesseoblige" count=4;
+valeriy add stats atk=311.000000 atk%=1.993080 cd=0.396600 cr=0.462700 er=0.110160 hp=4780.000000;
+active mitya;
+while 1 {
+  if .mitya.skill.ready { mitya skill[particles=4,particle_delay=100]; }
+  if .mitya.burst.ready { mitya burst; }
+  if .anastasya.sealed == 0 {
+  if .anastasya.skill.ready { anastasya skill[particles=4,particle_delay=100]; }
+  if .anastasya.burst.ready { anastasya burst; }
+  }
+  if .valeriy.skill.ready { valeriy skill[particles=4,particle_delay=100], attack, charge; }
+  if .valeriy.burst.ready { valeriy burst; }
+  if .danica.skill.ready { danica skill[particles=4,particle_delay=100]; }
+  if .danica.burst.ready { danica burst; }
+  danica attack:4;
+  if .danica.skill.ready { danica skill[particles=4,particle_delay=100]; }
+  danica attack:2;
+  if .danica.skill.ready { danica skill[particles=4,particle_delay=100]; }
+  danica attack:2;
+  if .danica.skill.ready { danica skill[particles=4,particle_delay=100]; }
+  danica attack:1;
+  if .danica.skill.ready { danica skill[particles=4,particle_delay=100]; }
+  danica attack:1;
+  if .danica.skill.ready { danica skill[particles=4,particle_delay=100]; }
+  wait(1);
+}

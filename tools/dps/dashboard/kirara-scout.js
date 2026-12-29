@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const root = document.querySelector('#scout');
-  if (!root || !window.kiraraKits) return;
+  if (!root || !window.kiraraKits || !new URLSearchParams(location.search).has('scout')) return;
   const {data,roles,stats,hits,eligible} = window.kiraraKits;
   const element = {pyro:'火',hydro:'水',cryo:'冰',electro:'雷',anemo:'风',dendro:'草',geo:'岩'};
   const weapon = {SWORD_ONE_HAND:'单手剑',CATALYST:'法器',CLAYMORE:'双手剑',BOW:'弓',POLE:'长柄武器'};
@@ -65,7 +65,7 @@
     const spending = p.slot.map((v,i)=>v? names[i>>1]+(i%2?'武器':'角色')+v:'').filter(Boolean);
     return `<div class="scPlan">${brief?'':`<strong>${fmt(p.dps)} DPS</strong>　`}<small>标准误 ${fmt(Math.round(p.se))} · ${p.n} 轮</small>
       <div class="scUnits">${p.gear.map(([con,w,ref,set],i)=>`<div>${el(data[keys[i]].element)}
-       <b>${esc(names[i])} ${con}命</b><span>${esc(w.replace('长柄13518','Carpio 13518').replace('长柄13519','Jiegui 13519'))} 精${ref}</span>
+       <b>${esc(names[i])} ${con}命</b><span>${esc(w.replace('长柄13518','Carpio 13518').replace('长柄13519','金滕之镗'))} 精${ref}</span>
        <small>${esc(set)} · 伤害占 ${p.share[i]}% · Q ${p.burst[i]} 次</small></div>`).join('')}</div>
       <p>投入　${esc(spending.join(' / '))}</p>
       ${comparison(r,names,p)}

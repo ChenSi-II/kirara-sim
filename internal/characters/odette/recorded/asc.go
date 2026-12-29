@@ -1,7 +1,6 @@
 package recorded
 
 import (
-	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
@@ -18,8 +17,8 @@ func (c *char) initAscensions() {
 			atk.Info.Mult *= bonus
 			atk.Info.FlatDmg *= bonus
 		}
-		if c.Base.Cons >= 6 {
-			if c.StatusIsActive(doubleKey) && c.splendor[atk.Info.ActorIndex] > 0 {
+		if c.Base.Cons >= 6 && c.StatusDuration(doubleKey) > 1 {
+			if c.splendor[atk.Info.ActorIndex] > 0 {
 				atk.Info.Elevation += .25
 			}
 			if atk.Info.ActorIndex == c.Index() {
@@ -30,13 +29,11 @@ func (c *char) initAscensions() {
 	for _, ch := range c.Core.Player.Chars() {
 		target := ch
 		target.AddReactBonusMod(character.ReactBonusMod{Base: modifier.NewBase("odette-marvelous-splendor", -1), Amount: func(ai info.AttackInfo) float64 {
-			switch ai.AttackTag {
-			case attacks.AttackTagReactionStarSuperconduct, attacks.AttackTagReactionStarDiffusionAnemo, attacks.AttackTagReactionStarDiffusionCryo:
-			default:
+			if !ai.AttackTag.IsStellar() {
 				return 0
 			}
 			bonus := 0.0
-			if c.StatusIsActive(doubleKey) {
+			if c.StatusDuration(doubleKey) > 1 {
 				bonus = .15 * float64(c.splendor[target.Index()])
 			}
 			// Snow Swan's Dream increases Odette's own Stellar reaction damage;
@@ -54,7 +51,7 @@ func (c *char) initAscensions() {
 		if c.Base.Cons >= 2 {
 			target.AddStatMod(character.StatMod{Base: modifier.NewBase("odette-c2-atk", -1), AffectedStat: attributes.ATKP, Amount: func() []float64 {
 				out := make([]float64, attributes.EndStatType)
-				if c.StatusIsActive(doubleKey) {
+				if c.StatusDuration(doubleKey) > 1 {
 					out[attributes.ATKP] = .07 * float64(c.splendor[target.Index()])
 				}
 				return out
@@ -63,35 +60,39 @@ func (c *char) initAscensions() {
 	}
 }
 
-func (c *char) grantSplendor(src int) {
+// A Q refresh extends both the double and the existing recipients' stacks.
+// Only a fresh summon returns the stacks to Odette (BV1hUuo6uE3i, 01:10).
+func (c *char) grantSplendor(src int, refresh bool) {
 	if c.Base.Ascension < 1 {
 		return
 	}
-	for i := range c.splendor {
-		c.splendor[i] = 0
-	}
-	c.splendor[c.Index()] = 4
+	maxStacks, transfer := 4, 1
 	if c.Base.Cons >= 1 {
-		c.splendor[c.Index()] += 2
+		maxStacks, transfer = 6, 2
 	}
-	for delay := 60; delay <= c.StatusDuration(doubleKey); delay += 60 {
-		c.QueueCharTask(func() {
-			if src != c.doubleSrc || !c.StatusIsActive(doubleKey) || c.Core.Player.Active() == c.Index() || c.splendor[c.Index()] == 0 {
-				return
-			}
-			move := 1
-			if c.Base.Cons >= 1 {
-				move = 2
-			}
-			move = min(move, c.splendor[c.Index()])
+	if !refresh {
+		clear(c.splendor[:])
+		c.splendor[c.Index()] = maxStacks
+	}
+	var tick func()
+	tick = func() {
+		if src != c.doubleSrc || c.StatusDuration(doubleKey) <= 1 || c.splendor[c.Index()] == 0 {
+			return
+		}
+		if c.Core.Player.Active() != c.Index() {
+			move := min(transfer, c.splendor[c.Index()])
 			if c.Base.Cons < 6 {
 				c.splendor[c.Index()] -= move
 			}
+			// C6 prevents depletion on Odette, not the cap on each recipient.
 			for _, ally := range c.Core.Player.Chars() {
-				if ally.Index() != c.Index() {
-					c.splendor[ally.Index()] = c.splendor[ally.Index()] + move
+				i := ally.Index()
+				if i != c.Index() {
+					c.splendor[i] = min(maxStacks, c.splendor[i]+move)
 				}
 			}
-		}, delay)
+		}
+		c.QueueCharTask(tick, 60)
 	}
+	c.QueueCharTask(tick, 60)
 }

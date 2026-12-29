@@ -14,6 +14,10 @@ func (c *Core) QueueAttackWithSnap(
 	if dmgDelay < 0 {
 		panic("dmgDelay cannot be less than 0")
 	}
+	if s.ReactionFactor > 0 && !a.SourceIsSim && a.ActorIndex >= 0 && c.Player.ByIndex(a.ActorIndex).TraceModifiers {
+		s.Modifiers = []info.AppliedStat{}
+		s.SourceFrame = c.F
+	}
 	ae := info.AttackEvent{
 		Info:        a,
 		Pattern:     p,

@@ -1,0 +1,41 @@
+options iteration=1024 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+
+mitya char lvl=90/90 cons=2 talent=10,10,10;
+mitya add weapon="ningxuechenxin" refine=5 lvl=90/90;
+mitya add set="disenchantmentindeepshadow" count=4;
+mitya add stats atk=311.000000 cd=0.859300 cr=0.363550 em=718.008000 hp=4780.000000;
+
+odette char lvl=90/90 cons=0 talent=10,10,10;
+odette add weapon="newbough" refine=5 lvl=90/90;
+odette add set="epochaladvent" count=4;
+odette add stats atk=311.000000 atk%=1.626260 cd=1.018600 cr=0.396600 hp=4780.000000;
+
+valeriy char lvl=90/90 cons=6 talent=10,10,10;
+valeriy add weapon="favoniussword" refine=5 lvl=90/90;
+valeriy add set="heartofthefurnace" count=4;
+valeriy add stats atk=311.000000 atk%=1.993080 cd=0.264400 cr=0.528800 hp=4780.000000;
+
+diona char lvl=90/90 cons=6 talent=10,10,10;
+diona add weapon="breezebornerefrain" refine=5 lvl=90/90;
+diona add set="noblesseoblige" count=4;
+diona add stats atk=311.000000 cd=0.952500 cr=0.462700 cryo%=0.466000 er=1.234040 hp=4780.000000;
+
+active mitya;
+
+while 1 {
+  mitya skill[hold=1];
+  diona skill[hold=1];
+  if .diona.burst.cd > 0 { wait(.diona.burst.cd); }
+  if .diona.burst.ready { diona burst; }
+  odette skill, skill;
+  valeriy skill, charge;
+  mitya charge[duration=120];
+  if .mitya.burst.ready { mitya burst; }
+  mitya charge;
+  if .valeriy.burst.ready { valeriy burst; }
+  if .valeriy.skill.ready { valeriy skill, charge; }
+  delay(42);
+  mitya charge;
+}

@@ -1,0 +1,607 @@
+{
+  "team": [
+    {
+      "name": "mitya",
+      "cons": [
+        0
+      ],
+      "weapons": [
+        "wanderingevenstar",
+        "favoniuscodex"
+      ],
+      "sets": [
+        "gildeddreams",
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "gladiatorsfinale",
+        "heartofthefurnace"
+      ],
+      "artifacts": [
+        {
+          "mains": [
+            "em",
+            "em",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 11,
+            "cd": 13,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "atk%",
+            "electro%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "atk%": 8
+          }
+        },
+        {
+          "mains": [
+            "hp%",
+            "electro%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "hp%": 8
+          }
+        },
+        {
+          "mains": [
+            "def%",
+            "electro%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "def%": 8
+          }
+        },
+        {
+          "mains": [
+            "er",
+            "electro%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "er": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 12,
+            "cr": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 5,
+            "cd": 19,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 7,
+            "cd": 17,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 9,
+            "cd": 15,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 10,
+            "cd": 14,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 12,
+            "cd": 12,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 13,
+            "cd": 11,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 10,
+            "cd": 14,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 12,
+            "cd": 12,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 14,
+            "cd": 10,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 18,
+            "cd": 6,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 20,
+            "cd": 4,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 21,
+            "cd": 3,
+            "em": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 8,
+            "cr": 12,
+            "cd": 12
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 8,
+            "cr": 16,
+            "cd": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 8,
+            "cr": 20,
+            "cd": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "odette",
+      "cons": [
+        0
+      ],
+      "weapons": [
+        "newbough",
+        "favoniussword"
+      ],
+      "sets": [
+        "epochaladvent",
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "gildeddreams",
+        "gladiatorsfinale",
+        "heartofthefurnace"
+      ],
+      "artifacts": [
+        {
+          "mains": [
+            "atk%",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 12,
+            "cd": 12,
+            "atk%": 8
+          }
+        },
+        {
+          "mains": [
+            "atk%",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "atk%": 4,
+            "er": 4
+          }
+        },
+        {
+          "mains": [
+            "atk%",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 12,
+            "cd": 12,
+            "atk%": 4,
+            "er": 4
+          }
+        },
+        {
+          "mains": [
+            "er",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "atk%": 4,
+            "er": 4
+          }
+        },
+        {
+          "mains": [
+            "er",
+            "atk%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 12,
+            "cd": 12,
+            "atk%": 4,
+            "er": 4
+          }
+        },
+        {
+          "mains": [
+            "atk%",
+            "cryo%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "atk%": 8
+          }
+        },
+        {
+          "mains": [
+            "hp%",
+            "cryo%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "hp%": 8
+          }
+        },
+        {
+          "mains": [
+            "def%",
+            "cryo%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "def%": 8
+          }
+        },
+        {
+          "mains": [
+            "er",
+            "cryo%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "er": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 12,
+            "cr": 8
+          }
+        }
+      ]
+    },
+    {
+      "name": "alyosha",
+      "cons": [
+        6
+      ],
+      "weapons": [
+        "frostbreath",
+        "favoniuslance"
+      ],
+      "sets": [
+        "heartofthefurnace",
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "gildeddreams",
+        "gladiatorsfinale"
+      ],
+      "artifacts": [
+        {
+          "mains": [
+            "er",
+            "electro%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "er": 8
+          }
+        },
+        {
+          "mains": [
+            "atk%",
+            "electro%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "atk%": 8
+          }
+        },
+        {
+          "mains": [
+            "hp%",
+            "electro%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "hp%": 8
+          }
+        },
+        {
+          "mains": [
+            "def%",
+            "electro%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "def%": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 12,
+            "cr": 8
+          }
+        }
+      ]
+    },
+    {
+      "name": "diona",
+      "cons": [
+        6
+      ],
+      "weapons": [
+        "breezebornerefrain",
+        "favoniuswarbow"
+      ],
+      "sets": [
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "gildeddreams",
+        "gladiatorsfinale",
+        "heartofthefurnace",
+        "epochaladvent"
+      ],
+      "artifacts": [
+        {
+          "mains": [
+            "er",
+            "cryo%",
+            "cd"
+          ],
+          "rolls": {
+            "cr": 16,
+            "cd": 8,
+            "er": 8
+          }
+        },
+        {
+          "mains": [
+            "atk%",
+            "cryo%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "atk%": 8
+          }
+        },
+        {
+          "mains": [
+            "hp%",
+            "cryo%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "hp%": 8
+          }
+        },
+        {
+          "mains": [
+            "def%",
+            "cryo%",
+            "cr"
+          ],
+          "rolls": {
+            "cr": 8,
+            "cd": 16,
+            "def%": 8
+          }
+        },
+        {
+          "mains": [
+            "em",
+            "em",
+            "em"
+          ],
+          "rolls": {
+            "em": 12,
+            "er": 12,
+            "cr": 8
+          }
+        }
+      ]
+    }
+  ],
+  "active": "mitya",
+  "caps": [
+    48
+  ],
+  "drops": 1
+}

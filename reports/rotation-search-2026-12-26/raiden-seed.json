@@ -1,0 +1,81 @@
+[
+  {
+    "gold": 1,
+    "members": [
+      {
+        "name": "raidenshogun",
+        "cons": 0,
+        "weapon": "frostbreath",
+        "refine": 5,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "er",
+          "electro%",
+          "cd"
+        ],
+        "rolls": {
+          "cr": 16,
+          "cd": 8,
+          "er": 8
+        }
+      },
+      {
+        "name": "xingqiu",
+        "cons": 6,
+        "weapon": "skywardblade",
+        "refine": 1,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "atk%",
+          "hydro%",
+          "cr"
+        ],
+        "rolls": {
+          "cr": 8,
+          "cd": 16,
+          "atk%": 8
+        }
+      },
+      {
+        "name": "bennett",
+        "cons": 6,
+        "weapon": "aquilafavonia",
+        "refine": 1,
+        "set": "noblesseoblige",
+        "mains": [
+          "em",
+          "pyro%",
+          "cr"
+        ],
+        "rolls": {
+          "cr": 8,
+          "cd": 16,
+          "atk%": 4,
+          "em": 4
+        }
+      },
+      {
+        "name": "xiangling",
+        "cons": 6,
+        "weapon": "balladofthefjords",
+        "refine": 5,
+        "set": "emblemofseveredfate",
+        "mains": [
+          "em",
+          "pyro%",
+          "cd"
+        ],
+        "rolls": {
+          "cr": 16,
+          "cd": 8,
+          "er": 8
+        }
+      }
+    ],
+    "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA",
+    "means": [
+      75597.4219723795,
+      74959.5469067323
+    ]
+  }
+]

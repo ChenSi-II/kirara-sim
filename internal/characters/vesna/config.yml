@@ -1,10 +1,20 @@
 use: pipeline
 kind: character
 name: vesna
+# Frame table by 大白才不胖呢 https://www.bilibili.com/video/BV1iUeM63EBy?t=40
 source: community
 version: origin_data
 override:
   id: 10000143
+  icd_group:
+    VesnaSkill:
+      name: VesnaSkill
+      timer: 2
+      durability: [1, 0]
+      damage: [1]
+combat:
+  icd_groups:
+    - VesnaSkill
 
 abilities:
   - name: attack

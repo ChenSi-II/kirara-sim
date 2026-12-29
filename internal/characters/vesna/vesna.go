@@ -7,6 +7,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/reactable"
 )
 
 const (
@@ -20,6 +21,7 @@ type char struct {
 	*tmpl.Character
 	armedSrc          int
 	magic             int
+	feathers          int
 	specialStage      int
 	danceCount        int
 	composure         int
@@ -38,6 +40,8 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 }
 
 func (c *char) Init() error {
+	// Her blessing converts Cryo Swirl only. A teammate may enable Conduct.
+	c.Core.Flags.Custom[reactable.StellarSwirlEnableKey] = 1
 	c.initAscensions()
 	c.initConstellations()
 	c.Core.Events.Subscribe(event.OnCharacterSwap, func(args ...any) {
@@ -67,6 +71,7 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 func (c *char) endSpiritbladeArmament() {
 	c.DeleteStatus(spiritbladeArmedKey)
 	c.magic = 0
+	c.feathers = 0
 	c.specialStage = 0
 	c.danceCount = 0
 	c.freeDance = false
@@ -76,7 +81,7 @@ func (c *char) addMagic(amount int) {
 	if !c.StatusIsActive(spiritbladeArmedKey) {
 		return
 	}
-	c.magic = min(c.magic+amount, 5)
+	c.magic = min(c.magic+amount, 3)
 }
 
 func (c *char) addComposure() {

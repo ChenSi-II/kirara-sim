@@ -29,7 +29,7 @@ from .search import PHASES, STAGES
 from .verify_bundle import signature
 
 
-SUPPORTED = frozenset('xiao yanfei hutao keqing ganyu xianyun yelan qingping pingmo zhongli'.split())
+SUPPORTED = frozenset('xiao yanfei hutao keqing ganyu xianyun yelan qingping pingmo zhongli shenhe chongyun'.split())
 AFFECTED = tuple(t for t in TEAMS if SUPPORTED.intersection(t.names))
 INDEX = 'kirara-120-c1-quest.js'
 

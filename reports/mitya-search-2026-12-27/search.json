@@ -1,0 +1,887 @@
+{
+  "scout": {
+    "driver": "mitya",
+    "budget": 4,
+    "seed": 20261206,
+    "allies": 132,
+    "passes": 5,
+    "rounds": 2,
+    "width": 2,
+    "shortlist": 12,
+    "stages": [
+      {
+        "triples": 660,
+        "valid": 660,
+        "trials": 2746,
+        "invalid": 0,
+        "leader": [
+          "diona",
+          "odette",
+          "xingqiu"
+        ],
+        "mean": 161636.63272413774
+      },
+      {
+        "triples": 770,
+        "valid": 770,
+        "trials": 3308,
+        "invalid": 0,
+        "leader": [
+          "diona",
+          "odette",
+          "valeriy"
+        ],
+        "mean": 220859.55714584293
+      },
+      {
+        "triples": 506,
+        "valid": 506,
+        "trials": 2014,
+        "invalid": 0,
+        "leader": [
+          "alyosha",
+          "odette",
+          "valeriy"
+        ],
+        "mean": 228442.58335637627
+      },
+      {
+        "triples": 12,
+        "valid": 12,
+        "trials": 144,
+        "invalid": 0,
+        "leader": [
+          "odette",
+          "sucrose",
+          "valeriy"
+        ],
+        "mean": 255994.09094533196
+      }
+    ],
+    "finalists": [
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "sucrose",
+          "valeriy"
+        ],
+        "means": [
+          252770.48063289755,
+          259217.70125776634
+        ],
+        "mean": 255994.09094533196,
+        "gold": 4,
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "rotation": "refresh-core0-sucrose-odette-valeriy-mitya/ZQ-1Z/EE/E/EZ/direct"
+      },
+      {
+        "team": [
+          "mitya",
+          "alyosha",
+          "odette",
+          "valeriy"
+        ],
+        "means": [
+          239030.2779462163,
+          240159.5824323366
+        ],
+        "mean": 239594.93018927646,
+        "gold": 4,
+        "cons": [
+          2,
+          6,
+          0,
+          6
+        ],
+        "rotation": "refresh-core0-odette-alyosha-valeriy-mitya/ZQ-1Z/EQ/EE/EZ/direct"
+      },
+      {
+        "team": [
+          "mitya",
+          "diona",
+          "odette",
+          "valeriy"
+        ],
+        "means": [
+          231648.44854710734,
+          226276.5184849953
+        ],
+        "mean": 228962.48351605132,
+        "gold": 4,
+        "cons": [
+          2,
+          6,
+          0,
+          6
+        ],
+        "rotation": "refresh-core0-odette-diona-valeriy-mitya/ZQ-1Z/hold-sync-Q/EE/EZ/direct"
+      },
+      {
+        "team": [
+          "mitya",
+          "anastasya",
+          "diona",
+          "valeriy"
+        ],
+        "means": [
+          218342.77367091208,
+          232561.31392431253
+        ],
+        "mean": 225452.0437976123,
+        "gold": 4,
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "rotation": "refresh-core0-diona-anastasya-valeriy-mitya/ZQ-1Z/EQ/hold-sync-Q/EZ/direct"
+      },
+      {
+        "team": [
+          "mitya",
+          "alyosha",
+          "diona",
+          "odette"
+        ],
+        "means": [
+          211536.18333955522,
+          220381.0650136405
+        ],
+        "mean": 215958.62417659786,
+        "gold": 4,
+        "cons": [
+          2,
+          6,
+          6,
+          0
+        ],
+        "rotation": "core0-diona-odette-alyosha-mitya/ZQ-5Z/EQ/hold-sync-Q/EE"
+      },
+      {
+        "team": [
+          "mitya",
+          "beidou",
+          "odette",
+          "valeriy"
+        ],
+        "means": [
+          214357.83847783817,
+          208913.36458869185
+        ],
+        "mean": 211635.60153326503,
+        "gold": 4,
+        "cons": [
+          2,
+          6,
+          0,
+          6
+        ],
+        "rotation": "refresh-core0-valeriy-odette-beidou-mitya/ZQ-1Z/EQ/EE/EZ/direct"
+      },
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "rosaria",
+          "valeriy"
+        ],
+        "means": [
+          207380.0486198576,
+          208468.34681994456
+        ],
+        "mean": 207924.1977199011,
+        "gold": 4,
+        "cons": [
+          2,
+          0,
+          6,
+          6
+        ],
+        "rotation": "refresh-core0-valeriy-rosaria-odette-mitya/ZQ-1Z/EE/EQ/EZ/direct"
+      },
+      {
+        "team": [
+          "mitya",
+          "alyosha",
+          "anastasya",
+          "diona"
+        ],
+        "means": [
+          205719.35642010707,
+          208277.68479539297
+        ],
+        "mean": 206998.52060775002,
+        "gold": 4,
+        "cons": [
+          2,
+          6,
+          0,
+          6
+        ],
+        "rotation": "core0-anastasya-diona-alyosha-mitya/ZQ-5Z/EQ/EQ/hold-sync-Q"
+      },
+      {
+        "team": [
+          "mitya",
+          "diona",
+          "odette",
+          "sucrose"
+        ],
+        "means": [
+          207481.55356228224,
+          194929.93624068666
+        ],
+        "mean": 201205.74490148446,
+        "gold": 4,
+        "cons": [
+          2,
+          6,
+          0,
+          6
+        ],
+        "rotation": "core0-diona-odette-sucrose-mitya/ZQ-5Z/hold-sync-Q/EE/E/direct"
+      },
+      {
+        "team": [
+          "mitya",
+          "fischl",
+          "odette",
+          "valeriy"
+        ],
+        "means": [
+          192954.27883304088,
+          202589.08656530763
+        ],
+        "mean": 197771.68269917427,
+        "gold": 4,
+        "cons": [
+          2,
+          6,
+          0,
+          6
+        ],
+        "rotation": "refresh-core0-odette-fischl-valeriy-mitya/ZQ-1Z/refresh-oz/EE/EZ/direct"
+      },
+      {
+        "team": [
+          "mitya",
+          "chongyun",
+          "diona",
+          "odette"
+        ],
+        "means": [
+          195327.07466299983,
+          187143.64981443115
+        ],
+        "mean": 191235.3622387155,
+        "gold": 4,
+        "cons": [
+          2,
+          6,
+          6,
+          0
+        ],
+        "rotation": "core0-chongyun-diona-odette-mitya/ZQ-5Z/EQ/hold-sync-Q/EE"
+      },
+      {
+        "team": [
+          "mitya",
+          "diona",
+          "odette",
+          "qiqi"
+        ],
+        "means": [
+          189573.41927478174,
+          185831.0633282186
+        ],
+        "mean": 187702.24130150018,
+        "gold": 4,
+        "cons": [
+          2,
+          6,
+          0,
+          0
+        ],
+        "rotation": "core0-diona-odette-qiqi-mitya/ZQ-5Z/hold-sync-Q/EE/EQ"
+      }
+    ],
+    "promote": 3,
+    "previews": [
+      {
+        "team": [
+          "mitya",
+          "alyosha",
+          "odette",
+          "valeriy"
+        ],
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 278838.7086168148
+      },
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "sucrose",
+          "valeriy"
+        ],
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 272333.45871373144
+      },
+      {
+        "team": [
+          "mitya",
+          "diona",
+          "odette",
+          "valeriy"
+        ],
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 271950.4184579846
+      }
+    ],
+    "fullTeams": [
+      {
+        "team": [
+          "mitya",
+          "diona",
+          "odette",
+          "valeriy"
+        ],
+        "folder": "team-3",
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 292302.6206375937
+      },
+      {
+        "team": [
+          "mitya",
+          "alyosha",
+          "odette",
+          "valeriy"
+        ],
+        "folder": "team",
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 288098.24536455655
+      },
+      {
+        "team": [
+          "mitya",
+          "odette",
+          "sucrose",
+          "valeriy"
+        ],
+        "folder": "team-2",
+        "spentGold": 4,
+        "rankAtSpend": 1,
+        "dps": 285106.24098786525
+      }
+    ],
+    "winner": {
+      "team": [
+        "mitya",
+        "diona",
+        "odette",
+        "valeriy"
+      ],
+      "folder": "team-3",
+      "spentGold": 4,
+      "rankAtSpend": 1,
+      "dps": 292302.6206375937
+    }
+  },
+  "automatic": {
+    "free": {
+      "team": [
+        "mitya",
+        "alyosha",
+        "odette",
+        "valeriy"
+      ],
+      "settings": {
+        "screen": 32,
+        "select": 600,
+        "verify": 3000,
+        "width": 3,
+        "rounds": 3,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 512,
+        "seed": 20261206
+      },
+      "scenarios": [
+        [
+          90,
+          1
+        ],
+        [
+          180,
+          0
+        ]
+      ],
+      "invalidActionBatches": 0,
+      "iterations": 3000,
+      "gold": 4,
+      "means": [
+        281556.0971747355,
+        294640.39355437766
+      ],
+      "mean": 288098.24536455655,
+      "rotation": "refresh-core1-alyosha-valeriy-odette-mitya/Z120QZ-exit/EQ/EE/Q-EZ/direct",
+      "policy": {
+        "order": "refresh-core1-alyosha-valeriy-odette-mitya",
+        "mitya": "Z120QZ-exit",
+        "alyosha": "EQ",
+        "odette": "EE",
+        "valeriy": "Q-EZ",
+        "beacon-return": "direct"
+      },
+      "meanSE": 22.119924513583037
+    },
+    "fixed": {
+      "team": [
+        "mitya",
+        "odette",
+        "valeriy",
+        "sucrose"
+      ],
+      "settings": {
+        "screen": 10,
+        "select": 160,
+        "verify": 1200,
+        "width": 3,
+        "rounds": 4,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 105,
+        "seed": 96421
+      },
+      "scenarios": [
+        [
+          90,
+          1
+        ],
+        [
+          180,
+          0
+        ]
+      ],
+      "invalidActionBatches": 0,
+      "iterations": 1200,
+      "gold": 4,
+      "means": [
+        261380.64581632215,
+        270878.0078845581
+      ],
+      "mean": 266129.3268504401,
+      "rotation": "split-core1-odette-valeriy-sucrose-mitya/Z120QZ-exit/EE/EZ/E/direct",
+      "policy": {
+        "order": "split-core1-odette-valeriy-sucrose-mitya",
+        "mitya": "Z120QZ-exit",
+        "odette": "EE",
+        "valeriy": "EZ",
+        "sucrose": "E",
+        "beacon-return": "direct"
+      },
+      "meanSE": 342.2572232975378
+    },
+    "diona": {
+      "team": [
+        "mitya",
+        "odette",
+        "valeriy",
+        "diona"
+      ],
+      "settings": {
+        "screen": 10,
+        "select": 160,
+        "verify": 1200,
+        "width": 3,
+        "rounds": 4,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 105,
+        "seed": 96421
+      },
+      "scenarios": [
+        [
+          90,
+          1
+        ],
+        [
+          180,
+          0
+        ]
+      ],
+      "invalidActionBatches": 0,
+      "iterations": 1200,
+      "gold": 4,
+      "means": [
+        283575.0591669973,
+        287164.54870546184
+      ],
+      "mean": 285369.80393622955,
+      "rotation": "refresh-core0-odette-valeriy-diona-mitya/Z100QZ-exit/EE/QE/hold-sync-Q/pause-75",
+      "policy": {
+        "order": "refresh-core0-odette-valeriy-diona-mitya",
+        "mitya": "Z100QZ-exit",
+        "odette": "EE",
+        "valeriy": "QE",
+        "diona": "hold-sync-Q",
+        "beacon-return": "pause-75"
+      },
+      "meanSE": 266.6220116100278
+    },
+    "before": {
+      "team": [
+        "mitya",
+        "alyosha",
+        "odette",
+        "valeriy"
+      ],
+      "settings": {
+        "screen": 32,
+        "select": 600,
+        "verify": 3000,
+        "width": 3,
+        "rounds": 3,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 512,
+        "seed": 20261206
+      },
+      "scenarios": [
+        [
+          90,
+          1
+        ],
+        [
+          180,
+          0
+        ]
+      ],
+      "invalidActionBatches": 0,
+      "iterations": 3000,
+      "gold": 4,
+      "means": [
+        286123.7826363996,
+        288641.4438469117
+      ],
+      "mean": 287382.61324165564,
+      "rotation": "refresh-core0-alyosha-odette-valeriy-mitya/ZQ-2Z/EQ-N1/EE/EZ",
+      "policy": {
+        "order": "refresh-core0-alyosha-odette-valeriy-mitya",
+        "mitya": "ZQ-2Z",
+        "alyosha": "EQ-N1",
+        "odette": "EE",
+        "valeriy": "EZ"
+      },
+      "meanSE": 68.05445254950742
+    },
+    "wide-sucrose": {
+      "team": [
+        "mitya",
+        "odette",
+        "sucrose",
+        "valeriy"
+      ],
+      "settings": {
+        "screen": 32,
+        "select": 600,
+        "verify": 3000,
+        "width": 3,
+        "rounds": 3,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 512,
+        "seed": 20261206
+      },
+      "scenarios": [
+        [
+          90,
+          1
+        ],
+        [
+          180,
+          0
+        ]
+      ],
+      "invalidActionBatches": 0,
+      "iterations": 3000,
+      "gold": 4,
+      "means": [
+        279746.06573162036,
+        290466.41624411015
+      ],
+      "mean": 285106.24098786525,
+      "rotation": "refresh-core0-odette-valeriy-sucrose-mitya/Z120QZ/EE/swirl-N1/EZ-Q/pause-75",
+      "policy": {
+        "order": "refresh-core0-odette-valeriy-sucrose-mitya",
+        "mitya": "Z120QZ",
+        "odette": "EE",
+        "sucrose": "swirl-N1",
+        "valeriy": "EZ-Q",
+        "beacon-return": "pause-75"
+      },
+      "meanSE": 23.747133641981964
+    },
+    "wide-diona": {
+      "team": [
+        "mitya",
+        "diona",
+        "odette",
+        "valeriy"
+      ],
+      "settings": {
+        "screen": 32,
+        "select": 600,
+        "verify": 3000,
+        "width": 3,
+        "rounds": 3,
+        "finalists": 4,
+        "near": 5,
+        "investment_limit": 512,
+        "seed": 20261206
+      },
+      "scenarios": [
+        [
+          90,
+          1
+        ],
+        [
+          180,
+          0
+        ]
+      ],
+      "invalidActionBatches": 0,
+      "iterations": 3000,
+      "gold": 4,
+      "means": [
+        290023.6926502604,
+        294581.54862492695
+      ],
+      "mean": 292302.6206375937,
+      "rotation": "valeriy-odette-diona-mitya/Z120QZ/hold-sync-Q/duet/EZ-Q/pause-30",
+      "policy": {
+        "order": "valeriy-odette-diona-mitya",
+        "mitya": "Z120QZ",
+        "diona": "hold-sync-Q",
+        "odette": "duet",
+        "valeriy": "EZ-Q",
+        "beacon-return": "pause-30"
+      },
+      "meanSE": 141.949529861976
+    }
+  },
+  "comparisonScope": {
+    "free": "roster_search.py with default discovery and team optimization",
+    "wide-sucrose": "same default policy budget for runner-up after preview",
+    "wide-diona": "same default policy budget for third team after preview",
+    "before": "first roster run before variable holds, third opening position, and return timing",
+    "fixed": "specified team with smaller budget",
+    "diona": "specified team with smaller budget"
+  },
+  "directed": {
+    "stage1": {
+      "teams": {
+        "MNVD": {
+          "team": [
+            "mitya",
+            "anastasya",
+            "valeriy",
+            "diona"
+          ],
+          "pilotStandard": 259402,
+          "pilotNoDrops": 258652
+        },
+        "MNVS": {
+          "team": [
+            "mitya",
+            "anastasya",
+            "valeriy",
+            "sucrose"
+          ],
+          "pilotStandard": 258959,
+          "pilotNoDrops": 252913
+        },
+        "MOAD": {
+          "team": [
+            "mitya",
+            "odette",
+            "alyosha",
+            "diona"
+          ],
+          "pilotStandard": 269521,
+          "pilotNoDrops": 269160
+        },
+        "MOAS": {
+          "team": [
+            "mitya",
+            "odette",
+            "alyosha",
+            "sucrose"
+          ],
+          "pilotStandard": 242347,
+          "pilotNoDrops": 245821
+        },
+        "MOAV": {
+          "team": [
+            "mitya",
+            "odette",
+            "alyosha",
+            "valeriy"
+          ],
+          "pilotStandard": 263117,
+          "pilotNoDrops": 261138
+        },
+        "MOSD": {
+          "team": [
+            "mitya",
+            "odette",
+            "sucrose",
+            "diona"
+          ],
+          "pilotStandard": 226562,
+          "pilotNoDrops": 225546
+        },
+        "MOVD": {
+          "team": [
+            "mitya",
+            "odette",
+            "valeriy",
+            "diona"
+          ],
+          "pilotStandard": 285013,
+          "pilotNoDrops": 283456
+        },
+        "MOVS": {
+          "team": [
+            "mitya",
+            "odette",
+            "valeriy",
+            "sucrose"
+          ],
+          "pilotStandard": 263466,
+          "pilotNoDrops": 263612
+        },
+        "MVSD": {
+          "team": [
+            "mitya",
+            "valeriy",
+            "sucrose",
+            "diona"
+          ],
+          "pilotStandard": 252185,
+          "pilotNoDrops": 219020
+        }
+      },
+      "rotationTrials": 4056,
+      "iterations": 4,
+      "retainedPerTeam": 20,
+      "retainedIterationsPerMode": 36,
+      "seconds": 120,
+      "seed": 60522,
+      "retestSeed": 120822
+    },
+    "stage2": {
+      "teams": [
+        "MOVD",
+        "MOVS",
+        "MOAD",
+        "MOAV"
+      ],
+      "changes": [
+        "weapons",
+        "mains",
+        "sets",
+        "rolls",
+        "visits",
+        "cost allocation"
+      ]
+    },
+    "stage3": {
+      "teams": [
+        "MOVD",
+        "MOVS",
+        "MOAV"
+      ],
+      "holdFrames": [
+        67,
+        82,
+        101,
+        119
+      ],
+      "maxDelay": 60,
+      "durations": [
+        120,
+        180
+      ],
+      "modes": [
+        "regular",
+        "no drops"
+      ]
+    },
+    "stage4": {
+      "teams": [
+        "MOVD",
+        "MOVS"
+      ],
+      "changes": [
+        "gear",
+        "ER",
+        "crit balance",
+        "release timing",
+        "support gaps"
+      ],
+      "scenarios": [
+        120,
+        180
+      ]
+    },
+    "stage5": {
+      "teams": [
+        "MOVD"
+      ],
+      "varyFirstHold": [
+        108,
+        136
+      ],
+      "fixedDelay": 42,
+      "holdGrid": [
+        110,
+        114,
+        120
+      ],
+      "delayRange": [
+        28,
+        60
+      ],
+      "iterations": 28,
+      "refine": 96,
+      "final": [
+        "tuned",
+        "tight"
+      ]
+    }
+  },
+  "scoutDefault": {
+    "team": [
+      "mitya",
+      "alyosha",
+      "odette",
+      "valeriy"
+    ],
+    "spentGold": 4,
+    "rankAtSpend": 1,
+    "dps": 288098.24536455655
+  }
+}

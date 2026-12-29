@@ -1160,6 +1160,7 @@
     },
     {
       "ability": "charge",
+      "note": "Spin timing is estimated from Noelle. Dash, jump or swap to cancel the finisher.",
       "invalid": false
     },
     {
@@ -5410,7 +5411,7 @@
     },
     {
       "ability": "charge",
-      "note": "Uses the special charged attack automatically when Potential is at least 40.",
+      "note": "At 40 or more Potential, use skill, charge or burst, charge to fire the mortar directly. A tap also works during the chain window.",
       "invalid": false
     },
     {

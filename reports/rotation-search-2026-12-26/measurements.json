@@ -1,0 +1,540 @@
+{
+  "base": "df42eb44db3ebc8f0092af8a60d42d81566dcf50",
+  "workers": 7,
+  "team": "raidenshogun,xingqiu,bennett,xiangling",
+  "screen": 12,
+  "select": 192,
+  "verify": 1200,
+  "gold": 1,
+  "rounds": 4,
+  "width": 3,
+  "investmentLimit": 96,
+  "reactionTrials": 0,
+  "binary": "d4f8ad143b5124ab7317b95e40b48aaeead2c23f74503020e8835fe7863a9b41",
+  "bench": "72de1369c9199174b8841402846ce7aca366d7b5323ad97e40c04586cf775d1c",
+  "comparisons": [
+    {
+      "seed": 96421,
+      "before": {
+        "screenJobs": 1400,
+        "invalidJobs": 0,
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "dps": [
+          66698.99362606335,
+          67064.18944718658
+        ],
+        "mean": 66881.59153662497,
+        "se": 26.381681124627896,
+        "passed": false,
+        "rates": [
+          0.7747132429614182,
+          0.7686700940269228
+        ],
+        "passFractions": [
+          0.08,
+          0.0
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "scripts": [
+          "36e2301d61a7b9d8235b368954d20b803349d98fc301f05bcd23ce899e96e417",
+          "5553581bd16281f6d4a82e6ca98d2f924ab76b8965e8d55ec4d3d8951abf7b23"
+        ]
+      },
+      "after": {
+        "screenJobs": 1414,
+        "invalidJobs": 0,
+        "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA",
+        "dps": [
+          75597.4219723795,
+          74959.5469067323
+        ],
+        "mean": 75278.4844395559,
+        "se": 35.282042625094164,
+        "passed": true,
+        "rates": [
+          0.8503305497564371,
+          0.8376643175106496
+        ],
+        "passFractions": [
+          0.9666666666666667,
+          0.9775
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "scripts": [
+          "fbd06cd5ba9654cb0165545d2bd5d8dc022bec15b3c6571c7d6a9bd74d8af59e",
+          "3ac81284596dabc163cdc422468f94a679750a431b166c225a0a5c98abb0efd8"
+        ]
+      }
+    },
+    {
+      "seed": 96422,
+      "after": {
+        "screenJobs": 1414,
+        "invalidJobs": 0,
+        "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA",
+        "dps": [
+          75661.99951305565,
+          74847.47232857093
+        ],
+        "mean": 75254.73592081328,
+        "se": 34.51493828105636,
+        "passed": true,
+        "rates": [
+          0.850152054913546,
+          0.8368652748114893
+        ],
+        "passFractions": [
+          0.9716666666666667,
+          0.9683333333333334
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "scripts": [
+          "fbd06cd5ba9654cb0165545d2bd5d8dc022bec15b3c6571c7d6a9bd74d8af59e",
+          "3ac81284596dabc163cdc422468f94a679750a431b166c225a0a5c98abb0efd8"
+        ]
+      },
+      "before": {
+        "screenJobs": 1400,
+        "invalidJobs": 0,
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "dps": [
+          65156.33139062544,
+          63864.79213738831
+        ],
+        "mean": 64510.561764006874,
+        "se": 43.51082669986758,
+        "passed": false,
+        "rates": [
+          0.7962396686994356,
+          0.7768276590129322
+        ],
+        "passFractions": [
+          0.39666666666666667,
+          0.21
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "scripts": [
+          "3a7f2336d396c24dccb043c7c1f93835e686acca27d30146137aab09f329a579",
+          "6403f16ecb7fc46e88a40d11438653b9824405fc49fbe081effa9bdb80ebfedf"
+        ]
+      }
+    },
+    {
+      "seed": 96423,
+      "before": {
+        "screenJobs": 1400,
+        "invalidJobs": 0,
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "dps": [
+          61092.35141621669,
+          58384.376358029534
+        ],
+        "mean": 59738.36388712311,
+        "se": 48.8431689208299,
+        "passed": false,
+        "rates": [
+          0.754334665905197,
+          0.6915161672155355
+        ],
+        "passFractions": [
+          0.24416666666666667,
+          0.050833333333333335
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "scripts": [
+          "624f74df7ca94a0c2c21e2aa5c1a1ce5626a0a49d76a449d2b6800c318acd3c1",
+          "ff0fba46e45015f3e8e2a83000e8292015bf2d77396dbdc8bff1c717e4216eb3"
+        ]
+      },
+      "after": {
+        "screenJobs": 1408,
+        "invalidJobs": 0,
+        "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA",
+        "dps": [
+          75403.10415219818,
+          74681.80945067081
+        ],
+        "mean": 75042.4568014345,
+        "se": 28.047986677028426,
+        "passed": true,
+        "rates": [
+          0.8516550310861033,
+          0.8390301997670254
+        ],
+        "passFractions": [
+          0.9825,
+          0.9883333333333333
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "scripts": [
+          "1aa4d8d798ca72063728f1de799f5c27965aca75a93d62fe6d87b387459ae5af",
+          "33b3cd63122ed8946f7080aff3cec606813359e2e99c1b57d8ceebc0e8afee13"
+        ]
+      }
+    },
+    {
+      "seed": 96424,
+      "after": {
+        "screenJobs": 1414,
+        "invalidJobs": 0,
+        "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA",
+        "dps": [
+          75743.12235411517,
+          74991.73869182589
+        ],
+        "mean": 75367.43052297054,
+        "se": 33.64370662420355,
+        "passed": true,
+        "rates": [
+          0.850276396759726,
+          0.837937160373415
+        ],
+        "passFractions": [
+          0.9683333333333334,
+          0.9766666666666667
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "scripts": [
+          "fbd06cd5ba9654cb0165545d2bd5d8dc022bec15b3c6571c7d6a9bd74d8af59e",
+          "3ac81284596dabc163cdc422468f94a679750a431b166c225a0a5c98abb0efd8"
+        ]
+      },
+      "before": {
+        "screenJobs": 1400,
+        "invalidJobs": 0,
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "dps": [
+          62350.63964985033,
+          59716.53779265312
+        ],
+        "mean": 61033.58872125173,
+        "se": 48.16628548016164,
+        "passed": false,
+        "rates": [
+          0.7416834735841621,
+          0.6981794333045896
+        ],
+        "passFractions": [
+          0.18583333333333332,
+          0.05
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "scripts": [
+          "3b10dee5dfaf801a7867340560de276ce6123664e83c0e5b5730523cecad6d2e",
+          "7119473e470bd6da6e039a5ef740ad9aa2658d160c1123cb2078e5516a86672b"
+        ]
+      }
+    },
+    {
+      "seed": 96425,
+      "before": {
+        "screenJobs": 1400,
+        "invalidJobs": 0,
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "dps": [
+          64534.65764533848,
+          64570.76266330492
+        ],
+        "mean": 64552.7101543217,
+        "se": 30.624345775621318,
+        "passed": false,
+        "rates": [
+          0.8053543197651187,
+          0.7874305243898229
+        ],
+        "passFractions": [
+          0.49,
+          0.22916666666666666
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "scripts": [
+          "4c0c7f1c6232c5e0bf0d16b0a7917f3e97f977c262d55e4835435726fd43260e",
+          "48df30da71adac18004f8d543d1b50043b5f74e51681f19ac916c63c42e8f27e"
+        ]
+      },
+      "after": {
+        "screenJobs": 1408,
+        "invalidJobs": 0,
+        "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA",
+        "dps": [
+          75693.01636159845,
+          74977.96985836641
+        ],
+        "mean": 75335.49310998243,
+        "se": 32.99165675284011,
+        "passed": true,
+        "rates": [
+          0.8498418656379244,
+          0.8380867808887031
+        ],
+        "passFractions": [
+          0.9683333333333334,
+          0.9808333333333333
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "scripts": [
+          "fbd06cd5ba9654cb0165545d2bd5d8dc022bec15b3c6571c7d6a9bd74d8af59e",
+          "3ac81284596dabc163cdc422468f94a679750a431b166c225a0a5c98abb0efd8"
+        ]
+      }
+    },
+    {
+      "seed": 96426,
+      "after": {
+        "screenJobs": 1414,
+        "invalidJobs": 0,
+        "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA",
+        "dps": [
+          75680.33289789756,
+          74834.2957449743
+        ],
+        "mean": 75257.31432143593,
+        "se": 36.62769589187962,
+        "passed": true,
+        "rates": [
+          0.849090719426962,
+          0.8361064819258186
+        ],
+        "passFractions": [
+          0.9616666666666667,
+          0.96
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "scripts": [
+          "459143a769cf6466b3ec175ae1146ef82b4bdd83ca612349fe2c2a0a1a2b331b",
+          "759ea0584267a04c89743cdb718916fc01f9c952f62fc80d39a1afb3fb33cba3"
+        ]
+      },
+      "before": {
+        "screenJobs": 1406,
+        "invalidJobs": 0,
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "dps": [
+          64754.539789734685,
+          65446.40059940234
+        ],
+        "mean": 65100.47019456851,
+        "se": 29.93111737539589,
+        "passed": false,
+        "rates": [
+          0.8010186344041162,
+          0.7800864404045207
+        ],
+        "passFractions": [
+          0.26416666666666666,
+          0.09166666666666666
+        ],
+        "warnings": [
+          {},
+          {
+            "swap_cd": true
+          }
+        ],
+        "scripts": [
+          "3877b933e6077f21283ffbde9f1f18d8b69181c576a843f629005ae3a4bd0d54",
+          "d4959c7c0f4e1c4aa892c4179ade5a7e1c9d88e9c2f2feb392272ad8536f0743"
+        ]
+      }
+    },
+    {
+      "seed": 96427,
+      "before": {
+        "screenJobs": 1400,
+        "invalidJobs": 0,
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "dps": [
+          61587.24567634767,
+          59001.871155745284
+        ],
+        "mean": 60294.55841604648,
+        "se": 47.31628938224105,
+        "passed": false,
+        "rates": [
+          0.7577412220071883,
+          0.7010711040979295
+        ],
+        "passFractions": [
+          0.2575,
+          0.06583333333333333
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "scripts": [
+          "db6d172f0890528a80c1fcaa553e691827e128c50ea8bf96311080676fa1cc4a",
+          "10a761cf4ea5c0b005918ceb87210a77f2bb734cea5c6218bb9d0a7d850a9c13"
+        ]
+      },
+      "after": {
+        "screenJobs": 1414,
+        "invalidJobs": 0,
+        "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA",
+        "dps": [
+          75825.86370112319,
+          74940.21304905754
+        ],
+        "mean": 75383.03837509037,
+        "se": 36.58158787911344,
+        "passed": true,
+        "rates": [
+          0.8499808782115913,
+          0.8363787085514834
+        ],
+        "passFractions": [
+          0.97,
+          0.9675
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "scripts": [
+          "632840cd0da6a73ac9cb0b116ca6f2e5136b244561b494422292f2567cca2c60",
+          "b74213b3f90bf441a3212bfcecd96d155e1dd98128ab9ed2d10ff7ef7e25b0a8"
+        ]
+      }
+    },
+    {
+      "seed": 96428,
+      "after": {
+        "screenJobs": 1408,
+        "invalidJobs": 0,
+        "rotation": "raidenshogun-E-xingqiu-bennett-xiangling-raidenshogun/burst-N4D/QA-EA/EA-QA/QA-EA",
+        "dps": [
+          75860.2333911216,
+          75266.1142633826
+        ],
+        "mean": 75563.17382725209,
+        "se": 31.928926999517277,
+        "passed": true,
+        "rates": [
+          0.8507317412312719,
+          0.8386249140788821
+        ],
+        "passFractions": [
+          0.98,
+          0.9825
+        ],
+        "warnings": [
+          {},
+          {}
+        ],
+        "scripts": [
+          "3026b2163c2a9a5d23aee0f2fc20542d97bf2bfaa724b8da0aadec367f8b6015",
+          "1d7bc0859e35e04fee8df8a01a92ce11b6bf3fe704a25264c258b40ddd55b77b"
+        ]
+      },
+      "before": {
+        "screenJobs": 1406,
+        "invalidJobs": 0,
+        "rotation": "xingqiu-bennett-xiangling-raidenshogun/burst-window/EQ-wave/EQ-wave/EQ-wave",
+        "dps": [
+          61628.28735503542,
+          59129.51970466166
+        ],
+        "mean": 60378.90352984854,
+        "se": 44.91501955470618,
+        "passed": false,
+        "rates": [
+          0.7439559931586003,
+          0.6994594594594594
+        ],
+        "passFractions": [
+          0.19666666666666666,
+          0.03916666666666667
+        ],
+        "warnings": [
+          {
+            "swap_cd": true
+          },
+          {
+            "swap_cd": true
+          }
+        ],
+        "scripts": [
+          "f02bcbe99e6a7a37a1688b62068d9ea077d986913fc2e3c7f1f4c3685abdb86d",
+          "a0adf076a5804a9e0d31a9b9d249b39b2e08d0023885948a7941fb1f1c7470fe"
+        ]
+      }
+    }
+  ],
+  "timing": {
+    "jobs": 420,
+    "inputDigest": "5404db63c6d556f889158a799eae51e2a4c930d846d263aea8ca37677fb3a786",
+    "seconds": {
+      "original": [
+        9.270012400000269,
+        10.366295699999682,
+        9.86667110000053
+      ],
+      "batched": [
+        6.736283899999762,
+        6.66616200000135,
+        7.113424200000736
+      ],
+      "persistent": [
+        3.3562648000006448,
+        3.3543951000010566,
+        3.5552022000010766
+      ]
+    }
+  }
+}

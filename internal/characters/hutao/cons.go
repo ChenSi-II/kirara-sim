@@ -22,10 +22,6 @@ func (c *char) c6() {
 		if di.ActorIndex != c.Index() || di.Amount <= 0 {
 			return
 		}
-		if c.MinorRite && c.CurrentHP() <= 0 && c.StatusDuration("hutao-c6-heal-icd") == 0 {
-			c.AddStatus("hutao-c6-heal-icd", 3600, false)
-			c.Core.Player.Heal(info.HealInfo{Caller: c.Index(), Target: c.Index(), Message: "Hu Tao C6", Src: .40 * c.MaxHP()})
-		}
 		c.checkc6(false)
 	}, "hutao-c6")
 	// check for C6 proc every 2s from start of sim regardless of hurt
@@ -37,6 +33,13 @@ func (c *char) checkc6(check1HP bool) {
 	if check1HP {
 		c.QueueCharTask(func() { c.checkc6(true) }, 120)
 	}
+	// The recovery has its own cooldown and can trigger even while
+	// the shorter CRIT buff is on cooldown, including at exactly 1 HP.
+	oneHP := c.CurrentHP() <= 1+1e-9
+	if c.MinorRite && oneHP && c.StatusDuration("hutao-c6-heal-icd") == 0 {
+		c.AddStatus("hutao-c6-heal-icd", 3600, false)
+		c.Core.Player.Heal(info.HealInfo{Caller: c.Index(), Target: c.Index(), Message: "Hu Tao C6", Src: .40 * c.MaxHP()})
+	}
 	// check if c6 is on icd
 	if c.StatusDuration(c6ICDKey) > 0 {
 		return
@@ -46,11 +49,10 @@ func (c *char) checkc6(check1HP bool) {
 	if c.MinorRite {
 		limit, icd = .50, 1800
 	}
-	if c.CurrentHPRatio() > limit {
+	if !oneHP && c.CurrentHPRatio() > limit {
 		return
 	}
-	// check if hp is less than 2 for the 2s check
-	if check1HP && c.CurrentHP() >= 2 {
+	if check1HP && !oneHP {
 		return
 	}
 	// if dead, revive back to 1 hp

@@ -121,9 +121,14 @@ def validate_inputs(team, rotation):
 
 
 def validate(plan, team, catalog, gold):
+    validate_inputs(team, plan.rotation)
+    validate_build(plan, team, catalog, gold)
+
+
+def validate_build(plan, team, catalog, gold):
+    """Validate actual investment independently of the rotation vocabulary."""
     names = team.names
     require(len(plan.members) == len(set(names)) == len(names) == 4, 'four distinct teammates required')
-    validate_inputs(team, plan.rotation)
     require(cost(plan, names, catalog) == gold, 'plan must spend its exact gold')
     require(sum(b.level == 100 for b in plan.members) <= levels(gold), 'level quota')
     for name, b in zip(names, plan.members):
@@ -146,13 +151,18 @@ ENERGY = 'energy every interval=360,361 amount=1;'
 
 def render(plan, team, duration, iterations, particles=4):
     from .rotations import script
-    require(duration == DURATION, 'the live campaign uses a single 120-second scenario')
     active, body = script(team, plan, particles)
+    return render_rotation(plan, team, duration, iterations, active, body)
+
+
+def render_rotation(plan, team, duration, iterations, active, body, *, recorded=()):
+    require(duration == DURATION, 'the live campaign uses a single 120-second scenario')
     lines = [f'options iteration={iterations} duration={duration} swap_delay=12 hitlag=true;',
              'target lvl=100 resist=0.1;', ENERGY]
     for name, b in zip(team.names, plan.members):
         stats = artifact_stats(dict(mains=b.mains, rolls=dict(b.rolls)))
-        lines.extend([f'{name} char lvl={b.level}/{b.level} cons={b.cons} talent=10,10,10;',
+        params = ' +params=[community_frames=1]' if name in recorded else ''
+        lines.extend([f'{name} char{params} lvl={b.level}/{b.level} cons={b.cons} talent=10,10,10;',
                       f'{name} add weapon="{b.weapon}" refine={b.refine} lvl=90/90;',
                       f'{name} add set="{b.artifact}" count=4;',
                       f'{name} add stats {stats};'])

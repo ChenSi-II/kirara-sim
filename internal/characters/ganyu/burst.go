@@ -76,15 +76,8 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}
 	for i := 0; i < 900; i += 18 {
 		c.Core.Tasks.Add(func() {
-			if c.Base.Ascension >= 4 && c.Core.Combat.Player().IsWithinArea(burstArea) {
-				for _, m := range c.Core.Player.Chars() {
-					if c.IsQixuan() || m == c.Core.Player.ActiveChar() {
-						m.AddStatBonus("ganyu-field", attributes.CryoP, .20, 18)
-					}
-					if c.IsQixuan() && m.IsQixuan() {
-						m.AddElementalBonus("ganyu-field-elemental", .20, 18)
-					}
-				}
+			if !c.IsQixuan() && c.Base.Ascension >= 4 && c.Core.Combat.Player().IsWithinArea(burstArea) {
+				c.Core.Player.ActiveChar().AddStatBonus("ganyu-field", attributes.CryoP, .20, 18)
 			}
 			// c4 debuff tick
 			if c.Base.Cons >= 4 {

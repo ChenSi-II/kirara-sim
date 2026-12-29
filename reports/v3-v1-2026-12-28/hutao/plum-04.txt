@@ -1,0 +1,86 @@
+options iteration=256 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+hutao char lvl=90/90 cons=1 talent=10,10,10;
+hutao add weapon="balladofthefjords" refine=5 lvl=90/90;
+hutao add set="marechausseehunter" count=4;
+hutao add stats atk=311.000000 cd=1.944000 cr=0.132200 em=79.254000 hp=4780.000000 hp%=0.763540 pyro%=0.466000;
+furina char lvl=90/90 cons=0 talent=10,10,10;
+furina add weapon="festeringdesire" refine=5 lvl=90/90;
+furina add set="tenacityofthemillelith" count=4;
+furina add stats atk=311.000000 cd=1.283000 cr=0.462700 er=0.628160 hp=4780.000000 hp%=0.862720;
+yelan char lvl=90/90 cons=0 talent=10,10,10;
+yelan add weapon="favoniuswarbow" refine=5 lvl=90/90;
+yelan add set="empyreansojourn" count=4;
+yelan add stats atk=311.000000 cd=1.216900 cr=0.495750 er=0.110160 hp=4780.000000 hp%=0.862720 hydro%=0.466000;
+xianyun char lvl=90/90 cons=1 talent=10,10,10;
+xianyun add weapon="favoniuscodex" refine=5 lvl=90/90;
+xianyun add set="viridescentvenerer" count=4;
+xianyun add stats atk=311.000000 atk%=1.695540 cd=0.198300 cr=0.297450 er=0.881280 hp=4780.000000;
+active yelan;
+while 1 {
+  if .yelan.skill.ready { yelan skill; }
+  yelan attack;
+  if .yelan.burst.ready { yelan burst; }
+  if .furina.burst.ready { furina burst; }
+  if .furina.skill.ready { furina skill; }
+  if .furina.onfield && (.yelan.status.yelanburst > 0) { furina attack; }
+  if .xianyun.skill.ready { xianyun skill, high_plunge; }
+  if .xianyun.onfield && .xianyun.burst.ready == 0 && .xianyun.burst.cd < 90 && .xianyun.energy + 32 >= .xianyun.energymax { xianyun attack; } if .xianyun.onfield && .xianyun.burst.ready == 0 && .xianyun.burst.cd < 90 && .xianyun.energy + 32 >= .xianyun.energymax { xianyun attack; } if .xianyun.onfield && .xianyun.burst.ready == 0 && .xianyun.burst.cd < 90 && .xianyun.energy + 32 >= .xianyun.energymax { wait(16); } if .xianyun.burst.ready { xianyun burst; }
+  if .hutao.skill.ready {
+  hutao skill;
+  if .hutao.status.paramita > 24 {
+  hutao attack:3, charge;
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 72 {
+  if .stam >= 23 && .hutao.dash.cd == 0 {
+  hutao attack:2, dash, attack:2, charge;
+  } else {
+  hutao attack:4, charge;
+  }
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 72 {
+  if .stam >= 23 && .hutao.dash.cd == 0 {
+  hutao attack:2, dash, attack:2, charge;
+  } else {
+  hutao attack:4, charge;
+  }
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 28 {
+  hutao attack, charge;
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 28 {
+  hutao attack, charge;
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 28 {
+  hutao attack, charge;
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 28 {
+  hutao attack, charge;
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 28 {
+  hutao attack, charge;
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 28 {
+  hutao attack, charge;
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 28 {
+  hutao attack, charge;
+  hutao jump; if .airborne { hutao high_plunge; }
+  }
+  if .hutao.status.paramita > 28 {
+  hutao attack, charge;
+  }
+  if .hutao.hpratio < 0.42 && .hutao.burst.ready { hutao burst; }
+  } else { hutao attack:2; }
+  wait(1);
+}

@@ -34,8 +34,7 @@ func (c *char) a1() {
 	}
 }
 
-// The preview distinguishes strictly below 50% (44%) from up to 75% (33%).
-// The Burst's low-HP check still includes exactly 50%.
+// Qixuan grants 44% at or below half HP and retains it for 8s after healing past half.
 //
 // - TODO: in-game this is actually a check every 0.3s. if hp is < 50% then buff is active until the next time check takes places
 func (c *char) a4() {
@@ -61,7 +60,7 @@ func (c *char) a4() {
 		AffectedStat: attributes.PyroP,
 		Amount: func() []float64 {
 			hp := c.CurrentHPRatio()
-			if c.IsQixuan() && (hp < .5 || c.StatusDuration("hutao-a4-retain") > 0) {
+			if c.IsQixuan() && (hp <= .5 || c.StatusDuration("hutao-a4-retain") > 0) {
 				return high[:]
 			}
 			if hp <= .5 || c.IsQixuan() && hp <= .75 {

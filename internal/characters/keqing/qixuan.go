@@ -19,7 +19,7 @@ func (c *char) mark(hit info.AttackCB) {
 	}
 	e.AddStatus(markKey, 600, false)
 	if c.Base.Cons >= 1 {
-		c.AddStatBonus("keqing-c1", attributes.ElectroP, .15, 600)
+		c.AddStatBonus("keqing-c1", attributes.ElectroP, .30, 600)
 	}
 }
 
@@ -53,7 +53,7 @@ func (c *char) initQixuan() {
 		}
 		tag := a.Info.AttackTag
 		if tag == attacks.AttackTagNormal || tag == attacks.AttackTagExtra {
-			a.Info.Mult *= 1.15
+			a.Info.Mult *= 1.50
 		}
 		if tag.IsSkillOrBurst() {
 			a.Info.Mult *= 1.25
@@ -64,7 +64,7 @@ func (c *char) initQixuan() {
 	}
 	c.Core.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
 		a := args[1].(*info.AttackEvent)
-		if a.Info.SourceIsSim || a.Info.ActorIndex < 0 || a.Info.ActorIndex == c.Core.Player.Active() || a.Info.AttackTag.IsReaction() {
+		if a.Info.SourceIsSim || a.Info.ActorIndex < 0 || a.Info.ActorIndex == c.Core.Player.Active() || a.Info.AttackTag == attacks.AttackTagNone || a.Info.AttackTag.IsReaction() {
 			return
 		}
 		if e, ok := args[0].(info.Enemy); ok && e.StatusExpiry(markKey) > c.Core.F {

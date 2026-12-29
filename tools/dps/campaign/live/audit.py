@@ -288,7 +288,7 @@ def audit_record(rec, team, gold, phase, catalog, every_trial=False, bench=None,
         h = trace['hutao']
         require(sum(h['hits'])<=h['charges'], 'charged attack casts')
         for i,row in enumerate(h['shadows']):
-            require(sum(row)<=h['windows'] and h['fullVapes'][i]<=row[4], 'shadow count')
+            require(sum(row)<=h['windows'] and h['fullVapes'][i]<=row[-1], 'shadow count')
         if team.goal=='vaporize':
             require(sum(h['vaped'])==scene['success'], 'Hu Tao vaporize count')
     if 'compareValues' in rec:

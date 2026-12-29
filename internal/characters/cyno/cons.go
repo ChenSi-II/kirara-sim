@@ -68,6 +68,9 @@ func (c *char) c1Init() {
 		}
 		c.DeleteStatus(c1RevKey)
 		nextChar := c.Core.Player.ByIndex(next)
+		if c.Base.Cons >= 2 {
+			c.c2RevStacks[next] = c.c2RevStacks[prev]
+		}
 		c.addC1RevelationBuff(nextChar, dur)
 	}, "cyno-c1-revelation")
 }
@@ -98,13 +101,11 @@ func (c *char) addC1RevelationBuff(ch *character.CharWrapper, dur int) {
 }
 
 func (c *char) c2RevelationOnPactsworn() {
-	if c.Base.Cons < 1 {
+	if c.Base.Cons < 2 || !c.revelation {
 		return
 	}
-	if !c.revelation {
-		return
-	}
-	c.c2Stacks = 0
+	// Start a fresh Together We Rise. Regular C2 maintains its own timer.
+	c.c2RevStacks[c.Index()] = 0
 }
 
 // When Cyno's Normal Attacks hit opponents, his Electro DMG Bonus will
@@ -154,6 +155,7 @@ func (c *char) c2Init() {
 	if !c.revelation {
 		return
 	}
+	c.c2RevStacks = make([]int, len(c.Core.Player.Chars()))
 	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
 		_, ok := args[0].(*enemy.Enemy)
 		if !ok {
@@ -183,7 +185,7 @@ func (c *char) c2Init() {
 		}
 		ch.AddStatus(c2RevICDKey, 0.1*60, true)
 
-		c.c2RevStacks = min(c.c2RevStacks+1, 5)
+		c.c2RevStacks[ch.Index()] = min(c.c2RevStacks[ch.Index()]+1, 5)
 	}, "cyno-c2-revelation")
 
 	for _, ch := range c.Core.Player.Chars() {
@@ -197,7 +199,7 @@ func (c *char) c2Init() {
 					return 0
 				}
 
-				return 0.16 * float64(c.c2RevStacks)
+				return 0.16 * float64(c.c2RevStacks[ch.Index()])
 			},
 		})
 	}

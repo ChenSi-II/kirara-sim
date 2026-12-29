@@ -10,11 +10,11 @@
   <link rel="icon" type="image/svg+xml" href="/assets/kirara-mark.svg">
   <link rel="preload" href="/imgs/kirara-harbor.webp" as="image">
   <link rel="preload" href="/imgs/kirara-faces.webp" as="image">
-  <link rel="stylesheet" href="/assets/kirara.css?v=44">
+  <link rel="stylesheet" href="/assets/kirara.css?v=82">
   <link rel="stylesheet" href="/assets/kirara-scout.css?v=55">
   <link rel="stylesheet" href="/assets/kirara-practical.css?v=56">
   <link rel="stylesheet" href="/assets/kirara-value.css?v=65">
-  <script src="/assets/kirara-kits.js?v=45" defer></script>
+  <script src="/assets/kirara-kits.js?v=46" defer></script>
   <script src="/assets/kirara-transfer.js?v=61" defer></script>
   <script src="/assets/kirara-gap.js?v=47" defer></script>
   <script src="/assets/kirara-scale.js?v=51" defer></script>
@@ -43,7 +43,7 @@
   <script src="/assets/kirara-practical-ladder.js?v=57" defer></script>
   <script src="/assets/kirara-practical-outside.js?v=65" defer></script>
   <script src="/assets/kirara-practical.js?v=55" defer></script>
-  <script src="/assets/kirara-scout.js?v=62" defer></script>
+  <script src="/assets/kirara-scout.js?v=68" defer></script>
   <script src="/assets/kirara-profile.js?v=44" defer></script>
   <script src="/assets/kirara-study.js?v=44" defer></script>
   <script src="/assets/kirara-frontier.js?v=44" defer></script>
@@ -53,8 +53,8 @@
   <script src="/assets/kirara-buffs.js?v=44" defer></script>
   <script src="/assets/kirara-tempo.js?v=44" defer></script>
   <script src="/assets/kirara-local.js?v=44" defer></script>
-  <script src="/assets/kirara-four.js?v=44" defer></script>
-  <script src="/assets/kirara.js?v=44" defer></script>
+  <script src="/assets/kirara-four.js?v=45" defer></script>
+  <script src="/assets/kirara.js?v=82" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至看板</a>
@@ -78,9 +78,16 @@
     </div>
   </header>
   <main class="frame" id="main">
+    <nav class="boards" aria-label="切换榜单">
+      <a href="/" data-edition="c1">各队伍看板</a>
+      <a href="/?edition=field" data-edition="field">七位主 C</a>
+      <a href="/?edition=liyue" data-edition="liyue">璃月与联动队</a>
+      <a href="/?edition=classic" data-edition="classic">原计费榜</a>
+      <a href="/?scout=value" data-edition="scout">烟绯专题</a>
+    </nav>
     <section class="hero" aria-label="模拟进度">
       <div class="intro">
-        <div class="release"><span class="star">✦</span> <span id="ver">7.3.50</span><span>启玄 · 120 秒</span><button id="edition" data-act="rules">计算规则</button></div>
+        <div class="release"><span class="star">✦</span> <span id="ver">7.3.52</span><span>启玄 · 120 秒</span><button id="edition" data-act="rules">计算规则</button></div>
         <h1>队伍 DPS 看板</h1>
         <div class="metrics" id="metrics">正在读取模拟结果…</div>
       </div>
@@ -90,6 +97,7 @@
         <span class="liveline"></span>
       </button>
     </section>
+    <section id="fieldLeads" class="panel" aria-label="站场角色逐金对比" hidden></section>
     <section id="scout" data-slates="live" data-nominations="63" data-transfer="live" data-unseen="61" data-practical="bench ladder outside" data-inventory="60" data-value="live" data-ladder="55" aria-label="烟绯自动组队与逐金收益" hidden></section>
     <section id="workbar" class="panel" aria-label="服务器进度" hidden></section>
     <section id="digest" aria-label="最近的计算和提升" hidden></section>

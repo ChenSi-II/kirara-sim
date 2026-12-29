@@ -118,6 +118,11 @@ func (e *Enemy) calc(atk *info.AttackEvent, evt glog.Event, grpMult float64) (fl
 
 	elevation := atk.Info.Elevation
 	damage *= 1 + elevation
+	if atk.Snapshot.Modifiers != nil && (!atk.Info.AttackTag.IsReaction() || atk.Snapshot.ReactionFactor > 0) {
+		atk.Factors = &info.HitFactors{
+			Defense: defmod, Resistance: resmod, Other: grpMult * (1 + elevation), ReactionBonus: reactBonus,
+		}
+	}
 
 	if e.Core.Flags.LogDebug {
 		e.Core.Log.NewEvent(

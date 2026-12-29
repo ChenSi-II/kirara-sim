@@ -19,8 +19,9 @@ type char struct {
 	overloaded               bool
 	consumed                 int
 	generationUntil          int
-	generationRunning        bool
+	generationNext           int
 	channelSrc               int
+	field                    reactable.BeaconField
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {
@@ -56,18 +57,20 @@ func (c *char) ActionStam(a action.Action, p map[string]int) float64 {
 	}
 	return c.Character.ActionStam(a, p)
 }
-func (c *char) addBeacon() {
+func (c *char) addBeacon() { c.addBeaconWithDelay(0) }
+func (c *char) addBeaconWithDelay(delay int) {
 	dur := 360
 	if c.Base.Ascension >= 4 {
 		dur = 600
 	}
 	count := c.beaconCount()
+	// Every creation refreshes the whole stack, even below the cap.
+	for i := range c.beacons {
+		c.beacons[i] = c.Core.F + dur
+	}
 	if count >= c.beaconCap() {
-		for i := range c.beacons {
-			c.beacons[i] = c.Core.F + dur
-		}
 		if c.reactorActive() && !c.overloaded {
-			c.starHit("Steady Core Beacon", skillParams[c.TalentLvlSkill()][3], true, 0, true)
+			c.starHit("Steady Core Beacon", skillParams[c.TalentLvlSkill()][3], delay, delay, true)
 			c.onConsumed(1)
 		}
 	} else {
@@ -91,21 +94,16 @@ func (c *char) addBeacon() {
 		c.AddStatus("mitya-c1-energy", 480, false)
 	}
 	c.syncDomain()
-	c.QueueCharTask(c.syncDomain, dur)
+	// Beacon expiry follows absolute frames. Character hitlag must not
+	// prolong the field or C2 shred after the last beacon expires.
+	c.Core.Tasks.Add(c.syncDomain, dur)
 }
 func (c *char) syncDomain() {
-	// Beacons replace the prism domain. Nearby geometry is assumed, as elsewhere
-	// in the simulator; the domain ends when the last beacon expires/is spent.
-	active := c.beaconCount() > 0
-	c.Core.StarReactions.SuperconductActive = active
-	for _, ally := range c.Core.Player.Chars() {
-		if active {
-			ally.AddStatus(reactable.PolestarFieldKey, c.beacons[len(c.beacons)-1]-c.Core.F, false)
-		} else {
-			ally.DeleteStatus(reactable.PolestarFieldKey)
-		}
+	remaining := 0
+	if n := c.beaconCount(); n > 0 {
+		remaining = c.beacons[n-1] - c.Core.F
 	}
-	c.Core.StarReactions.SuperconductCoefficient = 1
+	c.field.Sync(remaining)
 	c.refreshShred()
 }
 func (c *char) onConsumed(n int) {
@@ -113,7 +111,7 @@ func (c *char) onConsumed(n int) {
 	if c.Base.Cons >= 4 && c.reactorUntil > 0 && c.Core.F <= c.reactorUntil {
 		for c.consumed >= 5 {
 			c.consumed -= 5
-			c.starHit("Core Fission C4", 3, true, 0, true)
+			c.starHit("Core Fission C4", 3, 0, 0, true)
 		}
 	}
 	if c.Base.Cons >= 6 && c.overloaded && c.reactorActive() {
@@ -133,12 +131,13 @@ func (c *char) spendBeacon() bool {
 	c.syncDomain()
 	return true
 }
-func (c *char) finishCore() {
+func (c *char) finishCore(delay int) {
 	if !c.overloaded {
 		n := c.beaconCount()
-		c.beacons = nil
 		if n > 0 {
-			c.starHit("Steady Core Detonation", skillParams[c.TalentLvlSkill()][4]*float64(n), true, 0, true)
+			// Snapshot the carried beacons' EM before consuming the stack.
+			c.starHit("Steady Core Detonation", skillParams[c.TalentLvlSkill()][4]*float64(n), 0, delay, true)
+			c.beacons = nil
 			c.onConsumed(n)
 		}
 	}

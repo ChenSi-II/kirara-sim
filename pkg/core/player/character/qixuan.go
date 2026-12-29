@@ -19,9 +19,9 @@ func polarity(p info.CharacterProfile) Polarity {
 		return 0
 	}
 	switch p.Base.Key {
-	case keys.Xiao, keys.Yanfei, keys.HuTao, keys.Keqing, keys.Ganyu:
+	case keys.Xiao, keys.Yanfei, keys.HuTao, keys.Keqing, keys.Ganyu, keys.Chongyun:
 		return Xianyang
-	case keys.Xianyun, keys.Yelan, keys.Qingping:
+	case keys.Xianyun, keys.Yelan, keys.Qingping, keys.Shenhe:
 		return Dongyin
 	case keys.Pingmo, keys.Zhongli:
 		return Xianyang | Dongyin

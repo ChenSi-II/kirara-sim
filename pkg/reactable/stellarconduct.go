@@ -92,7 +92,4 @@ func (r *Reactable) queueStellarConduct(a *info.AttackEvent) {
 	}
 
 	nearbyPolestarField.resetDuration()
-	if r.core.StarReactions.PrismImmediateSettlement {
-		nearbyPolestarField.refreshBuffs()
-	}
 }

@@ -115,7 +115,11 @@ func TestBurstCannotBypassCodaCooldown(t *testing.T) {
 	if ready, _ := ch.ActionReady(action.ActionSkill, nil); ready {
 		t.Fatal("Q reopened Coda before its separate cooldown")
 	}
-	tickTo(c, 1031)
+	tickTo(c, 1033)
+	if ch.Cooldown(action.ActionBurst) != 1 {
+		t.Fatal("Q must recover 904 frames after its cast")
+	}
+	tickTo(c, 1034)
 	// A fresh window, after the 15s cooldown, permits another Coda.
 	if _, err := ch.Burst(nil); err != nil {
 		t.Fatal(err)

@@ -1,57 +1,46 @@
 package shenhe
 
 import (
-	"github.com/genshinsim/gcsim/pkg/core/attacks"
+	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
 
-// A4:
-// After Shenhe uses Spring Spirit Summoning, she will grant all nearby party members the following effects:
-//
-// - Press: Elemental Skill and Elemental Burst DMG increased by 15% for 10s.
-func (c *char) a4PressBuff() {
-	if c.Base.Ascension < 4 {
-		return
+func (c *char) applyQuills(hold bool) {
+	duration, count, extra := 10*60, 5, 2
+	key := "shenhe-a4-press"
+	if hold {
+		duration, count, extra = 15*60, 7, 3
+		key = "shenhe-a4-hold"
+	}
+	bonus := attributes.Stats{attributes.DmgP: .15}
+	if c.IsQixuan() {
+		// Both inputs now grant the same non-stacking buff.
+		key = "shenhe-a4"
+		bonus[attributes.DmgP] = .35
+		if c.Base.Cons >= 1 {
+			count += extra
+		}
+		if c.MinorRite && c.Base.Cons >= 2 {
+			bonus[attributes.DmgP] = .80
+		}
 	}
 	for _, other := range c.Core.Player.Chars() {
+		other.AddStatus(quillKey, duration, true)
+		other.SetTag(quillKey, count)
+		if c.Base.Ascension < 4 {
+			continue
+		}
 		other.AddAttackMod(character.AttackMod{
-			Base: modifier.NewBaseWithHitlag("shenhe-a4-press", 10*60),
+			Base: modifier.NewBaseWithHitlag(key, duration),
 			Amount: func(a *info.AttackEvent, _ info.Target) []float64 {
-				switch a.Info.AttackTag {
-				case attacks.AttackTagElementalArt:
-				case attacks.AttackTagElementalArtHold:
-				case attacks.AttackTagElementalBurst:
-				default:
-					return nil
+				tag := a.Info.AttackTag
+				if (hold || c.IsQixuan()) && tag.IsNormalChargedPlunge() ||
+					(!hold || c.IsQixuan()) && tag.IsSkillOrBurst() {
+					return bonus[:]
 				}
-				return c.skillBuff
-			},
-		})
-	}
-}
-
-// A4:
-// After Shenhe uses Spring Spirit Summoning, she will grant all nearby party members the following effects:
-//
-// - Hold: Normal, Charged, and Plunging Attack DMG increased by 15% for 15s.
-func (c *char) a4HoldBuff() {
-	if c.Base.Ascension < 4 {
-		return
-	}
-	for _, other := range c.Core.Player.Chars() {
-		other.AddAttackMod(character.AttackMod{
-			Base: modifier.NewBaseWithHitlag("shenhe-a4-hold", 15*60),
-			Amount: func(a *info.AttackEvent, _ info.Target) []float64 {
-				switch a.Info.AttackTag {
-				case attacks.AttackTagNormal:
-				case attacks.AttackTagExtra:
-				case attacks.AttackTagPlunge:
-				default:
-					return nil
-				}
-				return c.skillBuff
+				return nil
 			},
 		})
 	}

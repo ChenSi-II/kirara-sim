@@ -14,6 +14,10 @@ const DiffusionRadianceKey = "stellar-diffusion-radiance"
 // shared vortex is not their Radiance timer. Vodyanitsa extends the timer only
 // when her A1 and Song are active when the reaction occurs.
 func (c *Character) InitStellarRadiance() {
+	// All three intrinsic dual enablers use the same prism and vortex, even
+	// when using the recorded action timings. Mitya's beacon takes priority.
+	c.Core.Flags.Custom[reactable.StellarConductEnableKey] = 1
+	c.Core.Flags.Custom[reactable.StellarSwirlEnableKey] = 1
 	c.Enhanced = true
 	c.superconductPriority = true
 	c.Core.Events.Subscribe(event.OnStarDiffusion, func(...any) {

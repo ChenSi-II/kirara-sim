@@ -3,7 +3,7 @@ import math
 
 from model import require
 from reactions import PARTNER, passes, team_elements
-from rotation_search import interleave
+from rotation_search import interleave, pyronado_setups
 from run import digest
 
 
@@ -93,6 +93,10 @@ def proposals(space, c, goals):
                 def synced(window):
                     left = " || ".join(f".{n}.status.{n}burst > {window}" for n in hydro)
                     return [f"if {left} {{", *current[actor], "}"]
+                if actor == "xiangling":
+                    for choices in pyronado_setups(space, c):
+                        yield "Pyronado " + "/".join(choices[n] for n in space.slots), {
+                            n: slots[n][key] for n, key in choices.items()}
                 yield f"{actor} during Hydro burst > 420f", {**waves, actor: synced(420)}
                 if actor == "xiangling":
                     driver = "sucrose" if "sucrose" in names else actor

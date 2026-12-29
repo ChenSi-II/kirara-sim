@@ -165,7 +165,8 @@ func (c *char) makeC6CB() info.AttackCBFunc {
 			Mult:       2,
 		}
 		snap := c.Snapshot(&ai)
-		ai.FlatDmg = snap.Stats[attributes.EM] * 4
+		ai.FlatEMRatio = 4
+		ai.FlatDmg = snap.Stats[attributes.EM] * ai.FlatEMRatio
 		for _, v := range c.Core.Combat.Enemies() {
 			e, ok := v.(*enemy.Enemy)
 			if !ok {

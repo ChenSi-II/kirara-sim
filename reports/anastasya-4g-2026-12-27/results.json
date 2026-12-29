@@ -1,0 +1,3021 @@
+{
+  "first_seed": 276515800,
+  "cases": {
+    "standard": {
+      "seconds": 120,
+      "drops": true,
+      "swap_delay": 12,
+      "n": 1024
+    },
+    "no_drops": {
+      "seconds": 120,
+      "drops": false,
+      "swap_delay": 12,
+      "n": 512
+    },
+    "long_no_drops": {
+      "seconds": 180,
+      "drops": false,
+      "swap_delay": 12,
+      "n": 512
+    },
+    "slower_swap": {
+      "seconds": 120,
+      "drops": true,
+      "swap_delay": 18,
+      "n": 256
+    }
+  },
+  "profiles": {
+    "anna-only": {
+      "standard": {
+        "mean": 296076.06,
+        "sd": 4866.08,
+        "ci95_half_width": 298.05,
+        "p05": 287421,
+        "p95": 303176,
+        "dps": {
+          "anastasya": 277938.11,
+          "alyosha": 7132.09,
+          "fischl": 7207.3,
+          "diona": 3798.57
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "alyosha": 6.0,
+          "fischl": 3.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "swap_cd": 2.7
+        }
+      },
+      "no_drops": {
+        "mean": 295812.87,
+        "sd": 5164.24,
+        "ci95_half_width": 447.33,
+        "p05": 286532,
+        "p95": 303320,
+        "dps": {
+          "anastasya": 277684.88,
+          "alyosha": 7128.41,
+          "fischl": 7204.72,
+          "diona": 3794.86
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "alyosha": 6.0,
+          "fischl": 3.0,
+          "diona": 5.9941
+        },
+        "wait_seconds": {
+          "insufficient_energy": 0.0142,
+          "swap_cd": 2.703
+        }
+      },
+      "long_no_drops": {
+        "mean": 297181.01,
+        "sd": 4055.16,
+        "ci95_half_width": 351.26,
+        "p05": 289964,
+        "p95": 303077,
+        "dps": {
+          "anastasya": 278829.01,
+          "alyosha": 7153.49,
+          "fischl": 7329.55,
+          "diona": 3868.96
+        },
+        "bursts": {
+          "anastasya": 9.0,
+          "alyosha": 9.0,
+          "fischl": 4.0,
+          "diona": 8.9883
+        },
+        "wait_seconds": {
+          "insufficient_energy": 0.0303,
+          "swap_cd": 3.9061
+        }
+      },
+      "slower_swap": {
+        "mean": 283870.9,
+        "sd": 6959.43,
+        "ci95_half_width": 852.53,
+        "p05": 271353,
+        "p95": 294184,
+        "dps": {
+          "anastasya": 266035.59,
+          "alyosha": 7008.43,
+          "fischl": 7216.32,
+          "diona": 3610.56
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "alyosha": 6.0,
+          "fischl": 3.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "swap_cd": 2.7
+        }
+      }
+    },
+    "danica": {
+      "standard": {
+        "mean": 308467.8,
+        "sd": 4452.74,
+        "ci95_half_width": 272.73,
+        "p05": 300232,
+        "p95": 314320,
+        "dps": {
+          "anastasya": 186467.77,
+          "odette": 99107.03,
+          "alyosha": 11615.26,
+          "danica": 11277.74
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "danica": 6.0
+        },
+        "wait_seconds": {}
+      },
+      "no_drops": {
+        "mean": 273911.38,
+        "sd": 5640.36,
+        "ci95_half_width": 488.57,
+        "p05": 265229,
+        "p95": 283866,
+        "dps": {
+          "anastasya": 160652.94,
+          "odette": 96226.79,
+          "alyosha": 8351.63,
+          "danica": 8680.02
+        },
+        "bursts": {
+          "anastasya": 5.0,
+          "odette": 0.0,
+          "alyosha": 5.0,
+          "danica": 4.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 1.8361,
+          "skill_cd": 0.0802,
+          "swap_cd": 1.6406
+        }
+      },
+      "long_no_drops": {
+        "mean": 248236.57,
+        "sd": 13534.32,
+        "ci95_half_width": 1172.35,
+        "p05": 235176,
+        "p95": 271100,
+        "dps": {
+          "anastasya": 148304.2,
+          "odette": 85165.85,
+          "alyosha": 7609.19,
+          "danica": 7157.33
+        },
+        "bursts": {
+          "anastasya": 8.0,
+          "odette": 0.0,
+          "alyosha": 6.3125,
+          "danica": 6.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 4.9673,
+          "skill_cd": 0.1167,
+          "swap_cd": 3.476
+        }
+      },
+      "slower_swap": {
+        "mean": 288552.2,
+        "sd": 4066.88,
+        "ci95_half_width": 498.19,
+        "p05": 280316,
+        "p95": 294026,
+        "dps": {
+          "anastasya": 177893.91,
+          "odette": 90802.31,
+          "alyosha": 9672.77,
+          "danica": 10183.21
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.0,
+          "danica": 5.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.5167
+        }
+      }
+    },
+    "danica-mitya": {
+      "standard": {
+        "mean": 132517.68,
+        "sd": 5191.9,
+        "ci95_half_width": 318.0,
+        "p05": 120959,
+        "p95": 138360,
+        "dps": {
+          "anastasya": 71545.76,
+          "odette": 36955.49,
+          "danica": 5221.35,
+          "mitya": 18795.09
+        },
+        "bursts": {
+          "anastasya": 5.6895,
+          "odette": 0.0,
+          "danica": 4.8486,
+          "mitya": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 3.1008,
+          "skill_cd": 1.3546,
+          "swap_cd": 2.4116
+        }
+      },
+      "no_drops": {
+        "mean": 104060.92,
+        "sd": 4470.0,
+        "ci95_half_width": 387.19,
+        "p05": 99263,
+        "p95": 115988,
+        "dps": {
+          "anastasya": 51656.8,
+          "odette": 32987.31,
+          "danica": 3090.86,
+          "mitya": 16325.94
+        },
+        "bursts": {
+          "anastasya": 4.1074,
+          "odette": 0.0,
+          "danica": 4.0,
+          "mitya": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 3.3293,
+          "skill_cd": 9.8286,
+          "swap_cd": 3.1926
+        }
+      },
+      "long_no_drops": {
+        "mean": 99158.95,
+        "sd": 2900.88,
+        "ci95_half_width": 251.28,
+        "p05": 95699,
+        "p95": 106787,
+        "dps": {
+          "anastasya": 49973.03,
+          "odette": 30635.99,
+          "danica": 2297.8,
+          "mitya": 16252.13
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "danica": 5.0,
+          "mitya": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 4.9627,
+          "skill_cd": 16.0129,
+          "swap_cd": 5.6725
+        }
+      },
+      "slower_swap": {
+        "mean": 108679.02,
+        "sd": 7634.2,
+        "ci95_half_width": 935.19,
+        "p05": 103183,
+        "p95": 131340,
+        "dps": {
+          "anastasya": 56965.2,
+          "odette": 32212.68,
+          "danica": 3017.64,
+          "mitya": 16483.49
+        },
+        "bursts": {
+          "anastasya": 5.082,
+          "odette": 0.0,
+          "danica": 4.0938,
+          "mitya": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 3.1871,
+          "skill_cd": 4.7568,
+          "swap_cd": 3.4359
+        }
+      }
+    },
+    "danica-silver": {
+      "standard": {
+        "mean": 292036.97,
+        "sd": 5960.6,
+        "ci95_half_width": 365.09,
+        "p05": 280760,
+        "p95": 299786,
+        "dps": {
+          "anastasya": 199495.0,
+          "odette": 70840.46,
+          "alyosha": 9908.26,
+          "danica": 11793.24
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "danica": 6.0
+        },
+        "wait_seconds": {}
+      },
+      "no_drops": {
+        "mean": 284657.3,
+        "sd": 5731.89,
+        "ci95_half_width": 496.5,
+        "p05": 274124,
+        "p95": 292485,
+        "dps": {
+          "anastasya": 194884.95,
+          "odette": 69677.19,
+          "alyosha": 9426.02,
+          "danica": 10669.13
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "danica": 5.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.3333,
+          "insufficient_energy": 1.4667
+        }
+      },
+      "long_no_drops": {
+        "mean": 287007.83,
+        "sd": 4703.94,
+        "ci95_half_width": 407.46,
+        "p05": 278722,
+        "p95": 294003,
+        "dps": {
+          "anastasya": 196225.35,
+          "odette": 69523.82,
+          "alyosha": 9967.12,
+          "danica": 11291.54
+        },
+        "bursts": {
+          "anastasya": 9.0,
+          "odette": 0.0,
+          "alyosha": 10.0,
+          "danica": 8.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.3333,
+          "insufficient_energy": 1.4667
+        }
+      },
+      "slower_swap": {
+        "mean": 285469.64,
+        "sd": 6140.99,
+        "ci95_half_width": 752.27,
+        "p05": 273612,
+        "p95": 293086,
+        "dps": {
+          "anastasya": 197554.29,
+          "odette": 66723.2,
+          "alyosha": 9373.15,
+          "danica": 11819.0
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "danica": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "diona": {
+      "standard": {
+        "mean": 385283.9,
+        "sd": 8551.97,
+        "ci95_half_width": 523.81,
+        "p05": 378289,
+        "p95": 390444,
+        "dps": {
+          "anastasya": 256601.25,
+          "odette": 112930.87,
+          "alyosha": 9446.59,
+          "diona": 6305.19
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9609,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.1745,
+          "insufficient_energy": 0.0032,
+          "swap_cd": 0.0202
+        }
+      },
+      "no_drops": {
+        "mean": 288355.56,
+        "sd": 13747.62,
+        "ci95_half_width": 1190.83,
+        "p05": 264824,
+        "p95": 306278,
+        "dps": {
+          "anastasya": 182308.41,
+          "odette": 96198.19,
+          "alyosha": 5555.7,
+          "diona": 4293.26
+        },
+        "bursts": {
+          "anastasya": 5.5332,
+          "odette": 0.0,
+          "alyosha": 3.0137,
+          "diona": 5.8594
+        },
+        "wait_seconds": {
+          "burst_cd": 1.061,
+          "insufficient_energy": 3.2896,
+          "swap_cd": 1.6156
+        }
+      },
+      "long_no_drops": {
+        "mean": 278023.61,
+        "sd": 15541.46,
+        "ci95_half_width": 1346.21,
+        "p05": 252083,
+        "p95": 302658,
+        "dps": {
+          "anastasya": 174933.94,
+          "odette": 93428.95,
+          "alyosha": 5462.55,
+          "diona": 4198.18
+        },
+        "bursts": {
+          "anastasya": 8.1855,
+          "odette": 0.0,
+          "alyosha": 5.0,
+          "diona": 8.6348
+        },
+        "wait_seconds": {
+          "burst_cd": 2.1865,
+          "insufficient_energy": 5.4464,
+          "swap_cd": 2.2554
+        }
+      },
+      "slower_swap": {
+        "mean": 375146.65,
+        "sd": 5356.83,
+        "ci95_half_width": 656.21,
+        "p05": 367138,
+        "p95": 380492,
+        "dps": {
+          "anastasya": 247093.37,
+          "odette": 112654.38,
+          "alyosha": 9273.76,
+          "diona": 6125.13
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9766,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 0.0064,
+          "swap_cd": 0.0121
+        }
+      }
+    },
+    "diona-4star": {
+      "standard": {
+        "mean": 349320.04,
+        "sd": 6980.17,
+        "ci95_half_width": 427.54,
+        "p05": 344644,
+        "p95": 352546,
+        "dps": {
+          "anastasya": 220730.79,
+          "odette": 112810.75,
+          "alyosha": 9472.37,
+          "diona": 6306.13
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9658,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.1738,
+          "insufficient_energy": 0.0005,
+          "swap_cd": 0.0177
+        }
+      },
+      "no_drops": {
+        "mean": 263889.55,
+        "sd": 12469.88,
+        "ci95_half_width": 1080.15,
+        "p05": 241502,
+        "p95": 278282,
+        "dps": {
+          "anastasya": 157765.34,
+          "odette": 96264.91,
+          "alyosha": 5570.09,
+          "diona": 4289.21
+        },
+        "bursts": {
+          "anastasya": 5.5742,
+          "odette": 0.0,
+          "alyosha": 3.0117,
+          "diona": 5.8516
+        },
+        "wait_seconds": {
+          "burst_cd": 0.988,
+          "insufficient_energy": 3.1844,
+          "swap_cd": 1.6206
+        }
+      },
+      "long_no_drops": {
+        "mean": 255060.54,
+        "sd": 14027.84,
+        "ci95_half_width": 1215.1,
+        "p05": 229974,
+        "p95": 275468,
+        "dps": {
+          "anastasya": 151796.88,
+          "odette": 93575.14,
+          "alyosha": 5479.78,
+          "diona": 4208.74
+        },
+        "bursts": {
+          "anastasya": 8.2461,
+          "odette": 0.0,
+          "alyosha": 5.0,
+          "diona": 8.6973
+        },
+        "wait_seconds": {
+          "burst_cd": 2.2255,
+          "insufficient_energy": 5.24,
+          "swap_cd": 2.2231
+        }
+      },
+      "slower_swap": {
+        "mean": 340591.69,
+        "sd": 4330.12,
+        "ci95_half_width": 530.44,
+        "p05": 334968,
+        "p95": 344129,
+        "dps": {
+          "anastasya": 212662.49,
+          "odette": 112496.32,
+          "alyosha": 9301.04,
+          "diona": 6131.84
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9805,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 0.0038,
+          "swap_cd": 0.0101
+        }
+      }
+    },
+    "diona-anna1-silver": {
+      "standard": {
+        "mean": 318541.2,
+        "sd": 6946.16,
+        "ci95_half_width": 425.45,
+        "p05": 313664,
+        "p95": 322048,
+        "dps": {
+          "anastasya": 242632.23,
+          "odette": 63783.21,
+          "alyosha": 7204.77,
+          "diona": 4920.99
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9551,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.1742,
+          "swap_cd": 0.0232
+        }
+      },
+      "no_drops": {
+        "mean": 248799.39,
+        "sd": 3549.15,
+        "ci95_half_width": 307.43,
+        "p05": 240466,
+        "p95": 251884,
+        "dps": {
+          "anastasya": 187303.19,
+          "odette": 53745.75,
+          "alyosha": 4289.9,
+          "diona": 3460.54
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 3.0,
+          "diona": 5.9121
+        },
+        "wait_seconds": {
+          "burst_cd": 0.6846,
+          "insufficient_energy": 0.7188,
+          "swap_cd": 1.5954
+        }
+      },
+      "long_no_drops": {
+        "mean": 243693.91,
+        "sd": 3820.33,
+        "ci95_half_width": 330.92,
+        "p05": 237181,
+        "p95": 249210,
+        "dps": {
+          "anastasya": 183511.43,
+          "odette": 52444.5,
+          "alyosha": 4311.69,
+          "diona": 3426.29
+        },
+        "bursts": {
+          "anastasya": 9.0,
+          "odette": 0.0,
+          "alyosha": 5.0,
+          "diona": 8.8047
+        },
+        "wait_seconds": {
+          "burst_cd": 1.3155,
+          "insufficient_energy": 1.3584,
+          "swap_cd": 2.1676
+        }
+      },
+      "slower_swap": {
+        "mean": 309435.13,
+        "sd": 3807.23,
+        "ci95_half_width": 466.39,
+        "p05": 304331,
+        "p95": 313405,
+        "dps": {
+          "anastasya": 233639.33,
+          "odette": 63918.11,
+          "alyosha": 7089.81,
+          "diona": 4787.88
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9805,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.0101
+        }
+      }
+    },
+    "diona-anna2": {
+      "standard": {
+        "mean": 366724.06,
+        "sd": 8105.68,
+        "ci95_half_width": 496.47,
+        "p05": 358731,
+        "p95": 372110,
+        "dps": {
+          "anastasya": 287759.0,
+          "odette": 66817.86,
+          "alyosha": 7218.37,
+          "diona": 4928.83
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9658,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.1727,
+          "insufficient_energy": 0.0004,
+          "swap_cd": 0.0177
+        }
+      },
+      "no_drops": {
+        "mean": 268927.2,
+        "sd": 17056.92,
+        "ci95_half_width": 1477.48,
+        "p05": 239865,
+        "p95": 290690,
+        "dps": {
+          "anastasya": 205386.93,
+          "odette": 55793.27,
+          "alyosha": 4295.45,
+          "diona": 3451.56
+        },
+        "bursts": {
+          "anastasya": 5.5273,
+          "odette": 0.0,
+          "alyosha": 3.0059,
+          "diona": 5.8281
+        },
+        "wait_seconds": {
+          "burst_cd": 0.9939,
+          "insufficient_energy": 3.3325,
+          "swap_cd": 1.6358
+        }
+      },
+      "long_no_drops": {
+        "mean": 258003.12,
+        "sd": 18512.56,
+        "ci95_half_width": 1603.57,
+        "p05": 227916,
+        "p95": 286930,
+        "dps": {
+          "anastasya": 196347.14,
+          "odette": 54057.39,
+          "alyosha": 4223.9,
+          "diona": 3374.7
+        },
+        "bursts": {
+          "anastasya": 8.1582,
+          "odette": 0.0,
+          "alyosha": 5.0,
+          "diona": 8.5996
+        },
+        "wait_seconds": {
+          "burst_cd": 2.2462,
+          "insufficient_energy": 5.5764,
+          "swap_cd": 2.2735
+        }
+      },
+      "slower_swap": {
+        "mean": 355648.99,
+        "sd": 5464.79,
+        "ci95_half_width": 669.44,
+        "p05": 347647,
+        "p95": 362056,
+        "dps": {
+          "anastasya": 276906.59,
+          "odette": 66857.65,
+          "alyosha": 7096.53,
+          "diona": 4788.22
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9844,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 0.0064,
+          "swap_cd": 0.0081
+        }
+      }
+    },
+    "diona-base": {
+      "standard": {
+        "mean": 348029.94,
+        "sd": 7262.41,
+        "ci95_half_width": 444.82,
+        "p05": 341181,
+        "p95": 352698,
+        "dps": {
+          "anastasya": 232460.43,
+          "odette": 102685.78,
+          "alyosha": 9433.85,
+          "diona": 3449.87
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9648,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.1734,
+          "insufficient_energy": 0.0037,
+          "swap_cd": 0.0182
+        }
+      },
+      "no_drops": {
+        "mean": 264760.82,
+        "sd": 14654.87,
+        "ci95_half_width": 1269.41,
+        "p05": 242863,
+        "p95": 279981,
+        "dps": {
+          "anastasya": 168693.88,
+          "odette": 87664.21,
+          "alyosha": 5531.47,
+          "diona": 2871.27
+        },
+        "bursts": {
+          "anastasya": 5.5957,
+          "odette": 0.0,
+          "alyosha": 3.002,
+          "diona": 5.8418
+        },
+        "wait_seconds": {
+          "burst_cd": 0.988,
+          "insufficient_energy": 3.1022,
+          "swap_cd": 1.6227
+        }
+      },
+      "long_no_drops": {
+        "mean": 255156.5,
+        "sd": 16449.85,
+        "ci95_half_width": 1424.9,
+        "p05": 231170,
+        "p95": 275935,
+        "dps": {
+          "anastasya": 161652.04,
+          "odette": 85269.83,
+          "alyosha": 5439.76,
+          "diona": 2794.86
+        },
+        "bursts": {
+          "anastasya": 8.25,
+          "odette": 0.0,
+          "alyosha": 4.9922,
+          "diona": 8.6387
+        },
+        "wait_seconds": {
+          "burst_cd": 2.1542,
+          "insufficient_energy": 5.2757,
+          "swap_cd": 2.2433
+        }
+      },
+      "slower_swap": {
+        "mean": 338441.51,
+        "sd": 5188.08,
+        "ci95_half_width": 635.54,
+        "p05": 330115,
+        "p95": 343694,
+        "dps": {
+          "anastasya": 224130.83,
+          "odette": 101675.65,
+          "alyosha": 9274.9,
+          "diona": 3360.13
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9648,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.0182
+        }
+      }
+    },
+    "diona-both1": {
+      "standard": {
+        "mean": 331130.84,
+        "sd": 7056.66,
+        "ci95_half_width": 432.22,
+        "p05": 324861,
+        "p95": 335639,
+        "dps": {
+          "anastasya": 228652.52,
+          "odette": 90344.33,
+          "alyosha": 7210.06,
+          "diona": 4923.92
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9609,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.1745,
+          "insufficient_energy": 0.0032,
+          "swap_cd": 0.0202
+        }
+      },
+      "no_drops": {
+        "mean": 249343.22,
+        "sd": 13490.81,
+        "ci95_half_width": 1168.58,
+        "p05": 226642,
+        "p95": 267027,
+        "dps": {
+          "anastasya": 164219.56,
+          "odette": 77373.97,
+          "alyosha": 4293.15,
+          "diona": 3456.54
+        },
+        "bursts": {
+          "anastasya": 5.5332,
+          "odette": 0.0,
+          "alyosha": 3.0137,
+          "diona": 5.8594
+        },
+        "wait_seconds": {
+          "burst_cd": 1.061,
+          "insufficient_energy": 3.2896,
+          "swap_cd": 1.6156
+        }
+      },
+      "long_no_drops": {
+        "mean": 240318.83,
+        "sd": 14530.12,
+        "ci95_half_width": 1258.61,
+        "p05": 216320,
+        "p95": 263586,
+        "dps": {
+          "anastasya": 157692.6,
+          "odette": 75020.89,
+          "alyosha": 4226.09,
+          "diona": 3379.25
+        },
+        "bursts": {
+          "anastasya": 8.1855,
+          "odette": 0.0,
+          "alyosha": 5.0,
+          "diona": 8.6348
+        },
+        "wait_seconds": {
+          "burst_cd": 2.1865,
+          "insufficient_energy": 5.4464,
+          "swap_cd": 2.2554
+        }
+      },
+      "slower_swap": {
+        "mean": 322226.33,
+        "sd": 4574.82,
+        "ci95_half_width": 560.42,
+        "p05": 315014,
+        "p95": 326913,
+        "dps": {
+          "anastasya": 220156.43,
+          "odette": 90206.61,
+          "alyosha": 7076.06,
+          "diona": 4787.24
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9766,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 0.0064,
+          "swap_cd": 0.0121
+        }
+      }
+    },
+    "diona-favonius": {
+      "standard": {
+        "mean": 343878.17,
+        "sd": 3010.83,
+        "ci95_half_width": 184.41,
+        "p05": 337531,
+        "p95": 347394,
+        "dps": {
+          "anastasya": 230217.69,
+          "odette": 100579.89,
+          "alyosha": 9511.93,
+          "diona": 3568.66
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.1667
+        }
+      },
+      "no_drops": {
+        "mean": 343563.22,
+        "sd": 3960.41,
+        "ci95_half_width": 343.05,
+        "p05": 336092,
+        "p95": 347634,
+        "dps": {
+          "anastasya": 229885.06,
+          "odette": 100599.49,
+          "alyosha": 9512.49,
+          "diona": 3566.17
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.165,
+          "insufficient_energy": 0.0811
+        }
+      },
+      "long_no_drops": {
+        "mean": 345534.61,
+        "sd": 3467.44,
+        "ci95_half_width": 300.35,
+        "p05": 339591,
+        "p95": 348981,
+        "dps": {
+          "anastasya": 229141.58,
+          "odette": 103100.07,
+          "alyosha": 9672.12,
+          "diona": 3620.83
+        },
+        "bursts": {
+          "anastasya": 9.0,
+          "odette": 0.0,
+          "alyosha": 9.0,
+          "diona": 9.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.2642,
+          "insufficient_energy": 0.1094
+        }
+      },
+      "slower_swap": {
+        "mean": 334137.71,
+        "sd": 3096.1,
+        "ci95_half_width": 379.27,
+        "p05": 328492,
+        "p95": 338417,
+        "dps": {
+          "anastasya": 220992.91,
+          "odette": 100353.95,
+          "alyosha": 9322.49,
+          "diona": 3468.35
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "diona-odette1-silver": {
+      "standard": {
+        "mean": 328386.21,
+        "sd": 6516.1,
+        "ci95_half_width": 399.11,
+        "p05": 324152,
+        "p95": 331568,
+        "dps": {
+          "anastasya": 228190.36,
+          "odette": 88576.18,
+          "alyosha": 7085.45,
+          "diona": 4534.22
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9658,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.1738,
+          "swap_cd": 0.0177
+        }
+      },
+      "no_drops": {
+        "mean": 259199.44,
+        "sd": 3477.99,
+        "ci95_half_width": 301.27,
+        "p05": 250614,
+        "p95": 262340,
+        "dps": {
+          "anastasya": 176206.04,
+          "odette": 75570.12,
+          "alyosha": 4222.89,
+          "diona": 3200.38
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 3.0,
+          "diona": 5.8984
+        },
+        "wait_seconds": {
+          "burst_cd": 0.6833,
+          "insufficient_energy": 0.6997,
+          "swap_cd": 1.6025
+        }
+      },
+      "long_no_drops": {
+        "mean": 253985.0,
+        "sd": 3514.86,
+        "ci95_half_width": 304.46,
+        "p05": 248068,
+        "p95": 259275,
+        "dps": {
+          "anastasya": 172767.84,
+          "odette": 73821.5,
+          "alyosha": 4238.13,
+          "diona": 3157.54
+        },
+        "bursts": {
+          "anastasya": 9.0,
+          "odette": 0.0,
+          "alyosha": 5.0,
+          "diona": 8.8125
+        },
+        "wait_seconds": {
+          "burst_cd": 1.3269,
+          "insufficient_energy": 1.3234,
+          "swap_cd": 2.1635
+        }
+      },
+      "slower_swap": {
+        "mean": 319273.42,
+        "sd": 4133.51,
+        "ci95_half_width": 506.36,
+        "p05": 314327,
+        "p95": 322999,
+        "dps": {
+          "anastasya": 219518.73,
+          "odette": 88382.29,
+          "alyosha": 6956.65,
+          "diona": 4415.74
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9805,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.0101
+        }
+      }
+    },
+    "diona-simple": {
+      "standard": {
+        "mean": 365472.57,
+        "sd": 4882.7,
+        "ci95_half_width": 299.07,
+        "p05": 358611,
+        "p95": 369333,
+        "dps": {
+          "anastasya": 239749.68,
+          "odette": 110526.6,
+          "alyosha": 9039.89,
+          "diona": 6156.4
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.9844,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.0081
+        }
+      },
+      "no_drops": {
+        "mean": 279983.13,
+        "sd": 12758.31,
+        "ci95_half_width": 1105.13,
+        "p05": 254097,
+        "p95": 293395,
+        "dps": {
+          "anastasya": 177635.03,
+          "odette": 92368.16,
+          "alyosha": 5490.45,
+          "diona": 4489.49
+        },
+        "bursts": {
+          "anastasya": 5.6562,
+          "odette": 0.0,
+          "alyosha": 3.0156,
+          "diona": 5.877
+        },
+        "wait_seconds": {
+          "burst_cd": 0.0829,
+          "insufficient_energy": 2.3249,
+          "swap_cd": 1.6055
+        }
+      },
+      "long_no_drops": {
+        "mean": 262539.24,
+        "sd": 11472.61,
+        "ci95_half_width": 993.76,
+        "p05": 244445,
+        "p95": 279725,
+        "dps": {
+          "anastasya": 165813.83,
+          "odette": 87310.43,
+          "alyosha": 5118.53,
+          "diona": 4296.45
+        },
+        "bursts": {
+          "anastasya": 7.8691,
+          "odette": 0.0,
+          "alyosha": 4.8359,
+          "diona": 8.6738
+        },
+        "wait_seconds": {
+          "burst_cd": 0.2104,
+          "insufficient_energy": 3.9322,
+          "swap_cd": 2.18
+        }
+      },
+      "slower_swap": {
+        "mean": 353733.59,
+        "sd": 4108.68,
+        "ci95_half_width": 503.31,
+        "p05": 345943,
+        "p95": 359159,
+        "dps": {
+          "anastasya": 230036.38,
+          "odette": 108874.08,
+          "alyosha": 8946.73,
+          "diona": 5876.4
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 0.0111
+        }
+      }
+    },
+    "fischl": {
+      "standard": {
+        "mean": 345386.54,
+        "sd": 3767.12,
+        "ci95_half_width": 230.74,
+        "p05": 337931,
+        "p95": 350145,
+        "dps": {
+          "anastasya": 209378.74,
+          "odette": 115301.76,
+          "alyosha": 10872.12,
+          "fischl": 9833.92
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "fischl": 3.0
+        },
+        "wait_seconds": {
+          "swap_cd": 2.7
+        }
+      },
+      "no_drops": {
+        "mean": 344448.68,
+        "sd": 5302.31,
+        "ci95_half_width": 459.29,
+        "p05": 336959,
+        "p95": 350012,
+        "dps": {
+          "anastasya": 208716.36,
+          "odette": 115021.32,
+          "alyosha": 10875.02,
+          "fischl": 9835.98
+        },
+        "bursts": {
+          "anastasya": 6.9824,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "fischl": 3.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.051,
+          "insufficient_energy": 0.1247,
+          "swap_cd": 2.7
+        }
+      },
+      "long_no_drops": {
+        "mean": 347861.26,
+        "sd": 4349.96,
+        "ci95_half_width": 376.8,
+        "p05": 341243,
+        "p95": 352700,
+        "dps": {
+          "anastasya": 214195.17,
+          "odette": 113147.07,
+          "alyosha": 10892.28,
+          "fischl": 9626.73
+        },
+        "bursts": {
+          "anastasya": 9.9746,
+          "odette": 0.0,
+          "alyosha": 9.998,
+          "fischl": 5.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.0898,
+          "insufficient_energy": 0.1984,
+          "swap_cd": 4.2016
+        }
+      },
+      "slower_swap": {
+        "mean": 320996.58,
+        "sd": 6718.06,
+        "ci95_half_width": 822.96,
+        "p05": 308622,
+        "p95": 330511,
+        "dps": {
+          "anastasya": 202870.62,
+          "odette": 97740.58,
+          "alyosha": 10684.46,
+          "fischl": 9700.93
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "fischl": 3.0
+        },
+        "wait_seconds": {
+          "swap_cd": 2.7
+        }
+      }
+    },
+    "fischl-anna2": {
+      "standard": {
+        "mean": 327265.22,
+        "sd": 2462.27,
+        "ci95_half_width": 150.81,
+        "p05": 325392,
+        "p95": 329039,
+        "dps": {
+          "anastasya": 241342.4,
+          "odette": 69196.18,
+          "alyosha": 8437.66,
+          "fischl": 8288.99
+        },
+        "bursts": {
+          "anastasya": 6.998,
+          "odette": 0.0,
+          "alyosha": 6.9951,
+          "fischl": 3.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.1994,
+          "insufficient_energy": 0.0256,
+          "swap_cd": 3.0022
+        }
+      },
+      "no_drops": {
+        "mean": 325965.21,
+        "sd": 6490.43,
+        "ci95_half_width": 562.2,
+        "p05": 321556,
+        "p95": 328977,
+        "dps": {
+          "anastasya": 240350.54,
+          "odette": 68965.18,
+          "alyosha": 8370.35,
+          "fischl": 8279.14
+        },
+        "bursts": {
+          "anastasya": 6.9688,
+          "odette": 0.0,
+          "alyosha": 6.9727,
+          "fischl": 3.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.2778,
+          "insufficient_energy": 0.1784,
+          "swap_cd": 3.0135
+        }
+      },
+      "long_no_drops": {
+        "mean": 330802.61,
+        "sd": 6283.51,
+        "ci95_half_width": 544.28,
+        "p05": 313573,
+        "p95": 333850,
+        "dps": {
+          "anastasya": 245670.64,
+          "odette": 68545.85,
+          "alyosha": 8344.4,
+          "fischl": 8241.73
+        },
+        "bursts": {
+          "anastasya": 9.9512,
+          "odette": 0.0,
+          "alyosha": 9.9609,
+          "fischl": 5.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.429,
+          "insufficient_energy": 0.3249,
+          "skill_cd": 0.0154,
+          "swap_cd": 4.5172
+        }
+      },
+      "slower_swap": {
+        "mean": 310843.89,
+        "sd": 4102.46,
+        "ci95_half_width": 502.55,
+        "p05": 303620,
+        "p95": 316283,
+        "dps": {
+          "anastasya": 235427.61,
+          "odette": 58967.07,
+          "alyosha": 8304.9,
+          "fischl": 8144.3
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "fischl": 3.0
+        },
+        "wait_seconds": {
+          "swap_cd": 3.0
+        }
+      }
+    },
+    "fischl-simple": {
+      "standard": {
+        "mean": 335522.72,
+        "sd": 3331.63,
+        "ci95_half_width": 204.06,
+        "p05": 329300,
+        "p95": 339577,
+        "dps": {
+          "anastasya": 198013.68,
+          "odette": 116822.25,
+          "alyosha": 10927.97,
+          "fischl": 9758.82
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 6.999,
+          "fischl": 3.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.5003,
+          "swap_cd": 2.7005
+        }
+      },
+      "no_drops": {
+        "mean": 334682.21,
+        "sd": 5720.31,
+        "ci95_half_width": 495.5,
+        "p05": 326704,
+        "p95": 339535,
+        "dps": {
+          "anastasya": 197509.42,
+          "odette": 116465.9,
+          "alyosha": 10955.48,
+          "fischl": 9751.42
+        },
+        "bursts": {
+          "anastasya": 6.9824,
+          "odette": 0.0,
+          "alyosha": 6.9961,
+          "fischl": 3.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.5151,
+          "insufficient_energy": 0.134,
+          "swap_cd": 2.702
+        }
+      },
+      "long_no_drops": {
+        "mean": 335513.27,
+        "sd": 4725.89,
+        "ci95_half_width": 409.36,
+        "p05": 329191,
+        "p95": 339492,
+        "dps": {
+          "anastasya": 200095.76,
+          "odette": 114871.19,
+          "alyosha": 11013.1,
+          "fischl": 9533.22
+        },
+        "bursts": {
+          "anastasya": 9.9688,
+          "odette": 0.0,
+          "alyosha": 9.9941,
+          "fischl": 5.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.7702,
+          "insufficient_energy": 0.1949,
+          "swap_cd": 4.203
+        }
+      },
+      "slower_swap": {
+        "mean": 309853.31,
+        "sd": 7129.12,
+        "ci95_half_width": 873.32,
+        "p05": 298792,
+        "p95": 320598,
+        "dps": {
+          "anastasya": 190059.22,
+          "odette": 99623.13,
+          "alyosha": 10858.37,
+          "fischl": 9312.59
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "fischl": 3.0
+        },
+        "wait_seconds": {
+          "swap_cd": 2.7
+        }
+      }
+    },
+    "iansan": {
+      "standard": {
+        "mean": 342618.49,
+        "sd": 3202.38,
+        "ci95_half_width": 196.15,
+        "p05": 336365,
+        "p95": 346725,
+        "dps": {
+          "anastasya": 199813.71,
+          "odette": 122769.94,
+          "alyosha": 13800.75,
+          "iansan": 6234.09
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "iansan": 7.0
+        },
+        "wait_seconds": {}
+      },
+      "no_drops": {
+        "mean": 337549.25,
+        "sd": 15309.41,
+        "ci95_half_width": 1326.11,
+        "p05": 291672,
+        "p95": 346529,
+        "dps": {
+          "anastasya": 196034.99,
+          "odette": 121939.93,
+          "alyosha": 13454.7,
+          "iansan": 6119.63
+        },
+        "bursts": {
+          "anastasya": 6.8906,
+          "odette": 0.0,
+          "alyosha": 6.8105,
+          "iansan": 6.873
+        },
+        "wait_seconds": {
+          "burst_cd": 0.0133,
+          "insufficient_energy": 0.2201,
+          "skill_cd": 0.1176,
+          "swap_cd": 0.089
+        }
+      },
+      "long_no_drops": {
+        "mean": 340677.33,
+        "sd": 13695.42,
+        "ci95_half_width": 1186.31,
+        "p05": 306832,
+        "p95": 349453,
+        "dps": {
+          "anastasya": 200932.04,
+          "odette": 120082.46,
+          "alyosha": 13649.55,
+          "iansan": 6013.29
+        },
+        "bursts": {
+          "anastasya": 9.8477,
+          "odette": 0.0,
+          "alyosha": 9.8359,
+          "iansan": 9.8379
+        },
+        "wait_seconds": {
+          "burst_cd": 0.0255,
+          "insufficient_energy": 0.2903,
+          "skill_cd": 0.1696,
+          "swap_cd": 0.1334
+        }
+      },
+      "slower_swap": {
+        "mean": 316615.58,
+        "sd": 3297.88,
+        "ci95_half_width": 403.99,
+        "p05": 310124,
+        "p95": 321181,
+        "dps": {
+          "anastasya": 186940.89,
+          "odette": 112711.07,
+          "alyosha": 12050.93,
+          "iansan": 4912.7
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "iansan": 7.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "ororon": {
+      "standard": {
+        "mean": 340529.81,
+        "sd": 3479.09,
+        "ci95_half_width": 213.09,
+        "p05": 334260,
+        "p95": 345458,
+        "dps": {
+          "anastasya": 208185.21,
+          "odette": 116917.26,
+          "alyosha": 8960.46,
+          "ororon": 6466.89
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "ororon": 7.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.2
+        }
+      },
+      "no_drops": {
+        "mean": 340455.02,
+        "sd": 3403.38,
+        "ci95_half_width": 294.8,
+        "p05": 334342,
+        "p95": 345151,
+        "dps": {
+          "anastasya": 208171.73,
+          "odette": 116847.99,
+          "alyosha": 8960.91,
+          "ororon": 6474.39
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "ororon": 7.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.2
+        }
+      },
+      "long_no_drops": {
+        "mean": 342853.74,
+        "sd": 2747.26,
+        "ci95_half_width": 237.97,
+        "p05": 337774,
+        "p95": 347021,
+        "dps": {
+          "anastasya": 213182.79,
+          "odette": 114418.68,
+          "alyosha": 8988.31,
+          "ororon": 6263.96
+        },
+        "bursts": {
+          "anastasya": 10.0,
+          "odette": 0.0,
+          "alyosha": 10.0,
+          "ororon": 10.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.3
+        }
+      },
+      "slower_swap": {
+        "mean": 323851.77,
+        "sd": 5912.99,
+        "ci95_half_width": 724.34,
+        "p05": 313353,
+        "p95": 331488,
+        "dps": {
+          "anastasya": 197419.82,
+          "odette": 111218.96,
+          "alyosha": 8829.31,
+          "ororon": 6383.68
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "ororon": 7.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "steady": {
+      "standard": {
+        "mean": 376543.24,
+        "sd": 3261.97,
+        "ci95_half_width": 199.8,
+        "p05": 369830,
+        "p95": 380551,
+        "dps": {
+          "anastasya": 248611.48,
+          "odette": 112011.78,
+          "alyosha": 9543.56,
+          "diona": 6376.41
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.25
+        }
+      },
+      "no_drops": {
+        "mean": 374476.01,
+        "sd": 10065.92,
+        "ci95_half_width": 871.92,
+        "p05": 365257,
+        "p95": 380410,
+        "dps": {
+          "anastasya": 246694.47,
+          "odette": 111897.84,
+          "alyosha": 9525.95,
+          "diona": 6357.75
+        },
+        "bursts": {
+          "anastasya": 5.9824,
+          "odette": 0.0,
+          "alyosha": 5.9883,
+          "diona": 5.9961
+        },
+        "wait_seconds": {
+          "burst_cd": 0.3353,
+          "insufficient_energy": 0.2437,
+          "skill_cd": 0.0099,
+          "swap_cd": 0.0081
+        }
+      },
+      "long_no_drops": {
+        "mean": 372965.78,
+        "sd": 10015.3,
+        "ci95_half_width": 867.53,
+        "p05": 353832,
+        "p95": 378907,
+        "dps": {
+          "anastasya": 244440.77,
+          "odette": 112473.77,
+          "alyosha": 9659.34,
+          "diona": 6391.91
+        },
+        "bursts": {
+          "anastasya": 8.9453,
+          "odette": 0.0,
+          "alyosha": 8.9727,
+          "diona": 8.9844
+        },
+        "wait_seconds": {
+          "burst_cd": 0.5985,
+          "insufficient_energy": 0.4896,
+          "skill_cd": 0.0148,
+          "swap_cd": 0.0222
+        }
+      },
+      "slower_swap": {
+        "mean": 357410.18,
+        "sd": 7603.13,
+        "ci95_half_width": 931.38,
+        "p05": 342422,
+        "p95": 368498,
+        "dps": {
+          "anastasya": 240147.22,
+          "odette": 101584.39,
+          "alyosha": 9465.14,
+          "diona": 6213.42
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "steady-4star": {
+      "standard": {
+        "mean": 341455.66,
+        "sd": 2153.16,
+        "ci95_half_width": 131.88,
+        "p05": 337102,
+        "p95": 344012,
+        "dps": {
+          "anastasya": 213548.85,
+          "odette": 111964.2,
+          "alyosha": 9561.02,
+          "diona": 6381.59
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.25
+        }
+      },
+      "no_drops": {
+        "mean": 340217.29,
+        "sd": 7623.69,
+        "ci95_half_width": 660.37,
+        "p05": 334826,
+        "p95": 343979,
+        "dps": {
+          "anastasya": 212462.21,
+          "odette": 111863.59,
+          "alyosha": 9522.84,
+          "diona": 6368.65
+        },
+        "bursts": {
+          "anastasya": 5.9805,
+          "odette": 0.0,
+          "alyosha": 5.9922,
+          "diona": 5.998
+        },
+        "wait_seconds": {
+          "burst_cd": 0.3067,
+          "insufficient_energy": 0.1562,
+          "skill_cd": 0.0074,
+          "swap_cd": 0.005
+        }
+      },
+      "long_no_drops": {
+        "mean": 339553.33,
+        "sd": 7750.15,
+        "ci95_half_width": 671.32,
+        "p05": 333669,
+        "p95": 343251,
+        "dps": {
+          "anastasya": 210946.42,
+          "odette": 112553.89,
+          "alyosha": 9654.61,
+          "diona": 6398.41
+        },
+        "bursts": {
+          "anastasya": 8.9668,
+          "odette": 0.0,
+          "alyosha": 8.9766,
+          "diona": 8.9824
+        },
+        "wait_seconds": {
+          "burst_cd": 0.5439,
+          "insufficient_energy": 0.2482,
+          "skill_cd": 0.0074,
+          "swap_cd": 0.0212
+        }
+      },
+      "slower_swap": {
+        "mean": 322760.5,
+        "sd": 7465.04,
+        "ci95_half_width": 914.47,
+        "p05": 309702,
+        "p95": 333643,
+        "dps": {
+          "anastasya": 206638.61,
+          "odette": 100434.57,
+          "alyosha": 9483.47,
+          "diona": 6203.85
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "steady-anna2": {
+      "standard": {
+        "mean": 358712.5,
+        "sd": 3585.47,
+        "ci95_half_width": 219.61,
+        "p05": 351170,
+        "p95": 363343,
+        "dps": {
+          "anastasya": 279545.79,
+          "odette": 66827.17,
+          "alyosha": 7325.57,
+          "diona": 5013.98
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.25
+        }
+      },
+      "no_drops": {
+        "mean": 356534.56,
+        "sd": 11453.14,
+        "ci95_half_width": 992.08,
+        "p05": 345814,
+        "p95": 362941,
+        "dps": {
+          "anastasya": 277507.28,
+          "odette": 66729.59,
+          "alyosha": 7299.32,
+          "diona": 4998.38
+        },
+        "bursts": {
+          "anastasya": 5.9805,
+          "odette": 0.0,
+          "alyosha": 5.9863,
+          "diona": 5.9961
+        },
+        "wait_seconds": {
+          "burst_cd": 0.3254,
+          "insufficient_energy": 0.2118,
+          "skill_cd": 0.0124,
+          "swap_cd": 0.0091
+        }
+      },
+      "long_no_drops": {
+        "mean": 354773.74,
+        "sd": 10685.77,
+        "ci95_half_width": 925.61,
+        "p05": 343447,
+        "p95": 360933,
+        "dps": {
+          "anastasya": 275224.21,
+          "odette": 67154.08,
+          "alyosha": 7392.39,
+          "diona": 5003.06
+        },
+        "bursts": {
+          "anastasya": 8.959,
+          "odette": 0.0,
+          "alyosha": 8.9746,
+          "diona": 8.9844
+        },
+        "wait_seconds": {
+          "burst_cd": 0.5608,
+          "insufficient_energy": 0.385,
+          "skill_cd": 0.0124,
+          "swap_cd": 0.0212
+        }
+      },
+      "slower_swap": {
+        "mean": 343765.98,
+        "sd": 5641.59,
+        "ci95_half_width": 691.09,
+        "p05": 334000,
+        "p95": 351871,
+        "dps": {
+          "anastasya": 270041.88,
+          "odette": 61585.7,
+          "alyosha": 7254.38,
+          "diona": 4884.02
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "steady-base": {
+      "standard": {
+        "mean": 339953.0,
+        "sd": 3573.48,
+        "ci95_half_width": 218.88,
+        "p05": 333066,
+        "p95": 344897,
+        "dps": {
+          "anastasya": 223405.7,
+          "odette": 103673.7,
+          "alyosha": 9519.54,
+          "diona": 3354.05
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.25
+        }
+      },
+      "no_drops": {
+        "mean": 338563.29,
+        "sd": 7030.7,
+        "ci95_half_width": 609.0,
+        "p05": 330887,
+        "p95": 344185,
+        "dps": {
+          "anastasya": 222103.58,
+          "odette": 103590.72,
+          "alyosha": 9525.16,
+          "diona": 3343.82
+        },
+        "bursts": {
+          "anastasya": 5.9863,
+          "odette": 0.0,
+          "alyosha": 5.9941,
+          "diona": 5.998
+        },
+        "wait_seconds": {
+          "burst_cd": 0.2866,
+          "insufficient_energy": 0.1785,
+          "skill_cd": 0.0049,
+          "swap_cd": 0.004
+        }
+      },
+      "long_no_drops": {
+        "mean": 337483.78,
+        "sd": 7854.34,
+        "ci95_half_width": 680.35,
+        "p05": 328629,
+        "p95": 342858,
+        "dps": {
+          "anastasya": 220634.62,
+          "odette": 103808.44,
+          "alyosha": 9651.38,
+          "diona": 3389.35
+        },
+        "bursts": {
+          "anastasya": 8.959,
+          "odette": 0.0,
+          "alyosha": 8.9707,
+          "diona": 8.9746
+        },
+        "wait_seconds": {
+          "burst_cd": 0.5833,
+          "insufficient_energy": 0.3179,
+          "skill_cd": 0.0049,
+          "swap_cd": 0.0283
+        }
+      },
+      "slower_swap": {
+        "mean": 321694.62,
+        "sd": 6603.56,
+        "ci95_half_width": 808.94,
+        "p05": 310975,
+        "p95": 332284,
+        "dps": {
+          "anastasya": 214509.38,
+          "odette": 94462.07,
+          "alyosha": 9427.32,
+          "diona": 3295.84
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "steady-control": {
+      "standard": {
+        "mean": 358848.58,
+        "sd": 26006.49,
+        "ci95_half_width": 1592.9,
+        "p05": 305068,
+        "p95": 384064,
+        "dps": {
+          "anastasya": 233356.9,
+          "odette": 111032.03,
+          "alyosha": 8495.57,
+          "diona": 5964.09
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.4482,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 4.2128,
+          "insufficient_energy": 0.7653,
+          "swap_cd": 0.2851
+        }
+      },
+      "no_drops": {
+        "mean": 273177.22,
+        "sd": 12454.18,
+        "ci95_half_width": 1078.79,
+        "p05": 255821,
+        "p95": 295719,
+        "dps": {
+          "anastasya": 158792.31,
+          "odette": 104009.78,
+          "alyosha": 5557.06,
+          "diona": 4818.07
+        },
+        "bursts": {
+          "anastasya": 5.4316,
+          "odette": 0.0,
+          "alyosha": 3.2773,
+          "diona": 5.9785
+        },
+        "wait_seconds": {
+          "burst_cd": 3.3247,
+          "insufficient_energy": 6.084,
+          "skill_cd": 0.4549,
+          "swap_cd": 1.3674
+        }
+      },
+      "long_no_drops": {
+        "mean": 271661.37,
+        "sd": 9596.4,
+        "ci95_half_width": 831.25,
+        "p05": 257080,
+        "p95": 285409,
+        "dps": {
+          "anastasya": 156591.83,
+          "odette": 104644.33,
+          "alyosha": 5609.24,
+          "diona": 4815.97
+        },
+        "bursts": {
+          "anastasya": 8.2422,
+          "odette": 0.0,
+          "alyosha": 5.0,
+          "diona": 8.9766
+        },
+        "wait_seconds": {
+          "burst_cd": 6.8196,
+          "insufficient_energy": 7.6558,
+          "skill_cd": 0.867,
+          "swap_cd": 2.0112
+        }
+      },
+      "slower_swap": {
+        "mean": 354776.66,
+        "sd": 24480.15,
+        "ci95_half_width": 2998.82,
+        "p05": 310030,
+        "p95": 377948,
+        "dps": {
+          "anastasya": 228753.43,
+          "odette": 111530.02,
+          "alyosha": 8611.44,
+          "diona": 5881.77
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 5.5078,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 2.3695,
+          "insufficient_energy": 0.7784,
+          "swap_cd": 0.2543
+        }
+      }
+    },
+    "steady-er": {
+      "standard": {
+        "mean": 373262.72,
+        "sd": 3225.96,
+        "ci95_half_width": 197.59,
+        "p05": 366621,
+        "p95": 377231,
+        "dps": {
+          "anastasya": 245330.97,
+          "odette": 112011.78,
+          "alyosha": 9543.56,
+          "diona": 6376.41
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.25
+        }
+      },
+      "no_drops": {
+        "mean": 372212.74,
+        "sd": 7829.55,
+        "ci95_half_width": 678.2,
+        "p05": 365238,
+        "p95": 377140,
+        "dps": {
+          "anastasya": 244316.12,
+          "odette": 111984.82,
+          "alyosha": 9542.58,
+          "diona": 6369.22
+        },
+        "bursts": {
+          "anastasya": 5.9922,
+          "odette": 0.0,
+          "alyosha": 5.9941,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.2876,
+          "insufficient_energy": 0.1114,
+          "skill_cd": 0.0074,
+          "swap_cd": 0.003
+        }
+      },
+      "long_no_drops": {
+        "mean": 371264.47,
+        "sd": 6826.66,
+        "ci95_half_width": 591.33,
+        "p05": 365263,
+        "p95": 375721,
+        "dps": {
+          "anastasya": 242486.98,
+          "odette": 112677.45,
+          "alyosha": 9689.03,
+          "diona": 6411.01
+        },
+        "bursts": {
+          "anastasya": 8.9766,
+          "odette": 0.0,
+          "alyosha": 8.9902,
+          "diona": 8.9961
+        },
+        "wait_seconds": {
+          "burst_cd": 0.4952,
+          "insufficient_energy": 0.2018,
+          "skill_cd": 0.0074,
+          "swap_cd": 0.0071
+        }
+      },
+      "slower_swap": {
+        "mean": 354238.72,
+        "sd": 7582.03,
+        "ci95_half_width": 928.8,
+        "p05": 339281,
+        "p95": 365314,
+        "dps": {
+          "anastasya": 236975.77,
+          "odette": 101584.39,
+          "alyosha": 9465.14,
+          "diona": 6213.42
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "steady-hp": {
+      "standard": {
+        "mean": 374112.68,
+        "sd": 3260.26,
+        "ci95_half_width": 199.69,
+        "p05": 367368,
+        "p95": 378117,
+        "dps": {
+          "anastasya": 248611.48,
+          "odette": 112011.78,
+          "alyosha": 9543.56,
+          "diona": 3945.86
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {
+          "burst_cd": 0.25
+        }
+      },
+      "no_drops": {
+        "mean": 372052.53,
+        "sd": 10028.32,
+        "ci95_half_width": 868.66,
+        "p05": 362878,
+        "p95": 377976,
+        "dps": {
+          "anastasya": 246694.47,
+          "odette": 111897.84,
+          "alyosha": 9525.95,
+          "diona": 3934.27
+        },
+        "bursts": {
+          "anastasya": 5.9824,
+          "odette": 0.0,
+          "alyosha": 5.9883,
+          "diona": 5.9961
+        },
+        "wait_seconds": {
+          "burst_cd": 0.3353,
+          "insufficient_energy": 0.2437,
+          "skill_cd": 0.0099,
+          "swap_cd": 0.0081
+        }
+      },
+      "long_no_drops": {
+        "mean": 370532.44,
+        "sd": 9971.35,
+        "ci95_half_width": 863.72,
+        "p05": 351514,
+        "p95": 376460,
+        "dps": {
+          "anastasya": 244440.77,
+          "odette": 112473.77,
+          "alyosha": 9659.34,
+          "diona": 3958.57
+        },
+        "bursts": {
+          "anastasya": 8.9453,
+          "odette": 0.0,
+          "alyosha": 8.9727,
+          "diona": 8.9844
+        },
+        "wait_seconds": {
+          "burst_cd": 0.5985,
+          "insufficient_energy": 0.4896,
+          "skill_cd": 0.0148,
+          "swap_cd": 0.0222
+        }
+      },
+      "slower_swap": {
+        "mean": 355043.36,
+        "sd": 7604.51,
+        "ci95_half_width": 931.55,
+        "p05": 340021,
+        "p95": 366116,
+        "dps": {
+          "anastasya": 240147.22,
+          "odette": 101584.39,
+          "alyosha": 9465.14,
+          "diona": 3846.6
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "steady-simple": {
+      "standard": {
+        "mean": 346595.88,
+        "sd": 3036.65,
+        "ci95_half_width": 185.99,
+        "p05": 340552,
+        "p95": 350237,
+        "dps": {
+          "anastasya": 224295.54,
+          "odette": 107510.22,
+          "alyosha": 8934.65,
+          "diona": 5855.47
+        },
+        "bursts": {
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {}
+      },
+      "no_drops": {
+        "mean": 345609.87,
+        "sd": 5526.42,
+        "ci95_half_width": 478.7,
+        "p05": 336765,
+        "p95": 350212,
+        "dps": {
+          "anastasya": 223534.46,
+          "odette": 107310.97,
+          "alyosha": 8925.21,
+          "diona": 5839.23
+        },
+        "bursts": {
+          "anastasya": 5.9707,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 5.9941
+        },
+        "wait_seconds": {
+          "insufficient_energy": 0.1255
+        }
+      },
+      "long_no_drops": {
+        "mean": 340480.96,
+        "sd": 3370.15,
+        "ci95_half_width": 291.92,
+        "p05": 335104,
+        "p95": 344153,
+        "dps": {
+          "anastasya": 226808.43,
+          "odette": 98922.05,
+          "alyosha": 9034.46,
+          "diona": 5716.02
+        },
+        "bursts": {
+          "anastasya": 7.9941,
+          "odette": 0.0,
+          "alyosha": 8.9688,
+          "diona": 8.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 0.2074
+        }
+      },
+      "slower_swap": {
+        "mean": 323895.17,
+        "sd": 6773.47,
+        "ci95_half_width": 829.75,
+        "p05": 312454,
+        "p95": 334691,
+        "dps": {
+          "anastasya": 210565.8,
+          "odette": 99246.79,
+          "alyosha": 8756.63,
+          "diona": 5325.94
+        },
+        "bursts": {
+          "anastasya": 5.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "diona": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "sucrose": {
+      "standard": {
+        "mean": 353414.32,
+        "sd": 3360.89,
+        "ci95_half_width": 205.85,
+        "p05": 347006,
+        "p95": 357937,
+        "dps": {
+          "anastasya": 209802.09,
+          "odette": 127631.61,
+          "alyosha": 10096.43,
+          "sucrose": 5884.19
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.4
+        }
+      },
+      "no_drops": {
+        "mean": 288038.18,
+        "sd": 2826.41,
+        "ci95_half_width": 244.83,
+        "p05": 282326,
+        "p95": 291580,
+        "dps": {
+          "anastasya": 155603.97,
+          "odette": 118686.16,
+          "alyosha": 8994.08,
+          "sucrose": 4753.98
+        },
+        "bursts": {
+          "anastasya": 5.0,
+          "odette": 0.0,
+          "alyosha": 6.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "burst_cd": 3.4167,
+          "insufficient_energy": 4.6,
+          "skill_cd": 2.1833,
+          "swap_cd": 0.4
+        }
+      },
+      "long_no_drops": {
+        "mean": 279407.98,
+        "sd": 2211.98,
+        "ci95_half_width": 191.6,
+        "p05": 275300,
+        "p95": 282326,
+        "dps": {
+          "anastasya": 153138.35,
+          "odette": 113420.95,
+          "alyosha": 7987.86,
+          "sucrose": 4860.82
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "burst_cd": 3.4167,
+          "insufficient_energy": 6.2333,
+          "skill_cd": 4.05,
+          "swap_cd": 1.1167
+        }
+      },
+      "slower_swap": {
+        "mean": 334871.43,
+        "sd": 3547.38,
+        "ci95_half_width": 434.55,
+        "p05": 328210,
+        "p95": 339801,
+        "dps": {
+          "anastasya": 201294.44,
+          "odette": 118720.02,
+          "alyosha": 9849.96,
+          "sucrose": 5007.01
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.4
+        }
+      }
+    },
+    "sucrose-4star": {
+      "standard": {
+        "mean": 340129.79,
+        "sd": 2059.07,
+        "ci95_half_width": 126.12,
+        "p05": 336352,
+        "p95": 342780,
+        "dps": {
+          "anastasya": 196767.39,
+          "odette": 127115.41,
+          "alyosha": 10174.75,
+          "sucrose": 6072.24
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.4
+        }
+      },
+      "no_drops": {
+        "mean": 331370.57,
+        "sd": 2154.02,
+        "ci95_half_width": 186.58,
+        "p05": 327471,
+        "p95": 334055,
+        "dps": {
+          "anastasya": 191313.58,
+          "odette": 124248.94,
+          "alyosha": 10025.96,
+          "sucrose": 5782.1
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 2.0,
+          "swap_cd": 0.4
+        }
+      },
+      "long_no_drops": {
+        "mean": 331891.48,
+        "sd": 1690.89,
+        "ci95_half_width": 146.47,
+        "p05": 328955,
+        "p95": 334133,
+        "dps": {
+          "anastasya": 194510.56,
+          "odette": 121632.36,
+          "alyosha": 10017.2,
+          "sucrose": 5731.36
+        },
+        "bursts": {
+          "anastasya": 10.0,
+          "odette": 0.0,
+          "alyosha": 10.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 3.3333,
+          "swap_cd": 0.6
+        }
+      },
+      "slower_swap": {
+        "mean": 322535.08,
+        "sd": 1971.16,
+        "ci95_half_width": 241.47,
+        "p05": 318784,
+        "p95": 324997,
+        "dps": {
+          "anastasya": 189111.05,
+          "odette": 118508.18,
+          "alyosha": 9876.15,
+          "sucrose": 5039.7
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.4
+        }
+      }
+    },
+    "sucrose-anna2": {
+      "standard": {
+        "mean": 346023.04,
+        "sd": 3548.5,
+        "ci95_half_width": 217.35,
+        "p05": 339586,
+        "p95": 351128,
+        "dps": {
+          "anastasya": 269104.46,
+          "odette": 63472.78,
+          "alyosha": 7523.76,
+          "sucrose": 5922.05
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 3.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.2667
+        }
+      },
+      "no_drops": {
+        "mean": 275387.46,
+        "sd": 8280.38,
+        "ci95_half_width": 717.25,
+        "p05": 252588,
+        "p95": 281416,
+        "dps": {
+          "anastasya": 209589.6,
+          "odette": 55437.6,
+          "alyosha": 5375.45,
+          "sucrose": 4984.82
+        },
+        "bursts": {
+          "anastasya": 5.0,
+          "odette": 0.0,
+          "alyosha": 4.0,
+          "sucrose": 2.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 2.1447,
+          "skill_cd": 3.0587,
+          "swap_cd": 1.3717
+        }
+      },
+      "long_no_drops": {
+        "mean": 264611.81,
+        "sd": 3149.62,
+        "ci95_half_width": 272.82,
+        "p05": 259204,
+        "p95": 267769,
+        "dps": {
+          "anastasya": 201306.79,
+          "odette": 52930.64,
+          "alyosha": 5343.03,
+          "sucrose": 5031.36
+        },
+        "bursts": {
+          "anastasya": 7.1211,
+          "odette": 0.0,
+          "alyosha": 5.8867,
+          "sucrose": 3.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 4.1534,
+          "skill_cd": 4.8777,
+          "swap_cd": 2.0217
+        }
+      },
+      "slower_swap": {
+        "mean": 304625.84,
+        "sd": 6575.64,
+        "ci95_half_width": 805.52,
+        "p05": 292145,
+        "p95": 313860,
+        "dps": {
+          "anastasya": 233533.69,
+          "odette": 58458.24,
+          "alyosha": 7380.33,
+          "sucrose": 5253.58
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 3.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.2667
+        }
+      }
+    },
+    "sucrose-er": {
+      "standard": {
+        "mean": 342405.19,
+        "sd": 3220.97,
+        "ci95_half_width": 197.28,
+        "p05": 336200,
+        "p95": 346723,
+        "dps": {
+          "anastasya": 198845.36,
+          "odette": 127631.61,
+          "alyosha": 10096.43,
+          "sucrose": 5831.79
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.4
+        }
+      },
+      "no_drops": {
+        "mean": 333393.27,
+        "sd": 3286.08,
+        "ci95_half_width": 284.64,
+        "p05": 326807,
+        "p95": 337570,
+        "dps": {
+          "anastasya": 193159.68,
+          "odette": 124800.97,
+          "alyosha": 9944.01,
+          "sucrose": 5488.6
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 2.0,
+          "swap_cd": 0.4
+        }
+      },
+      "long_no_drops": {
+        "mean": 333799.95,
+        "sd": 2708.09,
+        "ci95_half_width": 234.58,
+        "p05": 328695,
+        "p95": 337504,
+        "dps": {
+          "anastasya": 196264.69,
+          "odette": 122151.35,
+          "alyosha": 9957.25,
+          "sucrose": 5426.65
+        },
+        "bursts": {
+          "anastasya": 10.0,
+          "odette": 0.0,
+          "alyosha": 10.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 3.3333,
+          "swap_cd": 0.6
+        }
+      },
+      "slower_swap": {
+        "mean": 324376.84,
+        "sd": 3420.99,
+        "ci95_half_width": 419.07,
+        "p05": 318037,
+        "p95": 329122,
+        "dps": {
+          "anastasya": 190799.85,
+          "odette": 118720.02,
+          "alyosha": 9849.96,
+          "sucrose": 5007.01
+        },
+        "bursts": {
+          "anastasya": 7.0,
+          "odette": 0.0,
+          "alyosha": 7.0,
+          "sucrose": 0.0
+        },
+        "wait_seconds": {
+          "swap_cd": 0.4
+        }
+      }
+    },
+    "vesna": {
+      "standard": {
+        "mean": 302004.52,
+        "sd": 2115.9,
+        "ci95_half_width": 129.6,
+        "p05": 298183,
+        "p95": 304801,
+        "dps": {
+          "vesna": 213694.93,
+          "anastasya": 34552.28,
+          "odette": 35609.2,
+          "faruzan": 18148.11
+        },
+        "bursts": {
+          "vesna": 6.0,
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "faruzan": 6.0
+        },
+        "wait_seconds": {}
+      },
+      "no_drops": {
+        "mean": 291289.27,
+        "sd": 1915.74,
+        "ci95_half_width": 165.94,
+        "p05": 287792,
+        "p95": 293988,
+        "dps": {
+          "vesna": 200491.98,
+          "anastasya": 34535.32,
+          "odette": 35609.2,
+          "faruzan": 20652.77
+        },
+        "bursts": {
+          "vesna": 3.0,
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "faruzan": 6.0
+        },
+        "wait_seconds": {}
+      },
+      "long_no_drops": {
+        "mean": 291650.04,
+        "sd": 1638.44,
+        "ci95_half_width": 141.92,
+        "p05": 288846,
+        "p95": 293918,
+        "dps": {
+          "vesna": 199583.51,
+          "anastasya": 35437.39,
+          "odette": 36452.83,
+          "faruzan": 20176.32
+        },
+        "bursts": {
+          "vesna": 5.0,
+          "anastasya": 9.0,
+          "odette": 0.0,
+          "faruzan": 9.0
+        },
+        "wait_seconds": {}
+      },
+      "slower_swap": {
+        "mean": 294440.05,
+        "sd": 1995.39,
+        "ci95_half_width": 244.44,
+        "p05": 290800,
+        "p95": 296909,
+        "dps": {
+          "vesna": 207206.0,
+          "anastasya": 34156.06,
+          "odette": 35261.98,
+          "faruzan": 17816.01
+        },
+        "bursts": {
+          "vesna": 6.0,
+          "anastasya": 6.0,
+          "odette": 0.0,
+          "faruzan": 6.0
+        },
+        "wait_seconds": {}
+      }
+    },
+    "vesna-vodyanitsa": {
+      "standard": {
+        "mean": 280785.69,
+        "sd": 1759.73,
+        "ci95_half_width": 107.78,
+        "p05": 277644,
+        "p95": 283032,
+        "dps": {
+          "vesna": 173560.75,
+          "anastasya": 41218.01,
+          "odette": 64847.62,
+          "vodyanitsa": 1159.3
+        },
+        "bursts": {
+          "vesna": 3.0,
+          "anastasya": 7.0,
+          "odette": 4.0,
+          "vodyanitsa": 0.0
+        },
+        "wait_seconds": {
+          "skill_cd": 0.65
+        }
+      },
+      "no_drops": {
+        "mean": 261226.69,
+        "sd": 1784.61,
+        "ci95_half_width": 154.58,
+        "p05": 257934,
+        "p95": 263926,
+        "dps": {
+          "vesna": 165439.75,
+          "anastasya": 33976.72,
+          "odette": 60646.31,
+          "vodyanitsa": 1163.91
+        },
+        "bursts": {
+          "vesna": 2.0801,
+          "anastasya": 5.0,
+          "odette": 3.0,
+          "vodyanitsa": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 2.8667,
+          "skill_cd": 3.6
+        }
+      },
+      "long_no_drops": {
+        "mean": 262971.11,
+        "sd": 1337.08,
+        "ci95_half_width": 115.82,
+        "p05": 260644,
+        "p95": 264884,
+        "dps": {
+          "vesna": 166594.65,
+          "anastasya": 34539.7,
+          "odette": 60684.69,
+          "vodyanitsa": 1152.06
+        },
+        "bursts": {
+          "vesna": 3.1113,
+          "anastasya": 7.0,
+          "odette": 4.0,
+          "vodyanitsa": 0.0
+        },
+        "wait_seconds": {
+          "insufficient_energy": 4.3,
+          "skill_cd": 5.4002
+        }
+      },
+      "slower_swap": {
+        "mean": 277737.74,
+        "sd": 1558.04,
+        "ci95_half_width": 190.86,
+        "p05": 274543,
+        "p95": 279785,
+        "dps": {
+          "vesna": 172412.78,
+          "anastasya": 39576.94,
+          "odette": 64575.59,
+          "vodyanitsa": 1172.44
+        },
+        "bursts": {
+          "vesna": 3.0,
+          "anastasya": 6.0,
+          "odette": 4.0,
+          "vodyanitsa": 0.0
+        },
+        "wait_seconds": {}
+      }
+    }
+  }
+}

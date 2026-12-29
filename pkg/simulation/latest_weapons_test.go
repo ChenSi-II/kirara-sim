@@ -66,6 +66,28 @@ func weaponHit(c *core.Core, actor int, tag attacks.AttackTag) {
 	c.Events.Emit(event.OnEnemyDamage, nil, atk, 1.0, false)
 }
 
+func TestBreezeborneRefrainPartyTiming(t *testing.T) {
+	for _, key := range []keys.Weapon{keys.BreezeborneRefrain, keys.RoufengYouxian} {
+		c, holder, ally := latestWeaponCore(t, key, 5)
+		check := func(want float64) {
+			ai := info.AttackInfo{AttackTag: attacks.AttackTagDirectStellarConduct}
+			weaponNear(t, holder.ReactBonus(ai), want)
+			weaponNear(t, ally.ReactBonus(ai), want)
+		}
+		check(0)
+		for _, f := range []int{1, 1, 3} {
+			c.F = f
+			weaponHit(c, 0, attacks.AttackTagElementalArt)
+		}
+		check(0)
+		c.F = 5
+		weaponHit(c, 0, attacks.AttackTagElementalBurst)
+		check(.48)
+		c.F += 12 * 60
+		check(0)
+	}
+}
+
 func TestDiebianCycleCooldownAndSwap(t *testing.T) {
 	for _, r := range []int{1, 5} {
 		c, h, _ := latestWeaponCore(t, keys.Diebian, r)

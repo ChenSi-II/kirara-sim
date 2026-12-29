@@ -1,0 +1,5266 @@
+[
+  {
+    "id": "sim-raidenshogun-0f3b827545ed",
+    "keys": [
+      "RaidenShogun",
+      "Bennett",
+      "Xiangling",
+      "Chevreuse"
+    ],
+    "rotation": "if .raidenshogun.skill.ready { raidenshogun skill; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .chevreuse.skill.ready { chevreuse skill[hold=1]; }\nif .chevreuse.burst.ready { chevreuse burst; }\nif .raidenshogun.skill.ready { raidenshogun skill; }\nif .raidenshogun.burst.ready { raidenshogun burst; }\nwhile .raidenshogun.status.raidenburst > 0 { raidenshogun attack; }\nwait(1);",
+    "planned": [
+      7,
+      7,
+      5,
+      7
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 15,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniuslance",
+        "thealleyflash",
+        "wavebreakersfin",
+        "thecatch"
+      ],
+      "sets": [
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "songofdayspast"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 952156,
+      "cycleStart": 3236,
+      "cycleFrames": 1092,
+      "dps": 44891,
+      "noDrops": 44545
+    }
+  },
+  {
+    "id": "sim-raidenshogun-48a173831d7c",
+    "keys": [
+      "RaidenShogun",
+      "Bennett",
+      "Xiangling",
+      "Yelan"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .bennett.onfield && (.yelan.status.yelanburst > 0) { bennett attack; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .xiangling.onfield && (.yelan.status.yelanburst > 0) { xiangling attack; }\nif .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .yelan.onfield && (.yelan.status.yelanburst > 0) { yelan attack; }\nif .raidenshogun.skill.ready { raidenshogun skill; }\nif .raidenshogun.burst.ready { raidenshogun burst; }\nwhile .raidenshogun.status.raidenburst > 0 { raidenshogun attack; }\nwait(1);",
+    "planned": [
+      6,
+      6,
+      5,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 15,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniuslance",
+        "thealleyflash",
+        "wavebreakersfin",
+        "thestringless"
+      ],
+      "sets": [
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 960593,
+      "cycleStart": 2343,
+      "cycleFrames": 1293,
+      "dps": 43731,
+      "noDrops": 43672
+    }
+  },
+  {
+    "id": "sim-raidenshogun-648fceaf506e",
+    "keys": [
+      "RaidenShogun",
+      "KujouSara",
+      "Bennett",
+      "Chevreuse"
+    ],
+    "rotation": "if .chevreuse.skill.ready { chevreuse skill[hold=1]; }\nif .chevreuse.burst.ready { chevreuse burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .kujousara.skill.ready { kujousara skill; }\nif .kujousara.burst.ready { kujousara burst; }\nif .raidenshogun.skill.ready { raidenshogun skill; }\nif .raidenshogun.burst.ready { raidenshogun burst; }\nwhile .raidenshogun.status.raidenburst > 0 { raidenshogun attack; }\nwait(1);",
+    "planned": [
+      6,
+      4,
+      7,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 15,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thecatch",
+        "mouunsmoon",
+        "thealleyflash",
+        "favoniuslance"
+      ],
+      "sets": [
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "noblesseoblige",
+        "songofdayspast"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 794078,
+      "cycleStart": 3175,
+      "cycleFrames": 1165,
+      "dps": 34932,
+      "noDrops": 35128
+    }
+  },
+  {
+    "id": "sim-raidenshogun-38204d1d30a9",
+    "keys": [
+      "RaidenShogun",
+      "KujouSara",
+      "Bennett",
+      "KaedeharaKazuha"
+    ],
+    "rotation": "if .raidenshogun.skill.ready { raidenshogun skill; }\nif .kujousara.skill.ready { kujousara skill; }\nif .kujousara.burst.ready { kujousara burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .raidenshogun.skill.ready { raidenshogun skill; }\nif .raidenshogun.burst.ready { raidenshogun burst, attack:3, charge, attack:3, charge, attack:3, charge; }\nwait(1);",
+    "planned": [
+      7,
+      5,
+      7,
+      7
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 9,
+        "burst": 1,
+        "charge": 3,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniuslance",
+        "mouunsmoon",
+        "thealleyflash",
+        "xiphosmoonlight"
+      ],
+      "sets": [
+        "emblemofseveredfate",
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 478982,
+      "cycleStart": 3166,
+      "cycleFrames": 1092,
+      "dps": 28737,
+      "noDrops": 28999
+    }
+  },
+  {
+    "id": "sim-tartaglia-77e0b1cc45f3",
+    "keys": [
+      "Tartaglia",
+      "Bennett",
+      "Xiangling",
+      "KaedeharaKazuha"
+    ],
+    "rotation": "if .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .tartaglia.burst.ready { tartaglia burst; }\nif .tartaglia.skill.ready && .tartaglia.status.tartagliamelee == 0 { tartaglia skill, attack:2, charge, attack:2, charge, attack:2, charge, attack:2, charge, attack:2, charge; }\nwait(1);",
+    "planned": [
+      5,
+      6,
+      5,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 10,
+        "burst": 1,
+        "charge": 5,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniuswarbow",
+        "thealleyflash",
+        "wavebreakersfin",
+        "xiphosmoonlight"
+      ],
+      "sets": [
+        "nymphsdream",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 698144,
+      "cycleStart": 2525,
+      "cycleFrames": 1439,
+      "dps": 31544,
+      "noDrops": 32054
+    }
+  },
+  {
+    "id": "sim-tartaglia-3866128676fb",
+    "keys": [
+      "Tartaglia",
+      "Bennett",
+      "Xiangling",
+      "Sucrose"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .sucrose.skill.ready { sucrose skill; }\nif .tartaglia.burst.ready { tartaglia burst; }\nif .tartaglia.skill.ready && .tartaglia.status.tartagliamelee == 0 { tartaglia skill, attack:2, charge, attack:2, charge, attack:2, charge, attack:2, charge, attack:2, charge; }\nwait(1);",
+    "planned": [
+      5,
+      6,
+      6,
+      0
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 10,
+        "burst": 1,
+        "charge": 5,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniuswarbow",
+        "thealleyflash",
+        "wavebreakersfin",
+        "sacrificialfragments"
+      ],
+      "sets": [
+        "nymphsdream",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 686402,
+      "cycleStart": 2370,
+      "cycleFrames": 1531,
+      "dps": 25594,
+      "noDrops": 25799
+    }
+  },
+  {
+    "id": "sim-sucrose-5b6ec63fc107",
+    "keys": [
+      "Sucrose",
+      "Xingqiu",
+      "Bennett",
+      "Fischl"
+    ],
+    "rotation": "if .sucrose.skill.ready { sucrose skill; }\nif .sucrose.onfield && (.xingqiu.status.xingqiuburst > 0) { sucrose attack; }\nif .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0) { xingqiu attack; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .fischl.onfield && (.xingqiu.status.xingqiuburst > 0) { fischl attack; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .bennett.onfield && (.xingqiu.status.xingqiuburst > 0) { bennett attack; }\nwait(1);",
+    "planned": [
+      0,
+      6,
+      7,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 0,
+        "skill": 0
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialfragments",
+        "sacrificialsword",
+        "thealleyflash",
+        "thestringless"
+      ],
+      "sets": [
+        "viridescentvenerer",
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 792051,
+      "cycleStart": 3180,
+      "cycleFrames": 842,
+      "dps": 45605,
+      "noDrops": 46667
+    }
+  },
+  {
+    "id": "sim-sucrose-7f307d259a5d",
+    "keys": [
+      "Sucrose",
+      "Xingqiu",
+      "Bennett",
+      "Xiangling"
+    ],
+    "rotation": "if .sucrose.skill.ready { sucrose skill; }\nif .sucrose.onfield && (.xingqiu.status.xingqiuburst > 0) { sucrose attack; }\nif .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0) { xingqiu attack; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .bennett.onfield && (.xingqiu.status.xingqiuburst > 0) { bennett attack; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .xiangling.onfield && (.xingqiu.status.xingqiuburst > 0) { xiangling attack; }\nwait(1);",
+    "planned": [
+      0,
+      6,
+      7,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialfragments",
+        "sacrificialsword",
+        "thealleyflash",
+        "wavebreakersfin"
+      ],
+      "sets": [
+        "viridescentvenerer",
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 562625,
+      "cycleStart": 3348,
+      "cycleFrames": 1133,
+      "dps": 36145,
+      "noDrops": 35652
+    }
+  },
+  {
+    "id": "sim-hutao-2d541c9e3caf",
+    "keys": [
+      "HuTao",
+      "Yelan",
+      "Furina",
+      "Jean"
+    ],
+    "rotation": "if .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .yelan.onfield && (.yelan.status.yelanburst > 0) { yelan attack; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .jean.skill.ready { jean skill; }\nif .jean.burst.ready { jean burst; }\nif .hutao.skill.ready {\nhutao skill;\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\n}\nif .hutao.burst.ready { hutao burst; }\nwait(1);",
+    "planned": [
+      3,
+      6,
+      7,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 14,
+        "burst": 1,
+        "charge": 7,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "dragonsbane",
+        "favoniuswarbow",
+        "favoniussword",
+        "favoniussword"
+      ],
+      "sets": [
+        "crimsonwitchofflames",
+        "empyreansojourn",
+        "goldentroupe",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 1645120,
+      "cycleStart": 3057,
+      "cycleFrames": 1225,
+      "dps": 72162,
+      "noDrops": 71048
+    }
+  },
+  {
+    "id": "sim-hutao-d7e05340d643",
+    "keys": [
+      "HuTao",
+      "Xingqiu",
+      "Furina",
+      "Jean"
+    ],
+    "rotation": "if .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .jean.skill.ready { jean skill; }\nif .jean.burst.ready { jean burst; }\nif .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .hutao.skill.ready {\nhutao skill;\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\nif .hutao.cons > 0 || .stam >= 210 { hutao attack:2, charge, dash; } else { hutao attack:2, charge, jump; }\n}\nif .hutao.burst.ready { hutao burst; }\nwait(1);",
+    "planned": [
+      3,
+      4,
+      7,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 14,
+        "burst": 1,
+        "charge": 7,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "deathmatch",
+        "sacrificialsword",
+        "favoniussword",
+        "favoniussword"
+      ],
+      "sets": [
+        "crimsonwitchofflames",
+        "noblesseoblige",
+        "goldentroupe",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 934723,
+      "cycleStart": 3006,
+      "cycleFrames": 1196,
+      "dps": 42850,
+      "noDrops": 42576
+    }
+  },
+  {
+    "id": "sim-hutao-6a7ab0dbac79",
+    "keys": [
+      "HuTao",
+      "Xingqiu",
+      "Zhongli",
+      "Fischl"
+    ],
+    "rotation": "if .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0) { xingqiu attack; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .hutao.skill.ready {\nhutao skill;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\n}\nif .hutao.burst.ready { hutao burst; }\nwait(1);",
+    "planned": [
+      3,
+      5,
+      4,
+      2
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 14,
+        "burst": 1,
+        "charge": 7,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "dragonsbane",
+        "fleuvecendreferryman",
+        "favoniuslance",
+        "thestringless"
+      ],
+      "sets": [
+        "crimsonwitchofflames",
+        "noblesseoblige",
+        "tenacityofthemillelith",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        6
+      ],
+      "cycleDamage": 1456039,
+      "cycleStart": 3979,
+      "cycleFrames": 1189,
+      "dps": 62955,
+      "noDrops": 63734
+    }
+  },
+  {
+    "id": "sim-hutao-65bf1a2d55c6",
+    "keys": [
+      "HuTao",
+      "Xingqiu",
+      "Zhongli",
+      "Albedo"
+    ],
+    "rotation": "if .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .albedo.skill.ready { albedo skill; }\nif .albedo.burst.ready { albedo burst; }\nif .hutao.skill.ready {\nhutao skill;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\nhutao attack:2, charge, jump;\n}\nif .hutao.burst.ready { hutao burst; }\nwait(1);",
+    "planned": [
+      3,
+      4,
+      4,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 14,
+        "burst": 1,
+        "charge": 7,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "balladofthefjords",
+        "sacrificialsword",
+        "dragonsbane",
+        "cinnabarspindle"
+      ],
+      "sets": [
+        "crimsonwitchofflames",
+        "noblesseoblige",
+        "tenacityofthemillelith",
+        "huskofopulentdreams"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 1295744,
+      "cycleStart": 0,
+      "cycleFrames": 1148,
+      "dps": 62777,
+      "noDrops": 62530
+    }
+  },
+  {
+    "id": "sim-yoimiya-0bedb93b1dc1",
+    "keys": [
+      "Yoimiya",
+      "Zhongli",
+      "Yelan",
+      "Bennett"
+    ],
+    "rotation": "if .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .zhongli.onfield && (.yelan.status.yelanburst > 0) { zhongli attack; }\nif .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .yelan.onfield && (.yelan.status.yelanburst > 0) { yelan attack; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .bennett.onfield && (.yelan.status.yelanburst > 0) { bennett attack; }\nif .yoimiya.burst.ready { yoimiya burst; }\nif .yoimiya.skill.ready { yoimiya skill, attack:12; }\nwait(1);",
+    "planned": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 12,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "rust",
+        "favoniuslance",
+        "favoniuswarbow",
+        "thealleyflash"
+      ],
+      "sets": [
+        "shimenawasreminiscence",
+        "goldentroupe",
+        "empyreansojourn",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 812169,
+      "cycleStart": 3407,
+      "cycleFrames": 1131,
+      "dps": 43294,
+      "noDrops": 43589
+    }
+  },
+  {
+    "id": "sim-yoimiya-3acab87d1b69",
+    "keys": [
+      "Yoimiya",
+      "Zhongli",
+      "Yelan",
+      "YunJin"
+    ],
+    "rotation": "if .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .yelan.onfield && (.yelan.status.yelanburst > 0) { yelan attack; }\nif .yunjin.skill.ready { yunjin skill; }\nif .yunjin.burst.ready { yunjin burst; }\nif .yunjin.onfield && (.yelan.status.yelanburst > 0) { yunjin attack; }\nif .yoimiya.burst.ready { yoimiya burst; }\nif .yoimiya.skill.ready { yoimiya skill, attack:12; }\nwait(1);",
+    "planned": [
+      2,
+      5,
+      5,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 12,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "rust",
+        "favoniuslance",
+        "favoniuswarbow",
+        "thecatch"
+      ],
+      "sets": [
+        "shimenawasreminiscence",
+        "tenacityofthemillelith",
+        "emblemofseveredfate",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 826051,
+      "cycleStart": 3386,
+      "cycleFrames": 1129,
+      "dps": 39556,
+      "noDrops": 40369
+    }
+  },
+  {
+    "id": "sim-arlecchino-795116a11af6",
+    "keys": [
+      "Arlecchino",
+      "Bennett",
+      "Yelan",
+      "Zhongli"
+    ],
+    "rotation": "if .arlecchino.skill.ready { arlecchino skill; }\nif .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .arlecchino.skill.ready { arlecchino skill; }\narlecchino charge, attack:5, dash, attack:5;\nwait(1);",
+    "planned": [
+      0,
+      5,
+      5,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 10,
+        "burst": 0,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "deathmatch",
+        "thealleyflash",
+        "favoniuswarbow",
+        "favoniuslance"
+      ],
+      "sets": [
+        "fragmentofharmonicwhimsy",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "empyreansojourn"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 955121,
+      "cycleStart": 3140,
+      "cycleFrames": 1548,
+      "dps": 50151,
+      "noDrops": 50992
+    }
+  },
+  {
+    "id": "sim-arlecchino-45c1569ca6bc",
+    "keys": [
+      "Arlecchino",
+      "Bennett",
+      "Xingqiu",
+      "KaedeharaKazuha"
+    ],
+    "rotation": "if .arlecchino.skill.ready { arlecchino skill; }\nif .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .arlecchino.skill.ready { arlecchino skill; }\narlecchino charge, attack:5, dash, attack:5;\nwait(1);",
+    "planned": [
+      0,
+      5,
+      5,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 10,
+        "burst": 0,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "deathmatch",
+        "thealleyflash",
+        "favoniussword",
+        "xiphosmoonlight"
+      ],
+      "sets": [
+        "fragmentofharmonicwhimsy",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 1209557,
+      "cycleStart": 2198,
+      "cycleFrames": 1419,
+      "dps": 49269,
+      "noDrops": 49410
+    }
+  },
+  {
+    "id": "sim-arlecchino-d6c10e37e1d6",
+    "keys": [
+      "Arlecchino",
+      "Bennett",
+      "Chevreuse",
+      "Fischl"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .chevreuse.skill.ready { chevreuse skill[hold=1]; }\nif .chevreuse.burst.ready { chevreuse burst; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .arlecchino.skill.ready { arlecchino skill; }\narlecchino charge, attack:3;\nif .arlecchino.bolratio >= 0.3 { arlecchino attack:3; }\nif .arlecchino.bolratio >= 0.3 { arlecchino attack:3; }\nwait(1);",
+    "planned": [
+      0,
+      7,
+      4,
+      2
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 9,
+        "burst": 0,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "deathmatch",
+        "thealleyflash",
+        "thecatch",
+        "thestringless"
+      ],
+      "sets": [
+        "fragmentofharmonicwhimsy",
+        "noblesseoblige",
+        "songofdayspast",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 992495,
+      "cycleStart": 3184,
+      "cycleFrames": 1145,
+      "dps": 51737,
+      "noDrops": 51961
+    }
+  },
+  {
+    "id": "sim-arlecchino-b94bc41a614b",
+    "keys": [
+      "Arlecchino",
+      "Bennett",
+      "Chevreuse",
+      "Beidou"
+    ],
+    "rotation": "if .arlecchino.skill.ready { arlecchino skill; }\nif .chevreuse.skill.ready { chevreuse skill[hold=1]; }\nif .chevreuse.burst.ready { chevreuse burst; }\nif .beidou.skill.ready { beidou skill[hold=1]; }\nif .beidou.burst.ready { beidou burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .arlecchino.skill.ready { arlecchino skill; }\narlecchino charge, attack:5, dash, attack:5;\nwait(1);",
+    "planned": [
+      0,
+      5,
+      3,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 10,
+        "burst": 0,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "deathmatch",
+        "thealleyflash",
+        "thecatch",
+        "serpentspine"
+      ],
+      "sets": [
+        "fragmentofharmonicwhimsy",
+        "noblesseoblige",
+        "songofdayspast",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 1150830,
+      "cycleStart": 2298,
+      "cycleFrames": 1547,
+      "dps": 44579,
+      "noDrops": 44439
+    }
+  },
+  {
+    "id": "sim-lyney-f44034814e9f",
+    "keys": [
+      "Lyney",
+      "Bennett",
+      "Xiangling",
+      "KaedeharaKazuha"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .lyney.burst.ready { lyney burst; }\nif .lyney.skill.ready { lyney skill; }\nlyney aim:4;\nwait(1);",
+    "planned": [
+      4,
+      5,
+      5,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "aim": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "rust",
+        "thealleyflash",
+        "wavebreakersfin",
+        "xiphosmoonlight"
+      ],
+      "sets": [
+        "marechausseehunter",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 825716,
+      "cycleStart": 3386,
+      "cycleFrames": 1017,
+      "dps": 40103,
+      "noDrops": 39997
+    }
+  },
+  {
+    "id": "sim-lyney-e5397d31bc9a",
+    "keys": [
+      "Lyney",
+      "Bennett",
+      "Xiangling",
+      "Zhongli"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .xiangling.burst.ready { xiangling burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .lyney.skill.ready { lyney skill; }\nlyney aim:3;\nif .lyney.burst.ready { lyney burst; }\nwait(1);",
+    "planned": [
+      5,
+      6,
+      4,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "aim": 3,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniuswarbow",
+        "thealleyflash",
+        "wavebreakersfin",
+        "deathmatch"
+      ],
+      "sets": [
+        "marechausseehunter",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "tenacityofthemillelith"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 882068,
+      "cycleStart": 2488,
+      "cycleFrames": 1679,
+      "dps": 35617,
+      "noDrops": 36072
+    }
+  },
+  {
+    "id": "sim-gaming-6e15d848d2cc",
+    "keys": [
+      "Gaming",
+      "Bennett",
+      "Furina",
+      "Xianyun"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .xianyun.skill.ready { xianyun skill, high_plunge; }\nif .xianyun.burst.ready { xianyun burst; }\nif .gaming.burst.ready { gaming burst; }\nif .gaming.skill.ready { gaming skill, high_plunge; }\ngaming attack:3;\nif .gaming.skill.ready { gaming skill, high_plunge; }\ngaming attack:3;\nif .gaming.skill.ready { gaming skill, high_plunge; }\ngaming attack:3;\nif .gaming.skill.ready { gaming skill, high_plunge; }\ngaming attack:3;\nif .gaming.skill.ready { gaming skill, high_plunge; }\nwait(1);",
+    "planned": [
+      3,
+      6,
+      3,
+      4
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 12,
+        "burst": 1,
+        "plunge": 5,
+        "skill": 5
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "rainslasher",
+        "sacrificialsword",
+        "favoniussword",
+        "favoniuscodex"
+      ],
+      "sets": [
+        "longnightsoath",
+        "noblesseoblige",
+        "goldentroupe",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        6,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 1731102,
+      "cycleStart": 1406,
+      "cycleFrames": 2732,
+      "dps": 38732,
+      "noDrops": 38892
+    }
+  },
+  {
+    "id": "sim-gaming-203c1be09258",
+    "keys": [
+      "Gaming",
+      "Bennett",
+      "Furina",
+      "Sucrose"
+    ],
+    "rotation": "if .bennett.burst.ready { bennett burst; }\nif .bennett.skill.ready { bennett skill; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .sucrose.burst.ready { sucrose burst; }\nif .sucrose.skill.ready { sucrose skill; }\nif .gaming.burst.ready { gaming burst; }\nif .gaming.skill.ready { gaming skill, high_plunge; }\ngaming attack:3;\nif .gaming.skill.ready { gaming skill, high_plunge; }\ngaming attack:3;\nif .gaming.skill.ready { gaming skill, high_plunge; }\ngaming attack:3;\nif .gaming.skill.ready { gaming skill, high_plunge; }\ngaming attack:3;\nif .gaming.skill.ready { gaming skill, high_plunge; }\nwait(1);",
+    "planned": [
+      3,
+      7,
+      4,
+      2
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 12,
+        "burst": 1,
+        "plunge": 5,
+        "skill": 5
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "fruitfulhook",
+        "sacrificialsword",
+        "favoniussword",
+        "sacrificialfragments"
+      ],
+      "sets": [
+        "longnightsoath",
+        "emblemofseveredfate",
+        "goldentroupe",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        6,
+        6,
+        0,
+        6
+      ],
+      "cycleDamage": 1042721,
+      "cycleStart": 3634,
+      "cycleFrames": 2291,
+      "dps": 33034,
+      "noDrops": 33310
+    }
+  },
+  {
+    "id": "sim-neuvillette-96c4f40059d2",
+    "keys": [
+      "Neuvillette",
+      "Furina",
+      "Xilonen",
+      "Zhongli"
+    ],
+    "rotation": "if .neuvillette.skill.ready { neuvillette skill; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .xilonen.skill.ready { xilonen skill, attack:2; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .neuvillette.burst.ready { neuvillette burst; }\nif .neuvillette.skill.ready { neuvillette skill; }\nif .neuvillette.droplets >= 3 { neuvillette charge; }\nif .neuvillette.droplets >= 3 { neuvillette charge; }\nwait(1);",
+    "planned": [
+      4,
+      6,
+      0,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "charge": 2,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialjade",
+        "favoniussword",
+        "favoniussword",
+        "dragonsbane"
+      ],
+      "sets": [
+        "marechausseehunter",
+        "goldentroupe",
+        "scrolloftheheroofcindercity",
+        "empyreansojourn"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 1287418,
+      "cycleStart": 2237,
+      "cycleFrames": 1365,
+      "dps": 59299,
+      "noDrops": 59720
+    }
+  },
+  {
+    "id": "sim-neuvillette-58f83353b1f8",
+    "keys": [
+      "Neuvillette",
+      "Furina",
+      "Xilonen",
+      "Jean"
+    ],
+    "rotation": "if .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .xilonen.skill.ready { xilonen skill, attack:2; }\nif .jean.skill.ready { jean skill; }\nif .jean.burst.ready { jean burst; }\nif .neuvillette.burst.ready { neuvillette burst; }\nif .neuvillette.skill.ready { neuvillette skill; }\nif .neuvillette.droplets >= 3 { neuvillette charge; }\nif .neuvillette.droplets >= 3 { neuvillette charge; }\nwait(1);",
+    "planned": [
+      4,
+      6,
+      0,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "charge": 2,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialjade",
+        "festeringdesire",
+        "favoniussword",
+        "favoniussword"
+      ],
+      "sets": [
+        "marechausseehunter",
+        "goldentroupe",
+        "scrolloftheheroofcindercity",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 1402016,
+      "cycleStart": 2266,
+      "cycleFrames": 1163,
+      "dps": 60192,
+      "noDrops": 60138
+    }
+  },
+  {
+    "id": "sim-neuvillette-443097f4de85",
+    "keys": [
+      "Neuvillette",
+      "Fischl",
+      "KaedeharaKazuha",
+      "Zhongli"
+    ],
+    "rotation": "if .neuvillette.skill.ready { neuvillette skill; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .neuvillette.skill.ready { neuvillette skill; }\nif .neuvillette.burst.ready { neuvillette burst; }\nif .neuvillette.droplets >= 3 { neuvillette charge; }\nwait(1);",
+    "planned": [
+      3,
+      2,
+      5,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialjade",
+        "thestringless",
+        "xiphosmoonlight",
+        "favoniuslance"
+      ],
+      "sets": [
+        "marechausseehunter",
+        "goldentroupe",
+        "viridescentvenerer",
+        "empyreansojourn"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 928365,
+      "cycleStart": 2821,
+      "cycleFrames": 1193,
+      "dps": 50902,
+      "noDrops": 51141
+    }
+  },
+  {
+    "id": "sim-neuvillette-1611cfb45191",
+    "keys": [
+      "Neuvillette",
+      "Fischl",
+      "Sucrose",
+      "Zhongli"
+    ],
+    "rotation": "if .neuvillette.skill.ready { neuvillette skill; }\nif .sucrose.skill.ready { sucrose skill; }\nif .sucrose.burst.ready { sucrose burst; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .neuvillette.skill.ready { neuvillette skill; }\nif .neuvillette.burst.ready { neuvillette burst; }\nif .neuvillette.droplets >= 3 { neuvillette charge; }\nwait(1);",
+    "planned": [
+      3,
+      3,
+      3,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialjade",
+        "thestringless",
+        "thewidsith",
+        "favoniuslance"
+      ],
+      "sets": [
+        "marechausseehunter",
+        "goldentroupe",
+        "viridescentvenerer",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 714765,
+      "cycleStart": 3629,
+      "cycleFrames": 954,
+      "dps": 47318,
+      "noDrops": 47597
+    }
+  },
+  {
+    "id": "sim-kamisatoayato-29b5106f1600",
+    "keys": [
+      "KamisatoAyato",
+      "Bennett",
+      "Xiangling",
+      "KaedeharaKazuha"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .kamisatoayato.burst.ready { kamisatoayato burst; }\nif .kamisatoayato.skill.ready { kamisatoayato skill, attack:12; }\nwait(1);",
+    "planned": [
+      3,
+      6,
+      5,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 12,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "ironsting",
+        "thealleyflash",
+        "wavebreakersfin",
+        "xiphosmoonlight"
+      ],
+      "sets": [
+        "gladiatorsfinale",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 453452,
+      "cycleStart": 0,
+      "cycleFrames": 883,
+      "dps": 28074,
+      "noDrops": 28369
+    }
+  },
+  {
+    "id": "sim-kamisatoayato-5785e08e58ad",
+    "keys": [
+      "KamisatoAyato",
+      "Bennett",
+      "Xiangling",
+      "Sucrose"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .sucrose.burst.ready { sucrose burst; }\nif .sucrose.skill.ready { sucrose skill; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .kamisatoayato.burst.ready { kamisatoayato burst; }\nif .kamisatoayato.skill.ready { kamisatoayato skill, attack:12; }\nwait(1);",
+    "planned": [
+      3,
+      7,
+      5,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 12,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "ironsting",
+        "thealleyflash",
+        "wavebreakersfin",
+        "sacrificialfragments"
+      ],
+      "sets": [
+        "gladiatorsfinale",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 457644,
+      "cycleStart": 0,
+      "cycleFrames": 815,
+      "dps": 26054,
+      "noDrops": 25464
+    }
+  },
+  {
+    "id": "sim-kamisatoayaka-2e6050093199",
+    "keys": [
+      "KamisatoAyaka",
+      "Shenhe",
+      "KaedeharaKazuha",
+      "Mona"
+    ],
+    "rotation": "if .shenhe.skill.ready { shenhe skill; }\nif .shenhe.burst.ready { shenhe burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .mona.skill.ready { mona skill; }\nif .mona.burst.ready { mona burst; }\nif .kamisatoayaka.skill.ready { kamisatoayaka skill; }\nif .kamisatoayaka.burst.ready { kamisatoayaka burst; }\nkamisatoayaka attack:4;\nwait(1);",
+    "planned": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniussword",
+        "wavebreakersfin",
+        "xiphosmoonlight",
+        "thrillingtalesofdragonslayers"
+      ],
+      "sets": [
+        "blizzardstrayer",
+        "emblemofseveredfate",
+        "viridescentvenerer",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 880230,
+      "cycleStart": 2129,
+      "cycleFrames": 1436,
+      "dps": 32748,
+      "noDrops": 32764
+    }
+  },
+  {
+    "id": "sim-kamisatoayaka-b6c1050edd85",
+    "keys": [
+      "KamisatoAyaka",
+      "Rosaria",
+      "KaedeharaKazuha",
+      "Mona"
+    ],
+    "rotation": "if .rosaria.skill.ready { rosaria skill; }\nif .rosaria.burst.ready { rosaria burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .mona.skill.ready { mona skill; }\nif .mona.burst.ready { mona burst; }\nkamisatoayaka dash;\nif .kamisatoayaka.skill.ready { kamisatoayaka skill; }\nif .kamisatoayaka.burst.ready { kamisatoayaka burst; }\nkamisatoayaka attack:2, charge, attack:2, charge;\nwait(1);",
+    "planned": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 4,
+        "burst": 1,
+        "charge": 2,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniussword",
+        "favoniuslance",
+        "xiphosmoonlight",
+        "thrillingtalesofdragonslayers"
+      ],
+      "sets": [
+        "blizzardstrayer",
+        "noblesseoblige",
+        "viridescentvenerer",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 666064,
+      "cycleStart": 2226,
+      "cycleFrames": 1715,
+      "dps": 31040,
+      "noDrops": 31101
+    }
+  },
+  {
+    "id": "sim-skirk-008349f035e3",
+    "keys": [
+      "Skirk",
+      "Escoffier",
+      "Furina",
+      "Yelan"
+    ],
+    "rotation": "if .escoffier.skill.ready { escoffier skill; }\nif .escoffier.burst.ready { escoffier burst; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .furina.onfield && (.yelan.status.yelanburst > 0) { furina attack; }\nif .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .yelan.onfield && (.yelan.status.yelanburst > 0) { yelan attack; }\nif .skirk.skill.ready { skirk skill; }\nif .skirk.burst.ready { skirk burst; }\nskirk attack:5, dash, attack:5, dash, attack:5;\nwait(1);",
+    "planned": [
+      5,
+      4,
+      4,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 15,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "theblacksword",
+        "deathmatch",
+        "ironsting",
+        "favoniuswarbow"
+      ],
+      "sets": [
+        "finaleofthedeepgalleries",
+        "goldentroupe",
+        "tenacityofthemillelith",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 1815096,
+      "cycleStart": 3890,
+      "cycleFrames": 1541,
+      "dps": 70710,
+      "noDrops": 71479
+    }
+  },
+  {
+    "id": "sim-skirk-9d3d16c1d106",
+    "keys": [
+      "Skirk",
+      "Escoffier",
+      "Furina",
+      "Shenhe"
+    ],
+    "rotation": "if .escoffier.skill.ready { escoffier skill; }\nif .escoffier.burst.ready { escoffier burst; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .shenhe.skill.ready { shenhe skill; }\nif .shenhe.burst.ready { shenhe burst; }\nif .skirk.skill.ready { skirk skill; }\nif .skirk.burst.ready { skirk burst; }\nskirk attack:5, dash, attack:5, dash, attack:5;\nwait(1);",
+    "planned": [
+      5,
+      4,
+      4,
+      4
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 15,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "theblacksword",
+        "deathmatch",
+        "festeringdesire",
+        "favoniuslance"
+      ],
+      "sets": [
+        "finaleofthedeepgalleries",
+        "goldentroupe",
+        "tenacityofthemillelith",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 1694635,
+      "cycleStart": 3728,
+      "cycleFrames": 1538,
+      "dps": 65435,
+      "noDrops": 65059
+    }
+  },
+  {
+    "id": "sim-wriothesley-77436db20e95",
+    "keys": [
+      "Wriothesley",
+      "Bennett",
+      "Xiangling",
+      "Zhongli"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .wriothesley.skill.ready { wriothesley skill; }\nif .wriothesley.burst.ready { wriothesley burst; }\nwriothesley attack:2, charge, attack:2, charge, attack:2, charge;\nwait(1);",
+    "planned": [
+      2,
+      5,
+      4,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 6,
+        "burst": 1,
+        "charge": 3,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "thealleyflash",
+        "thecatch",
+        "favoniuslance"
+      ],
+      "sets": [
+        "disenchantmentindeepshadow",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "empyreansojourn"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 633838,
+      "cycleStart": 3127,
+      "cycleFrames": 1350,
+      "dps": 29208,
+      "noDrops": 30549
+    }
+  },
+  {
+    "id": "sim-wriothesley-4f56ddad7e75",
+    "keys": [
+      "Wriothesley",
+      "Bennett",
+      "Xiangling",
+      "Shenhe"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .shenhe.skill.ready { shenhe skill; }\nif .shenhe.burst.ready { shenhe burst; }\nif .wriothesley.skill.ready { wriothesley skill; }\nif .wriothesley.burst.ready { wriothesley burst; }\nwriothesley attack, charge;\nwait(1);",
+    "planned": [
+      3,
+      6,
+      5,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 1,
+        "burst": 1,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "thealleyflash",
+        "thecatch",
+        "favoniuslance"
+      ],
+      "sets": [
+        "emblemofseveredfate",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 447596,
+      "cycleStart": 2621,
+      "cycleFrames": 1053,
+      "dps": 22656,
+      "noDrops": 22136
+    }
+  },
+  {
+    "id": "sim-wanderer-b97ef57f93bd",
+    "keys": [
+      "Wanderer",
+      "Faruzan",
+      "Bennett",
+      "Zhongli"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .faruzan.skill.ready { faruzan skill; }\nif .faruzan.burst.ready { faruzan burst; }\nif .wanderer.skill.ready { wanderer skill; }\nwhile .wanderer.skydweller-points > 12 { wanderer charge; }\nif .wanderer.burst.ready { wanderer burst; }\nif .wanderer.skydweller-points > 0 { wanderer skill; }\nwait(1);",
+    "planned": [
+      3,
+      4,
+      5,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "charge": 12,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "favoniuswarbow",
+        "thealleyflash",
+        "favoniuslance"
+      ],
+      "sets": [
+        "echoesofanoffering",
+        "noblesseoblige",
+        "noblesseoblige",
+        "tenacityofthemillelith"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 925610,
+      "cycleStart": 2290,
+      "cycleFrames": 1325,
+      "dps": 36573,
+      "noDrops": 36588
+    }
+  },
+  {
+    "id": "sim-wanderer-56885f5c7781",
+    "keys": [
+      "Wanderer",
+      "Faruzan",
+      "Bennett",
+      "Thoma"
+    ],
+    "rotation": "if .faruzan.skill.ready { faruzan skill; }\nif .faruzan.burst.ready { faruzan burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .thoma.skill.ready { thoma skill; }\nif .thoma.burst.ready { thoma burst; }\nif .wanderer.skill.ready { wanderer skill; }\nwhile .wanderer.skydweller-points > 12 { wanderer attack; }\nif .wanderer.burst.ready { wanderer burst; }\nif .wanderer.skydweller-points > 0 { wanderer skill; }\nwait(1);",
+    "planned": [
+      3,
+      5,
+      5,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 16,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "favoniuswarbow",
+        "thealleyflash",
+        "thecatch"
+      ],
+      "sets": [
+        "echoesofanoffering",
+        "tenacityofthemillelith",
+        "emblemofseveredfate",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 903226,
+      "cycleStart": 3997,
+      "cycleFrames": 1200,
+      "dps": 33928,
+      "noDrops": 33726
+    }
+  },
+  {
+    "id": "sim-tighnari-d2c022d7b334",
+    "keys": [
+      "Tighnari",
+      "Nahida",
+      "YaeMiko",
+      "Zhongli"
+    ],
+    "rotation": "if .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nnahida attack, charge;\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.burst.ready { yaemiko burst; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .tighnari.skill.ready { tighnari skill; }\ntighnari aim:3;\nif .tighnari.burst.ready { tighnari burst; }\nwait(1);",
+    "planned": [
+      5,
+      5,
+      2,
+      0
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "aim": 3,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 6
+      },
+      {
+        "burst": 0,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thestringless",
+        "wanderingevenstar",
+        "thewidsith",
+        "favoniuslance"
+      ],
+      "sets": [
+        "gildeddreams",
+        "deepwoodmemories",
+        "disenchantmentindeepshadow",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 901703,
+      "cycleStart": 3928,
+      "cycleFrames": 1340,
+      "dps": 43736,
+      "noDrops": 44045
+    }
+  },
+  {
+    "id": "sim-tighnari-f80e4a1ce428",
+    "keys": [
+      "Tighnari",
+      "Nahida",
+      "Fischl",
+      "KukiShinobu"
+    ],
+    "rotation": "if .tighnari.skill.ready { tighnari skill; }\nif .tighnari.burst.ready { tighnari burst; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .kukishinobu.skill.ready { kukishinobu skill; }\nif .kukishinobu.burst.ready { kukishinobu burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nnahida attack:4;\nwait(1);",
+    "planned": [
+      8,
+      7,
+      4,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniuswarbow",
+        "thewidsith",
+        "thestringless",
+        "toukaboushigure"
+      ],
+      "sets": [
+        "noblesseoblige",
+        "deepwoodmemories",
+        "goldentroupe",
+        "flowerofparadiselost"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        6
+      ],
+      "cycleDamage": 764832,
+      "cycleStart": 2840,
+      "cycleFrames": 1110,
+      "dps": 40372,
+      "noDrops": 40255
+    }
+  },
+  {
+    "id": "sim-alhaitham-8a07598d183b",
+    "keys": [
+      "Alhaitham",
+      "Nahida",
+      "KukiShinobu",
+      "Xingqiu"
+    ],
+    "rotation": "if .alhaitham.skill.ready { alhaitham skill; }\nif .alhaitham.burst.ready { alhaitham burst; }\nif .alhaitham.onfield && (.xingqiu.status.xingqiuburst > 0) { alhaitham attack; }\nif .kukishinobu.skill.ready { kukishinobu skill; }\nif .kukishinobu.burst.ready { kukishinobu burst; }\nif .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nnahida attack:4;\nwait(1);",
+    "planned": [
+      4,
+      6,
+      3,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniussword",
+        "wanderingevenstar",
+        "toukaboushigure",
+        "favoniussword"
+      ],
+      "sets": [
+        "noblesseoblige",
+        "deepwoodmemories",
+        "flowerofparadiselost",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        6
+      ],
+      "cycleDamage": 1407259,
+      "cycleStart": 4915,
+      "cycleFrames": 1595,
+      "dps": 52495,
+      "noDrops": 52508
+    }
+  },
+  {
+    "id": "sim-alhaitham-25e9e4c7fa76",
+    "keys": [
+      "Alhaitham",
+      "Nahida",
+      "KukiShinobu",
+      "Furina"
+    ],
+    "rotation": "if .alhaitham.skill.ready { alhaitham skill; }\nif .alhaitham.burst.ready { alhaitham burst; }\nif .kukishinobu.skill.ready { kukishinobu skill; }\nif .kukishinobu.burst.ready { kukishinobu burst; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nnahida attack:4;\nwait(1);",
+    "planned": [
+      3,
+      7,
+      3,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "ironsting",
+        "favoniuscodex",
+        "toukaboushigure",
+        "festeringdesire"
+      ],
+      "sets": [
+        "emblemofseveredfate",
+        "deepwoodmemories",
+        "flowerofparadiselost",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        0
+      ],
+      "cycleDamage": 1025972,
+      "cycleStart": 2855,
+      "cycleFrames": 1252,
+      "dps": 49411,
+      "noDrops": 49476
+    }
+  },
+  {
+    "id": "sim-alhaitham-7f2844c8f7e9",
+    "keys": [
+      "Alhaitham",
+      "Nahida",
+      "YaeMiko",
+      "Zhongli"
+    ],
+    "rotation": "if .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.burst.ready { yaemiko burst; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .yaemiko.skill.ready { yaemiko skill; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .alhaitham.burst.ready { alhaitham burst; }\nalhaitham attack:4;\nif .alhaitham.skill.ready { alhaitham skill[hold=1], low_plunge; }\nalhaitham attack:3, charge, attack:4;\nwait(1);",
+    "planned": [
+      4,
+      4,
+      2,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 11,
+        "burst": 1,
+        "charge": 1,
+        "plunge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 6
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialsword",
+        "thewidsith",
+        "thewidsith",
+        "favoniuslance"
+      ],
+      "sets": [
+        "gildeddreams",
+        "deepwoodmemories",
+        "disenchantmentindeepshadow",
+        "tenacityofthemillelith"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 932172,
+      "cycleStart": 3866,
+      "cycleFrames": 1302,
+      "dps": 41452,
+      "noDrops": 41899
+    }
+  },
+  {
+    "id": "sim-alhaitham-082a1f5d0654",
+    "keys": [
+      "Alhaitham",
+      "Nahida",
+      "Fischl",
+      "Zhongli"
+    ],
+    "rotation": "if .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .alhaitham.burst.ready { alhaitham burst; }\nalhaitham attack:4;\nif .alhaitham.skill.ready { alhaitham skill[hold=1], low_plunge; }\nalhaitham attack:3, charge, attack:4;\nwait(1);",
+    "planned": [
+      4,
+      7,
+      3,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 11,
+        "burst": 1,
+        "charge": 1,
+        "plunge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniussword",
+        "favoniuscodex",
+        "thestringless",
+        "favoniuslance"
+      ],
+      "sets": [
+        "gildeddreams",
+        "deepwoodmemories",
+        "goldentroupe",
+        "empyreansojourn"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        0
+      ],
+      "cycleDamage": 937191,
+      "cycleStart": 2854,
+      "cycleFrames": 1545,
+      "dps": 37737,
+      "noDrops": 37795
+    }
+  },
+  {
+    "id": "sim-nahida-bebb0f0007b4",
+    "keys": [
+      "Nahida",
+      "Xingqiu",
+      "KukiShinobu",
+      "Fischl"
+    ],
+    "rotation": "if .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .nahida.onfield && (.xingqiu.status.xingqiuburst > 0) { nahida attack; }\nif .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0) { xingqiu attack; }\nif .kukishinobu.skill.ready { kukishinobu skill; }\nif .kukishinobu.burst.ready { kukishinobu burst; }\nif .kukishinobu.onfield && (.xingqiu.status.xingqiuburst > 0) { kukishinobu attack; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .fischl.onfield && (.xingqiu.status.xingqiuburst > 0) { fischl attack; }\nwait(1);",
+    "planned": [
+      6,
+      5,
+      4,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 0,
+        "skill": 0
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "wanderingevenstar",
+        "ironsting",
+        "toukaboushigure",
+        "thestringless"
+      ],
+      "sets": [
+        "deepwoodmemories",
+        "emblemofseveredfate",
+        "flowerofparadiselost",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 566223,
+      "cycleStart": 3858,
+      "cycleFrames": 703,
+      "dps": 55437,
+      "noDrops": 55598
+    }
+  },
+  {
+    "id": "sim-nahida-a29fc0e90bb6",
+    "keys": [
+      "Nahida",
+      "Xingqiu",
+      "KukiShinobu",
+      "Beidou"
+    ],
+    "rotation": "if .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .nahida.onfield && (.xingqiu.status.xingqiuburst > 0) { nahida attack; }\nif .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0) { xingqiu attack; }\nif .kukishinobu.skill.ready { kukishinobu skill; }\nif .kukishinobu.burst.ready { kukishinobu burst; }\nif .kukishinobu.onfield && (.xingqiu.status.xingqiuburst > 0) { kukishinobu attack; }\nif .beidou.skill.ready { beidou skill; }\nif .beidou.burst.ready { beidou burst; }\nif .beidou.onfield && (.xingqiu.status.xingqiuburst > 0) { beidou attack; }\nwait(1);",
+    "planned": [
+      5,
+      6,
+      4,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialfragments",
+        "sacrificialsword",
+        "toukaboushigure",
+        "sacrificialgreatsword"
+      ],
+      "sets": [
+        "deepwoodmemories",
+        "emblemofseveredfate",
+        "flowerofparadiselost",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 281995,
+      "cycleStart": 0,
+      "cycleFrames": 577,
+      "dps": 51727,
+      "noDrops": 51441
+    }
+  },
+  {
+    "id": "sim-sangonomiyakokomi-f9dcf9979043",
+    "keys": [
+      "SangonomiyaKokomi",
+      "Nilou",
+      "Nahida",
+      "Collei"
+    ],
+    "rotation": "if .nilou.skill.ready { nilou skill:4; }\nif .nilou.burst.ready { nilou burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .collei.skill.ready { collei skill; }\nif .collei.burst.ready { collei burst; }\nif .sangonomiyakokomi.skill.ready { sangonomiyakokomi skill; }\nif .sangonomiyakokomi.burst.ready { sangonomiyakokomi burst; }\nsangonomiyakokomi attack:4;\nwait(1);",
+    "planned": [
+      3,
+      3,
+      7,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 4
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialfragments",
+        "ironsting",
+        "favoniuscodex",
+        "sacrificialbow"
+      ],
+      "sets": [
+        "oceanhuedclam",
+        "tenacityofthemillelith",
+        "deepwoodmemories",
+        "deepwoodmemories"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 799091,
+      "cycleStart": 2483,
+      "cycleFrames": 1293,
+      "dps": 34798,
+      "noDrops": 34470
+    }
+  },
+  {
+    "id": "sim-sangonomiyakokomi-b15ddb8c6fea",
+    "keys": [
+      "SangonomiyaKokomi",
+      "Nilou",
+      "Nahida",
+      "Yaoyao"
+    ],
+    "rotation": "if .nilou.skill.ready { nilou skill:4; }\nif .nilou.burst.ready { nilou burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .yaoyao.skill.ready { yaoyao skill; }\nif .yaoyao.burst.ready { yaoyao burst; }\nif .sangonomiyakokomi.skill.ready { sangonomiyakokomi skill; }\nif .sangonomiyakokomi.burst.ready { sangonomiyakokomi burst; }\nsangonomiyakokomi attack:4;\nwait(1);",
+    "planned": [
+      3,
+      4,
+      5,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 4
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialfragments",
+        "sacrificialsword",
+        "sacrificialfragments",
+        "favoniuslance"
+      ],
+      "sets": [
+        "oceanhuedclam",
+        "tenacityofthemillelith",
+        "deepwoodmemories",
+        "tenacityofthemillelith"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 621503,
+      "cycleStart": 2261,
+      "cycleFrames": 1446,
+      "dps": 31180,
+      "noDrops": 31039
+    }
+  },
+  {
+    "id": "sim-cyno-0b2c387aba35",
+    "keys": [
+      "Cyno",
+      "Nahida",
+      "Furina",
+      "Zhongli"
+    ],
+    "rotation": "if .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .cyno.skill.ready { cyno skill; }\nif .cyno.burst.ready { cyno burst, attack:4, skill, attack:4, skill, attack:4, skill; }\nwait(1);",
+    "planned": [
+      3,
+      7,
+      6,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 12,
+        "burst": 1,
+        "skill": 4
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "deathmatch",
+        "prototypeamber",
+        "favoniussword",
+        "favoniuslance"
+      ],
+      "sets": [
+        "emblemofseveredfate",
+        "deepwoodmemories",
+        "goldentroupe",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 1309834,
+      "cycleStart": 3180,
+      "cycleFrames": 2221,
+      "dps": 36548,
+      "noDrops": 36974
+    }
+  },
+  {
+    "id": "sim-cyno-97b8d82f653c",
+    "keys": [
+      "Cyno",
+      "Nahida",
+      "Furina",
+      "Baizhu"
+    ],
+    "rotation": "if .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .baizhu.skill.ready { baizhu skill; }\nif .baizhu.burst.ready { baizhu burst; }\nif .cyno.burst.ready { cyno burst; }\nif .cyno.skill.ready { cyno skill; }\ncyno attack:4, attack:4;\nwait(1);",
+    "planned": [
+      3,
+      7,
+      5,
+      3
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 8,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "deathmatch",
+        "favoniuscodex",
+        "favoniussword",
+        "thewidsith"
+      ],
+      "sets": [
+        "disenchantmentindeepshadow",
+        "deepwoodmemories",
+        "goldentroupe",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 1565596,
+      "cycleStart": 3074,
+      "cycleFrames": 2445,
+      "dps": 34740,
+      "noDrops": 35079
+    }
+  },
+  {
+    "id": "sim-clorinde-17ca8becce48",
+    "keys": [
+      "Clorinde",
+      "Fischl",
+      "Nahida",
+      "Sucrose"
+    ],
+    "rotation": "if .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .sucrose.skill.ready { sucrose skill; }\nif .clorinde.burst.ready { clorinde burst; }\nif .clorinde.skill.ready { clorinde skill, attack:3, skill, attack:3, skill, attack:3, skill, attack:3, skill, attack:3, skill; }\nwait(1);",
+    "planned": [
+      8,
+      4,
+      8,
+      0
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 15,
+        "burst": 1,
+        "skill": 6
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniussword",
+        "thestringless",
+        "favoniuscodex",
+        "sacrificialfragments"
+      ],
+      "sets": [
+        "fragmentofharmonicwhimsy",
+        "goldentroupe",
+        "goldentroupe",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        6
+      ],
+      "cycleDamage": 882665,
+      "cycleStart": 2830,
+      "cycleFrames": 1003,
+      "dps": 47621,
+      "noDrops": 48028
+    }
+  },
+  {
+    "id": "sim-clorinde-b20cda6b6108",
+    "keys": [
+      "Clorinde",
+      "Fischl",
+      "Nahida",
+      "KaedeharaKazuha"
+    ],
+    "rotation": "if .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .clorinde.burst.ready { clorinde burst; }\nif .clorinde.skill.ready { clorinde skill, attack:3, skill, attack:3, skill, attack:3, skill, attack:3, skill, attack:3, skill; }\nwait(1);",
+    "planned": [
+      5,
+      3,
+      5,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 15,
+        "burst": 1,
+        "skill": 6
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "calamityofeshu",
+        "thestringless",
+        "wanderingevenstar",
+        "xiphosmoonlight"
+      ],
+      "sets": [
+        "fragmentofharmonicwhimsy",
+        "goldentroupe",
+        "deepwoodmemories",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 684165,
+      "cycleStart": 3091,
+      "cycleFrames": 1043,
+      "dps": 46804,
+      "noDrops": 47327
+    }
+  },
+  {
+    "id": "sim-keqing-fde3a04f210f",
+    "keys": [
+      "Keqing",
+      "Fischl",
+      "Kirara",
+      "KaedeharaKazuha"
+    ],
+    "rotation": "if .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .kirara.skill.ready { kirara skill; }\nif .kirara.burst.ready { kirara burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .keqing.skill.ready { keqing skill; }\nif .keqing.burst.ready { keqing burst; }\nkeqing attack, charge;\nwait(1);",
+    "planned": [
+      8,
+      4,
+      4,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 1,
+        "burst": 1,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "wolffang",
+        "thestringless",
+        "thedockhandsassistant",
+        "xiphosmoonlight"
+      ],
+      "sets": [
+        "thundersoother",
+        "goldentroupe",
+        "deepwoodmemories",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 627695,
+      "cycleStart": 3795,
+      "cycleFrames": 836,
+      "dps": 39933,
+      "noDrops": 40913
+    }
+  },
+  {
+    "id": "sim-keqing-f59efb9223fa",
+    "keys": [
+      "Keqing",
+      "Fischl",
+      "Yaoyao",
+      "KaedeharaKazuha"
+    ],
+    "rotation": "if .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .yaoyao.skill.ready { yaoyao skill; }\nif .yaoyao.burst.ready { yaoyao burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .keqing.skill.ready { keqing skill; }\nif .keqing.burst.ready { keqing burst; }\nkeqing attack, charge;\nwait(1);",
+    "planned": [
+      8,
+      4,
+      4,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 1,
+        "burst": 1,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "theblacksword",
+        "thestringless",
+        "favoniuslance",
+        "xiphosmoonlight"
+      ],
+      "sets": [
+        "thunderingfury",
+        "goldentroupe",
+        "tenacityofthemillelith",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 466459,
+      "cycleStart": 5996,
+      "cycleFrames": 673,
+      "dps": 39992,
+      "noDrops": 39453
+    }
+  },
+  {
+    "id": "sim-navia-693d72ed6020",
+    "keys": [
+      "Navia",
+      "Bennett",
+      "Furina",
+      "Xilonen"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .xilonen.skill.ready { xilonen skill, attack:2; }\nif .navia.skill.ready { navia skill[hold=1]; }\nif .navia.burst.ready { navia burst; }\nwait(1);",
+    "planned": [
+      5,
+      7,
+      6,
+      0
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 0,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "serpentspine",
+        "thealleyflash",
+        "festeringdesire",
+        "favoniussword"
+      ],
+      "sets": [
+        "nighttimewhispersintheechoingwoods",
+        "noblesseoblige",
+        "goldentroupe",
+        "scrolloftheheroofcindercity"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 617491,
+      "cycleStart": 3728,
+      "cycleFrames": 822,
+      "dps": 49184,
+      "noDrops": 48725
+    }
+  },
+  {
+    "id": "sim-navia-8db8e3b6cbb8",
+    "keys": [
+      "Navia",
+      "Bennett",
+      "Xiangling",
+      "Xilonen"
+    ],
+    "rotation": "if .navia.skill.ready { navia skill[hold=1]; }\nif .navia.burst.ready { navia burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .xilonen.skill.ready { xilonen skill, attack:2; }\nwait(1);",
+    "planned": [
+      5,
+      7,
+      6,
+      0
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 0,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "serpentspine",
+        "thealleyflash",
+        "wavebreakersfin",
+        "favoniussword"
+      ],
+      "sets": [
+        "nighttimewhispersintheechoingwoods",
+        "noblesseoblige",
+        "emblemofseveredfate",
+        "scrolloftheheroofcindercity"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 533360,
+      "cycleStart": 2810,
+      "cycleFrames": 632,
+      "dps": 47798,
+      "noDrops": 48497
+    }
+  },
+  {
+    "id": "sim-noelle-0efcbaa7f7db",
+    "keys": [
+      "Noelle",
+      "Furina",
+      "Yelan",
+      "Chiori"
+    ],
+    "rotation": "if .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .chiori.skill.ready { chiori skill, skill; }\nif .noelle.skill.ready { noelle skill; }\nif .noelle.burst.ready { noelle burst; }\nnoelle attack:4;\nwait(1);",
+    "planned": [
+      6,
+      7,
+      6,
+      0
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 2
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniusgreatsword",
+        "festeringdesire",
+        "favoniuswarbow",
+        "harbingerofdawn"
+      ],
+      "sets": [
+        "huskofopulentdreams",
+        "goldentroupe",
+        "empyreansojourn",
+        "goldentroupe"
+      ],
+      "cons": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 864228,
+      "cycleStart": 3084,
+      "cycleFrames": 1183,
+      "dps": 40161,
+      "noDrops": 40370
+    }
+  },
+  {
+    "id": "sim-noelle-d49560c8b9a9",
+    "keys": [
+      "Noelle",
+      "Furina",
+      "Gorou",
+      "Chiori"
+    ],
+    "rotation": "if .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .gorou.skill.ready { gorou skill; }\nif .gorou.burst.ready { gorou burst; }\nif .chiori.skill.ready { chiori skill, skill; }\nif .noelle.skill.ready { noelle skill; }\nif .noelle.burst.ready { noelle burst; }\nnoelle attack:4;\nwait(1);",
+    "planned": [
+      4,
+      4,
+      5,
+      0
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 2
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "rainslasher",
+        "favoniussword",
+        "favoniuswarbow",
+        "cinnabarspindle"
+      ],
+      "sets": [
+        "huskofopulentdreams",
+        "goldentroupe",
+        "huskofopulentdreams",
+        "huskofopulentdreams"
+      ],
+      "cons": [
+        6,
+        0,
+        6,
+        0
+      ],
+      "cycleDamage": 1259344,
+      "cycleStart": 2585,
+      "cycleFrames": 2074,
+      "dps": 34983,
+      "noDrops": 35656
+    }
+  },
+  {
+    "id": "sim-aratakiitto-3e40858c8175",
+    "keys": [
+      "AratakiItto",
+      "Gorou",
+      "Zhongli",
+      "Chiori"
+    ],
+    "rotation": "if .gorou.skill.ready { gorou skill; }\nif .gorou.burst.ready { gorou burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .chiori.skill.ready { chiori skill, skill; }\nif .aratakiitto.burst.ready { aratakiitto burst; }\nif .aratakiitto.skill.ready { aratakiitto skill; }\naratakiitto attack:4, charge, attack:4, charge;\nwait(1);",
+    "planned": [
+      4,
+      4,
+      7,
+      0
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 8,
+        "burst": 1,
+        "charge": 2,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 2
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniusgreatsword",
+        "favoniuswarbow",
+        "thecatch",
+        "harbingerofdawn"
+      ],
+      "sets": [
+        "huskofopulentdreams",
+        "emblemofseveredfate",
+        "tenacityofthemillelith",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 937025,
+      "cycleStart": 2918,
+      "cycleFrames": 1855,
+      "dps": 37365,
+      "noDrops": 35265
+    }
+  },
+  {
+    "id": "sim-aratakiitto-5561f8e511ab",
+    "keys": [
+      "AratakiItto",
+      "Gorou",
+      "Zhongli",
+      "Albedo"
+    ],
+    "rotation": "if .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .gorou.skill.ready { gorou skill; }\nif .gorou.burst.ready { gorou burst; }\nif .albedo.skill.ready { albedo skill; }\nif .albedo.burst.ready { albedo burst; }\nif .aratakiitto.burst.ready { aratakiitto burst; }\nif .aratakiitto.skill.ready { aratakiitto skill; }\naratakiitto attack:4, charge, attack:4, charge;\nwait(1);",
+    "planned": [
+      4,
+      4,
+      5,
+      4
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 8,
+        "burst": 1,
+        "charge": 2,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialgreatsword",
+        "favoniuswarbow",
+        "favoniuslance",
+        "cinnabarspindle"
+      ],
+      "sets": [
+        "huskofopulentdreams",
+        "huskofopulentdreams",
+        "tenacityofthemillelith",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 920450,
+      "cycleStart": 3180,
+      "cycleFrames": 2022,
+      "dps": 27462,
+      "noDrops": 27434
+    }
+  },
+  {
+    "id": "sim-kinich-c4f285e34e12",
+    "keys": [
+      "Kinich",
+      "Bennett",
+      "Emilie",
+      "Dehya"
+    ],
+    "rotation": "if .emilie.burst.ready { emilie burst; }\nif .emilie.skill.ready { emilie skill; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .dehya.skill.ready { dehya skill; }\nif .dehya.burst.ready { dehya burst; }\nif .kinich.burst.ready { kinich burst; }\nif .kinich.skill.ready && .kinich.nightsoul.state == 0 { kinich skill; }\nwhile .kinich.nightsoul.state > 0 { if .kinich.nightsoul.points >= 20 { kinich skill; } else { kinich attack; } }\nwait(1);",
+    "planned": [
+      3,
+      5,
+      4,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 11,
+        "burst": 1,
+        "skill": 5
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "earthshaker",
+        "thealleyflash",
+        "deathmatch",
+        "favoniusgreatsword"
+      ],
+      "sets": [
+        "obsidiancodex",
+        "noblesseoblige",
+        "unfinishedreverie",
+        "unfinishedreverie"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 1046592,
+      "cycleStart": 4658,
+      "cycleFrames": 1315,
+      "dps": 45490,
+      "noDrops": 46097
+    }
+  },
+  {
+    "id": "sim-kinich-d3538e9e4699",
+    "keys": [
+      "Kinich",
+      "Bennett",
+      "Emilie",
+      "Thoma"
+    ],
+    "rotation": "if .thoma.skill.ready { thoma skill; }\nif .thoma.burst.ready { thoma burst; }\nif .emilie.skill.ready { emilie skill; }\nif .emilie.burst.ready { emilie burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .kinich.burst.ready { kinich burst; }\nif .kinich.skill.ready && .kinich.nightsoul.state == 0 { kinich skill; }\nwhile .kinich.nightsoul.state > 0 { if .kinich.nightsoul.points >= 20 { kinich skill; } else { kinich attack; } }\nwait(1);",
+    "planned": [
+      3,
+      5,
+      3,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 12,
+        "burst": 1,
+        "skill": 4
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "earthshaker",
+        "sacrificialsword",
+        "deathmatch",
+        "blacktassel"
+      ],
+      "sets": [
+        "obsidiancodex",
+        "noblesseoblige",
+        "unfinishedreverie",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        6
+      ],
+      "cycleDamage": 764429,
+      "cycleStart": 0,
+      "cycleFrames": 1163,
+      "dps": 43037,
+      "noDrops": 43463
+    }
+  },
+  {
+    "id": "sim-mualani-f6ccb74e003a",
+    "keys": [
+      "Mualani",
+      "Xilonen",
+      "Xiangling",
+      "Sucrose"
+    ],
+    "rotation": "if .xilonen.burst.ready { xilonen burst; }\nif .xilonen.skill.ready { xilonen skill, attack:2; }\nif .xiangling.burst.ready { xiangling burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .sucrose.skill.ready { sucrose skill; }\nif .mualani.skill.ready { mualani skill; }\nwhile .mualani.nightsoul.state > 0 { if .mualani.momentum >= 3 { mualani attack; } else { mualani walk; } }\nif .mualani.burst.ready { mualani burst; }\nwait(1);",
+    "planned": [
+      3,
+      5,
+      4,
+      0
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 3,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialjade",
+        "favoniussword",
+        "wavebreakersfin",
+        "sacrificialfragments"
+      ],
+      "sets": [
+        "obsidiancodex",
+        "scrolloftheheroofcindercity",
+        "noblesseoblige",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        6
+      ],
+      "cycleDamage": 990771,
+      "cycleStart": 2124,
+      "cycleFrames": 1195,
+      "dps": 45105,
+      "noDrops": 45064
+    }
+  },
+  {
+    "id": "sim-mualani-d35d85fc9f4d",
+    "keys": [
+      "Mualani",
+      "Xilonen",
+      "Xiangling",
+      "Nahida"
+    ],
+    "rotation": "if .xilonen.skill.ready { xilonen skill, attack:2; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .mualani.skill.ready { mualani skill; }\nwhile .mualani.nightsoul.state > 0 { if .mualani.momentum >= 3 { mualani attack; } else { mualani walk; } }\nif .mualani.burst.ready { mualani burst; }\nwait(1);",
+    "planned": [
+      3,
+      0,
+      4,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 3,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "sacrificialjade",
+        "favoniussword",
+        "wavebreakersfin",
+        "favoniuscodex"
+      ],
+      "sets": [
+        "obsidiancodex",
+        "scrolloftheheroofcindercity",
+        "crimsonwitchofflames",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        0
+      ],
+      "cycleDamage": 795483,
+      "cycleStart": 3937,
+      "cycleFrames": 1102,
+      "dps": 43764,
+      "noDrops": 43077
+    }
+  },
+  {
+    "id": "sim-mavuika-70a007136680",
+    "keys": [
+      "Mavuika",
+      "Xilonen",
+      "Bennett",
+      "Furina"
+    ],
+    "rotation": "if .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .xilonen.skill.ready { xilonen skill, attack:2; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .mavuika.skill.ready { mavuika skill[hold=1]; }\nif .mavuika.burst.ready { mavuika burst; }\nmavuika charge;\nwait(1);",
+    "planned": [
+      6,
+      0,
+      6,
+      7
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "burst": 1,
+        "charge": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "serpentspine",
+        "favoniussword",
+        "thealleyflash",
+        "favoniussword"
+      ],
+      "sets": [
+        "obsidiancodex",
+        "scrolloftheheroofcindercity",
+        "noblesseoblige",
+        "tenacityofthemillelith"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        0
+      ],
+      "cycleDamage": 1237506,
+      "cycleStart": 2916,
+      "cycleFrames": 1223,
+      "dps": 54476,
+      "noDrops": 54432
+    }
+  },
+  {
+    "id": "sim-mavuika-e106a38927fa",
+    "keys": [
+      "Mavuika",
+      "Xilonen",
+      "Bennett",
+      "KaedeharaKazuha"
+    ],
+    "rotation": "if .xilonen.skill.ready { xilonen skill, attack:2; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .kaedeharakazuha.skill.ready { kaedeharakazuha skill, high_plunge; }\nif .kaedeharakazuha.burst.ready { kaedeharakazuha burst; }\nif .mavuika.skill.ready { mavuika skill; }\nif .mavuika.burst.ready { mavuika burst; }\nmavuika attack:4;\nwait(1);",
+    "planned": [
+      6,
+      0,
+      7,
+      4
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "serpentspine",
+        "ironsting",
+        "thealleyflash",
+        "xiphosmoonlight"
+      ],
+      "sets": [
+        "obsidiancodex",
+        "scrolloftheheroofcindercity",
+        "noblesseoblige",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        0
+      ],
+      "cycleDamage": 1113848,
+      "cycleStart": 3459,
+      "cycleFrames": 1354,
+      "dps": 48858,
+      "noDrops": 48748
+    }
+  },
+  {
+    "id": "sim-varesa-a67d9d697183",
+    "keys": [
+      "Varesa",
+      "Fischl",
+      "Chevreuse",
+      "Mavuika"
+    ],
+    "rotation": "if .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .mavuika.skill.ready { mavuika skill; }\nif .mavuika.burst.ready { mavuika burst; }\nif .chevreuse.skill.ready { chevreuse skill[hold=1]; }\nif .chevreuse.burst.ready { chevreuse burst; }\nif .varesa.skill.ready { varesa skill, charge, high_plunge; }\nif .varesa.burst.ready { varesa burst; }\nif .varesa.skill.ready { varesa skill, charge, high_plunge; }\nif .varesa.burst.ready { varesa burst; }\nwait(1);",
+    "planned": [
+      11,
+      4,
+      5,
+      7
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "burst": 1,
+        "charge": 2,
+        "plunge": 2,
+        "skill": 2
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "thestringless",
+        "favoniuslance",
+        "serpentspine"
+      ],
+      "sets": [
+        "longnightsoath",
+        "goldentroupe",
+        "noblesseoblige",
+        "obsidiancodex"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 893052,
+      "cycleStart": 3275,
+      "cycleFrames": 1080,
+      "dps": 59328,
+      "noDrops": 59796
+    }
+  },
+  {
+    "id": "sim-varesa-e100514ac1e1",
+    "keys": [
+      "Varesa",
+      "Fischl",
+      "Chevreuse",
+      "Xiangling"
+    ],
+    "rotation": "if .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .chevreuse.skill.ready { chevreuse skill[hold=1]; }\nif .chevreuse.burst.ready { chevreuse burst; }\nif .varesa.skill.ready { varesa skill, charge, high_plunge; }\nif .varesa.burst.ready { varesa burst; }\nif .varesa.skill.ready { varesa skill, charge, high_plunge; }\nif .varesa.burst.ready { varesa burst; }\nwait(1);",
+    "planned": [
+      12,
+      4,
+      4,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "burst": 1,
+        "charge": 2,
+        "plunge": 2,
+        "skill": 2
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "thestringless",
+        "dragonsbane",
+        "wavebreakersfin"
+      ],
+      "sets": [
+        "longnightsoath",
+        "goldentroupe",
+        "noblesseoblige",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "cycleDamage": 862129,
+      "cycleStart": 3817,
+      "cycleFrames": 1080,
+      "dps": 56717,
+      "noDrops": 57040
+    }
+  },
+  {
+    "id": "sim-chasca-ff1ad152f5c8",
+    "keys": [
+      "Chasca",
+      "Bennett",
+      "Furina",
+      "Ororon"
+    ],
+    "rotation": "if .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .ororon.skill.ready { ororon skill; }\nif .ororon.burst.ready { ororon burst; }\nif .chasca.burst.ready { chasca burst; }\nif .chasca.skill.ready { chasca skill; }\nchasca aim:4;\nif .chasca.nightsoul.state > 0 { chasca skill; }\nwait(1);",
+    "planned": [
+      3,
+      5,
+      4,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "aim": 4,
+        "burst": 1,
+        "skill": 2
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "flowerwreathedfeathers",
+        "thealleyflash",
+        "favoniussword",
+        "favoniuswarbow"
+      ],
+      "sets": [
+        "obsidiancodex",
+        "noblesseoblige",
+        "tenacityofthemillelith",
+        "scrolloftheheroofcindercity"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        6
+      ],
+      "cycleDamage": 1431762,
+      "cycleStart": 2483,
+      "cycleFrames": 1541,
+      "dps": 53448,
+      "noDrops": 53789
+    }
+  },
+  {
+    "id": "sim-chasca-9260e1dd2b3b",
+    "keys": [
+      "Chasca",
+      "Bennett",
+      "Furina",
+      "Citlali"
+    ],
+    "rotation": "if .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .citlali.skill.ready { citlali skill; }\nif .citlali.burst.ready { citlali burst; }\nif .chasca.burst.ready { chasca burst; }\nif .chasca.skill.ready { chasca skill; }\nchasca aim:4;\nif .chasca.nightsoul.state > 0 { chasca skill; }\nwait(1);",
+    "planned": [
+      3,
+      4,
+      4,
+      5
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "aim": 4,
+        "burst": 1,
+        "skill": 2
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "flowerwreathedfeathers",
+        "thealleyflash",
+        "favoniussword",
+        "prototypeamber"
+      ],
+      "sets": [
+        "obsidiancodex",
+        "noblesseoblige",
+        "goldentroupe",
+        "scrolloftheheroofcindercity"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 1627539,
+      "cycleStart": 5006,
+      "cycleFrames": 1613,
+      "dps": 53561,
+      "noDrops": 53618
+    }
+  },
+  {
+    "id": "sim-flins-ff005be154d3",
+    "keys": [
+      "Flins",
+      "Ineffa",
+      "Columbina",
+      "Sucrose"
+    ],
+    "rotation": "ineffa skill;\ncolumbina skill;\nif .columbina.burst.ready { columbina burst; }\nif .sucrose.skill.ready { sucrose skill; }\nflins skill, skill;\nif .flins.burst.ready { flins burst; }\nflins attack:3;\nwhile .flins.skill.ready == 0 { flins attack; }\nflins skill;\nif .flins.burst.ready { flins burst; }\nif .sucrose.skill.ready { sucrose skill; }\nineffa skill;\nif .ineffa.burst.ready { ineffa burst; }\ncolumbina skill;\nif .sucrose.skill.ready { sucrose skill; }\nflins skill, skill;\nif .flins.burst.ready { flins burst; }\nflins attack:3;\nwhile .flins.skill.ready == 0 { flins attack; }\nflins skill;\nif .flins.burst.ready { flins burst; }\nif .sucrose.skill.ready { sucrose skill; }\nwait(1);",
+    "planned": [
+      12,
+      4,
+      2,
+      0
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 18,
+        "burst": 4,
+        "skill": 6
+      },
+      {
+        "burst": 1,
+        "skill": 2
+      },
+      {
+        "burst": 1,
+        "skill": 2
+      },
+      {
+        "burst": 0,
+        "skill": 4
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "deathmatch",
+        "sacrificersstaff",
+        "thewidsith",
+        "sacrificialfragments"
+      ],
+      "sets": [
+        "nightoftheskysunveiling",
+        "aubadeofmorningstarandmoon",
+        "aubadeofmorningstarandmoon",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 4089918,
+      "cycleStart": 0,
+      "cycleFrames": 1817,
+      "dps": 117154,
+      "noDrops": 116795
+    }
+  },
+  {
+    "id": "sim-flins-99c5d2d1d613",
+    "keys": [
+      "Flins",
+      "Ineffa",
+      "Columbina",
+      "Jahoda"
+    ],
+    "rotation": "if .ineffa.skill.ready { ineffa skill; }\nif .ineffa.burst.ready { ineffa burst; }\nif .columbina.skill.ready { columbina skill; }\nif .columbina.burst.ready { columbina burst; }\nif .jahoda.skill.ready { jahoda skill, skill; }\nif .jahoda.burst.ready { jahoda burst; }\nif .flins.skill.ready { flins skill; }\nif .flins.burst.ready { flins burst; }\nflins attack:4;\nwait(1);",
+    "planned": [
+      5,
+      4,
+      3,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 2
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "deathmatch",
+        "sacrificersstaff",
+        "sacrificialjade",
+        "favoniuswarbow"
+      ],
+      "sets": [
+        "nightoftheskysunveiling",
+        "aubadeofmorningstarandmoon",
+        "aubadeofmorningstarandmoon",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 2386101,
+      "cycleStart": 2772,
+      "cycleFrames": 1775,
+      "dps": 83270,
+      "noDrops": 84974
+    }
+  },
+  {
+    "id": "sim-zibai-82345174f822",
+    "keys": [
+      "Zibai",
+      "Linnea",
+      "Columbina",
+      "Illuga"
+    ],
+    "rotation": "if .linnea.skill.ready { linnea skill; }\nif .linnea.burst.ready { linnea burst; }\nif .columbina.skill.ready { columbina skill; }\nif .columbina.burst.ready { columbina burst; }\nif .illuga.skill.ready { illuga skill; }\nif .illuga.burst.ready { illuga burst; }\nif .zibai.skill.ready { zibai skill; }\nif .zibai.burst.ready { zibai burst; }\nwhile .zibai.status.zibai-skill > 0 { if .zibai.radiance >= 70 { zibai skill; } else { zibai attack; } }\nwait(1);",
+    "planned": [
+      4,
+      3,
+      3,
+      6
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 13,
+        "burst": 1,
+        "skill": 5
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "fluteofezpitzal",
+        "thestringless",
+        "sacrificialjade",
+        "dragonsbane"
+      ],
+      "sets": [
+        "nightoftheskysunveiling",
+        "aubadeofmorningstarandmoon",
+        "aubadeofmorningstarandmoon",
+        "silkenmoonsserenade"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 5242158,
+      "cycleStart": 2381,
+      "cycleFrames": 2239,
+      "dps": 140269,
+      "noDrops": 140549
+    }
+  },
+  {
+    "id": "sim-zibai-7877dd58fc2e",
+    "keys": [
+      "Zibai",
+      "Linnea",
+      "Columbina",
+      "Xilonen"
+    ],
+    "rotation": "if .linnea.skill.ready { linnea skill; }\nif .columbina.skill.ready { columbina skill; }\nif .columbina.burst.ready { columbina burst; }\nif .xilonen.burst.ready { xilonen burst; }\nif .xilonen.skill.ready { xilonen skill, attack:2; }\nif .zibai.skill.ready { zibai skill; }\nif .zibai.burst.ready { zibai burst; }\nwhile .zibai.status.zibai-skill > 0 { if .zibai.radiance >= 70 { zibai skill; } else { zibai attack; } }\nwait(1);",
+    "planned": [
+      5,
+      0,
+      3,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 13,
+        "burst": 1,
+        "skill": 5
+      },
+      {
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 2,
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "fluteofezpitzal",
+        "thestringless",
+        "sacrificialjade",
+        "favoniussword"
+      ],
+      "sets": [
+        "nightoftheskysunveiling",
+        "aubadeofmorningstarandmoon",
+        "aubadeofmorningstarandmoon",
+        "scrolloftheheroofcindercity"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 4635368,
+      "cycleStart": 2317,
+      "cycleFrames": 2266,
+      "dps": 115684,
+      "noDrops": 116406
+    }
+  },
+  {
+    "id": "sim-nefer-6a4cb4feab71",
+    "keys": [
+      "Nefer",
+      "Lauma",
+      "Columbina",
+      "Nahida"
+    ],
+    "rotation": "if .columbina.skill.ready { columbina skill; }\nif .columbina.burst.ready { columbina burst; }\nif .lauma.skill.ready { lauma skill; }\nif .lauma.burst.ready { lauma burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .nefer.skill.ready { nefer skill; }\nif .nefer.burst.ready { nefer burst; }\nnefer attack:2, charge, attack:2, charge, attack:2, charge;\nwait(1);",
+    "planned": [
+      4,
+      5,
+      2,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 6,
+        "burst": 1,
+        "charge": 3,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "dawningfrost",
+        "etherlightspindlelute",
+        "sacrificialfragments",
+        "sacrificialfragments"
+      ],
+      "sets": [
+        "nightoftheskysunveiling",
+        "silkenmoonsserenade",
+        "aubadeofmorningstarandmoon",
+        "deepwoodmemories"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 1447505,
+      "cycleStart": 3625,
+      "cycleFrames": 1096,
+      "dps": 71432,
+      "noDrops": 72009
+    }
+  },
+  {
+    "id": "sim-nefer-7d855be74782",
+    "keys": [
+      "Nefer",
+      "Lauma",
+      "Columbina",
+      "KukiShinobu"
+    ],
+    "rotation": "if .lauma.burst.ready { lauma burst; }\nif .lauma.skill.ready { lauma skill; }\nif .columbina.skill.ready { columbina skill; }\nif .kukishinobu.skill.ready { kukishinobu skill; }\nif .kukishinobu.burst.ready { kukishinobu burst; }\nif .nefer.skill.ready { nefer skill; }\nif .nefer.burst.ready { nefer burst; }\nnefer attack:2, charge, attack:2, charge, attack:2, charge;\nwait(1);",
+    "planned": [
+      4,
+      4,
+      0,
+      2
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 6,
+        "burst": 1,
+        "charge": 3,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "dawningfrost",
+        "etherlightspindlelute",
+        "sacrificialjade",
+        "toukaboushigure"
+      ],
+      "sets": [
+        "nightoftheskysunveiling",
+        "silkenmoonsserenade",
+        "aubadeofmorningstarandmoon",
+        "noblesseoblige"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 1061154,
+      "cycleStart": 4459,
+      "cycleFrames": 976,
+      "dps": 65572,
+      "noDrops": 64757
+    }
+  },
+  {
+    "id": "sim-ganyu-ce1b692587e5",
+    "keys": [
+      "Ganyu",
+      "Zhongli",
+      "Bennett",
+      "Xiangling"
+    ],
+    "rotation": "if .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .ganyu.skill.ready { ganyu skill; }\nganyu aim:3;\nif .ganyu.burst.ready { ganyu burst; }\nwait(1);",
+    "planned": [
+      3,
+      0,
+      5,
+      4
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "aim": 3,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "scionoftheblazingsun",
+        "favoniuslance",
+        "thealleyflash",
+        "wavebreakersfin"
+      ],
+      "sets": [
+        "empyreansojourn",
+        "tenacityofthemillelith",
+        "noblesseoblige",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        6
+      ],
+      "cycleDamage": 750456,
+      "cycleStart": 0,
+      "cycleFrames": 873,
+      "dps": 65035,
+      "noDrops": 64715
+    }
+  },
+  {
+    "id": "sim-ganyu-9e5916e9a955",
+    "keys": [
+      "Ganyu",
+      "Zhongli",
+      "Nahida",
+      "Xiangling"
+    ],
+    "rotation": "if .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .xiangling.skill.ready { xiangling skill; }\nif .xiangling.burst.ready { xiangling burst; }\nif .ganyu.burst.ready { ganyu burst; }\nif .ganyu.skill.ready { ganyu skill; }\nganyu aim:4;\nwait(1);",
+    "planned": [
+      2,
+      3,
+      4,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "aim": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "scionoftheblazingsun",
+        "favoniuslance",
+        "wanderingevenstar",
+        "wavebreakersfin"
+      ],
+      "sets": [
+        "wandererstroupe",
+        "tenacityofthemillelith",
+        "deepwoodmemories",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 1034253,
+      "cycleStart": 0,
+      "cycleFrames": 1157,
+      "dps": 49224,
+      "noDrops": 50040
+    }
+  },
+  {
+    "id": "sim-yanfei-4e5271f9b4ae",
+    "keys": [
+      "Yanfei",
+      "Yelan",
+      "Xingqiu",
+      "Bennett"
+    ],
+    "rotation": "if .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .yelan.onfield && (.xingqiu.status.xingqiuburst > 0 || .yelan.status.yelanburst > 0) { yelan attack; }\nif .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0 || .yelan.status.yelanburst > 0) { xingqiu attack; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .bennett.onfield && (.xingqiu.status.xingqiuburst > 0 || .yelan.status.yelanburst > 0) { bennett attack; }\nif .yanfei.skill.ready { yanfei skill; }\nif .yanfei.burst.ready { yanfei burst; }\nyanfei attack:2, charge, attack:2, charge, attack:2, charge;\nwait(1);",
+    "planned": [
+      3,
+      5,
+      4,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 6,
+        "burst": 1,
+        "charge": 3,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "favoniuswarbow",
+        "ironsting",
+        "thealleyflash"
+      ],
+      "sets": [
+        "crimsonwitchofflames",
+        "empyreansojourn",
+        "emblemofseveredfate",
+        "emblemofseveredfate"
+      ],
+      "cons": [
+        6,
+        0,
+        6,
+        6
+      ],
+      "cycleDamage": 893626,
+      "cycleStart": 0,
+      "cycleFrames": 844,
+      "dps": 59866,
+      "noDrops": 59873
+    }
+  },
+  {
+    "id": "sim-yanfei-1c8957ad09d0",
+    "keys": [
+      "Yanfei",
+      "Xingqiu",
+      "Yelan",
+      "Sucrose"
+    ],
+    "rotation": "if .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .xingqiu.onfield && (.xingqiu.status.xingqiuburst > 0 || .yelan.status.yelanburst > 0) { xingqiu attack; }\nif .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .yelan.onfield && (.xingqiu.status.xingqiuburst > 0 || .yelan.status.yelanburst > 0) { yelan attack; }\nif .sucrose.skill.ready { sucrose skill; }\nif .sucrose.onfield && (.xingqiu.status.xingqiuburst > 0 || .yelan.status.yelanburst > 0) { sucrose attack; }\nif .yanfei.skill.ready { yanfei skill; }\nif .yanfei.burst.ready { yanfei burst; }\nyanfei attack:2, charge, attack:2, charge, attack:2, charge;\nwait(1);",
+    "planned": [
+      2,
+      5,
+      4,
+      0
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 6,
+        "burst": 1,
+        "charge": 3,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 1,
+        "burst": 0,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "sacrificialsword",
+        "thestringless",
+        "sacrificialfragments"
+      ],
+      "sets": [
+        "crimsonwitchofflames",
+        "emblemofseveredfate",
+        "empyreansojourn",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        6,
+        6,
+        0,
+        6
+      ],
+      "cycleDamage": 778183,
+      "cycleStart": 2979,
+      "cycleFrames": 1244,
+      "dps": 53362,
+      "noDrops": 53399
+    }
+  },
+  {
+    "id": "sim-xiao-f1d8473d10bc",
+    "keys": [
+      "Xiao",
+      "Faruzan",
+      "Bennett",
+      "Xianyun"
+    ],
+    "rotation": "if .xianyun.skill.ready { xianyun skill, high_plunge; }\nif .xianyun.burst.ready { xianyun burst; }\nif .bennett.skill.ready { bennett skill; }\nif .bennett.burst.ready { bennett burst; }\nif .faruzan.skill.ready { faruzan skill; }\nif .faruzan.burst.ready { faruzan burst; }\nif .xiao.skill.ready { xiao skill; }\nif .xiao.skill.ready { xiao skill; }\nif .xiao.burst.ready { xiao burst; }\nwhile .xiao.status.xiaoburst > 60 { xiao jump, high_plunge; }\nwait(1);",
+    "planned": [
+      5,
+      6,
+      5,
+      6
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "burst": 1,
+        "plunge": 12,
+        "skill": 2
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniuslance",
+        "thestringless",
+        "thealleyflash",
+        "favoniuscodex"
+      ],
+      "sets": [
+        "vermillionhereafter",
+        "tenacityofthemillelith",
+        "noblesseoblige",
+        "empyreansojourn"
+      ],
+      "cons": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "cycleDamage": 1623275,
+      "cycleStart": 2739,
+      "cycleFrames": 1370,
+      "dps": 68393,
+      "noDrops": 68242
+    }
+  },
+  {
+    "id": "sim-xiao-147743991f69",
+    "keys": [
+      "Xiao",
+      "Faruzan",
+      "Furina",
+      "Xianyun"
+    ],
+    "rotation": "if .faruzan.skill.ready { faruzan skill; }\nif .faruzan.burst.ready { faruzan burst; }\nif .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .xianyun.skill.ready { xianyun skill, high_plunge; }\nif .xianyun.burst.ready { xianyun burst; }\nif .xiao.skill.ready { xiao skill; }\nif .xiao.skill.ready { xiao skill; }\nif .xiao.burst.ready { xiao burst; }\nwhile .xiao.status.xiaoburst > 60 { xiao jump, high_plunge; }\nwait(1);",
+    "planned": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "burst": 1,
+        "plunge": 12,
+        "skill": 2
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "lithicspear",
+        "favoniuswarbow",
+        "favoniussword",
+        "thewidsith"
+      ],
+      "sets": [
+        "vermillionhereafter",
+        "tenacityofthemillelith",
+        "goldentroupe",
+        "songofdayspast"
+      ],
+      "cons": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "cycleDamage": 1953350,
+      "cycleStart": 2865,
+      "cycleFrames": 1529,
+      "dps": 68113,
+      "noDrops": 66956
+    }
+  },
+  {
+    "id": "sim-keqing-d8df901465b3",
+    "keys": [
+      "Keqing",
+      "Zhongli",
+      "Nahida",
+      "Fischl"
+    ],
+    "rotation": "if .keqing.skill.ready { keqing skill; }\nif .keqing.burst.ready { keqing burst; }\nif .zhongli.skill.ready { zhongli skill[hold=1]; }\nif .zhongli.burst.ready { zhongli burst; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nnahida attack:4;\nwait(1);",
+    "planned": [
+      7,
+      6,
+      7,
+      3
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "attack": 4,
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniussword",
+        "favoniuslance",
+        "sacrificialfragments",
+        "thestringless"
+      ],
+      "sets": [
+        "thunderingfury",
+        "goldentroupe",
+        "gildeddreams",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "cycleDamage": 612469,
+      "cycleStart": 3039,
+      "cycleFrames": 992,
+      "dps": 39179,
+      "noDrops": 39413
+    }
+  },
+  {
+    "id": "sim-keqing-64ac31548c8e",
+    "keys": [
+      "Keqing",
+      "Nahida",
+      "Fischl",
+      "Xianyun"
+    ],
+    "rotation": "if .keqing.skill.ready { keqing skill; }\nif .keqing.burst.ready { keqing burst; }\nif .nahida.skill.ready { nahida skill; }\nif .nahida.burst.ready { nahida burst; }\nif .fischl.skill.ready { fischl skill; }\nif .fischl.oz == 0 && .fischl.burst.ready { fischl burst; }\nif .xianyun.skill.ready { xianyun skill, high_plunge; }\nif .xianyun.burst.ready { xianyun burst; }\nwait(1);",
+    "planned": [
+      9,
+      7,
+      4,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 0
+      },
+      {
+        "burst": 1,
+        "plunge": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "favoniussword",
+        "wanderingevenstar",
+        "thestringless",
+        "sacrificialfragments"
+      ],
+      "sets": [
+        "thunderingfury",
+        "goldentroupe",
+        "goldentroupe",
+        "viridescentvenerer"
+      ],
+      "cons": [
+        0,
+        0,
+        6,
+        0
+      ],
+      "cycleDamage": 274529,
+      "cycleStart": 3724,
+      "cycleFrames": 655,
+      "dps": 31891,
+      "noDrops": 31487
+    }
+  },
+  {
+    "id": "sim-kamisatoayaka-b1a838005500",
+    "keys": [
+      "KamisatoAyaka",
+      "Shenhe",
+      "Furina",
+      "Escoffier"
+    ],
+    "rotation": "if .furina.skill.ready { furina skill; }\nif .furina.burst.ready { furina burst; }\nif .escoffier.skill.ready { escoffier skill; }\nif .escoffier.burst.ready { escoffier burst; }\nif .shenhe.skill.ready { shenhe skill; }\nif .shenhe.burst.ready { shenhe burst; }\nkamisatoayaka dash;\nif .kamisatoayaka.skill.ready { kamisatoayaka skill; }\nif .kamisatoayaka.burst.ready { kamisatoayaka burst; }\nkamisatoayaka attack:2, charge, attack:2, charge;\nwait(1);",
+    "planned": [
+      4,
+      5,
+      5,
+      5
+    ],
+    "anchor": "burst",
+    "required": [
+      {
+        "attack": 4,
+        "burst": 1,
+        "charge": 2,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "finaleofthedeep",
+        "favoniuslance",
+        "favoniussword",
+        "deathmatch"
+      ],
+      "sets": [
+        "blizzardstrayer",
+        "noblesseoblige",
+        "goldentroupe",
+        "goldentroupe"
+      ],
+      "cons": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cycleDamage": 1712783,
+      "cycleStart": 2650,
+      "cycleFrames": 1898,
+      "dps": 60922,
+      "noDrops": 62188
+    }
+  },
+  {
+    "id": "sim-yanfei-64eb9bf9eaad",
+    "keys": [
+      "Yanfei",
+      "Yelan",
+      "Xingqiu",
+      "Nicole"
+    ],
+    "rotation": "if .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .xingqiu.skill.ready { xingqiu skill; }\nif .xingqiu.burst.ready { xingqiu burst; }\nif .nicole.skill.ready { nicole skill; }\nif .nicole.burst.ready { nicole burst; }\nif .yanfei.skill.ready { yanfei skill; }\nif .yanfei.burst.ready { yanfei burst; }\nyanfei attack:2, charge, attack:2, charge, attack:2, charge;\nwait(1);",
+    "planned": [
+      3,
+      5,
+      5,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 6,
+        "burst": 1,
+        "charge": 3,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "favoniuswarbow",
+        "sacrificialsword",
+        "oathsworneye"
+      ],
+      "sets": [
+        "crimsonwitchofflames",
+        "empyreansojourn",
+        "noblesseoblige",
+        "celestialgift"
+      ],
+      "cons": [
+        6,
+        0,
+        6,
+        0
+      ],
+      "cycleDamage": 1217225,
+      "cycleStart": 3003,
+      "cycleFrames": 1195,
+      "dps": 61772,
+      "noDrops": 61901
+    }
+  },
+  {
+    "id": "sim-yanfei-38dc68f5ef84",
+    "keys": [
+      "Yanfei",
+      "Yelan",
+      "Sucrose",
+      "Nicole"
+    ],
+    "rotation": "if .yelan.skill.ready { yelan skill; }\nif .yelan.burst.ready { yelan burst; }\nif .nicole.skill.ready { nicole skill; }\nif .nicole.burst.ready { nicole burst; }\nif .sucrose.skill.ready { sucrose skill; }\nif .yanfei.skill.ready { yanfei skill; }\nif .yanfei.burst.ready { yanfei burst; }\nyanfei attack:2, charge, attack:2, charge, attack:2, charge;\nwait(1);",
+    "planned": [
+      3,
+      5,
+      0,
+      6
+    ],
+    "anchor": "skill",
+    "required": [
+      {
+        "attack": 6,
+        "burst": 1,
+        "charge": 3,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      },
+      {
+        "burst": 0,
+        "skill": 1
+      },
+      {
+        "burst": 1,
+        "skill": 1
+      }
+    ],
+    "reference": {
+      "weapons": [
+        "thewidsith",
+        "favoniuswarbow",
+        "sacrificialfragments",
+        "oathsworneye"
+      ],
+      "sets": [
+        "crimsonwitchofflames",
+        "empyreansojourn",
+        "viridescentvenerer",
+        "celestialgift"
+      ],
+      "cons": [
+        6,
+        0,
+        6,
+        0
+      ],
+      "cycleDamage": 986674,
+      "cycleStart": 2980,
+      "cycleFrames": 1209,
+      "dps": 58858,
+      "noDrops": 60128
+    }
+  }
+]

@@ -505,6 +505,16 @@
   ],
   "chongyun": [
     {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
+    },
+    {
+      "ability": "charge",
+      "param": "spins",
+      "desc": "Number of spins before the finisher, from 1 (default) to 13."
+    },
+    {
       "ability": "low_plunge",
       "param": "collision",
       "desc": "0 for no collision dmg (default), 1 for collision dmg."
@@ -818,12 +828,7 @@
     {
       "ability": "-",
       "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
-    },
-    {
-      "ability": "burst",
-      "param": "giant_interval",
-      "desc": "Frames between giant icicles in a single-Cryo team. Default 108 (six regular intervals, estimated)."
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "attack",
@@ -844,6 +849,11 @@
       "ability": "aim",
       "param": "weakspot",
       "desc": "Hit weakspot with aimed shot. Default 0 (false), 1 for true."
+    },
+    {
+      "ability": "burst",
+      "param": "giant_interval",
+      "desc": "Frames between giant icicles in a single-Cryo team. Default 108 (six regular intervals, estimated)."
     }
   ],
   "gorou": [
@@ -872,7 +882,7 @@
     {
       "ability": "-",
       "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "low_plunge",
@@ -1096,7 +1106,7 @@
     {
       "ability": "-",
       "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "low_plunge",
@@ -1640,7 +1650,7 @@
     {
       "ability": "charge",
       "param": "duration",
-      "desc": "Special charged-attack hold duration in frames, minimum 60. By default uses the current beacon count. Only applies while an overloaded core and at least one beacon are active."
+      "desc": "Overloaded charged attack hold limit in frames, minimum 60. Releasing commits a final shot. By default the channel continues while beacons are available."
     },
     {
       "ability": "low_plunge",
@@ -1660,7 +1670,7 @@
     {
       "ability": "skill",
       "param": "particles",
-      "desc": "Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero."
+      "desc": "Particles on the first enemy hit of the opening Skill. Defaults to 5. Toggling stance generates none."
     },
     {
       "ability": "skill",
@@ -2000,6 +2010,11 @@
   ],
   "shenhe": [
     {
+      "ability": "-",
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
+    },
+    {
       "ability": "skill",
       "param": "hold",
       "desc": "0 for Tap (default), 1 for Hold."
@@ -2161,7 +2176,7 @@
     {
       "ability": "skill",
       "param": "particles",
-      "desc": "Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero."
+      "desc": "Particles generated on the first enemy hit of the Skill. Defaults to 3."
     },
     {
       "ability": "skill",
@@ -2277,7 +2292,7 @@
     {
       "ability": "-",
       "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "attack",
@@ -2304,7 +2319,7 @@
     {
       "ability": "-",
       "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "low_plunge",
@@ -2350,7 +2365,7 @@
     {
       "ability": "-",
       "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "attack",
@@ -2371,13 +2386,13 @@
   "yelan": [
     {
       "ability": "-",
-      "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+      "param": "breakthrough",
+      "desc": "0 for no Breakthrough state at start of sim, 1 (default) for Breakthrough state at start of sim. Set via '+params=[breakthrough=...]' in Yelan's 'char' line."
     },
     {
       "ability": "-",
-      "param": "breakthrough",
-      "desc": "0 for no Breakthrough state at start of sim, 1 (default) for Breakthrough state at start of sim. Set via '+params=[breakthrough=...]' in Yelan's 'char' line."
+      "param": "qixuan",
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "attack",
@@ -2480,7 +2495,7 @@
     {
       "ability": "-",
       "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "skill",
@@ -2509,32 +2524,32 @@
     {
       "ability": "-",
       "param": "seal_reduction",
-      "desc": "Unmeasured frames removed per qualifying event; default 60."
+      "desc": "Override both forms' seal reductions. Mercy defaults to 15 frames per Stellar hit. Glory defaults to 117/228/231/345/312 frames on normal inputs."
     },
     {
       "ability": "-",
       "param": "seal_icd",
-      "desc": "Unmeasured reduction interval in frames; default 6."
+      "desc": "Minimum frames between seal reductions. Defaults to 1 to group simultaneous hits."
     },
     {
       "ability": "-",
       "param": "release_window",
-      "desc": "Unmeasured release window in frames; default 600."
+      "desc": "Mercy Triumph window after unsealing in frames. Defaults to 683."
     },
     {
       "ability": "-",
       "param": "polestar_bonus",
-      "desc": "Unknown additional Cryo/Electro DMG bonus from A4 in percent; default 0."
+      "desc": "Additional Cryo/Electro DMG bonus from A4, in percent. Defaults to 0 pending verification."
     },
     {
       "ability": "skill",
       "param": "hold",
-      "desc": "1 for Glory, 0 for Mercy or the next available release stage."
+      "desc": "1 grants Glory; 0 grants Mercy or performs an available release stage."
     },
     {
       "ability": "skill",
       "param": "particles",
-      "desc": "Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero."
+      "desc": "Particles on the first enemy hit of a tap or hold Skill. Defaults to 5 with a shared 15s cooldown."
     },
     {
       "ability": "skill",
@@ -2546,7 +2561,7 @@
     {
       "ability": "charge",
       "param": "hits",
-      "desc": "Number of ordinary charged slashes before the finisher, from 1 to 10."
+      "desc": "Number of ordinary charged slashes before the finishing strike, 1 to 10."
     },
     {
       "ability": "low_plunge",
@@ -2561,7 +2576,7 @@
     {
       "ability": "skill",
       "param": "particles",
-      "desc": "Assumed particle count on the first enemy hit of an ordinary cast. Defaults to zero."
+      "desc": "Particles on the first enemy hit of the opener or Guard. Defaults to 5 with a shared 16s cooldown."
     },
     {
       "ability": "skill",
@@ -2573,7 +2588,7 @@
     {
       "ability": "-",
       "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "low_plunge",
@@ -2587,20 +2602,20 @@
     },
     {
       "ability": "skill",
-      "param": "particles",
-      "desc": "Assumed particles on first hit. Defaults to zero."
+      "param": "particle_delay",
+      "desc": "Frames before particle collection."
     },
     {
       "ability": "skill",
-      "param": "particle_delay",
-      "desc": "Frames before particle collection."
+      "param": "particles",
+      "desc": "Assumed particles on first hit. Defaults to zero."
     }
   ],
   "qingping": [
     {
       "ability": "-",
       "param": "qixuan",
-      "desc": "Set qixuan=0 in character params to disable the 7.3.50 preview changes. Default 1."
+      "desc": "Set qixuan=0 in character params to disable the 7.3.52 preview changes. Default 1."
     },
     {
       "ability": "attack",
@@ -2619,13 +2634,13 @@
     },
     {
       "ability": "skill",
-      "param": "particles",
-      "desc": "Assumed particles on first hit. Defaults to zero."
+      "param": "particle_delay",
+      "desc": "Frames before particle collection."
     },
     {
       "ability": "skill",
-      "param": "particle_delay",
-      "desc": "Frames before particle collection."
+      "param": "particles",
+      "desc": "Assumed particles on first hit. Defaults to zero."
     }
   ]
 }

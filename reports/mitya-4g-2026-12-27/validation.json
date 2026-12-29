@@ -1,0 +1,337 @@
+{
+  "anna": {
+    "team": 160714.4733384455,
+    "n": 1024,
+    "warnings": {},
+    "mityaFieldSeconds": 83.11666666666666,
+    "mityaActions": {
+      "burst": 6,
+      "charge": 32,
+      "skill": 6,
+      "swap": 6
+    },
+    "mityaHits": {
+      "Gradation Beacon": 90,
+      "Gradation Detonation": 32,
+      "Theory of Gradation": 6,
+      "Variable Detection": 6
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "anastasya": 166.761,
+      "alyosha": 224.41,
+      "diona": 274.42
+    }
+  },
+  "base_diona": {
+    "team": 165349.81385179824,
+    "n": 1024,
+    "warnings": {},
+    "mityaFieldSeconds": 83.73333333333333,
+    "mityaActions": {
+      "burst": 6,
+      "charge": 34,
+      "skill": 6,
+      "swap": 6
+    },
+    "mityaHits": {
+      "Gradation Beacon": 87,
+      "Gradation Detonation": 33,
+      "Theory of Gradation": 6,
+      "Variable Detection": 6
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 172.61,
+      "diona": 274.42
+    }
+  },
+  "expanded": {
+    "team": 162844.38901539298,
+    "n": 1024,
+    "warnings": {
+      "swap_cd": true
+    },
+    "mityaFieldSeconds": 80.03333333333333,
+    "mityaActions": {
+      "burst": 6,
+      "charge": 30,
+      "skill": 7,
+      "swap": 7
+    },
+    "mityaHits": {
+      "Charged Attack": 1,
+      "Gradation Beacon": 83,
+      "Gradation Detonation": 29,
+      "Theory of Gradation": 6,
+      "Variable Detection": 7
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 172.61,
+      "diona": 140.0
+    }
+  },
+  "fixed": {
+    "team": 119245.00541749012,
+    "n": 1024,
+    "warnings": {
+      "swap_cd": true
+    },
+    "mityaFieldSeconds": 72.74731445312501,
+    "mityaActions": {
+      "attack": 22.515625000000046,
+      "burst": 6.538085937500001,
+      "charge": 22.422851562499996,
+      "skill": 9.701171875000012,
+      "swap": 12.672851562500005
+    },
+    "mityaHits": {
+      "Charged Attack": 14.290039062499995,
+      "Gradation Beacon": 35.492187500000036,
+      "Gradation Detonation": 8.099609374999984,
+      "Normal 1": 22.502929687499996,
+      "Steady Core": 34.13769531250004,
+      "Steady Core Beacon": 38.79687500000002,
+      "Steady Core Detonation": 1.873046874999999,
+      "Theory of Gradation": 6.515624999999998,
+      "Variable Detection": 5.8564453125
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 146.67,
+      "diona": 191.8
+    }
+  },
+  "free": {
+    "team": 130506.55003922603,
+    "n": 1024,
+    "warnings": {
+      "insufficient_stamina": true,
+      "swap_cd": true
+    },
+    "mityaFieldSeconds": 21.906315104166676,
+    "mityaActions": {
+      "burst": 6.459960937500005,
+      "skill": 7.8574218750000115,
+      "swap": 12.419921874999998
+    },
+    "mityaHits": {
+      "Steady Core": 60.978515625000014,
+      "Steady Core Detonation": 1.1201171874999996,
+      "Theory of Gradation": 6.452148437500003,
+      "Variable Detection": 6.128906250000004,
+      "lunarcharged": 14.841796874999988
+    },
+    "energyRecharge": {
+      "mitya": 156.956,
+      "columbina": 100,
+      "ineffa": 120.0,
+      "sucrose": 188.128
+    }
+  },
+  "odette-c2": {
+    "team": 137074.5124974573,
+    "n": 1024,
+    "warnings": {
+      "skill_cd": true
+    },
+    "mityaFieldSeconds": 74.18333333333334,
+    "mityaActions": {
+      "burst": 3,
+      "charge": 36,
+      "skill": 6,
+      "swap": 6
+    },
+    "mityaHits": {
+      "Charged Attack": 5,
+      "Gradation Beacon": 61,
+      "Gradation Detonation": 31,
+      "Theory of Gradation": 3,
+      "Variable Detection": 6
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 172.61,
+      "diona": 274.42
+    }
+  },
+  "q_first": {
+    "team": 140595.89644531853,
+    "n": 1024,
+    "warnings": {},
+    "mityaFieldSeconds": 75.18333333333334,
+    "mityaActions": {
+      "burst": 6,
+      "charge": 35,
+      "skill": 6,
+      "swap": 6
+    },
+    "mityaHits": {
+      "Charged Attack": 3,
+      "Gradation Beacon": 58,
+      "Gradation Detonation": 32,
+      "Theory of Gradation": 6,
+      "Variable Detection": 6
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 172.61,
+      "diona": 274.42
+    }
+  },
+  "signature": {
+    "team": 140788.98914317862,
+    "n": 1024,
+    "warnings": {},
+    "mityaFieldSeconds": 83.73333333333333,
+    "mityaActions": {
+      "burst": 6,
+      "charge": 34,
+      "skill": 6,
+      "swap": 6
+    },
+    "mityaHits": {
+      "Gradation Beacon": 87,
+      "Gradation Detonation": 33,
+      "Theory of Gradation": 6,
+      "Variable Detection": 6
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 172.61,
+      "diona": 274.42
+    }
+  },
+  "skip_wait": {
+    "team": 157005.76036398704,
+    "n": 1024,
+    "warnings": {
+      "swap_cd": true
+    },
+    "mityaFieldSeconds": 86.78333333333333,
+    "mityaActions": {
+      "burst": 6,
+      "charge": 36,
+      "skill": 7,
+      "swap": 7
+    },
+    "mityaHits": {
+      "Charged Attack": 1,
+      "Gradation Beacon": 85,
+      "Gradation Detonation": 35,
+      "Theory of Gradation": 6,
+      "Variable Detection": 7
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 172.61,
+      "diona": 274.42
+    }
+  },
+  "split": {
+    "team": 153323.15980715147,
+    "n": 1024,
+    "warnings": {},
+    "mityaFieldSeconds": 83.73333333333333,
+    "mityaActions": {
+      "burst": 6,
+      "charge": 34,
+      "skill": 6,
+      "swap": 6
+    },
+    "mityaHits": {
+      "Gradation Beacon": 87,
+      "Gradation Detonation": 33,
+      "Theory of Gradation": 6,
+      "Variable Detection": 6
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 172.61,
+      "diona": 274.42
+    }
+  },
+  "standard": {
+    "team": 181489.20538511343,
+    "n": 1024,
+    "warnings": {},
+    "mityaFieldSeconds": 83.73333333333333,
+    "mityaActions": {
+      "burst": 6,
+      "charge": 34,
+      "skill": 6,
+      "swap": 6
+    },
+    "mityaHits": {
+      "Gradation Beacon": 87,
+      "Gradation Detonation": 33,
+      "Theory of Gradation": 6,
+      "Variable Detection": 6
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 172.61,
+      "diona": 246.88
+    }
+  },
+  "steady": {
+    "team": 181424.3407291277,
+    "n": 1024,
+    "warnings": {},
+    "mityaFieldSeconds": 83.73333333333333,
+    "mityaActions": {
+      "burst": 6,
+      "charge": 34,
+      "skill": 6,
+      "swap": 6
+    },
+    "mityaHits": {
+      "Gradation Beacon": 87,
+      "Gradation Detonation": 33,
+      "Theory of Gradation": 6,
+      "Variable Detection": 6
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "alyosha": 172.61,
+      "diona": 274.42
+    }
+  },
+  "valeriy": {
+    "team": 168530.587557655,
+    "n": 1024,
+    "warnings": {
+      "swap_cd": true
+    },
+    "mityaFieldSeconds": 75.12480468749996,
+    "mityaActions": {
+      "burst": 3.6113281249999982,
+      "charge": 30,
+      "skill": 6,
+      "swap": 12
+    },
+    "mityaHits": {
+      "Gradation Beacon": 74.44531249999999,
+      "Gradation Detonation": 30,
+      "Theory of Gradation": 3.6113281249999982,
+      "Variable Detection": 6
+    },
+    "energyRecharge": {
+      "mitya": 100,
+      "odette": 100,
+      "valeriy": 100,
+      "diona": 235.864
+    }
+  }
+}

@@ -5,8 +5,10 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/genshinsim/gcsim/internal/artifacts/disenchantmentindeepshadow"
 	_ "github.com/genshinsim/gcsim/internal/characters/anastasya"
 	_ "github.com/genshinsim/gcsim/internal/characters/mitya"
+	_ "github.com/genshinsim/gcsim/internal/characters/sucrose"
 	_ "github.com/genshinsim/gcsim/internal/characters/valeriy"
 	"github.com/genshinsim/gcsim/pkg/core"
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -93,7 +95,7 @@ func (g *gaugeTrace) check(t *testing.T, hits []info.Durability, stellar, applie
 
 func TestLunarisDanicaBurst(t *testing.T) {
 	c, e, ch := enhancedCore(t, 0, nil, keys.Danica)
-	setTestField(c, true)
+	setTestField(c, false)
 	g := traceGauge(t, c, e, attributes.Electro)
 	late := enemy.New(c, info.EnemyProfile{Level: 90, Pos: info.Coord{X: 12, R: 1}})
 	c.Combat.AddEnemy(late)
@@ -101,11 +103,11 @@ func TestLunarisDanicaBurst(t *testing.T) {
 	if _, err := ch.Burst(nil); err != nil {
 		t.Fatal(err)
 	}
-	enhancedAdvance(c, 35)
+	enhancedAdvance(c, 110)
 	late.SetPos(info.Point{X: 1})
-	enhancedAdvance(c, 55)
-	g.check(t, []info.Durability{25, 0, 25, 0, 25}, []int{30, 70}, []int{30, 50, 70})
-	other.check(t, []info.Durability{0, 25, 0, 25}, []int{70}, []int{50, 70})
+	enhancedAdvance(c, 68)
+	g.check(t, []info.Durability{25, 0, 25, 0, 25}, nil, []int{108, 124, 178})
+	other.check(t, []info.Durability{0, 25, 0, 25}, nil, []int{124, 178})
 }
 
 func TestLunarisAnastasyaCrown(t *testing.T) {
@@ -117,15 +119,15 @@ func TestLunarisAnastasyaCrown(t *testing.T) {
 			if _, err := ch.Skill(nil); err != nil {
 				t.Fatal(err)
 			}
-			enhancedAdvance(c, 60)
+			enhancedAdvance(c, 35)
 			if _, err := ch.Burst(nil); err != nil {
 				t.Fatal(err)
 			}
-			enhancedAdvance(c, 200)
+			enhancedAdvance(c, 265)
 			if radiance {
-				g.check(t, []info.Durability{25, 25, 25, 25}, []int{126, 132, 246, 252}, []int{24, 105, 120, 240})
+				g.check(t, []info.Durability{25, 25, 25, 25}, []int{172, 179, 290, 297}, []int{21, 140, 162, 280})
 			} else {
-				g.check(t, []info.Durability{25, 25, 25, 25, 25, 25}, []int{132, 252}, []int{24, 105, 120, 240})
+				g.check(t, []info.Durability{25, 25, 25, 25, 25, 25}, []int{179, 297}, []int{21, 140, 162, 280})
 			}
 		})
 	}
@@ -142,16 +144,17 @@ func TestLunarisAnastasyaGlory(t *testing.T) {
 			}
 			enhancedAdvance(c, 60)
 			for range 5 {
-				if _, err := ch.Attack(nil); err != nil {
+				a, err := ch.Attack(nil)
+				if err != nil {
 					t.Fatal(err)
 				}
-				enhancedAdvance(c, 42)
+				enhancedAdvance(c, a.AnimationLength)
 			}
 			if radiance {
-				g.check(t, []info.Durability{25, 25, 25, 25, 25, 25}, []int{78, 126, 162, 216, 258}, []int{24, 120, 210, 252})
+				g.check(t, []info.Durability{25, 25, 25, 25, 25, 25}, []int{72, 105, 131, 188, 248}, []int{49, 89, 179, 236})
 			} else {
-				// The timer started at frame 78 and expired before the fifth input's first hit.
-				g.check(t, []info.Durability{25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25}, nil, []int{24, 78, 126, 204, 216, 246, 258})
+				// The timer started at frame 72 and expired before the fifth input's first hit.
+				g.check(t, []info.Durability{25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25}, nil, []int{49, 72, 105, 160, 188, 229, 248})
 			}
 		})
 	}
@@ -166,11 +169,38 @@ func TestLunarisValeriyShrapnel(t *testing.T) {
 	if _, err := ch.Burst(nil); err != nil {
 		t.Fatal(err)
 	}
-	enhancedAdvance(c, 90)
+	enhancedAdvance(c, 150)
 	late.SetPos(info.Point{X: 1})
-	enhancedAdvance(c, 220)
-	g.check(t, []info.Durability{25, 25, 25, 25, 25, 25}, nil, []int{45, 60, 180, 300})
-	other.check(t, []info.Durability{25, 25, 25, 25}, nil, []int{120, 240})
+	enhancedAdvance(c, 160)
+	// Q1 is independent. Locks alternate at 133/168/199/251/277, but
+	// shrapnel can splash onto a target still in its 66f lockout.
+	g.check(t, []info.Durability{25, 25, 25, 25, 25, 25}, nil, []int{51, 133, 199, 277})
+	other.check(t, []info.Durability{25, 25, 25, 25}, nil, []int{168, 251})
+}
+
+func TestMityaFieldCritAndSucroseShare(t *testing.T) {
+	c, e, ch := enhancedCore(t, 2, nil, keys.Mitya, keys.Sucrose)
+	if _, err := disenchantmentindeepshadow.NewSet(c, ch, 4, nil); err != nil {
+		t.Fatal(err)
+	}
+	crit := func() float64 {
+		a := &info.AttackEvent{Info: info.AttackInfo{ActorIndex: 0, Element: attributes.Electro, AttackTag: attacks.AttackTagDirectStellarConduct}}
+		ch.ApplyAttackMods(a, e)
+		return a.Snapshot.Stats[attributes.CR]
+	}
+	closeEnh(t, crit(), 0)
+	s := c.Player.ByIndex(1)
+	em := s.NonExtraStat(attributes.EM)
+	ch.Skill(map[string]int{"hold": 1})
+	closeEnh(t, crit(), .16)
+	c.Player.SetActive(1)
+	closeEnh(t, s.NonExtraStat(attributes.EM), em+234)
+	s.Skill(nil)
+	enhancedAdvance(c, 44)
+	// A4 is the only converted EM here. Swirl's flat 50 does not enter this delta.
+	closeEnh(t, ch.Stat(attributes.EM)-ch.NonExtraStat(attributes.EM), (em+234)*.2)
+	enhancedAdvance(c, 557)
+	closeEnh(t, crit(), 0)
 }
 
 func TestLunarisMityaCoreAndBurst(t *testing.T) {
@@ -184,7 +214,7 @@ func TestLunarisMityaCoreAndBurst(t *testing.T) {
 		t.Fatal(err)
 	}
 	enhancedAdvance(c, 320)
-	g.check(t, []info.Durability{25, 50, 25, 25, 25}, nil, []int{24, 95, 120, 360})
+	g.check(t, []info.Durability{25, 25, 50, 25, 25}, nil, []int{27, 116, 174, 293})
 }
 
 func TestLunarisKachinaGeo(t *testing.T) {

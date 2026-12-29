@@ -1,0 +1,40 @@
+options iteration=1024 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+
+anastasya char lvl=90/90 cons=2 talent=10,10,10;
+anastasya add weapon="silverdawn" refine=1 lvl=90/90;
+anastasya add set="epochaladvent" count=4;
+anastasya add stats atk=311.000000 atk%=1.229540 cd=1.349100 cr=0.429650 em=79.254000 er=0.110160 hp=4780.000000;
+
+alyosha char lvl=90/90 cons=6 talent=10,10,10;
+alyosha add weapon="skywardspine" refine=1 lvl=90/90;
+alyosha add set="heartofthefurnace" count=4;
+alyosha add stats atk=311.000000 atk%=0.099180 cd=0.528800 cr=0.839800 electro%=0.466000 em=39.627000 er=0.958640 hp=4780.000000;
+
+fischl char lvl=90/90 cons=6 talent=10,10,10;
+fischl add weapon="breezebornerefrain" refine=5 lvl=90/90;
+fischl add set="tenacityofthemillelith" count=4;
+fischl add stats atk=311.000000 atk%=0.862720 cd=1.150800 cr=0.528800 electro%=0.466000 em=39.627000 er=0.110160 hp=4780.000000;
+
+diona char +params=[revelation=1] lvl=90/90 cons=6 talent=10,10,10;
+diona add weapon="favoniuswarbow" refine=5 lvl=90/90;
+diona add set="noblesseoblige" count=4;
+diona add stats atk=311.000000 atk%=0.099180 cd=0.859300 cr=0.674550 cryo%=0.466000 er=0.958640 hp=4780.000000 hp%=0.099180;
+
+active alyosha;
+
+while 1 {
+  if .alyosha.burst.ready { alyosha burst; }
+  alyosha skill;
+  if .fischl.skill.ready { fischl skill; } else {
+    if .fischl.burst.ready { fischl burst; }
+  }
+  diona skill[hold=1];
+  if .diona.energy >= 74 { diona burst; }
+  anastasya skill[hold=1];
+  if .anastasya.energy >= 36 {
+    anastasya burst, attack:8, skill, attack:3, skill, attack:3, skill;
+  } else { anastasya attack:10; }
+  anastasya attack:5;
+}

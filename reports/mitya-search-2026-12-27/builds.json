@@ -1,0 +1,983 @@
+{
+  "tuned": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "cd"
+      ],
+      "rolls": {
+        "em": 18,
+        "cr": 11,
+        "cd": 3
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "atk%": 14,
+        "cr": 12,
+        "cd": 6
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 16,
+        "atk%": 12,
+        "cd": 4
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "er": 13,
+        "cr": 14,
+        "cd": 5
+      }
+    }
+  ],
+  "em": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "em": 8,
+        "cr": 11,
+        "cd": 13
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "atk%": 14,
+        "cr": 12,
+        "cd": 6
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 16,
+        "atk%": 12,
+        "cd": 4
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "er": 13,
+        "cr": 14,
+        "cd": 5
+      }
+    }
+  ],
+  "sucrose": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "dawningfrost",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "cd"
+      ],
+      "rolls": {
+        "em": 12,
+        "cr": 15,
+        "cd": 5
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "atk%": 14,
+        "cr": 16,
+        "cd": 2
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 20,
+        "atk%": 12
+      }
+    },
+    {
+      "name": "sucrose",
+      "cons": 6,
+      "weapon": "sacrificialfragments",
+      "refine": 5,
+      "set": "viridescentvenerer",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "cr": 18,
+        "em": 12,
+        "cd": 2
+      }
+    }
+  ],
+  "prior": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 9,
+        "cd": 15,
+        "em": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "frostbreath",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 10,
+        "cd": 14,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 3,
+        "er": 15
+      }
+    }
+  ],
+  "split": [
+    {
+      "name": "mitya",
+      "cons": 1,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "cd"
+      ],
+      "rolls": {
+        "em": 18,
+        "cr": 11,
+        "cd": 3
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 1,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "atk%": 14,
+        "cr": 12,
+        "cd": 6
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 16,
+        "atk%": 12,
+        "cd": 4
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "er": 13,
+        "cr": 14,
+        "cd": 5
+      }
+    }
+  ],
+  "signature": [
+    {
+      "name": "mitya",
+      "cons": 1,
+      "weapon": "starsealededict",
+      "refine": 1,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "cd"
+      ],
+      "rolls": {
+        "em": 18,
+        "cr": 11,
+        "cd": 3
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "atk%": 14,
+        "cr": 12,
+        "cd": 6
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 16,
+        "atk%": 12,
+        "cd": 4
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "er": 13,
+        "cr": 14,
+        "cd": 5
+      }
+    }
+  ],
+  "free": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "cr": 15,
+        "cd": 9,
+        "em": 8
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "deathmatch",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "electro%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 9,
+        "atk%": 9
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "hereticsmoltenblade",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 8,
+        "cd": 16,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "skywardblade",
+      "refine": 1,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 13,
+        "cd": 7,
+        "atk%": 12
+      }
+    }
+  ],
+  "fixed": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "dawningfrost",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "cr": 15,
+        "cd": 9,
+        "em": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 8,
+        "atk%": 12
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "skywardblade",
+      "refine": 1,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 13,
+        "cd": 7,
+        "atk%": 12
+      }
+    },
+    {
+      "name": "sucrose",
+      "cons": 6,
+      "weapon": "sacrificialfragments",
+      "refine": 5,
+      "set": "viridescentvenerer",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "em": 12,
+        "cr": 20
+      }
+    }
+  ],
+  "diona": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "cr": 11,
+        "cd": 13,
+        "em": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 11,
+        "atk%": 9
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 8,
+        "atk%": 12
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 5,
+        "er": 9,
+        "atk%": 6
+      }
+    }
+  ],
+  "before": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "cr": 15,
+        "cd": 9,
+        "em": 8
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "favoniuslance",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 7,
+        "em": 1
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 10,
+        "cd": 8,
+        "atk%": 12,
+        "er": 2
+      }
+    }
+  ],
+  "tight": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "cd"
+      ],
+      "rolls": {
+        "em": 18,
+        "cr": 11,
+        "cd": 3
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "atk%": 14,
+        "cr": 12,
+        "cd": 6
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 16,
+        "atk%": 12,
+        "cd": 4
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "er": 13,
+        "cr": 14,
+        "cd": 5
+      }
+    }
+  ],
+  "reference": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "em": 8,
+        "cr": 11,
+        "cd": 13
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "atk%": 14,
+        "cr": 16,
+        "cd": 2
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 20,
+        "atk%": 12
+      }
+    },
+    {
+      "name": "sucrose",
+      "cons": 6,
+      "weapon": "sacrificialfragments",
+      "refine": 5,
+      "set": "viridescentvenerer",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "cr": 18,
+        "em": 12,
+        "cd": 2
+      }
+    }
+  ],
+  "wide-sucrose": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "disenchantmentindeepshadow",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "cr": 15,
+        "cd": 9,
+        "em": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 17,
+        "cd": 4,
+        "atk%": 11
+      }
+    },
+    {
+      "name": "sucrose",
+      "cons": 6,
+      "weapon": "sacrificialfragments",
+      "refine": 5,
+      "set": "viridescentvenerer",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "em": 12,
+        "cr": 20
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 13,
+        "cd": 7,
+        "atk%": 12
+      }
+    }
+  ],
+  "wide-diona": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "cr": 15,
+        "cd": 9,
+        "em": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 11,
+        "cd": 5,
+        "er": 13,
+        "atk%": 3
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 8,
+        "cd": 12,
+        "atk%": 12
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "favoniussword",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "atk%"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 8,
+        "atk%": 10,
+        "er": 2
+      }
+    }
+  ]
+}

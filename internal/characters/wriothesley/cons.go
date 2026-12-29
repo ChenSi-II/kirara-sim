@@ -94,7 +94,10 @@ func (c *char) makeC1N5CB(naCounter int) info.AttackCBFunc {
 		if a.Target.Type() != info.TargettableEnemy {
 			return
 		}
-		if c.a1StellarEnabled() && c.skillBuffActive() {
+		if c.a1StellarEnabled() {
+			if a.AttackEvent.Info.AttackTag != attacks.AttackTagDirectStellarConduct {
+				return
+			}
 			c.AddReactBonusMod(character.ReactBonusMod{
 				Base: modifier.NewBaseWithHitlag(c1Status+"-revelation-ca", 5*60),
 				Amount: func(ai info.AttackInfo) float64 {
@@ -159,6 +162,7 @@ func (c *char) c1StellarCACB(a info.AttackCB) {
 func (c *char) c1SkillExtension() {
 	if !c.c1SkillExtensionProc && c.StatusIsActive(skillKey) {
 		c.ExtendStatus(skillKey, c1SkillExtension)
+		c.ExtendStatus(a4Key, c1SkillExtension)
 		c.c1SkillExtensionProc = true
 		c.Core.Log.NewEvent("c1: skill duration is extended", glog.LogCharacterEvent, c.Index())
 	}
@@ -215,7 +219,9 @@ func (c *char) c2RevelationSSCMult() float64 {
 		return 0
 	}
 
-	if !c.skillBuffActive() {
+	// The HP gate is for enhancing normals. Luster is available even below
+	// half HP and uses the same five stacks for as long as E is active.
+	if !c.StatusIsActive(skillKey) {
 		return 0
 	}
 
@@ -273,7 +279,7 @@ func (c *char) c2RevelationCAMult() float64 {
 	if c.a4Stack < 5 {
 		return 0
 	}
-	if !c.skillBuffActive() {
+	if !c.StatusIsActive(skillKey) {
 		return 0
 	}
 
@@ -413,7 +419,8 @@ func (c *char) c6OnN5(ai *info.AttackInfo, snap *info.Snapshot, ap *info.AttackP
 	if !c.revelation {
 		return
 	}
-	if !c.skillBuffActive() {
+	// The original hit has already drained HP. Use its resolved type.
+	if ai.AttackTag != attacks.AttackTagDirectStellarConduct {
 		return
 	}
 	if !c.a1StellarEnabled() {
@@ -433,10 +440,7 @@ func (c *char) c6OnStellarCA(ai *info.AttackInfo, snap *info.Snapshot, ap *info.
 	if !c.revelation {
 		return
 	}
-	if !c.skillBuffActive() {
-		return
-	}
-	if !c.a1StellarEnabled() {
+	if ai.AttackTag != attacks.AttackTagDirectStellarConduct {
 		return
 	}
 

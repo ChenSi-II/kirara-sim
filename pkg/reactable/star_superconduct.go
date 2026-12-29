@@ -32,8 +32,7 @@ func (r *Reactable) activateStarSuperconductDomain() {
 		return
 	}
 	state.SuperconductActive = true
-	state.SuperconductCoefficient = 1
-	r.applyStarSuperconductElementalBonus(0)
+	r.settleStarSuperconductNow()
 	r.core.Tasks.Add(r.settleStarSuperconduct, starSuperconductInterval)
 }
 
@@ -44,6 +43,9 @@ func (r *Reactable) settleStarSuperconduct() {
 func (r *Reactable) settleStarSuperconductNow() {
 	state := &r.core.StarReactions
 	stacks := min(state.SuperconductStacks, starSuperconductMaxStacks)
+	if state.PrismImmediateSettlement {
+		stacks = min(stacks+1, starSuperconductMaxStacks)
+	}
 	state.SuperconductStacks = 0
 	if stacks == 0 {
 		// Zero stacks is the documented exception to 1.4 + 0.05 * stacks.
@@ -94,9 +96,6 @@ func (r *Reactable) tryStarSuperconduct(a *info.AttackEvent, frozen bool) bool {
 	a.Reacted = true
 	if !r.core.StarReactions.BeaconSuperconduct {
 		r.activateStarSuperconductDomain()
-		if r.core.StarReactions.PrismImmediateSettlement {
-			r.settleStarSuperconductNow()
-		}
 	}
 	// The interaction creates the domain and triggers reaction-dependent kit
 	// effects. Star Superconduct damage comes exclusively from talent attacks.

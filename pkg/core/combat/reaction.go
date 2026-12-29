@@ -57,7 +57,8 @@ func CalcReactionDmg(lvl int, src reactionBonusSrc, atk info.AttackInfo, em floa
 		CharLvl: lvl,
 	}
 	snap.Stats[attributes.EM] = em
-	return (1 + ((16 * em) / (2000 + em)) + src.ReactBonus(atk)) * CalcReactionBaseDmg(lvl), snap
+	snap.ReactionFactor = 1 + ((16 * em) / (2000 + em)) + src.ReactBonus(atk)
+	return snap.ReactionFactor * CalcReactionBaseDmg(lvl), snap
 }
 
 func CalcCatalyzeDmg(lvl int, src reactionBonusSrc, atk info.AttackInfo, em float64) float64 {

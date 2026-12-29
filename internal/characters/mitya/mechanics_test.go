@@ -1,15 +1,14 @@
 package mitya
 
 import (
-	"github.com/genshinsim/gcsim/pkg/core/action"
-	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"math"
 	"testing"
 
 	tmpl "github.com/genshinsim/gcsim/internal/template/character"
-
 	"github.com/genshinsim/gcsim/pkg/avatar"
 	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/action"
+	"github.com/genshinsim/gcsim/pkg/core/attacks"
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/info"
@@ -84,11 +83,15 @@ func TestBeaconGenerationAndExpiry(t *testing.T) {
 			}
 			ch.Skill(p)
 			c.Events.Emit(event.OnStarSuperconduct, nil, &info.AttackEvent{})
-			advanceTo(t, c, 89)
+			first := 90
+			if hold {
+				first = 33
+			}
+			advanceTo(t, c, first-1)
 			if ch.beaconCount() != 0 {
 				t.Fatal("beacon too early")
 			}
-			advanceTo(t, c, 90)
+			advanceTo(t, c, first)
 			if ch.beaconCount() != 1 || !c.StarReactions.SuperconductActive || !c.Player.ByIndex(1).StatusIsActive(reactable.PolestarFieldKey) {
 				t.Fatal("first beacon/domain missing")
 			}
@@ -107,6 +110,101 @@ func TestBeaconGenerationAndExpiry(t *testing.T) {
 		})
 	}
 }
+
+func TestBeaconFieldReleasesAndReopens(t *testing.T) {
+	c, ch, _ := setupTiming(t, 0)
+	e := c.Combat.PrimaryTarget().(info.Enemy)
+	ally := c.Player.ByIndex(1)
+	apply := func(actor int, ele attributes.Element, gauge info.Durability) {
+		c.Events.Emit(event.OnElementApplied, e, &info.AttackEvent{
+			Info: info.AttackInfo{ActorIndex: actor, Element: ele, Durability: gauge},
+		})
+	}
+	check := func(active bool, stacks int, bonus float64) {
+		t.Helper()
+		if c.StarReactions.SuperconductActive != active || ally.StatusIsActive(reactable.PolestarFieldKey) != active ||
+			e.ResistModIsActive(reactable.StellarConductShredKey) != active || len(c.Combat.Gadgets()) != 0 {
+			t.Fatalf("at %df: wrong beacon field lifetime or created a prism", c.F)
+		}
+		if ch.Tags[reactable.PolestarFieldStacksKey] != stacks || c.StarReactions.SuperconductCoefficient != reactable.StellarconductMult[stacks] {
+			t.Fatalf("at %df: expected %d layers, coefficient %g", c.F, stacks, c.StarReactions.SuperconductCoefficient)
+		}
+		for _, stat := range []attributes.Stat{attributes.CryoP, attributes.ElectroP} {
+			if got := ally.Stat(stat); math.Abs(got-bonus) > 1e-8 {
+				t.Fatalf("at %df: %s bonus = %g, want %g", c.F, stat, got, bonus)
+			}
+		}
+	}
+	apply(0, attributes.Cryo, 25) // before the first beacon
+	ch.addBeacon()
+	apply(0, attributes.Electro, 25)
+	apply(0, attributes.Cryo, 25) // same actor and frame
+	apply(1, attributes.Cryo, 25) // separate actor
+	advanceTo(t, c, 10)
+	apply(0, attributes.Electro, 0)
+	apply(1, attributes.Pyro, 25)
+	advanceTo(t, c, 120)
+	ch.addBeacon()
+	ch.spendBeacon()
+	apply(0, attributes.Cryo, 25)
+	advanceTo(t, c, 239)
+	check(true, 0, .2)
+	advanceTo(t, c, 240)
+	check(true, 3, .31)
+	apply(1, attributes.Cryo, 25)
+	advanceTo(t, c, 250)
+	ch.spendBeacon()
+	check(false, 3, 0)
+	advanceTo(t, c, 260)
+	ch.addBeacon()
+	apply(1, attributes.Cryo, 25)
+	advanceTo(t, c, 479)
+	check(true, 3, .2)
+	advanceTo(t, c, 480)
+	check(true, 0, .2)
+	advanceTo(t, c, 500)
+	check(true, 1, .29)
+	for i := 0; i < 15; i++ {
+		advanceTo(t, c, c.F+10)
+		apply(0, attributes.Cryo, 25)
+	}
+	advanceTo(t, c, 740)
+	check(true, 12, .4)
+	advanceTo(t, c, 860)
+	check(false, 12, 0)
+	advanceTo(t, c, 980)
+	check(false, 0, 0)
+}
+
+func TestBeaconFieldExpiryOnSameFrameAsNewBeacon(t *testing.T) {
+	c, ch, _ := setupTiming(t, 0)
+	c.StarReactions.PrismImmediateSettlement = true
+	c.Tasks.Add(ch.addBeacon, 600)
+	ch.addBeacon()
+	if c.StarReactions.SuperconductCoefficient != 1 {
+		t.Fatal("creating a beacon should not grant a prism's immediate settlement")
+	}
+	advanceTo(t, c, 839)
+	if c.StarReactions.SuperconductCoefficient != 1 {
+		t.Fatal("old field kept settling after expiry")
+	}
+	advanceTo(t, c, 840)
+	if c.StarReactions.SuperconductCoefficient != 1.45 {
+		t.Fatal("new field must settle in 240f with Anastasya's extra layer")
+	}
+}
+
+func TestBeaconExpiryIgnoresHolderHitlag(t *testing.T) {
+	c, ch, _ := setupTiming(t, 0)
+	ch.addBeacon()
+	advanceTo(t, c, 300)
+	ch.ApplyHitlag(0, 10)
+	advanceTo(t, c, 600)
+	if ch.beaconCount() != 0 || c.StarReactions.SuperconductActive || ch.StatusIsActive(reactable.PolestarFieldKey) {
+		t.Fatal("character hitlag extended an expired beacon field")
+	}
+}
+
 func TestCapRefreshOverflowAndReplacement(t *testing.T) {
 	c, ch, hits := setupTiming(t, 0)
 	ch.Skill(nil)
@@ -125,12 +223,12 @@ func TestCapRefreshOverflowAndReplacement(t *testing.T) {
 	}
 	ch.ResetActionCooldown(action.ActionSkill)
 	ch.Skill(map[string]int{"hold": 1})
-	advanceTo(t, c, 602)
+	advanceTo(t, c, 649)
 	if ch.beaconCount() != 0 || len(hits["Steady Core Detonation"]) != 1 {
 		t.Fatal("replacing steady core must detonate all carried beacons")
 	}
 	advanceTo(t, c, 721)
-	if len(hits["Steady Core"]) != 5 {
+	if len(hits["Steady Core"]) != 6 {
 		t.Fatalf("old core kept attacking: %v", hits["Steady Core"])
 	}
 }
@@ -143,7 +241,7 @@ func TestOverloadChargeSpendsAndInterrupts(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	advanceTo(t, c, 90)
+	advanceTo(t, c, 69)
 	if ch.beaconCount() != 1 || len(hits["Gradation Beacon"]) != 1 {
 		t.Fatal("special charge did not spend once")
 	}
@@ -158,6 +256,7 @@ func TestCoreBuffsFollowActiveCharacter(t *testing.T) {
 	ally := c.Player.ByIndex(1)
 	baseSelf := ch.Stat(attributes.EM)
 	baseAlly := ally.Stat(attributes.EM)
+	baseConvertible := ally.NonExtraStat(attributes.EM)
 	baseCD := ch.Stat(attributes.CD)
 	ch.Skill(map[string]int{"hold": 1})
 	if ch.Stat(attributes.EM)-baseSelf != 234 || ally.Stat(attributes.EM) != baseAlly {
@@ -169,6 +268,9 @@ func TestCoreBuffsFollowActiveCharacter(t *testing.T) {
 	c.Player.SetActive(1)
 	if ch.Stat(attributes.EM) != baseSelf || ally.Stat(attributes.EM)-baseAlly != 234 {
 		t.Fatal("buff did not follow swap")
+	}
+	if ally.NonExtraStat(attributes.EM)-baseConvertible != 234 {
+		t.Fatal("C2's fixed EM must be available to Sucrose A4")
 	}
 }
 func TestGenerationRefreshDoesNotMultiplyStreams(t *testing.T) {
@@ -219,7 +321,7 @@ func TestCoreC4TriggersEveryFiveIncludingExpiry(t *testing.T) {
 	for i := 0; i < 5; i++ {
 		ch.addBeacon()
 	}
-	advanceTo(t, c, 1501)
+	advanceTo(t, c, 1602)
 	if len(hits["Steady Core Detonation"]) != 1 || len(hits["Core Fission C4"]) != 2 {
 		t.Fatalf("expiry failed to consume/C4: %v", hits)
 	}
@@ -230,6 +332,7 @@ func TestLatestCoreSwitchKeepsBeaconsLifetimeAndCooldown(t *testing.T) {
 	ch.Skill(nil)
 	ch.addBeacon()
 	until := ch.reactorUntil
+	advanceTo(t, c, 26)
 	if until != 1500 || ch.Cooldown(action.ActionSkill) != 1080 {
 		t.Fatalf("latest duration/CD: %d/%d", until, ch.Cooldown(action.ActionSkill))
 	}
@@ -242,7 +345,7 @@ func TestLatestCoreSwitchKeepsBeaconsLifetimeAndCooldown(t *testing.T) {
 		t.Fatal("switch blocked by normal E cooldown")
 	}
 	ch.Skill(nil)
-	if !ch.overloaded || ch.reactorUntil != until || ch.beaconCount() != 1 || ch.Cooldown(action.ActionSkill) != 990 {
+	if !ch.overloaded || ch.reactorUntil != until || ch.beaconCount() != 1 || ch.Cooldown(action.ActionSkill) != 1016 {
 		t.Fatal("switch rebuilt core or reset ordinary CD")
 	}
 	advanceTo(t, c, 180)
@@ -271,7 +374,7 @@ func TestSteadyDetonationUsesEMAndLatestC4(t *testing.T) {
 			extra = &copy
 		}
 	}, "latest-scaling")
-	ch.finishCore()
+	ch.finishCore(0)
 	ch.reactorUntil = c.F + 100
 	ch.onConsumed(5)
 	advanceTo(t, c, 1)

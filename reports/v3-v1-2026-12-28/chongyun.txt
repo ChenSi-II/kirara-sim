@@ -1,0 +1,32 @@
+options iteration=512 duration=120 swap_delay=12 hitlag=true;
+target lvl=100 resist=0.1;
+energy every interval=360,361 amount=1;
+chongyun char lvl=90/90 cons=6 talent=10,10,10;
+chongyun add weapon="serpentspine" refine=5 lvl=90/90;
+chongyun add set="emblemofseveredfate" count=4;
+chongyun add stats atk=311 atk%=0.76354 cd=1.4152 cr=0.3966 cryo%=0.466 er=0.22032 hp=4780;
+yelan char lvl=90/90 cons=0 talent=10,10,10;
+yelan add weapon="favoniuswarbow" refine=5 lvl=90/90;
+yelan add set="emblemofseveredfate" count=4;
+yelan add stats atk=311 cd=1.2169 cr=0.49575 er=0.11016 hp=4780 hp%=0.86272 hydro%=0.466;
+xingqiu char lvl=90/90 cons=6 talent=10,10,10;
+xingqiu add weapon="skywardblade" refine=1 lvl=90/90;
+xingqiu add set="noblesseoblige" count=4;
+xingqiu add stats atk=311 atk%=0.4959 cd=0.8593 cr=0.60845 er=0.62816 hp=4780 hydro%=0.466;
+bennett char lvl=90/90 cons=5 talent=10,10,10;
+bennett add weapon="sapwoodblade" refine=5 lvl=90/90;
+bennett add set="instructor" count=4;
+bennett add stats atk=232 hp=3571 er=1.03 cr=.25 cd=.5;
+active xingqiu;
+while 1 {
+  if .xingqiu.burst.ready { xingqiu burst; }
+  if .xingqiu.skill.ready { xingqiu skill; }
+  if .yelan.skill.ready { yelan skill; }
+  if .yelan.burst.ready { yelan burst; }
+  if .bennett.skill.ready { bennett skill; }
+  if .bennett.burst.ready { bennett burst; }
+  if .chongyun.skill.ready { chongyun skill; }
+  if .chongyun.burst.ready { chongyun burst; }
+  chongyun attack:4, attack:4, attack:4, attack:4;
+  wait(1);
+}

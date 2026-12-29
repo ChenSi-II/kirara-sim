@@ -12,20 +12,6 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/player"
 )
 
-// All animation/hit/periodic timings below are UNMEASURED placeholders.
-// Talent durations/cooldowns are source data; see PLACEHOLDER_FRAMES.md.
-const normalHit = 18
-const normalFrames = 42
-const skillHit = 24
-const skillFrames = 50
-const holdSkillFrames = 70
-const chargeHit = 30
-const chargeFrames = 60
-const beaconInterval = 60
-const steadyInterval = 120
-const burstHit = 45
-const burstFrames = 90
-
 func actionInfo(length int, state action.AnimationState) action.Info {
 	return action.Info{Frames: frames.NewAbilFunc(frames.InitAbilSlice(length)), AnimationLength: length, CanQueueAfter: length, State: state}
 }
@@ -33,126 +19,121 @@ func (c *char) hit(name string, mult float64, tag attacks.AttackTag, icd attacks
 	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: name, AttackTag: tag, ICDTag: icd, ICDGroup: attacks.ICDGroupDefault, Element: attributes.Electro, Durability: 25, Mult: mult, IgnoreInfusion: true}
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), delay, delay, cb...)
 }
-func (c *char) starHit(name string, mult float64, useEM bool, delay int, core bool) {
+func (c *char) starHit(name string, mult float64, snapshot, delay int, core bool) {
 	if core && c.Base.Cons >= 6 && !c.overloaded {
 		mult *= 1.15
 	}
-	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: name, AttackTag: attacks.AttackTagReactionStarSuperconduct, ICDTag: attacks.ICDTagNone, Element: attributes.Electro, Mult: mult, UseEM: useEM, IgnoreInfusion: true}
-	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), delay, delay)
+	ai := info.AttackInfo{ActorIndex: c.Index(), Abil: name, AttackTag: attacks.AttackTagReactionStarSuperconduct, ICDTag: attacks.ICDTagNone, Element: attributes.Electro, Mult: mult, UseEM: true, IgnoreInfusion: true}
+	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 3), snapshot, delay)
 }
 func (c *char) Attack(map[string]int) (action.Info, error) {
 	i := c.NormalCounter
-	c.hit(fmt.Sprintf("Normal %d", i+1), normalParams[c.TalentLvlAttack()][i], attacks.AttackTagNormal, attacks.ICDTagNormalAttack, normalHit)
+	delay := normalHit
+	if i == 0 {
+		delay = firstNormalHit
+	}
+	c.hit(fmt.Sprintf("Normal %d", i+1), normalParams[c.TalentLvlAttack()][i], attacks.AttackTagNormal, attacks.ICDTagNormalAttack, delay)
 	c.AdvanceNormalIndex()
 	return actionInfo(normalFrames, action.NormalAttackState), nil
 }
+func (c *char) Dash(p map[string]int) (action.Info, error) {
+	a, err := c.Character.Dash(p)
+	if err != nil {
+		return a, err
+	}
+	jump := a.Frames(action.ActionJump)
+	a.AnimationLength = dashLength
+	a.Frames = func(next action.Action) int {
+		if next == action.ActionJump {
+			return jump
+		}
+		return dashLength
+	}
+	return a, nil
+}
+
 func (c *char) Skill(p map[string]int) (action.Info, error) {
 	if c.canSwitch(p) {
 		c.overloaded = !c.overloaded
 		c.switchReady = c.Core.F + 90
-		// Invalidate the old periodic loop, but retain the core lifetime and beacons.
-		c.reactorSrc++
-		src := c.reactorSrc
-		if !c.overloaded {
-			c.QueueCharTask(c.steadyTick(src), steadyInterval)
-		}
-		c.QueueCharTask(func() {
-			if c.reactorSrc == src {
-				c.finishCore()
-			}
-		}, c.reactorUntil-c.Core.F)
 		c.refreshShred()
-		return actionInfo(skillFrames, action.SkillState), nil
+		return actionInfo(switchFrames, action.SkillState), nil
 	}
 	c.switchUntil, c.switchReady = c.Core.F+360, c.Core.F+90
+	replacing := c.reactorActive() && !c.overloaded
 	if c.reactorActive() {
-		c.finishCore()
+		c.finishCore(recastDetonation)
 	}
 	c.reactorSrc++
 	src := c.reactorSrc
 	c.overloaded = p["hold"] != 0
-	c.reactorUntil = c.Core.F + int(skillParams[c.TalentLvlSkill()][5]*60)
-	idx, length := 0, skillFrames
+	talent := skillParams[c.TalentLvlSkill()]
+	lifetime := int(talent[5] * 60)
+	c.reactorUntil = c.Core.F + lifetime
+	idx, hit, length := 0, tapHit, tapLength
 	if c.overloaded {
-		idx, length = 1, holdSkillFrames
+		idx, hit, length = 1, holdHit, holdLength
+	} else if replacing {
+		hit = recastHit
 	}
-	c.hit("Variable Detection", skillParams[c.TalentLvlSkill()][idx], attacks.AttackTagElementalArt, attacks.ICDTagElementalArt, skillHit, c.SkillParticleCB(p))
-	c.SetCD(action.ActionSkill, int(skillParams[c.TalentLvlSkill()][6]*60))
+	c.hit("Variable Detection", talent[idx], attacks.AttackTagElementalArt, attacks.ICDTagNone, hit, c.SkillParticleCBWithICD(p, 5, 0))
+	c.SetCDWithDelay(action.ActionSkill, int(talent[6]*60), skillCDDelay)
 	if c.Base.Cons >= 1 {
 		c.addBeacon()
 	}
 	c.refreshShred()
-	if !c.overloaded {
-		c.QueueCharTask(c.steadyTick(src), steadyInterval)
-	}
-	c.QueueCharTask(func() {
-		if c.reactorSrc == src {
-			c.finishCore()
+	// An E recast cancels the old timeline. A stance toggle only changes
+	// which of its ticks are active, and does not create a second loop.
+	for i, delay := range steadyHits {
+		if replacing && i < len(recastHits) {
+			delay = recastHits[i]
 		}
-	}, c.reactorUntil-c.Core.F)
+		// The last projectile lands after the 25s core lifetime.
+		late := delay >= lifetime
+
+		c.Core.Tasks.Add(func() {
+			if src != c.reactorSrc || (!late && !c.reactorActive()) || c.overloaded {
+				return
+			}
+			mult := talent[2]
+			if c.Base.Cons >= 6 {
+				mult *= 1.15
+			}
+			c.hit("Steady Core", mult, attacks.AttackTagElementalArt, attacks.ICDTagMityaSteadyCore, 0)
+		}, delay)
+	}
+	c.Core.Tasks.Add(func() {
+		if c.reactorSrc == src {
+			c.finishCore(steadyDetonation - lifetime)
+		}
+	}, lifetime)
 	return actionInfo(length, action.SkillState), nil
 }
-func (c *char) steadyTick(src int) func() {
-	return func() {
-		if src != c.reactorSrc || !c.reactorActive() || c.overloaded {
-			return
-		}
-		mult := skillParams[c.TalentLvlSkill()][2]
-		if c.Base.Cons >= 6 {
-			mult *= 1.15
-		}
-		c.hit("Steady Core", mult, attacks.AttackTagElementalArt, attacks.ICDTagMityaSteadyCore, 0)
-		c.QueueCharTask(c.steadyTick(src), steadyInterval)
-	}
-}
+
 func (c *char) Burst(map[string]int) (action.Info, error) {
-	c.SetCD(action.ActionBurst, int(burstParams[c.TalentLvlBurst()][3]*60))
+	c.SetCDWithDelay(action.ActionBurst, int(burstParams[c.TalentLvlBurst()][3]*60), burstCDDelay)
+	length := burstLength
+	if c.reactorActive() && !c.overloaded {
+		length = steadyBurstLength
+	}
 	c.ConsumeEnergy(0)
-	c.QueueCharTask(func() {
-		p := burstParams[c.TalentLvlBurst()]
+	p := burstParams[c.TalentLvlBurst()]
+	c.Core.Tasks.Add(func() {
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(), Abil: "Theory of Gradation", AttackTag: attacks.AttackTagElementalBurst,
-			ICDTag: attacks.ICDTagElementalBurst, Element: attributes.Electro, Durability: 50,
+			ICDTag: attacks.ICDTagNone, Element: attributes.Electro, Durability: 50,
 			Mult: p[0], FlatDmg: p[1] * c.Stat(attributes.EM), IgnoreInfusion: true,
 		}
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 5), 0, 0)
-		for i := 0; i < int(p[2]); i++ {
-			c.addBeacon()
-		}
 	}, burstHit)
-	return actionInfo(burstFrames, action.BurstState), nil
-}
-func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
-	if !c.reactorActive() || !c.overloaded || c.beaconCount() == 0 {
-		c.hit("Charged Attack", normalParams[c.TalentLvlAttack()][3], attacks.AttackTagExtra, attacks.ICDTagExtraAttack, chargeHit)
-		return actionInfo(chargeFrames, action.ChargeAttackState), nil
-	}
-	duration := chargeHit + max(1, c.beaconCount())*beaconInterval
-	if d, ok := p["duration"]; ok {
-		duration = max(chargeFrames, d)
-	}
-	c.channelSrc++
-	src := c.channelSrc
-	c.hit("Gradation Detonation", normalParams[c.TalentLvlAttack()][8], attacks.AttackTagExtra, attacks.ICDTagExtraAttack, chargeHit)
-	for d := chargeHit + beaconInterval; d <= duration; d += beaconInterval {
-		c.QueueCharTask(func() {
-			if src != c.channelSrc || c.Core.Player.Active() != c.Index() || !c.reactorActive() || !c.overloaded {
-				return
-			}
-			if c.spendBeacon() {
-				c.starHit("Gradation Beacon", normalParams[c.TalentLvlAttack()][9], true, 0, false)
-			}
-		}, d)
-	}
-	stop := func() {
-		if src == c.channelSrc {
-			c.channelSrc++
+	// Q replenishes the channel by the Z -> Q -> Z transition. On a
+	// steady core the overflow packet lands after the burst damage.
+	c.Core.Tasks.Add(func() {
+		for range int(p[2]) {
+			c.addBeaconWithDelay(burstOverflow - length)
 		}
-	}
-	c.QueueCharTask(stop, duration+1)
-	a := actionInfo(duration, action.ChargeAttackState)
-	a.OnRemoved = func(action.AnimationState) { stop() }
-	return a, nil
+	}, length)
+	return actionInfo(length, action.BurstState), nil
 }
 func (c *char) LowPlungeAttack(p map[string]int) (action.Info, error)  { return c.plunge(p, false) }
 func (c *char) HighPlungeAttack(p map[string]int) (action.Info, error) { return c.plunge(p, true) }

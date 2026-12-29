@@ -1,6 +1,7 @@
 package zhongli
 
 import (
+	"math"
 	"slices"
 
 	"github.com/genshinsim/gcsim/pkg/core/attacks"
@@ -14,6 +15,11 @@ import (
 const particleICDKey = "zhongli-particle-icd"
 
 func (c *char) newStele(dur, destroyAfter int) {
+	player := c.Core.Combat.Player()
+	c.spawnStele(info.CalcOffsetPoint(player.Pos(), info.Point{Y: 3}, player.Direction()), dur, destroyAfter)
+}
+
+func (c *char) spawnStele(stelePos info.Point, dur, destroyAfter int) {
 	flat := c.a4Skill()
 	// deal damage when created
 	ai := info.AttackInfo{
@@ -30,21 +36,25 @@ func (c *char) newStele(dur, destroyAfter int) {
 		FlatDmg:    flat,
 	}
 	steleDir := c.Core.Combat.Player().Direction()
-	stelePos := info.CalcOffsetPoint(c.Core.Combat.Player().Pos(), info.Point{Y: 3}, steleDir)
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(stelePos, nil, 2), 0, 0, c.particleCB())
 
-	// create a construct
+	// C2 creates two steles on the same frame. Keep their keys distinct
+	// from each other and from constructs keyed by a signed frame number.
+	c.steleSerial++
 	con := &stoneStele{
-		src:    c.Core.F,
+		src:    math.MinInt + c.steleSerial,
 		expiry: c.Core.F + dur,
 		c:      c,
 		dir:    steleDir,
 		pos:    stelePos,
 	}
 
-	num := c.Core.Constructs.CountByType(construct.GeoConstructZhongliSkill)
-
-	c.Core.Constructs.New(con, num == c.maxStele)
+	existing, _ := c.Core.Constructs.ConstructsByType(construct.GeoConstructZhongliSkill)
+	num := len(existing)
+	if num >= c.maxStele {
+		c.Core.Constructs.Destroy(existing[0].Key())
+	}
+	c.Core.Constructs.New(con, false)
 
 	c.steleCount = c.Core.Constructs.CountByType(construct.GeoConstructZhongliSkill)
 
@@ -85,7 +95,7 @@ func (c *char) newStele(dur, destroyAfter int) {
 			}
 		}, destroyAfter)
 	}
-	c.Core.Tasks.Add(c.resonance(c.Core.F, steleSnapshot), 120)
+	c.Core.Tasks.Add(c.resonance(con.Key(), steleSnapshot), 120)
 }
 
 func (c *char) resonance(src int, ae info.AttackEvent) func() {

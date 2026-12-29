@@ -48,7 +48,7 @@ func (c *char) Init() error {
 		c.c6buff = make([]float64, attributes.EndStatType)
 		c.c6buff[attributes.ElectroP] = 0.06
 		if c.IsQixuan() {
-			c.c6buff[attributes.CD] = .06
+			c.c6buff[attributes.CD] = .12
 		}
 	}
 	return nil

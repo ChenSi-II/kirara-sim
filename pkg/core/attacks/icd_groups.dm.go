@@ -32,6 +32,7 @@ const (
 	ICDGroupClorindeElementalArt
 	ICDGroupColleiBurst
 	ICDGroupCynoBolt
+	ICDGroupDanicaBurst
 	ICDGroupDiluc
 	ICDGroupDoriBurst
 	ICDGroupDurinBurstBlack
@@ -57,6 +58,8 @@ const (
 	ICDGroupNilou
 	ICDGroupOdetteDanceDuo
 	ICDGroupOroronElementalBurst
+	ICDGroupSandroneOverdriveRecorded
+	ICDGroupSandroneSweepRecorded
 	ICDGroupSandroneSweepingFire
 	ICDGroupSigewinne
 	ICDGroupSigewinneBurst
@@ -66,6 +69,7 @@ const (
 	ICDGroupTravelerDewdrop
 	ICDGroupValeriyBurst
 	ICDGroupVenti
+	ICDGroupVesnaSkill
 	ICDGroupWandererA4
 	ICDGroupWandererC6
 	ICDGroupXiaoDash
@@ -104,6 +108,7 @@ var ICDGroupResetTimer = []int{
 	ICDGroupClorindeElementalArt:      60,   // 1s
 	ICDGroupColleiBurst:               180,  // 3s
 	ICDGroupCynoBolt:                  150,  // 2.5s
+	ICDGroupDanicaBurst:               150,  // 2.5s
 	ICDGroupDiluc:                     300,  // 5s
 	ICDGroupDoriBurst:                 180,  // 3s
 	ICDGroupDurinBurstBlack:           120,  // 2s
@@ -129,6 +134,8 @@ var ICDGroupResetTimer = []int{
 	ICDGroupNilou:                     114,  // 1.9s
 	ICDGroupOdetteDanceDuo:            180,  // 3s
 	ICDGroupOroronElementalBurst:      180,  // 3s
+	ICDGroupSandroneOverdriveRecorded: 540,  // 9s
+	ICDGroupSandroneSweepRecorded:     540,  // 9s
 	ICDGroupSandroneSweepingFire:      84,   // 1.4s
 	ICDGroupSigewinne:                 120,  // 2s
 	ICDGroupSigewinneBurst:            114,  // 1.9s
@@ -138,6 +145,7 @@ var ICDGroupResetTimer = []int{
 	ICDGroupTravelerDewdrop:           90,   // 1.5s
 	ICDGroupValeriyBurst:              120,  // 2s
 	ICDGroupVenti:                     60,   // 1s
+	ICDGroupVesnaSkill:                120,  // 2s
 	ICDGroupWandererA4:                60,   // 1s
 	ICDGroupWandererC6:                120,  // 2s
 	ICDGroupXiaoDash:                  6,    // 0.1s
@@ -176,6 +184,7 @@ var ICDGroupEleApplicationSequence = [][]float64{
 	ICDGroupClorindeElementalArt:      {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupColleiBurst:               {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupCynoBolt:                  {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+	ICDGroupDanicaBurst:               {1.0, 0.0, 1.0, 0.0, 1.0},
 	ICDGroupDiluc:                     {1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupDoriBurst:                 {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupDurinBurstBlack:           {1.0, 0.0},
@@ -201,6 +210,8 @@ var ICDGroupEleApplicationSequence = [][]float64{
 	ICDGroupNilou:                     {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0},
 	ICDGroupOdetteDanceDuo:            {1.0, 0.0, 0.0, 0.0},
 	ICDGroupOroronElementalBurst:      {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+	ICDGroupSandroneOverdriveRecorded: {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0},
+	ICDGroupSandroneSweepRecorded:     {1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0},
 	ICDGroupSandroneSweepingFire:      {1.0, 0.0},
 	ICDGroupSigewinne:                 {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupSigewinneBurst:            {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
@@ -210,6 +221,7 @@ var ICDGroupEleApplicationSequence = [][]float64{
 	ICDGroupTravelerDewdrop:           {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupValeriyBurst:              {1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0},
 	ICDGroupVenti:                     {1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0},
+	ICDGroupVesnaSkill:                {1.0, 0.0},
 	ICDGroupWandererA4:                {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupWandererC6:                {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
 	ICDGroupXiaoDash:                  {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
@@ -248,6 +260,7 @@ var ICDGroupDamageSequence = [][]float64{
 	ICDGroupClorindeElementalArt:      {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupColleiBurst:               {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupCynoBolt:                  {1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+	ICDGroupDanicaBurst:               {1.0},
 	ICDGroupDiluc:                     {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupDoriBurst:                 {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupDurinBurstBlack:           {1.0, 1.0},
@@ -273,6 +286,8 @@ var ICDGroupDamageSequence = [][]float64{
 	ICDGroupNilou:                     {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupOdetteDanceDuo:            {1.0, 1.0, 1.0, 1.0},
 	ICDGroupOroronElementalBurst:      {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupSandroneOverdriveRecorded: {1.0},
+	ICDGroupSandroneSweepRecorded:     {1.0},
 	ICDGroupSandroneSweepingFire:      {1.0, 1.0},
 	ICDGroupSigewinne:                 {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupSigewinneBurst:            {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
@@ -282,6 +297,7 @@ var ICDGroupDamageSequence = [][]float64{
 	ICDGroupTravelerDewdrop:           {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupValeriyBurst:              {1.0},
 	ICDGroupVenti:                     {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
+	ICDGroupVesnaSkill:                {1.0},
 	ICDGroupWandererA4:                {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupWandererC6:                {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
 	ICDGroupXiaoDash:                  {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},

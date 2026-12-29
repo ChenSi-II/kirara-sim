@@ -13,7 +13,24 @@ import (
 )
 
 func (c *char) initAscensions() {
+	// Apply on contact, before this hit's resistance calculation. A miss
+	// must neither shred nor trigger the microphone's particle.
+	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != c.Index() || (atk.Info.Abil != "Water Nymph Overture" && atk.Info.Abil != "Microphone Performance") {
+			return
+		}
+		if target, ok := args[0].(*enemy.Enemy); ok {
+			c.microphoneResShred(target)
+		}
+	}, "vodyanitsa-microphone-shred")
 	if c.Base.Ascension >= 1 {
+		c.Core.Events.Subscribe(event.OnStarDiffusion, func(...any) {
+			if c.StatusIsActive(microphoneKey) {
+				c.flowingVortex = true
+				c.shredAnemo()
+			}
+		}, "vodyanitsa-a1-diffusion")
 		c.Core.Events.Subscribe(event.OnStarDiffusionVortex, func(args ...any) {
 			detonated := args[1].(bool)
 			if detonated {
@@ -36,11 +53,31 @@ func (c *char) initAscensions() {
 				return
 			}
 			atk, ok := args[1].(*info.AttackEvent)
-			if !ok {
+			if !ok || atk.Info.IsStarDiffusionReaction || (atk.Info.ActorIndex == c.Index() && atk.Info.Abil == "Water Nymph Overture") {
 				return
 			}
-			c.applyA2Bonus(atk)
+			c.applyA2Bonus(atk, true)
 		}, "vodyanitsa-a2-damage")
+		c.Core.Events.Subscribe(event.OnStarReactionAttack, func(args ...any) {
+			atk := args[1].(*info.AttackEvent)
+			if c.StatusDuration(songStacksKey) == 0 || !atk.Info.IsStarDiffusionReaction {
+				return
+			}
+			// The shared vortex path reports the actual participants. The
+			// other path evaluates all party members, also in slot order.
+			var participants [info.MaxChars]bool
+			if len(args) > 2 {
+				participants = args[2].([info.MaxChars]bool)
+			}
+			last := true
+			for i := atk.Info.ActorIndex + 1; i < len(c.Core.Player.Chars()); i++ {
+				if i != c.Core.Player.Active() && (len(args) == 2 || participants[i]) {
+					last = false
+					break
+				}
+			}
+			c.applyA2Bonus(atk, last)
+		}, "vodyanitsa-a2-contribution")
 	}
 	if c.Base.Cons >= 6 {
 		for _, ch := range c.Core.Player.Chars() {
@@ -76,30 +113,29 @@ func (c *char) initAscensions() {
 	}
 }
 
-func (c *char) applyA2Bonus(atk *info.AttackEvent) {
+func (c *char) applyA2Bonus(atk *info.AttackEvent, lastOffField bool) {
 	star := attacks.AttackTagIsStar(atk.Info.AttackTag)
 	active := atk.Info.ActorIndex == c.Core.Player.Active()
-	if active {
-		if c.soloStacks <= 0 {
-			return
-		}
-	} else if c.concertStacks <= 0 {
-		return
-	}
-
-	// Each enemy hit consumes one stack. The bonus is mode-dependent, so a
-	// non-Hydro/Cryo hit (or a star hit without the vortex) still consumes a
-	// stack but receives no flat-damage addition.
-	if active {
-		c.soloStacks--
-	} else {
-		c.concertStacks--
-	}
 	if star != (c.flowingVortex || c.StatusDuration(recentVortexKey) > 0) {
 		return
 	}
 	if !star && (atk.Info.AttackTag >= attacks.AttackTagNoneStat || (atk.Info.Element != attributes.Hydro && atk.Info.Element != attributes.Cryo)) {
 		return
+	}
+	if active {
+		if c.soloStacks <= 0 {
+			return
+		}
+		c.soloStacks--
+	} else {
+		if c.concertStacks <= 0 {
+			return
+		}
+		// The off-field contributors share one stack per reaction. Their
+		// snapshots are evaluated in party order, before the weighted hit.
+		if lastOffField {
+			c.concertStacks--
+		}
 	}
 
 	bonus := math.Floor(max(c.MaxHP()-40000, 0) / 1000)

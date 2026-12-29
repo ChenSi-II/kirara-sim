@@ -140,7 +140,7 @@ func TestPreview7350Rites(t *testing.T) {
 	c = previewTeam(t, previewProfile(keys.Zhongli, 1))
 	cast(1, 0)
 	cast(2, 0)
-	if c.Player.ActiveChar().MajorRite() {
+	if c.Player.ActiveChar().MinorRite || c.Player.ActiveChar().MajorRite() {
 		t.Fatal("dual-polarity character paired with self")
 	}
 }
@@ -208,10 +208,10 @@ func TestPreview7350DustPerTarget(t *testing.T) {
 	weaponNear(t, hit(1, attacks.AttackTagElementalArt), 0)
 	weaponNear(t, hit(2, attacks.AttackTagNormal), 0)
 	for range 3 {
-		weaponNear(t, hit(1, attacks.AttackTagNormal), 1.31328*1.5*m.TotalAtk())
+		weaponNear(t, hit(1, attacks.AttackTagNormal), 1.31328*1.6*m.TotalAtk())
 	}
 	weaponNear(t, hit(1, attacks.AttackTagNormal), 0)
-	weaponNear(t, hit(2, attacks.AttackTagElementalBurst), .5832*1.5*m.TotalAtk())
+	weaponNear(t, hit(2, attacks.AttackTagElementalBurst), .87552*1.6*m.TotalAtk())
 }
 
 func TestPreview7350Rotations(t *testing.T) {
@@ -224,6 +224,7 @@ func TestPreview7350Rotations(t *testing.T) {
 		{"xianyun", "xiao", "apprenticesnotes", "carpio", "xianyun skill, high_plunge, burst; xiao skill, burst, jump, high_plunge;", "Xiao: Feather", 6},
 		{"yelan", "hutao", "huntersbow", "jiegui", "yelan burst; hutao skill, attack:4, charge, burst;", "Exquisite Breakthrough Barb", 2},
 		{"zhongli", "yanfei", "jiegui", "apprenticesnotes", "zhongli skill[hold=1,destroy_after=30]; yanfei burst, attack, charge, attack, charge;", "Zhongli: Polar Resonance", 6},
+		{"chongyun", "shenhe", "wastergreatsword", "jiegui", "shenhe skill; chongyun skill, charge[spins=2];", "Chongyun: Coordinated Spirit Blade", 6},
 		{"keqing", "qingping", "dullblade", "apprenticesnotes", "keqing skill, burst, attack, charge;", "Keqing: Star Slash", 6},
 		{"ganyu", "pingmo", "huntersbow", "carpio", "ganyu burst[giant_interval=105], skill, aim;", "Celestial Shower (Giant)", 6},
 		{"ganyu", "qingping", "huntersbow", "apprenticesnotes", "ganyu burst, skill, aim;", "Frostflake Arrow Bloom (Extra)", 6},
@@ -258,6 +259,9 @@ func TestPreview7350Rotations(t *testing.T) {
 				a := args[1].(*info.AttackEvent)
 				if args[2].(float64) > 0 {
 					hits[a.Info.Abil]++
+					if a.Info.Abil == "Xiao: Feather" {
+						weaponNear(t, a.Info.Mult, 2.5)
+					}
 					if a.Info.AttackTag == attacks.AttackTagPlunge && a.Info.FlatDmg > 0 {
 						assisted++
 					}
@@ -266,8 +270,8 @@ func TestPreview7350Rotations(t *testing.T) {
 			if _, err = sim.Run(); err != nil {
 				t.Fatal(err)
 			}
-			if test.b == "xiao" && (assisted != 2 || hits["Starwicker"] != 4) {
-				t.Fatalf("expected two A4 targets and two Starwicker waves on two enemies, got %d and %v", assisted, hits)
+			if test.b == "xiao" && (assisted != 2 || hits["Starwicker"] != 4 || hits["Xiao: Feather"] != 4) {
+				t.Fatalf("expected two A4 targets, two Starwicker waves and two feathers on two enemies, got %d and %v", assisted, hits)
 			}
 			if hits[test.want] == 0 {
 				t.Fatalf("no %q in %v", test.want, hits)
@@ -316,10 +320,10 @@ func TestPreview7350QingpingCapture(t *testing.T) {
 		t.Fatalf("first capture: %v", hits)
 	}
 	for _, m := range hits {
-		weaponNear(t, m, 4.44+4.032)
+		weaponNear(t, m, 2.16+6+4.032)
 	}
 	// Skill hit plus four burst stones, first capture left one white stone.
-	weaponNear(t, total(q)-qBase, .20)
+	weaponNear(t, total(q)-qBase, .25)
 	weaponNear(t, total(g)-gBase, 0)
 	g.AddStatus("qixuan-major", 1800, false)
 	q.AddStatus("qixuan-major", 1800, false)
@@ -350,7 +354,7 @@ func TestPreview7350QingpingCapture(t *testing.T) {
 		hit(1)
 		advancePreview(t, c, 1)
 		if c.F == 899 {
-			weaponNear(t, total(q)-qBase, 3*6*.04)
+			weaponNear(t, total(q)-qBase, 3*6*.05)
 			weaponNear(t, total(g)-gBase, 3*6*.03)
 		}
 	}
@@ -370,10 +374,10 @@ func TestPreview7350PingmoInfusion(t *testing.T) {
 		c.Events.Emit(event.OnEnemyHit, c.Combat.PrimaryTarget(), a)
 		mult := 0.
 		if i < 3 {
-			mult += 1.5504 * 1.5
+			mult += 1.5504 * 1.6
 		}
 		if i < 7 {
-			mult += 3.60
+			mult += 5
 		}
 		if (a.Info.Element == attributes.Hydro) != (i < 7) {
 			t.Fatalf("hit %d element %v", i+1, a.Info.Element)
@@ -487,7 +491,7 @@ func TestPreview7350GanyuBlooms(t *testing.T) {
 		const base = 3.9168
 		weaponNear(t, blooms[1], base)
 		if partner == keys.Pingmo {
-			weaponNear(t, blooms[0], 3*base)
+			weaponNear(t, blooms[0], 4*base)
 			if len(extra) != 0 {
 				t.Fatal(extra)
 			}
@@ -496,7 +500,7 @@ func TestPreview7350GanyuBlooms(t *testing.T) {
 			if len(extra) != 1 {
 				t.Fatal("expected one extra bloom", extra)
 			}
-			weaponNear(t, extra[0], 2*base)
+			weaponNear(t, extra[0], 3*base)
 		}
 	}
 }
@@ -546,7 +550,8 @@ func TestPreview7350YanfeiSeals(t *testing.T) {
 	}
 	weaponNear(t, charge.Info.Mult, 2.729248*2.4)
 	weaponNear(t, charge.Snapshot.Stats[attributes.CR]-crit, .20)
-	weaponNear(t, charge.Snapshot.Stats[attributes.PyroP]-pyro, .40)
+	weaponNear(t, charge.Snapshot.Stats[attributes.PyroP]-pyro, .20)
+	weaponNear(t, charge.Snapshot.Stats[attributes.DmgP], .20)
 }
 
 func TestPreview7350XiaoRiteRefund(t *testing.T) {
@@ -570,9 +575,9 @@ func TestPreview7350XiaoRiteRefund(t *testing.T) {
 }
 
 func TestPreview7350ZhongliRemnant(t *testing.T) {
-	c := previewTeam(t, previewProfile(keys.Zhongli, 1))
+	c := previewTeam(t, previewProfile(keys.Zhongli, 1), previewProfile(keys.Yelan, 0))
 	z := c.Player.ActiveChar()
-	if !z.MinorRite || z.Charges(action.ActionSkill) != 2 {
+	if !z.MinorRite || z.Charges(action.ActionSkill) != 1 {
 		t.Fatal("dual polarity or C1 charge count")
 	}
 	var hits []float64
@@ -589,17 +594,18 @@ func TestPreview7350ZhongliRemnant(t *testing.T) {
 	if c.Constructs.CountByType(construct.GeoConstructZhongliSkill) != 0 {
 		t.Fatal("remnant used a construct slot")
 	}
-	if _, err := z.Skill(nil); err != nil {
+	if _, err := z.Burst(nil); err != nil {
 		t.Fatal(err)
 	}
-	advancePreview(t, c, 150)
+	advancePreview(t, c, 230)
 	if c.Constructs.CountByType(construct.GeoConstructZhongliSkill) != 1 {
 		t.Fatal("new stele not created")
 	}
-	if len(hits) != 1 {
+	if len(hits) != 2 {
 		t.Fatalf("expected shared 1.8s cooldown, got %v", hits)
 	}
-	weaponNear(t, hits[0], .259*1.3)
+	weaponNear(t, hits[0], .259) // the remnant ticks before the meteor lands
+	weaponNear(t, hits[1], .259*1.39)
 	if !c.Combat.Enemy(0).(info.Enemy).ResistModIsActive("zhongli-resonance-cryo") {
 		t.Fatal("missing resistance shred")
 	}

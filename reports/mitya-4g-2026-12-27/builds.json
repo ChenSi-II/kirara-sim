@@ -1,0 +1,705 @@
+{
+  "steady": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 9,
+        "cd": 15,
+        "em": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "frostbreath",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 10,
+        "cd": 14,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 3,
+        "er": 15
+      }
+    }
+  ],
+  "standard": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 9,
+        "cd": 15,
+        "em": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "frostbreath",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 10,
+        "cd": 14,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 8,
+        "er": 10
+      }
+    }
+  ],
+  "split": [
+    {
+      "name": "mitya",
+      "cons": 1,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 9,
+        "cd": 15,
+        "em": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 1,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "frostbreath",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 10,
+        "cd": 14,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 3,
+        "er": 15
+      }
+    }
+  ],
+  "odette-c2": [
+    {
+      "name": "mitya",
+      "cons": 0,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 9,
+        "cd": 15,
+        "em": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 2,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "frostbreath",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 10,
+        "cd": 14,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 3,
+        "er": 15
+      }
+    }
+  ],
+  "signature": [
+    {
+      "name": "mitya",
+      "cons": 1,
+      "weapon": "starsealededict",
+      "refine": 1,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 9,
+        "cd": 15,
+        "em": 8
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "frostbreath",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 10,
+        "cd": 14,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 3,
+        "er": 15
+      }
+    }
+  ],
+  "free": [
+    {
+      "name": "mitya",
+      "cons": 0,
+      "weapon": "favoniuscodex",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 6,
+        "er": 2
+      }
+    },
+    {
+      "name": "columbina",
+      "cons": 0,
+      "weapon": "sacrificialjade",
+      "refine": 5,
+      "set": "aubadeofmorningstarandmoon",
+      "mains": [
+        "hp%",
+        "hp%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 7,
+        "cd": 17,
+        "em": 8
+      }
+    },
+    {
+      "name": "ineffa",
+      "cons": 1,
+      "weapon": "deathmatch",
+      "refine": 5,
+      "set": "silkenmoonsserenade",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 10,
+        "cd": 14,
+        "em": 2,
+        "atk%": 6
+      }
+    },
+    {
+      "name": "sucrose",
+      "cons": 6,
+      "weapon": "wanderingevenstar",
+      "refine": 5,
+      "set": "viridescentvenerer",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "em": 12,
+        "er": 16,
+        "cr": 4
+      }
+    }
+  ],
+  "fixed": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "em",
+        "em",
+        "em"
+      ],
+      "rolls": {
+        "em": 11,
+        "cr": 16,
+        "cd": 5
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 8,
+        "cd": 12,
+        "atk%": 12
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "wavebreakersfin",
+      "refine": 5,
+      "set": "emblemofseveredfate",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 8,
+        "cd": 16,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 16,
+        "cd": 7,
+        "atk%": 9
+      }
+    }
+  ],
+  "expanded": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 9,
+        "cd": 13,
+        "em": 10
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "frostbreath",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "electro%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 8,
+        "cd": 16,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "atk%",
+        "cryo%",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 6,
+        "cd": 17,
+        "atk%": 9
+      }
+    }
+  ],
+  "anna": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "cr"
+      ],
+      "rolls": {
+        "cr": 9,
+        "cd": 13,
+        "em": 10
+      }
+    },
+    {
+      "name": "anastasya",
+      "cons": 0,
+      "weapon": "favoniuswarbow",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 11,
+        "cd": 13,
+        "atk%": 7,
+        "er": 1
+      }
+    },
+    {
+      "name": "alyosha",
+      "cons": 6,
+      "weapon": "frostbreath",
+      "refine": 5,
+      "set": "heartofthefurnace",
+      "mains": [
+        "er",
+        "electro%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 16,
+        "cd": 8,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 3,
+        "er": 15
+      }
+    }
+  ],
+  "valeriy": [
+    {
+      "name": "mitya",
+      "cons": 2,
+      "weapon": "ningxuechenxin",
+      "refine": 5,
+      "set": "gildeddreams",
+      "mains": [
+        "em",
+        "em",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 8,
+        "em": 10
+      }
+    },
+    {
+      "name": "odette",
+      "cons": 0,
+      "weapon": "newbough",
+      "refine": 5,
+      "set": "epochaladvent",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 12,
+        "cd": 12,
+        "atk%": 8
+      }
+    },
+    {
+      "name": "valeriy",
+      "cons": 6,
+      "weapon": "aquilafavonia",
+      "refine": 1,
+      "set": "heartofthefurnace",
+      "mains": [
+        "atk%",
+        "atk%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 14,
+        "cd": 4,
+        "atk%": 14
+      }
+    },
+    {
+      "name": "diona",
+      "cons": 6,
+      "weapon": "breezebornerefrain",
+      "refine": 5,
+      "set": "noblesseoblige",
+      "mains": [
+        "er",
+        "cryo%",
+        "cd"
+      ],
+      "rolls": {
+        "cr": 16,
+        "cd": 8,
+        "er": 8
+      }
+    }
+  ]
+}

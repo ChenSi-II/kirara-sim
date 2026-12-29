@@ -26,7 +26,7 @@ func (c *char) Burst(map[string]int) (action.Info, error) {
 	c.AddStatus(dreamKey, int(burstParam[3][lvl]*60), true)
 	c.summonDouble(int(burstParam[4][lvl]*60), true)
 	c.AddStatus(codaKey, 6*60, true)
-	c.SetCD(action.ActionBurst, int(burstParam[5][lvl]*60))
+	c.SetCD(action.ActionBurst, int(burstParam[5][lvl]*60)+4)
 	c.ConsumeEnergy(54)
 	f := frames.InitAbilSlice(109)
 	return action.Info{Frames: frames.NewAbilFunc(f), AnimationLength: 109, CanQueueAfter: 109, State: action.BurstState}, nil

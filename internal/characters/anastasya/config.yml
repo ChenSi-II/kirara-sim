@@ -1,6 +1,7 @@
 use: pipeline
 kind: character
 name: anastasya
+# Frame table by 大白才不胖呢 https://www.bilibili.com/video/BV1q9C4zAEY4?t=15
 source: community
 version: 7.2.54
 override:
@@ -28,24 +29,22 @@ shortcuts:
   - 安娜丝塔夏
 docs:
   issues:
-    - Crown and Glory normal attack ICDs use Lunaris 7.2.54 preview data. Other ICDs, animation frames, hitmarks and hitboxes are unverified.
-    - Particle count and delay are unmeasured and can be supplied on the skill action.
-    - Seal shortening and release window are configurable assumptions because Nanoka supplies no numeric values.
-    - The additional Polestar Field buff magnitude is unspecified by Nanoka; see polestar_bonus parameter.
+    - Mercy and Glory timings use BV1q9C4zAEY4. Individual Glory normal boundaries are inferred. Ordinary bow attacks, hitboxes and particle travel are unmeasured.
+    - The additional Polestar Field buff magnitude is unspecified by Nanoka. See polestar_bonus.
 abilities:
   - name: default
     params:
-      seal_reduction: Frames removed per qualifying input or damage event. Unmeasured default 60.
-      seal_icd: Minimum frames between seal reductions. Unmeasured default 6.
-      release_window: Frames to use a release after unsealing. Unmeasured default 600.
+      seal_reduction: Override both forms' seal reductions. Mercy defaults to 15 frames per Stellar hit. Glory defaults to 117/228/231/345/312 frames on normal inputs.
+      seal_icd: Minimum frames between seal reductions. Defaults to 1 to group simultaneous hits.
+      release_window: Mercy Triumph window after unsealing in frames. Defaults to 683.
       polestar_bonus: Additional Cryo/Electro DMG bonus from A4, in percent. Defaults to 0 pending verification.
   - name: attack
   - name: charge
   - name: aim
   - name: skill
     params:
-      particles: Assumed particles generated on the first enemy hit of the ordinary skill cast (default 0).
-      particle_delay: Assumed frames from hit to collection (default uses the character particle delay).
+      particles: Particles on the first enemy hit of a tap or hold Skill. Defaults to 5 with a shared 15s cooldown.
+      particle_delay: Frames from hit to collection. Defaults to the character particle delay.
       hold: 1 grants Glory; 0 grants Mercy or performs an available release stage.
   - name: burst
   - name: low_plunge

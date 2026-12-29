@@ -12,14 +12,9 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/player"
 )
 
-// Unmeasured timings are intentionally centralized here.
+// The ordinary bow string has no measured timeline.
 const normalHit = 18
 const normalFrames = 42
-const skillHit = 24
-const skillFrames = 60
-const burstHit = 45
-const burstFrames = 90
-const releaseFrames = 90
 
 func anim(n int, s action.AnimationState) action.Info {
 	return action.Info{Frames: frames.NewAbilFunc(frames.InitAbilSlice(n)), AnimationLength: n, CanQueueAfter: n, State: s}
@@ -51,10 +46,8 @@ func (c *char) Attack(map[string]int) (action.Info, error) {
 	i := c.NormalCounter
 	if c.glory {
 		p := skillParams[c.TalentLvlSkill()]
-		count := []int{1, 2, 1, 3, 3}[i]
-		for j := 0; j < count; j++ {
-			delay := normalHit + j*6
-			if j == count-1 && c.StellarRadiance() {
+		for j, delay := range gloryHits[i] {
+			if j == len(gloryHits[i])-1 && c.StellarRadiance() {
 				c.stellarHit(fmt.Sprintf("Glory Normal %d Stellar", i+1), p[10+i*2], p[11+i*2], delay, true)
 			} else {
 				c.hit(info.AttackInfo{
@@ -65,8 +58,35 @@ func (c *char) Attack(map[string]int) (action.Info, error) {
 			}
 		}
 		if c.burstGlory && c.paused {
-			c.shortenSeals()
+			reduction := glorySealReduction[i]
+			if c.overrideReduction {
+				reduction = c.sealReduction
+			}
+			c.shortenSeals(reduction)
 		}
+		c.AdvanceNormalIndex()
+		a := anim(gloryLengths[i], action.NormalAttackState)
+		cancel := gloryReleaseCancel[i]
+		if i == 0 {
+			cancel = firstNormalToRelease[min(c.releaseStage, 2)]
+		}
+		a.CanQueueAfter = cancel
+		a.Frames = func(next action.Action) int {
+			if (next == action.ActionSwap || next == action.ActionSkill) && (c.releaseAvailable() || (c.c6Glory && c.Core.F < c.c6Until)) {
+				if i == 0 && !c.releaseAvailable() {
+					return firstNormalToRelease[2]
+				}
+				return cancel
+			}
+			if next == action.ActionDash && i > 0 {
+				if i == 4 {
+					return gloryHits[i][2]
+				}
+				return cancel
+			}
+			return gloryLengths[i]
+		}
+		return a, nil
 	} else {
 		count := []int{1, 1, 2, 3, 1}[i]
 		for j := 0; j < count; j++ {
@@ -83,26 +103,20 @@ func (c *char) Attack(map[string]int) (action.Info, error) {
 func (c *char) Skill(p map[string]int) (action.Info, error) {
 	if p["hold"] == 0 {
 		if c.releaseAvailable() {
-			for i := range c.Core.Player.Chars() {
-				if i != c.Index() && c.releaseUntil[i] > c.Core.F {
-					c.releaseUntil[i] = 0
-					break
-				}
-			}
-			return c.annihilation(1, false), nil
+			return c.annihilation(), nil
 		}
 		if c.c6Glory && c.Core.F < c.c6Until {
 			c.c6Glory = false
 			c.c6OwnAllHonors = true
 			for i := range c.Core.Player.Chars() {
-				if c.sealedUntil[i] > c.Core.F {
+				if c.sealedUntil[i] > c.sealFrame() {
 					c.c6OwnAllHonors = false
 				}
 			}
-			c.stellarHit("Annihilation C6", burstParams[c.TalentLvlBurst()][13]*2.5, burstParams[c.TalentLvlBurst()][14]*2.5, skillHit, true)
+			c.stellarHit("Annihilation C6", burstParams[c.TalentLvlBurst()][13]*2.5, burstParams[c.TalentLvlBurst()][14]*2.5, annihilationHits[2], true)
 			// Honor aggregation is evaluated at the scheduled hit, then removed.
-			c.QueueCharTask(func() { c.c6OwnAllHonors = false }, skillHit+1)
-			return anim(skillFrames, action.SkillState), nil
+			c.QueueCharTask(func() { c.c6OwnAllHonors = false }, annihilationHits[2]+1)
+			return anim(annihilationLengths[2], action.SkillState), nil
 		}
 	}
 	c.glory = p["hold"] != 0
@@ -115,21 +129,23 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		c.shareUntil[i] = 0
 	}
 	v := skillParams[c.TalentLvlSkill()]
-	idx := 0
+	idx, hit, length := 0, mercySkillHit, mercySkillLength
 	if c.glory {
+		hit, length = glorySkillHit, glorySkillLength
 		idx = 1
 		c.blessingRemaining = int(v[21] * 60)
 		c.crownRemaining = 0
 	} else {
 		c.blessingRemaining = 0
-		c.crownRemaining = int(v[20] * 60)
-		c.crownNext = c.Core.F + 120
+		c.crownRemaining = int(v[20]*60) + crownHits[0] - crownInterval
+		c.crownIndex = 0
+		c.crownNext = c.Core.F + crownHits[0]
 	}
 	c.hit(info.AttackInfo{
 		Abil: "Polestar Judgment", Mult: v[idx], AttackTag: attacks.AttackTagElementalArt,
-		Element: attributes.Cryo, Durability: 25, ICDTag: attacks.ICDTagElementalArt,
-	}, skillHit, false, c.SkillParticleCB(p))
-	c.SetCD(action.ActionSkill, int(v[22]*60))
+		Element: attributes.Cryo, Durability: 25, ICDTag: attacks.ICDTagNone,
+	}, hit, false, c.SkillParticleCBWithICD(p, 5, 15*60))
+	c.SetCDWithDelay(action.ActionSkill, int(v[22]*60), skillCDDelay)
 	if c.Base.Ascension >= 1 {
 		c.honorUntil = c.Core.F + 1200
 	}
@@ -146,7 +162,17 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		c.c6Mercy = !c.glory
 		c.c6Glory = c.glory
 	}
-	return anim(skillFrames, action.SkillState), nil
+	a := anim(length, action.SkillState)
+	if !c.glory {
+		a.CanQueueAfter = mercyToBurst
+		a.Frames = func(next action.Action) int {
+			if next == action.ActionBurst {
+				return mercyToBurst
+			}
+			return length
+		}
+	}
+	return a, nil
 }
 func (c *char) crownAttack() {
 	p := skillParams[c.TalentLvlSkill()]
@@ -157,79 +183,97 @@ func (c *char) crownAttack() {
 	}
 	c.hit(ai, 0, false)
 	if c.StellarRadiance() {
-		c.stellarHit("Crown Stellar", p[3], p[4], 6, false)
+		c.stellarHit("Crown Stellar", p[3], p[4], crownSecond, false)
 	} else {
 		ai.Abil = "Crown Cryo 2"
-		c.hit(ai, 6, false)
+		c.hit(ai, crownSecond, false)
 	}
 	if c.paused && !c.burstGlory {
 		q := burstParams[c.TalentLvlBurst()]
-		c.stellarHit("Crown Burst Extra", q[2], q[3], 12, false)
+		c.stellarHit("Crown Burst Extra", q[2], q[3], crownExtra, false)
 	}
 }
 func (c *char) Burst(map[string]int) (action.Info, error) {
 	p := burstParams[c.TalentLvlBurst()]
 	c.ConsumeEnergy(0)
-	c.SetCD(action.ActionBurst, int(p[17]*60))
+
 	c.burstGlory = c.glory
 	c.paused = true
 	c.releaseStage = 0
-	idx := 15
 	if c.glory {
-		idx = 16
-	}
-	c.burstUntil = c.Core.F + int(p[idx]*60)
-	if c.glory {
-		c.stellarHit("End of Endless Night", p[6], p[7], burstHit, true)
+		c.SetCD(action.ActionBurst, int(p[17]*60))
+		c.burstUntil = c.sealFrame() + gloryBurstDuration
+		c.stellarHit("End of Endless Night", p[6], p[7], gloryBurstHit, true)
 		for i := range c.Core.Player.Chars() {
 			if i != c.Index() {
-				c.seal(i, int(p[idx]*60))
+				c.seal(i, glorySeal)
 			}
 		}
-	} else {
-		c.hit(info.AttackInfo{
-			Abil: "To the New World", Mult: p[0], AttackTag: attacks.AttackTagElementalBurst,
-			Element: attributes.Cryo, Durability: 25, ICDTag: attacks.ICDTagElementalBurst,
-		}, burstHit, false)
+		return anim(gloryBurstLength, action.BurstState), nil
 	}
-	return anim(burstFrames, action.BurstState), nil
+	c.SetCDWithDelay(action.ActionBurst, int(p[17]*60), mercyBurstCDDelay)
+	c.burstUntil = c.Core.F + mercyBuffDuration
+	c.mercyBuffUntil = c.burstUntil
+	c.hit(info.AttackInfo{
+		Abil: "To the New World", Mult: p[0], AttackTag: attacks.AttackTagElementalBurst,
+		Element: attributes.Cryo, Durability: 25, ICDTag: attacks.ICDTagNone,
+	}, mercyBurstHit, false)
+	return anim(mercyBurstLength, action.BurstState), nil
 }
+
+func (c *char) Dash(p map[string]int) (action.Info, error) {
+	a, err := c.Character.Dash(p)
+	if err == nil && c.glory {
+		jump := a.Frames(action.ActionJump)
+		a.AnimationLength = gloryDash
+		a.Frames = func(next action.Action) int {
+			if next == action.ActionJump {
+				return jump
+			}
+			return gloryDash
+		}
+	}
+	return a, err
+}
+
 func (c *char) triumph(mult float64) {
 	p := burstParams[c.TalentLvlBurst()]
-	c.stellarHit("Stellar Edict Triumph", p[4]*mult, p[5]*mult, skillHit, false)
+	c.stellarHit("Stellar Edict Triumph", p[4]*mult, p[5]*mult, triumphFrames, false)
 }
-func (c *char) annihilation(mult float64, thirdOnly bool) action.Info {
-	p := burstParams[c.TalentLvlBurst()]
-	c.releaseStage++
-	c.chainUntil = c.Core.F + c.releaseWindow
-	if thirdOnly {
-		c.releaseStage = 3
-	}
-	stage := c.releaseStage
-	switch stage {
-	case 1:
-		// Breaking_Descender01_IceAttack has its own source. Keep standard
-		// ICD for the five slashes until their shared rule is confirmed.
-		for j := 0; j < 5; j++ {
-			c.hit(info.AttackInfo{
-				Abil: "Annihilation 1 Cryo", Mult: p[8] * mult, AttackTag: attacks.AttackTagElementalArt,
-				Element: attributes.Cryo, Durability: 25, ICDTag: attacks.ICDTagAnastasyaAnnihilation,
-			}, 12+j*10, true)
+
+func (c *char) annihilation() action.Info {
+	// Any of the highlighted keys advances the same chain. With Anastasya
+	// in slot 1 the available keys shrink from 234 to 34 to 4, in order.
+	for i := range c.Core.Player.Chars() {
+		if i != c.Index() && c.releaseUntil[i] > c.sealFrame() {
+			c.releaseUntil[i] = 0
+			break
 		}
-		c.stellarHit("Annihilation 1 Stellar", p[9]*mult, p[10]*mult, 66, true)
-	case 2:
-		c.stellarHit("Annihilation 2 Stellar", p[11]*mult, p[12]*mult, skillHit, true)
-	case 3:
-		c.stellarHit("Annihilation 3 Stellar", p[13]*mult, p[14]*mult, 60, true)
-		// The blessing remains paused until the third attack, not its input frame.
-		c.QueueCharTask(func() {
-			c.resume()
-			for i := range c.Core.Player.Chars() {
-				c.releaseUntil[i] = 0
-			}
-		}, 60)
 	}
-	return anim(releaseFrames, action.SkillState)
+	p := burstParams[c.TalentLvlBurst()]
+	stage := c.releaseStage
+	c.releaseStage++
+	switch stage {
+	case 0:
+		for _, delay := range annihilationSlashes {
+			c.hit(info.AttackInfo{
+				Abil: "Annihilation 1 Cryo", Mult: p[8], AttackTag: attacks.AttackTagElementalArt,
+				Element: attributes.Cryo, Durability: 25, ICDTag: attacks.ICDTagAnastasyaAnnihilation,
+			}, delay, true)
+		}
+		c.stellarHit("Annihilation 1 Stellar", p[9], p[10], annihilationHits[0], true)
+	case 1:
+		c.stellarHit("Annihilation 2 Stellar", p[11], p[12], annihilationHits[1], true)
+	case 2:
+		c.stellarHit("Annihilation 3 Stellar", p[13], p[14], annihilationHits[2], true)
+		// A committed third strike survives expiry, but cannot end a later burst.
+		c.QueueCharTask(func() {
+			if c.burstGlory && c.releaseStage == 3 {
+				c.resume()
+			}
+		}, annihilationHits[2])
+	}
+	return anim(annihilationLengths[stage], action.SkillState)
 }
 func (c *char) Aimed(p map[string]int) (action.Info, error) {
 	if c.glory {

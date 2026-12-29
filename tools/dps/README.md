@@ -88,7 +88,11 @@ node tools/dps/scripts/gcsim-local.cjs --binary /path/to/gcsim \
 
 ## 可续跑的本地配队优化
 
+只有一名指定角色和金数上限时，可用 [`roster_search.py --driver`](campaign/README.md#只给一名角色和预算自动挑选队友) 搜队友。程序比较不同三人组合，给入围队伍试配装和轮转，再对排名第一的四人做完整搜索。[安娜 4 金实测](../../reports/anastasya-search-2026-12-27/README.md) 包含自动选人和指定四人的对照。
+
 已知四名队员时，可直接用 [`policy_search.py --team`](campaign/README.md#指定队伍比较每一金) 生成本地轮转。程序会根据角色尝试重击、瞄准、下落、战技再施放等动作，在大批量换武器前分批比较手法，再组合实测领先的开场与连招。[八队固定配装实测](../../reports/rotation-search-2026-12-13/README.md) 分开比较了扩充动作库和改进候选生成的收益。
+
+[一金雷国队对照](../../reports/rotation-search-2026-12-26/README.md) 比较相同预算下的配装与轮转联合搜索，并附可直接复测的脚本。传入可选的 [`--bench`](campaign/README.md#加速粗筛和复选) 可复用本地模拟进程，独立验收仍交给 gcsim。
 
 依赖稳定蒸发、融化或扩散的队伍可以[指定角色、伤害来源和目标元素](campaign/README.md#检查反应与元素底)，逐击复核附着机会，检查反向触发并试不同的切人顺序和等待帧数。[六队胜者复核与甘雨换人对照](../../reports/reaction-review-2026-12-14/README.md) 同时报告了反应稳定性与 DPS。
 

@@ -42,7 +42,7 @@ EFFECTS = {
     'xiangling': [('减抗', 1, 'pyro', 1)],
 }
 NORMAL_PROC = {'xingqiu', 'yelan', 'thoma', 'candace', 'travelerelectro'}
-PREVIEW = {'pingmo', 'qingping', 'anastasya', 'mitya', 'danica', 'valeriy'}
+PREVIEW = {'pingmo', 'qingping', 'anastasya', 'danica'}
 
 
 def polarities():
@@ -120,7 +120,7 @@ def assess(data, names):
     mask = driver['polarity']
     for x in a:
         mask |= x['polarity']
-    rite = mask == 3 and bool(driver['polarity'])
+    rite = mask == 3 and bool(driver['polarity']) and any(x['polarity'] for x in a)
     samples = sum(e[x] for x in ('hydro','cryo','electro','pyro'))
     heal = any('治' in x['roles'] and k != 'gorou' and (k != 'xilonen' or samples >= 2)
                for k,x in zip(names[1:], a))
